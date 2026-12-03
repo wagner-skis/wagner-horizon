@@ -9,6 +9,76 @@
         "name": "boolean",
         "category": "TRUE_FALSE"
       }
+    },
+    {
+      "key": "dek",
+      "namespace": "journal",
+      "name": "Dek",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "series",
+      "namespace": "journal",
+      "name": "Series",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "series_part",
+      "namespace": "journal",
+      "name": "Series part",
+      "description": "",
+      "type": {
+        "name": "number_integer",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "podcast_episode",
+      "namespace": "journal",
+      "name": "Podcast episode",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "audio_url",
+      "namespace": "journal",
+      "name": "Audio URL",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "related_products",
+      "namespace": "journal",
+      "name": "Related products",
+      "description": "",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "photo_credit",
+      "namespace": "journal",
+      "name": "Photo credit",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
     }
   ],
   "blog": [
@@ -23,7 +93,88 @@
       }
     }
   ],
-  "collection": [],
+  "collection": [
+    {
+      "key": "series_blurb",
+      "namespace": "wagner",
+      "name": "Series blurb",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "available_on",
+      "namespace": "wagner",
+      "name": "Available on",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "factory_upcharge",
+      "namespace": "wagner",
+      "name": "Factory upcharge",
+      "description": "",
+      "type": {
+        "name": "money",
+        "category": "MONEY"
+      }
+    },
+    {
+      "key": "shop_group",
+      "namespace": "wagner",
+      "name": "Shop group",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "tagline",
+      "namespace": "wagner",
+      "name": "Tagline",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "guide",
+      "namespace": "wagner",
+      "name": "Buying guide",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "story",
+      "namespace": "wagner",
+      "name": "Story",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "sort_order",
+      "namespace": "wagner",
+      "name": "Sort order",
+      "description": "",
+      "type": {
+        "name": "number_integer",
+        "category": "NUMBER"
+      }
+    }
+  ],
   "company": [],
   "company_location": [],
   "location": [],
@@ -222,6 +373,146 @@
         "name": "list.metaobject_reference",
         "category": "REFERENCE"
       }
+    },
+    {
+      "key": "ski_model",
+      "namespace": "wagner",
+      "name": "Ski model",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "factory_eligible",
+      "namespace": "wagner",
+      "name": "Factory eligible",
+      "description": "",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "badges",
+      "namespace": "wagner",
+      "name": "Badges",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "story",
+      "namespace": "wagner",
+      "name": "Story",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "binding_type",
+      "namespace": "wagner",
+      "name": "Binding type",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_release_value",
+      "namespace": "wagner",
+      "name": "Max release value",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "brake_widths",
+      "namespace": "wagner",
+      "name": "Brake widths",
+      "description": "",
+      "type": {
+        "name": "list.number_integer",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "free_mounting",
+      "namespace": "wagner",
+      "name": "Free mounting",
+      "description": "",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "fit_note",
+      "namespace": "wagner",
+      "name": "Fit note",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "care",
+      "namespace": "wagner",
+      "name": "Care",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "included_steps",
+      "namespace": "wagner",
+      "name": "Included steps",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "ships_in",
+      "namespace": "wagner",
+      "name": "Ships in",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "package_includes",
+      "namespace": "wagner",
+      "name": "Package includes",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "package_tagline",
+      "namespace": "wagner",
+      "name": "Package tagline",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
     }
   ],
   "variant": [
@@ -333,6 +624,46 @@
       "type": {
         "name": "single_line_text_field",
         "category": "TEXT"
+      }
+    },
+    {
+      "key": "tip_mm",
+      "namespace": "specs",
+      "name": "Tip width (mm)",
+      "description": "",
+      "type": {
+        "name": "number_integer",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "waist_mm",
+      "namespace": "specs",
+      "name": "Waist width (mm)",
+      "description": "",
+      "type": {
+        "name": "number_integer",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "tail_mm",
+      "namespace": "specs",
+      "name": "Tail width (mm)",
+      "description": "",
+      "type": {
+        "name": "number_integer",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "radius_m",
+      "namespace": "specs",
+      "name": "Turn radius (m)",
+      "description": "",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
       }
     }
   ],
@@ -1089,6 +1420,983 @@
           "type": {
             "name": "single_line_text_field",
             "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_feature",
+      "name": "Mega Menu Feature",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "menu_item_title",
+          "name": "Menu item title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "eyebrow",
+          "name": "Eyebrow",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "url",
+          "name": "URL",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "cta_label",
+          "name": "CTA label",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "question",
+          "name": "Question",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "answer",
+          "name": "Answer",
+          "required": false,
+          "type": {
+            "name": "rich_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "topics",
+          "name": "Topics",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ski_model",
+      "name": "Ski Model",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "name",
+          "name": "Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "number",
+          "name": "Number",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "category",
+          "name": "Category",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "tagline",
+          "name": "Tagline",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "story",
+          "name": "Story",
+          "required": false,
+          "type": {
+            "name": "rich_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "core",
+          "name": "Core",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "structure",
+          "name": "Structure",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "shape",
+          "name": "Shape",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "best_for",
+          "name": "Best for",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "planform",
+          "name": "Planform",
+          "required": false,
+          "type": {
+            "name": "json",
+            "category": "JSON"
+          }
+        },
+        {
+          "key": "terrain_x",
+          "name": "Terrain X",
+          "required": false,
+          "type": {
+            "name": "number_decimal",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "terrain_y",
+          "name": "Terrain Y",
+          "required": false,
+          "type": {
+            "name": "number_decimal",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "product",
+          "name": "Product",
+          "required": false,
+          "type": {
+            "name": "product_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ski_designer",
+      "name": "Ski Designer",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "name",
+          "name": "Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "role",
+          "name": "Role",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "portrait",
+          "name": "Portrait",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "bio",
+          "name": "Bio",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "home_mountain",
+          "name": "Home mountain",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "specialties",
+          "name": "Specialties",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "booking_url",
+          "name": "Booking URL",
+          "required": false,
+          "type": {
+            "name": "url",
+            "category": "URL"
+          }
+        },
+        {
+          "key": "email",
+          "name": "Email",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "factory_builder",
+      "name": "Factory Builder",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "name",
+          "name": "Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "role",
+          "name": "Role",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "photo",
+          "name": "Photo",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "bio",
+          "name": "Bio",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "process_step",
+      "name": "Process Step",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "number",
+          "name": "Number",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "body",
+          "name": "Body",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "who",
+          "name": "Who",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "you_get",
+          "name": "You get",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "duration",
+          "name": "Duration",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "cta_label",
+          "name": "CTA label",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "cta_url",
+          "name": "CTA URL",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "material",
+      "name": "Material",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "name",
+          "name": "Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "layer_position",
+          "name": "Layer position",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "role",
+          "name": "Role",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "included_in",
+          "name": "Included in",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "press_mention",
+      "name": "Press Mention",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "outlet",
+          "name": "Outlet",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "headline",
+          "name": "Headline",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "url",
+          "name": "URL",
+          "required": false,
+          "type": {
+            "name": "url",
+            "category": "URL"
+          }
+        },
+        {
+          "key": "logo",
+          "name": "Logo",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "date",
+          "name": "Date",
+          "required": false,
+          "type": {
+            "name": "date",
+            "category": "DATE_TIME"
+          }
+        }
+      ]
+    },
+    {
+      "type": "journal_desk",
+      "name": "Journal Desk",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "name",
+          "name": "Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "intro",
+          "name": "Intro",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "tags",
+          "name": "Tags",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "bridge_eyebrow",
+          "name": "Bridge eyebrow",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "bridge_text",
+          "name": "Bridge text",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "bridge_label",
+          "name": "Bridge label",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "bridge_url",
+          "name": "Bridge URL",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "sort",
+          "name": "Sort",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        }
+      ]
+    },
+    {
+      "type": "product_story",
+      "name": "Product Story",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "eyebrow",
+          "name": "Eyebrow",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "body",
+          "name": "Body",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "link_label",
+          "name": "Link label",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "link_url",
+          "name": "Link URL",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "field_log",
+      "name": "Field Log",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "number",
+          "name": "Number",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "location",
+          "name": "Location",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "ski_designer",
+          "name": "Ski designer",
+          "required": false,
+          "type": {
+            "name": "metaobject_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "video_url",
+          "name": "Video URL",
+          "required": false,
+          "type": {
+            "name": "url",
+            "category": "URL"
+          }
+        },
+        {
+          "key": "poster_image",
+          "name": "Poster image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "date",
+          "name": "Date",
+          "required": false,
+          "type": {
+            "name": "date",
+            "category": "DATE_TIME"
+          }
+        },
+        {
+          "key": "summary",
+          "name": "Summary",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "buying_guide",
+      "name": "Buying Guide",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "intro",
+          "name": "Intro",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "items",
+          "name": "Items",
+          "required": false,
+          "type": {
+            "name": "list.metaobject_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "cta_label",
+          "name": "CTA label",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "cta_url",
+          "name": "CTA URL",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "commission",
+      "name": "Commission",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "number",
+          "name": "Number",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "customer",
+          "name": "Customer",
+          "required": false,
+          "type": {
+            "name": "customer_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "skier_dna_design",
+          "name": "Skier DNA design",
+          "required": false,
+          "type": {
+            "name": "metaobject_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "stage",
+          "name": "Stage",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "proposal_pdf",
+          "name": "Proposal PDF",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "spec",
+          "name": "Spec",
+          "required": false,
+          "type": {
+            "name": "json",
+            "category": "JSON"
+          }
+        },
+        {
+          "key": "planform",
+          "name": "Planform",
+          "required": false,
+          "type": {
+            "name": "json",
+            "category": "JSON"
+          }
+        },
+        {
+          "key": "images",
+          "name": "Profile and layup images",
+          "required": false,
+          "type": {
+            "name": "list.file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "price_lines",
+          "name": "Price lines",
+          "required": false,
+          "type": {
+            "name": "json",
+            "category": "JSON"
+          }
+        },
+        {
+          "key": "invoice_url",
+          "name": "Invoice URL",
+          "required": false,
+          "type": {
+            "name": "url",
+            "category": "URL"
+          }
+        },
+        {
+          "key": "build_date",
+          "name": "Build date",
+          "required": false,
+          "type": {
+            "name": "date",
+            "category": "DATE_TIME"
+          }
+        },
+        {
+          "key": "ship_date",
+          "name": "Ship date",
+          "required": false,
+          "type": {
+            "name": "date",
+            "category": "DATE_TIME"
+          }
+        },
+        {
+          "key": "birth_photo",
+          "name": "Birth photo",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "boots_received",
+          "name": "Boots received",
+          "required": false,
+          "type": {
+            "name": "boolean",
+            "category": "TRUE_FALSE"
+          }
+        },
+        {
+          "key": "tracking_url",
+          "name": "Tracking URL",
+          "required": false,
+          "type": {
+            "name": "url",
+            "category": "URL"
+          }
+        },
+        {
+          "key": "ski_designer",
+          "name": "Ski designer",
+          "required": false,
+          "type": {
+            "name": "metaobject_reference",
+            "category": "REFERENCE"
           }
         }
       ]
