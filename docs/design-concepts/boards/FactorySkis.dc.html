@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Skis</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#f3f4f2}
+button{font-family:inherit;color:inherit}
+a{color:#0b1118}
+button:focus-visible,a:focus-visible{outline:2px solid #1a3a5c;outline-offset:3px}
+a,button{transition:background-color 180ms cubic-bezier(0.2,0.7,0.2,1),color 180ms,border-color 180ms,opacity 180ms}
+.mono{font-family:'Fragment Mono',ui-monospace,monospace;letter-spacing:0.16em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.ski{transition:d 650ms cubic-bezier(0.2,0.7,0.2,1)}
+.fade{animation:fade 650ms cubic-bezier(0.2,0.7,0.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bw{filter:grayscale(1) contrast(1.05)}
+.grind{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/cbd54fe1908b417322d86d57f1c6d113)}
+.grind--night{background-image:url(/_blob/a7220ca12c12057e677e2e54687abbfb)}
+.grind-glint{background:url(/_blob/083ec3a3c3110239747efb1927ef4924) center / 100% 100% no-repeat}
+.dot:hover{transform:translate(-50%,-50%) scale(1.08)}
+</style>
+</helmet>
+<div class="wa-root" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; color: #0b1118; background: #f3f4f2">
+ <dc-import name="SiteNav" active="factory" theme="dark" hint-size="100%,88px"></dc-import>
+
+ <!-- HERO: the lineup -->
+ <section style="position: relative; background: #0b1118; color: #eceeea; overflow: hidden">
+  <div class="wa-ga" style="max-width: 1360px; margin: 0 auto; padding: clamp(29px, 5.0vw, 72px) clamp(19px, 3.33vw, 48px) clamp(29px, 5.0vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(19px, 3.33vw, 48px); align-items: center">
+   <div>
+    <p class="mono" style="margin: 0; font-size: 12px; color: rgba(236,238,234,0.82)">Factory Skis · 5 models · Handbuilt in Telluride</p>
+    <h1 class="serif" style="margin: 20px 0 0; font-size: clamp(40px, 8.31vw, 104px); line-height: 0.92; letter-spacing: -0.02em">Wagner, <em>without the wait.</em></h1>
+    <p style="margin: 28px 0 0; max-width: 500px; font-size: 18px; line-height: 29px; font-weight: 300">Five proven Summit shapes, pressed by the same hands and from the same materials as our custom skis. Choose the model, length, flex and graphic. We build them and ship in days, not weeks [CONFIRM].</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+     <a href="FactoryBuilder.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; background: #eceeea; color: #0b1118; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Build your Factory skis</a>
+     <a href="#compare" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border: 1px solid rgba(236,238,234,0.58); color: #eceeea; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Compare the five</a>
+    </div>
+    <p class="mono" style="margin: 28px 0 0; font-size: 11px; color: rgba(236,238,234,0.58)">From $1,550 · Graphic from +$100 · Bindings optional</p>
+   </div>
+   <div>
+    <svg viewBox="0 0 760 900" width="100%" role="img" aria-label="The five Summit models side by side, drawn to scale from the top" style="display: block">
+     <line x1="20" x2="740" y1="860" y2="860" stroke="rgba(236,238,234,0.22)"></line>
+     <g transform="{{ h0.tf }}"><path class="ski" d="{{ h0.d }}" fill="{{ h0.fill }}" stroke="#eceeea" stroke-width="1.4"></path></g>
+     <rect x="{{ h0.tickX }}" y="{{ h0.tickY }}" width="{{ h0.tickW }}" height="2" fill="#e8794a"></rect>
+     <text x="{{ h0.cx }}" y="888" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 12px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ h0.label }}</text>
+     <g transform="{{ h1.tf }}"><path class="ski" d="{{ h1.d }}" fill="{{ h1.fill }}" stroke="#eceeea" stroke-width="1.4"></path></g>
+     <rect x="{{ h1.tickX }}" y="{{ h1.tickY }}" width="{{ h1.tickW }}" height="2" fill="#e8794a"></rect>
+     <text x="{{ h1.cx }}" y="888" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 12px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ h1.label }}</text>
+     <g transform="{{ h2.tf }}"><path class="ski" d="{{ h2.d }}" fill="{{ h2.fill }}" stroke="#eceeea" stroke-width="1.4"></path></g>
+     <rect x="{{ h2.tickX }}" y="{{ h2.tickY }}" width="{{ h2.tickW }}" height="2" fill="#e8794a"></rect>
+     <text x="{{ h2.cx }}" y="888" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 12px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ h2.label }}</text>
+     <g transform="{{ h3.tf }}"><path class="ski" d="{{ h3.d }}" fill="{{ h3.fill }}" stroke="#eceeea" stroke-width="1.4"></path></g>
+     <rect x="{{ h3.tickX }}" y="{{ h3.tickY }}" width="{{ h3.tickW }}" height="2" fill="#e8794a"></rect>
+     <text x="{{ h3.cx }}" y="888" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 12px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ h3.label }}</text>
+     <g transform="{{ h4.tf }}"><path class="ski" d="{{ h4.d }}" fill="{{ h4.fill }}" stroke="#eceeea" stroke-width="1.4"></path></g>
+     <rect x="{{ h4.tickX }}" y="{{ h4.tickY }}" width="{{ h4.tickW }}" height="2" fill="#e8794a"></rect>
+     <text x="{{ h4.cx }}" y="888" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 12px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ h4.label }}</text>
+    </svg>
+    <p class="mono" style="margin: 10px 0 0; font-size: 10.5px; color: rgba(236,238,234,0.58); text-align: right">Longest length of each model, top view to scale · orange marks the waist</p>
+   </div>
+  </div>
+  <div aria-hidden="true" class="grind grind--night" style="height: 32px"></div>
+  <div aria-hidden="true" class="grind-glint" style="position: absolute; left: 38%; bottom: 0; width: 12px; height: 32px"></div>
+ </section>
+
+ <!-- MODEL SHOWCASE -->
+ <section aria-labelledby="pick" style="max-width: 1360px; margin: 0 auto; padding: clamp(42px, 7.22vw, 104px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px)">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+   <div>
+    <p class="mono" style="margin: 0; font-size: 12px; color: #59616a">01 · The lineup</p>
+    <h2 id="pick" class="serif" style="margin: 14px 0 0; font-size: clamp(28px, 5.11vw, 64px); line-height: 1">Pick your shape.</h2>
+   </div>
+   <div class="wa-scrollx" role="tablist" aria-label="Models" style="display: flex; border: 1px solid #0b1118">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+     <button role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-width: 104px; min-height: 72px; padding: 0 18px; border: 0; border-right: 1px solid #0b1118; background: {{ t.bg }}; color: {{ t.fg }}; cursor: pointer; text-align: left">
+      <span style="display: block; font-weight: 200; font-size: clamp(28px, 3.03vw, 38px); line-height: 1">{{ t.n }}</span>
+      <span class="mono" style="display: block; margin-top: 4px; font-size: 9.5px; opacity: 0.75">{{ t.cat }}</span>
+     </button>
+    </sc-for>
+   </div>
+  </div>
+  <div style="margin-top: clamp(16px, 2.78vw, 40px); background: #0b1118; color: #eceeea; padding: clamp(19px, 3.33vw, 48px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px)">
+   <svg viewBox="0 0 1200 220" width="100%" role="img" aria-label="{{ sel.alt }}" style="display: block; overflow: visible">
+    <path d="{{ show.ghost }}" fill="none" stroke="rgba(236,238,234,0.22)" stroke-dasharray="3 4"></path>
+    <path class="ski" d="{{ show.d }}" fill="rgba(236,238,234,0.06)" stroke="#eceeea" stroke-width="1.5"></path>
+    <line x1="{{ show.waistX }}" x2="{{ show.waistX }}" y1="40" y2="180" stroke="#e8794a" stroke-width="1.5"></line>
+    <text x="{{ show.waistX }}" y="26" text-anchor="middle" fill="#e8794a" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">WAIST {{ sel.waist }} MM</text>
+    <text x="{{ show.tipX }}" y="26" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">TIP {{ sel.tip }}</text>
+    <text x="{{ show.tailX }}" y="26" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">TAIL {{ sel.tail }}</text>
+   </svg>
+   <div class="fade wa-ga" style="margin-top: clamp(16px, 2.78vw, 40px); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(26px, 4.44vw, 64px)">
+    <div>
+     <p class="mono" style="margin: 0; font-size: 11px; color: rgba(236,238,234,0.82)">{{ sel.cat }}</p>
+     <h3 class="serif" style="margin: 10px 0 0; font-size: clamp(28px, 5.75vw, 72px); line-height: 0.95">{{ sel.name }}</h3>
+     <p class="serif" style="margin: 10px 0 0; font-style: italic; font-size: clamp(20px, 2.08vw, 26px); color: rgba(236,238,234,0.82)">{{ sel.line }}</p>
+     <p style="margin: 22px 0 0; max-width: 540px; font-size: 16px; line-height: 26px; font-weight: 300">{{ sel.story }}</p>
+     <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px">
+      <a href="FactoryBuilder.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #eceeea; color: #0b1118; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Build the {{ sel.name }}</a>
+      <a href="SkiDesigners.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 4px; color: #eceeea; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Ask a ski designer</a>
+     </div>
+    </div>
+    <dl style="margin: 0; border-top: 1px solid rgba(236,238,234,0.58); font-size: 15px">
+     <sc-for list="{{ sel.specs }}" as="r" hint-placeholder-count="7">
+      <div style="display: flex; justify-content: space-between; gap: 24px; padding: 13px 0; border-bottom: 1px solid rgba(236,238,234,0.18)"><dt class="mono" style="font-size: 10.5px; color: rgba(236,238,234,0.82)">{{ r.k }}</dt><dd style="margin: 0; text-align: right">{{ r.v }}</dd></div>
+     </sc-for>
+    </dl>
+   </div>
+  </div>
+ </section>
+
+ <!-- TERRAIN MAP -->
+ <section class="wa-ga" aria-labelledby="terrain" style="max-width: 1360px; margin: 0 auto; padding: clamp(29px, 5.0vw, 72px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px); display: grid; grid-template-columns: 380px 1fr; gap: clamp(26px, 4.44vw, 64px); align-items: center">
+  <div>
+   <p class="mono" style="margin: 0; font-size: 12px; color: #59616a">02 · Where each one lives</p>
+   <h2 id="terrain" class="serif" style="margin: 14px 0 0; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">Start with where you ski.</h2>
+   <p style="margin: 20px 0 0; font-size: 16px; line-height: 26px">Firm or soft. Lift or skin track. Tap a model to see its shape above. If you sit between two, a ski designer can tell you which in five minutes.</p>
+   <a href="SkiDesigners.dc.html" style="display: inline-block; margin-top: 22px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Book a 15-minute call</a>
+  </div>
+  <div class="fs-map" style="position: relative; height: clamp(300px, 36.11vw, 520px); background: #fafaf8; border: 1px solid #d5d9db">
+   <div aria-hidden="true" style="position: absolute; left: 50%; top: 24px; bottom: 24px; border-left: 1px dashed #d5d9db"></div>
+   <div aria-hidden="true" style="position: absolute; top: 50%; left: 24px; right: 24px; border-top: 1px dashed #d5d9db"></div>
+   <span class="mono" style="position: absolute; left: 20px; bottom: 14px; font-size: 10px; color: #59616a">Firm snow</span>
+   <span class="mono" style="position: absolute; right: 20px; bottom: 14px; font-size: 10px; color: #59616a">Soft snow</span>
+   <span class="mono" style="position: absolute; left: 20px; top: 14px; font-size: 10px; color: #59616a">Touring</span>
+   <span class="mono" style="position: absolute; left: 20px; top: calc(50% + 10px); font-size: 10px; color: #59616a">Lift-served</span>
+   <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
+    <button class="dot" onClick="{{ d.pick }}" aria-pressed="{{ d.sel }}" aria-label="{{ d.label }}" style="position: absolute; left: {{ d.x }}; top: {{ d.y }}; transform: translate(-50%,-50%); width: 112px; height: 112px; border-radius: 50%; border: 1px solid #0b1118; background: {{ d.bg }}; color: {{ d.fg }}; cursor: pointer; transition: transform 180ms, background-color 180ms">
+     <span style="display: block; font-weight: 200; font-size: clamp(28px, 2.72vw, 34px); line-height: 1">{{ d.n }}</span>
+     <span class="mono" style="display: block; margin-top: 4px; font-size: 8.5px; letter-spacing: 0.1em">{{ d.cat }}</span>
+    </button>
+   </sc-for>
+  </div>
+ </section>
+
+ <!-- COMPARE -->
+ <section id="compare" aria-labelledby="cmp" style="max-width: 1360px; margin: 0 auto; padding: clamp(29px, 5.0vw, 72px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px)">
+  <p class="mono" style="margin: 0; font-size: 12px; color: #59616a">03 · Side by side</p>
+  <h2 id="cmp" class="serif" style="margin: 14px 0 32px; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">Compare the five.</h2>
+  <div class="wa-xbox" role="table" aria-label="The five Factory models compared" style="font-size: 15px">
+   <div role="row" style="display: grid; grid-template-columns: 15% repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #0b1118">
+    <span role="columnheader"></span>
+    <sc-for list="{{ cols }}" as="c" hint-placeholder-count="5">
+     <span role="columnheader" style="padding: 0 12px 16px"><span style="display: block; font-weight: 200; font-size: clamp(28px, 3.51vw, 44px); line-height: 1">{{ c.n }}</span><span class="mono" style="display: block; margin-top: 6px; font-size: 10px; color: #59616a">{{ c.cat }}</span></span>
+    </sc-for>
+   </div>
+   <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="8">
+    <div role="row" style="display: grid; grid-template-columns: 15% repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #d5d9db">
+     <span role="rowheader" class="mono" style="padding: 16px 12px 16px 0; font-size: 10.5px; color: #59616a">{{ r.k }}</span>
+     <sc-for list="{{ r.v }}" as="c" hint-placeholder-count="5"><span role="cell" style="padding: 16px 12px; line-height: 22px">{{ c.t }}</span></sc-for>
+    </div>
+   </sc-for>
+   <div style="display: grid; grid-template-columns: 15% repeat(5, minmax(0, 1fr))">
+    <span></span>
+    <sc-for list="{{ cols }}" as="c" hint-placeholder-count="5"><span style="padding: 20px 12px 0"><a href="FactoryBuilder.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid #0b1118; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Build {{ c.n }}</a></span></sc-for>
+   </div>
+  </div>
+ </section>
+
+ <!-- FACTORY vs CUSTOM -->
+ <section class="wa-ga" aria-labelledby="fvc" style="max-width: 1360px; margin: 0 auto; padding: clamp(42px, 7.22vw, 104px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(19px, 3.33vw, 48px); align-items: stretch">
+  <div style="position: relative; min-height: clamp(300px, 38.89vw, 560px); background: #0b1118">
+   <img src="/_blob/d254b0bcc9b0144c271acfa53fa78e31" alt="A Wagner builder holding a finished pair in the Telluride factory" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  </div>
+  <div style="display: flex; flex-direction: column; justify-content: center">
+   <p class="mono" style="margin: 0; font-size: 12px; color: #59616a">04 · Factory or Custom</p>
+   <h2 id="fvc" class="serif" style="margin: 14px 0 0; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">Same hands. Same materials. <em>Different starting point.</em></h2>
+   <p style="margin: 20px 0 0; font-size: 16px; line-height: 26px">What other brands call custom, we call Factory. Every Factory ski is pressed in the same Telluride shop, from the same cores, Titanal and carbon as our custom skis.</p>
+   <div class="wa-g2" style="margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #0b1118">
+    <div style="padding: 20px 20px 0 0; border-right: 1px solid #d5d9db">
+     <p class="mono" style="margin: 0; font-size: 11px">Factory</p>
+     <ul style="margin: 12px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 24px">
+      <li>One of five proven shapes</li><li>You choose length, flex, graphic</li><li>Ships in days [CONFIRM]</li><li>From $1,550</li>
+     </ul>
+     <a href="FactoryBuilder.dc.html" style="display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Build Factory skis</a>
+    </div>
+    <div style="padding: 20px 0 0 20px">
+     <p class="mono" style="margin: 0; font-size: 11px">Custom</p>
+     <ul style="margin: 12px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 24px">
+      <li>Shape designed for you from your Skier DNA</li><li>A ski designer works with you start to finish</li><li>Your own graphic or wood veneer</li><li>Lead time and price [CONFIRM]</li>
+     </ul>
+     <a href="SkierDNA.dc.html" style="display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Start your Skier DNA</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- STANDARD + UPGRADES -->
+ <section aria-labelledby="std" style="max-width: 1360px; margin: 0 auto; padding: clamp(42px, 7.22vw, 104px) clamp(19px, 3.33vw, 48px) clamp(42px, 7.22vw, 104px)">
+  <p class="mono" style="margin: 0; font-size: 12px; color: #59616a">05 · In every pair</p>
+  <h2 id="std" class="serif" style="margin: 14px 0 32px; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">Built the custom way, as standard.</h2>
+  <div class="wa-g4" style="display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #0b1118">
+   <div style="padding: 22px 24px 0 0"><p style="margin: 0; font-weight: 200; font-size: clamp(28px, 3.19vw, 40px)">Bases</p><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #59616a">Extra-thick, so they take many more grinds before they are done.</p></div>
+   <div style="padding: 22px 24px 0; border-left: 1px solid #d5d9db"><p style="margin: 0; font-weight: 200; font-size: clamp(28px, 3.19vw, 40px)">Edges</p><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #59616a">Oversized hardened steel that survives rocks and tunes.</p></div>
+   <div style="padding: 22px 24px 0; border-left: 1px solid #d5d9db"><p style="margin: 0; font-weight: 200; font-size: clamp(28px, 3.19vw, 40px)">Fiberglass</p><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #59616a">Layers above and below the core for a damp, even flex.</p></div>
+   <div style="padding: 22px 0 0 24px; border-left: 1px solid #d5d9db"><p style="margin: 0; font-weight: 200; font-size: clamp(28px, 3.19vw, 40px)">Sidewalls</p><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #59616a">P-tex sidewalls along the full length.</p></div>
+  </div>
+  <div class="wa-g2" style="margin-top: clamp(22px, 3.89vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+   <div style="padding: 32px; background: #0b1118; color: #eceeea">
+    <p class="mono" style="margin: 0; font-size: 11px; color: rgba(236,238,234,0.82)">Upgrade · +$350</p>
+    <h3 class="serif" style="margin: 12px 0 0; font-size: clamp(28px, 3.19vw, 40px)">The FLOW Bundle</h3>
+    <p style="margin: 14px 0 0; font-size: 15px; line-height: 24px; font-weight: 300">World Cup Base (P-tex 4000 Electra, high-carbon) for glide in every condition, plus Aramid Impact Resistance in the sidewalls, edges and base. Faster and tougher.</p>
+   </div>
+   <div style="padding: 32px; background: #fafaf8; border: 1px solid #d5d9db">
+    <p class="mono" style="margin: 0; font-size: 11px; color: #59616a">Your topsheet · 97 graphics</p>
+    <h3 class="serif" style="margin: 12px 0 0; font-size: clamp(28px, 3.19vw, 40px)">Choose your graphic</h3>
+    <p style="margin: 14px 0 0; font-size: 15px; line-height: 24px">House Graphics +$100. James Niehues Collection and Artist Series +$300. Wood veneers and one-off graphics are for Custom skis.</p>
+    <a href="GraphicsGallery.dc.html" style="display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Browse the graphics</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- CLOSE -->
+ <section style="position: relative; background: #0b1118; color: #eceeea">
+  <div aria-hidden="true" class="grind grind--night" style="height: 32px"></div>
+  <div style="max-width: 1360px; margin: 0 auto; padding: clamp(35px, 6.11vw, 88px) clamp(19px, 3.33vw, 48px) clamp(42px, 7.22vw, 104px); text-align: center">
+   <h2 class="serif" style="margin: 0; font-size: clamp(30px, 6.39vw, 80px); line-height: 0.95">Five shapes. One factory. <em>Your graphic.</em></h2>
+   <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: clamp(16px, 2.78vw, 40px)">
+    <sc-for list="{{ cols }}" as="c" hint-placeholder-count="5"><a href="FactoryBuilder.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px; border: 1px solid rgba(236,238,234,0.58); color: #eceeea; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Build the Summit {{ c.n }}</a></sc-for>
+   </div>
+   <p class="mono" style="margin: 32px 0 0; font-size: 11px; color: rgba(236,238,234,0.58)">Giving skis? Factory skis make a gift they will ski for years · <a href="#" style="color: #eceeea">Gift Factory skis</a></p>
+  </div>
+ </section>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+const MODELS = [
+ { n: '91', name: 'Summit 91', cat: 'On-Piste All Terrain', line: 'Quick, nimble rippers for hard snow.', core: 'Beech and aspen', struct: 'Titanal', shape: 'Early-rise tip, camber underfoot', best: 'Firm groomers, chalky steeps, bumps. An everyday ski for East Coast snow.', tipU: 0.86, tailU: 0.05, waistU: 0.53, rk: [0.13, 0.04, 6, 34, 10], tx: 0.12, ty: 0.18,
+   L: [[175, 132, 91, 114, 16.9], [182, 133, 91, 115, 17.7]] },
+ { n: '97', name: 'Summit 97', cat: 'All-Mountain Resort', line: 'The daily driver for every resort condition.', core: 'Maple and ash', struct: 'Titanal', shape: 'Early-rise tip, camber underfoot', best: 'Every resort day: wide enough for boot-top fluff, narrow enough for corduroy.', tipU: 0.85, tailU: 0.05, waistU: 0.53, rk: [0.15, 0.05, 5, 38, 12], tx: 0.38, ty: 0.22,
+   L: [[161, 132, 97, 116, 15.5], [168, 133, 97, 117, 16.5], [175, 134, 97, 118, 17.6], [182, 134, 97, 119, 19.0]] },
+ { n: '105', name: 'Summit 105', cat: 'Touring', line: 'Light on the way up, wide for the way down.', core: 'Paulownia', struct: 'Carbon-fiber torsion box', shape: 'Rockered tip and tail', best: 'Ski touring and soft-snow days far from the lift.', tipU: 0.82, tailU: 0.07, waistU: 0.52, rk: [0.2, 0.12, 3, 44, 22], tx: 0.74, ty: 0.86,
+   L: [[164, 135, 105, 123, 17.5], [171, 135, 105, 123, 19.4], [178, 135, 105, 123, 21.5], [185, 135, 105, 123, 23.8]] },
+ { n: '106', name: 'Summit 106', cat: '50/50', line: 'One ski for the resort and the skin track.', core: 'Aspen', struct: 'Carbon-fiber torsion box', shape: 'Low-slung rocker, subtle tip taper', best: 'Half resort, half backcountry, with no compromise on either.', tipU: 0.82, tailU: 0.06, waistU: 0.52, rk: [0.22, 0.1, 3, 40, 18], tx: 0.66, ty: 0.55,
+   L: [[165, 138, 106, 124, 16.4], [172, 139, 106, 125, 17.4], [179, 140, 106, 126, 18.7], [186, 141, 106, 127, 19.9]] },
+ { n: '107', name: 'Summit 107', cat: 'Off-Piste Resort', line: 'Smooth, stable and powerful off the groomer.', core: 'Aspen', struct: 'Titanal', shape: 'Early-rise tip, camber underfoot [CONFIRM]', best: 'Crud, chop and powder inside the ropes. Carves like a ski half as wide.', tipU: 0.83, tailU: 0.06, waistU: 0.52, rk: [0.17, 0.08, 4, 40, 14], tx: 0.84, ty: 0.24,
+   L: [[165, 140, 107, 126, 16.2], [172, 141, 107, 127, 17.3], [179, 142, 107, 128, 18.4], [186, 143, 107, 129, 19.6]] }
+];
+const r1 = (v) => Math.round(v * 10) / 10;
+function hw(m, s, u) {
+  const tip = s[1] / 2, waist = s[2] / 2, tail = s[3] / 2;
+  if (u < m.tailU) { const t = u / m.tailU; return tail * (0.5 + 0.5 * Math.sin(t * Math.PI / 2)); }
+  if (u < m.waistU) { const t = (u - m.tailU) / (m.waistU - m.tailU); return tail + (waist - tail) * (1 - Math.cos(t * Math.PI)) / 2; }
+  if (u < m.tipU) { const t = (u - m.waistU) / (m.tipU - m.waistU); return waist + (tip - waist) * (1 - Math.cos(t * Math.PI)) / 2; }
+  const t = (u - m.tipU) / (1 - m.tipU); return tip * Math.sqrt(Math.max(0, 1 - t * t));
+}
+// horizontal planform, tail left, tip right. sx = units per cm of length, k = units per mm of width
+function planPath(m, s, W, H, sx, k) {
+  const Lp = s[0] * sx, x0 = (W - Lp) / 2, cy = H / 2, N = 90, top = [], bot = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, x = x0 + u * Lp, h = hw(m, s, u) * k; top.push(r1(x) + ' ' + r1(cy - h)); bot.push(r1(x) + ' ' + r1(cy + h)); }
+  return { d: 'M' + top.join(' L') + ' L' + bot.reverse().join(' L') + ' Z', x0, Lp, cy,
+    tipX: r1(x0 + m.tipU * Lp), waistX: r1(x0 + m.waistU * Lp), tailX: r1(x0 + m.tailU * Lp),
+    tipH: s[1] / 2 * k, waistH: s[2] / 2 * k, tailH: s[3] / 2 * k };
+}
+// side profile, tail left, tip right
+function profilePath(m, s, W, base, sx) {
+  const Lp = s[0] * sx, x0 = (W - Lp) / 2, [ta, tb, cam, tipR, tailR] = [m.rk[1], m.rk[0], m.rk[2], m.rk[3], m.rk[4]], pts = [], N = 120;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N; let z = 0;
+    if (u < ta) z = tailR * Math.pow((ta - u) / ta, 2);
+    else if (u > 1 - tb) z = tipR * Math.pow((u - (1 - tb)) / tb, 2);
+    else z = cam * Math.sin(Math.PI * (u - ta) / (1 - ta - tb));
+    pts.push(r1(x0 + u * Lp) + ' ' + r1(base - z));
+  }
+  return { d: 'M' + pts.join(' L'), x0, Lp, tipC: r1(x0 + (1 - tb) * Lp), tailC: r1(x0 + ta * Lp) };
+}
+const money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+const STORY = [
+ 'Built for the days the snow is hard and the sky is dry. Early-rise tips start the turn instantly and camber underfoot grips firm snow at speed, with enough width to stay up in the few fresh tracks you find in the trees.',
+ 'The 97 mm waist is the all-mountain sweet spot: enough float for boot-top fluff and enough edge for fresh corduroy. Early-rise tip, camber underfoot and the buttery feel that is uniquely Wagner.',
+ 'A dedicated touring ski. A paulownia core and carbon-fiber torsion box keep it light on the climb, and the 105 mm waist with rockered tip and tail makes the descent worth the effort.',
+ 'Light enough to skin to the summit, strong enough to tear up the resort. A forgiving, nimble feel with the torsional strength to hold on hardpack, and low-slung rocker that floats in soft snow.',
+ 'The smooth, stable wide-body for everything off the groomer. Titanal gives it the backbone to cut through crud, it floats when the powder comes, and it carves like a ski half as wide.'];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 1 }; }
+  renderVals() {
+    const s = this.state, m = MODELS[s.m], mid = m.L[Math.floor(m.L.length / 2)];
+    const pick = (i) => () => this.setState({ m: i });
+    const hero = MODELS.map((x, i) => {
+      const sp = x.L[x.L.length - 1], cx = 92 + i * 144, cy = 440, P = planPath(x, sp, 0, 0, 4.4, 0.85);
+      const wy = r1(cy - (x.waistU - 0.5) * P.Lp);
+      return { tf: `translate(${cx} ${cy}) rotate(-90)`, d: P.d, fill: i === s.m ? 'rgba(236,238,234,0.16)' : 'rgba(236,238,234,0.04)', cx, label: `${x.n} · ${sp[0]}`,
+        tickX: r1(cx - P.waistH - 10), tickY: wy, tickW: r1(P.waistH * 2 + 20) };
+    });
+    const show = planPath(m, mid, 1200, 220, 5.4, 0.9);
+    const ghost = m.L.filter((x) => x !== mid).map((x) => planPath(m, x, 1200, 220, 5.4, 0.9).d).join(' ');
+    const rad = m.L.map((x) => x[4]);
+    return {
+      h0: hero[0], h1: hero[1], h2: hero[2], h3: hero[3], h4: hero[4],
+      tabs: MODELS.map((x, i) => ({ n: x.n, cat: x.cat, sel: i === s.m ? 'true' : 'false', bg: i === s.m ? '#0b1118' : 'transparent', fg: i === s.m ? '#eceeea' : '#0b1118', pick: pick(i) })),
+      show: { d: show.d, ghost, waistX: show.waistX, tipX: show.tipX, tailX: show.tailX },
+      sel: { name: m.name, cat: m.cat, line: m.line, story: STORY[s.m], tip: mid[1], waist: mid[2], tail: mid[3],
+        alt: `Top view of the ${m.name} at ${mid[0]} cm, with its other lengths outlined`,
+        specs: [['Lengths', m.L.map((x) => x[0]).join(' · ') + ' cm'], ['Tip · Waist · Tail', `${mid[1]} · ${mid[2]} · ${mid[3]} mm at ${mid[0]} cm`], ['Turn radius', `${Math.min(...rad).toFixed(1)} to ${Math.max(...rad).toFixed(1)} m`], ['Core', m.core], ['Structure', m.struct], ['Shape', m.shape], ['Price', 'From $1,550']].map((r) => ({ k: r[0], v: r[1] })) },
+      dots: MODELS.map((x, i) => ({ n: x.n, cat: x.cat, label: `${x.name}, ${x.cat}`, x: (8 + x.tx * 84) + '%', y: (92 - x.ty * 84) + '%', sel: i === s.m ? 'true' : 'false', bg: i === s.m ? '#0b1118' : '#ffffff', fg: i === s.m ? '#eceeea' : '#0b1118', pick: pick(i) })),
+      cols: MODELS.map((x) => ({ n: x.n, cat: x.cat })),
+      cmpRows: [
+        ['Best for', (x) => x.best], ['Waist', (x) => x.L[0][2] + ' mm'], ['Lengths', (x) => x.L.map((y) => y[0]).join(', ') + ' cm'],
+        ['Turn radius', (x) => `${x.L[0][4].toFixed(1)} to ${x.L[x.L.length - 1][4].toFixed(1)} m`], ['Core', (x) => x.core], ['Structure', (x) => x.struct], ['Shape', (x) => x.shape], ['Price', () => 'From $1,550']
+      ].map((r) => ({ k: r[0], v: MODELS.map((x) => ({ t: r[1](x) })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1097 @@
+{
+  "article": [
+    {
+      "key": "custom_scripts",
+      "namespace": "override",
+      "name": "Article Contains Custom Scripts?",
+      "description": "If you're embedding a form or a complex table, Please set this to true.",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    }
+  ],
+  "blog": [
+    {
+      "key": "hero_image",
+      "namespace": "header",
+      "name": "Hero Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "collection": [],
+  "company": [],
+  "company_location": [],
+  "location": [],
+  "market": [],
+  "order": [
+    {
+      "key": "serial_number",
+      "namespace": "wagnerapp",
+      "name": "Serial Number",
+      "description": "Serial Numbers Applied to Order",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "page": [
+    {
+      "key": "hero_image",
+      "namespace": "header",
+      "name": "Hero Image",
+      "description": "Image to be used behind the page title.",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "header_headline",
+      "namespace": "header",
+      "name": "Header Headline",
+      "description": "Optional headline that will override the page title if used.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "product": [
+    {
+      "key": "extended_description",
+      "namespace": "content",
+      "name": "Extended Description",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "available_graphics",
+      "namespace": "headless",
+      "name": "Available Graphics",
+      "description": "",
+      "type": {
+        "name": "list.collection_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "custom_product",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Product",
+      "description": "Use to indicate whether or not the unique product identifiers (UPIs) GTIN, MPN, and brand are available for your product.",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "color-pattern",
+      "namespace": "shopify",
+      "name": "Color",
+      "description": "Defines the primary color or pattern, such as blue or striped",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "queries",
+      "namespace": "shopify--discovery--product_search_boost",
+      "name": "Search product boosts",
+      "description": "List of search queries for which a product gets higher rank in search results",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "related_products",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Related products",
+      "description": "List of related products",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "related_products_display",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Related products settings",
+      "description": "Determines how related products are displayed along with algorithmic product recommendations",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "complementary_products",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Complementary products",
+      "description": "List of complementary products",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "short_description",
+      "namespace": "custom",
+      "name": "Short Description",
+      "description": "Additive description, typically used on collection pages",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "target-gender",
+      "namespace": "shopify",
+      "name": "Target gender",
+      "description": "Identifies the intended gender for a product, such as female, male or unisex",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "accessory-size",
+      "namespace": "shopify",
+      "name": "Accessory size",
+      "description": "Defines the size of an accessory product, such as one size or compact",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "fabric",
+      "namespace": "shopify",
+      "name": "Fabric",
+      "description": "Identifies the type of fabric used in a product, for example, cotton or denim",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "age-group",
+      "namespace": "shopify",
+      "name": "Age group",
+      "description": "Defines the target age range for a product, such as adults or kids",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "headwear-features",
+      "namespace": "shopify",
+      "name": "Headwear features",
+      "description": "Highlights unique features of headwear, e.g. collapsible, versatile",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "sleeve-length-type",
+      "namespace": "shopify",
+      "name": "Sleeve length type",
+      "description": "Specifies the style of sleeves on clothing items, such as short or sleeveless",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "neckline",
+      "namespace": "shopify",
+      "name": "Neckline",
+      "description": "Used to describe the neck shape of a garment, such as V-neck or boat",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "variant": [
+    {
+      "key": "custom_label_4",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 4",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_3",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 3",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_2",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 2",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_1",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 1",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_0",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 0",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size_system",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Size System",
+      "description": "The country of the size system used by your product.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size_type",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Size Type",
+      "description": "Your apparel product\u2019s cut.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "mpn",
+      "namespace": "mm-google-shopping",
+      "name": "Google: MPN",
+      "description": "Your product\u2019s Manufacturer Part Number (MPN).",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "gender",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Gender",
+      "description": "The gender for which your product is intended.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "condition",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Condition",
+      "description": "The condition of your product at time of sale.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "age_group",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Age Group",
+      "description": "The demographic for which your product is intended.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "shop": [],
+  "customer": [
+    {
+      "key": "designs",
+      "namespace": "skier_dna",
+      "name": "Designs",
+      "description": "",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "metaobjectDefinitions": [
+    {
+      "type": "shopify--color-pattern",
+      "name": "Color",
+      "description": "Defines the primary color or pattern, such as blue or striped",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "required": false,
+          "type": {
+            "name": "color",
+            "category": "COLOR"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "color_taxonomy_reference",
+          "name": "Base color",
+          "required": true,
+          "type": {
+            "name": "list.product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "pattern_taxonomy_reference",
+          "name": "Base pattern",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--target-gender",
+      "name": "Target gender",
+      "description": "Identifies the intended gender for a product, such as female, male or unisex",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base target gender",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--accessory-size",
+      "name": "Accessory size",
+      "description": "Defines the size of an accessory product, such as one size or compact",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base accessory size",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--fabric",
+      "name": "Fabric",
+      "description": "Identifies the type of fabric used in a product, for example, cotton or denim",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base fabric",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--headwear-features",
+      "name": "Headwear features",
+      "description": "Highlights unique features of headwear, e.g. collapsible, versatile",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base headwear features",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--age-group",
+      "name": "Age group",
+      "description": "Defines the target age range for a product, such as adults or kids",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base age group",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--neckline",
+      "name": "Neckline",
+      "description": "Used to describe the neck shape of a garment, such as V-neck or boat",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base neckline",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--sleeve-length-type",
+      "name": "Sleeve length type",
+      "description": "Specifies the style of sleeves on clothing items, such as short or sleeveless",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "label",
+          "name": "Label",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "taxonomy_reference",
+          "name": "Base sleeve length type",
+          "required": true,
+          "type": {
+            "name": "product_taxonomy_value_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "custom_builds",
+      "name": "Custom Builds",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "ski_title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "client_name",
+          "name": "Client Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "required": false,
+          "type": {
+            "name": "rich_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "length",
+          "name": "Length",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "width",
+          "name": "Width",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "core_material",
+          "name": "Core Material",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "price",
+          "name": "Price",
+          "required": false,
+          "type": {
+            "name": "money",
+            "category": "MONEY"
+          }
+        },
+        {
+          "key": "gallery",
+          "name": "Gallery",
+          "required": false,
+          "type": {
+            "name": "list.file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "graphic_category",
+          "name": "Graphic Category",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "name": "Testimonials",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "title",
+          "name": "Title",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "client_name",
+          "name": "Client Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "short_description",
+          "name": "Short Description",
+          "required": false,
+          "type": {
+            "name": "rich_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "required": false,
+          "type": {
+            "name": "rich_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "bio_image",
+          "name": "Bio Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "product_image",
+          "name": "Product Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "material_library",
+      "name": "Material Library",
+      "description": "Library of materials that inform the Skier DNA builder.",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "name",
+          "name": "Name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "category",
+          "name": "Category",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "sub_category",
+          "name": "Sub Category",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "required": false,
+          "type": {
+            "name": "rich_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "specs",
+          "name": "Specs",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        },
+        {
+          "key": "personality_tags",
+          "name": "Personality Tags",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "damp_factor",
+          "name": "Damp Factor",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "flex_factor",
+          "name": "Flex Factor",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "speed_factor",
+          "name": "Speed Factor",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "weight_factor",
+          "name": "Weight Factor",
+          "required": false,
+          "type": {
+            "name": "number_integer",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "required": false,
+          "type": {
+            "name": "boolean",
+            "category": "TRUE_FALSE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "skier_dna_design",
+      "name": "Skier DNA Design",
+      "description": "",
+      "storefrontAccess": "PUBLIC_READ",
+      "fieldDefinitions": [
+        {
+          "key": "profile_snapshot",
+          "name": "Profile snapshot",
+          "required": false,
+          "type": {
+            "name": "json",
+            "category": "JSON"
+          }
+        },
+        {
+          "key": "personality_name",
+          "name": "Personality name",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "spec",
+          "name": "Spec",
+          "required": false,
+          "type": {
+            "name": "json",
+            "category": "JSON"
+          }
+        },
+        {
+          "key": "label",
+          "name": "Label",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "created_at",
+          "name": "Created at",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "required": false,
+          "type": {
+            "name": "file_reference",
+            "category": "REFERENCE"
+          }
+        }
+      ]
+    },
+    {
+      "type": "shopify--knowledge-base-fact",
+      "name": "Knowledge Base Facts",
+      "description": "Knowledge base facts inferred and suggested for a shop.",
+      "storefrontAccess": "NONE",
+      "fieldDefinitions": [
+        {
+          "key": "external_id",
+          "name": "External ID",
+          "required": false,
+          "type": {
+            "name": "id",
+            "category": "ID"
+          }
+        },
+        {
+          "key": "published",
+          "name": "Published",
+          "required": true,
+          "type": {
+            "name": "boolean",
+            "category": "TRUE_FALSE"
+          }
+        },
+        {
+          "key": "category",
+          "name": "Category",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "source",
+          "name": "Source",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "title",
+          "name": "Title",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "value_string",
+          "name": "Value String",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "value_string_list",
+          "name": "Value String List",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "value_boolean",
+          "name": "Value Boolean",
+          "required": false,
+          "type": {
+            "name": "boolean",
+            "category": "TRUE_FALSE"
+          }
+        },
+        {
+          "key": "value_number",
+          "name": "Value Number",
+          "required": false,
+          "type": {
+            "name": "number_decimal",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "value_reference",
+          "name": "Value Reference",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "references",
+          "name": "References",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "suggested_value_string",
+          "name": "Suggested Value String",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "suggested_value_string_list",
+          "name": "Suggested Value String List",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "suggested_value_boolean",
+          "name": "Suggested Value Boolean",
+          "required": false,
+          "type": {
+            "name": "boolean",
+            "category": "TRUE_FALSE"
+          }
+        },
+        {
+          "key": "suggested_value_number",
+          "name": "Suggested Value Number",
+          "required": false,
+          "type": {
+            "name": "number_decimal",
+            "category": "NUMBER"
+          }
+        },
+        {
+          "key": "suggested_value_reference",
+          "name": "Suggested Value Reference",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "suggested_references",
+          "name": "Suggested References",
+          "required": false,
+          "type": {
+            "name": "list.single_line_text_field",
+            "category": "TEXT"
+          }
+        },
+        {
+          "key": "suggestion_state",
+          "name": "Suggestion State",
+          "required": false,
+          "type": {
+            "name": "single_line_text_field",
+            "category": "TEXT"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header class="wn wn--{{ theme }}" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif">
+ <div class="wn-bar">
+  <a class="wn-logo" href="Main.dc.html"><img src="{{ logo }}" alt="Wagner Custom, home"></a>
+  <nav class="wn-main" aria-label="Main">
+   <ul class="wn-list">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+     <li class="{{ it.cls }}">
+      <a class="wn-top" href="{{ it.href }}" aria-current="{{ it.cur }}">{{ it.t }}<sc-if value="{{ it.menu }}" hint-placeholder-val="{{ false }}"><svg class="wn-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></sc-if></a>
+      <sc-if value="{{ it.menu }}" hint-placeholder-val="{{ false }}">
+       <div class="wn-panel">
+        <div class="wn-panel-in">
+         <sc-for list="{{ it.cols }}" as="c" hint-placeholder-count="2">
+          <div class="wn-col">
+           <h3>{{ c.h }}</h3>
+           <ul>
+            <sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4"><li><a href="{{ l.href }}">{{ l.t }}</a></li></sc-for>
+           </ul>
+          </div>
+         </sc-for>
+         <a class="wn-feat" href="{{ it.f.href }}">
+          <img src="{{ it.f.img }}" alt="">
+          <span><span class="wn-feat-k">{{ it.f.k }}</span><span class="wn-feat-t">{{ it.f.t }}</span><span class="wn-feat-c">{{ it.f.cta }}</span></span>
+         </a>
+        </div>
+       </div>
+      </sc-if>
+     </li>
+    </sc-for>
+   </ul>
+  </nav>
+  <div class="wn-actions">
+   <a class="wn-icon wn-acct" href="SkiFileBuild.dc.html" aria-label="My Ski File" title="My Ski File" aria-current="{{ acctCur }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M3 17.5c1.2-3.2 3.9-4.8 7-4.8s5.8 1.6 7 4.8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+   <a class="wn-icon" href="Shop.dc.html" aria-label="{{ cartLabel }}" title="Cart"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14l-1.5 9h-11z M7 5V4a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span class="wn-badge">{{ cartCount }}</span></sc-if></a>
+   <a class="wn-link wn-link--line wn-talk" href="SkiDesigners.dc.html" aria-current="{{ talkCur }}">Talk to a Ski Designer</a>
+   <a class="wn-cta" href="SkierDNA.dc.html">Get Fitted</a>
+   <button type="button" class="wn-burger" onClick="{{ toggle }}" aria-expanded="{{ openStr }}" aria-controls="wn-sheet" aria-label="Open menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+  </div>
+ </div>
+ <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div id="wn-sheet" class="wn-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+   <div class="wn-sheet-top">
+    <a href="Main.dc.html"><img src="/_blob/8cb7d7912a8b86f7a31e90eeded190df" alt="Wagner Custom, home"></a>
+    <button type="button" class="wn-burger" style="display: inline-flex" onClick="{{ toggle }}" aria-label="Close menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5 5 17" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+   </div>
+   <ul class="wn-sheet-list">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+     <li>
+      <div class="wn-sheet-row">
+       <a href="{{ it.href }}" aria-current="{{ it.cur }}">{{ it.t }}</a>
+       <sc-if value="{{ it.menu }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="wn-sheet-tog" onClick="{{ it.tog }}" aria-expanded="{{ it.expStr }}" aria-label="{{ it.togLabel }}"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="{{ it.togPath }}" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg></button>
+       </sc-if>
+      </div>
+      <sc-if value="{{ it.exp }}" hint-placeholder-val="{{ false }}">
+       <ul class="wn-sheet-sub">
+        <sc-for list="{{ it.flat }}" as="l" hint-placeholder-count="5"><li><a href="{{ l.href }}">{{ l.t }}</a></li></sc-for>
+       </ul>
+      </sc-if>
+     </li>
+    </sc-for>
+   </ul>
+   <div class="wn-sheet-foot">
+    <a class="wn-cta" href="SkierDNA.dc.html">Get Fitted</a>
+    <a class="wn-sheet-ghost" href="SkiDesigners.dc.html">Talk to a Ski Designer</a>
+    <a class="wn-sheet-ghost" href="SkiFileBuild.dc.html">My Ski File</a>
+    <p class="wn-sheet-meta"><a href="tel:+19707280107">(970) 728-0107</a><br>620 Mountain Village Blvd, Unit 1B<br>Mountain Village, Colorado · Mon to Fri, 9 to 5</p>
+   </div>
+  </div>
+ </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","custom","factory","graphics","shop","designers","tour","journal","account"],"default":"home"},"theme":{"editor":"enum","options":["light","dark","overlay"],"default":"light"},"menuOpen":{"editor":"boolean","default":false},"cartCount":{"editor":"int","default":0},"showPanel":{"editor":"text","default":""},"$preview":{"width":1440,"height":88}}'>
+const G = 'GraphicsGallery.dc.html', JD = 'JournalDesk.dc.html', FS = 'FactorySkis.dc.html';
+const NAV = [
+ { k: 'custom', t: 'Custom Skis', href: 'Commission.dc.html',
+   cols: [{ h: 'Custom skis', links: [['How custom works', 'Commission.dc.html'], ['Pricing and packages', 'Commission.dc.html#packages'], ['See a real design spec', 'SkiFile.dc.html'], ['Gift custom skis', '#']] },
+          { h: 'Get started', links: [['Get fitted: Skier DNA', 'SkierDNA.dc.html'], ['Talk to a Ski Designer', 'SkiDesigners.dc.html'], ['Place a deposit', '#']] }],
+   f: { k: 'From $2,095', t: 'Designed around you, built by hand in Telluride.', cta: 'How it works', href: 'Commission.dc.html', img: '/_blob/51c46ffb6932a7ff360e12c4ba2592e4' } },
+ { k: 'factory', t: 'Factory Skis', href: FS,
+   cols: [{ h: 'The Summit lineup', links: [['Summit 91 · On-Piste', FS], ['Summit 97 · All-Mountain', FS], ['Summit 105 · Touring', FS], ['Summit 106 · 50/50', FS], ['Summit 107 · Off-Piste', FS]] },
+          { h: 'Shop', links: [['Build your Factory skis', 'FactoryBuilder.dc.html'], ['Compare the five', FS + '#compare'], ['Gift Factory skis', '#']] }],
+   f: { k: 'From $1,550', t: 'Five proven shapes, ready in days [CONFIRM].', cta: 'Build yours', href: 'FactoryBuilder.dc.html', img: '/_blob/4c4430061ad9c2426ea20740856a0625' } },
+ { k: 'graphics', t: 'Graphics', href: G,
+   cols: [{ h: 'Browse by series', links: [['All graphics', G], ['House Graphics', G], ['Artist Series', G], ['James Niehues Collection', G]] },
+          { h: 'Custom skis only', links: [['Wood Veneers', G], ['Custom Graphics', G], ['Design your own graphic', 'JournalArticle.dc.html']] }],
+   f: { k: '204 topsheets', t: 'Choose yours when we build your skis.', cta: 'See every graphic', href: G, img: '/_blob/dc3fff7a715da157a3fc8c65b4c9c97f' } },
+ { k: 'shop', t: 'Shop', href: 'Shop.dc.html',
+   cols: [{ h: 'Ski gear', links: [['Bindings', 'ShopBindings.dc.html'], ['Resort bindings', 'ShopBindings.dc.html'], ['Touring bindings', 'ShopBindings.dc.html'], ['Travel and straps', 'Shop.dc.html'], ['Spa Tune', 'Shop.dc.html']] },
+          { h: 'Wagner goods', links: [['Apparel', 'Shop.dc.html'], ['Hats and beanies', 'Shop.dc.html'], ['Après and home', 'Shop.dc.html'], ['Shop everything', 'Shop.dc.html']] }],
+   f: { k: 'Free mounting', t: 'Bindings mounted free on Wagner skis.', cta: 'Shop bindings', href: 'ShopBindings.dc.html', img: '/_blob/d254b0bcc9b0144c271acfa53fa78e31' } },
+ { k: 'tour', t: 'The Factory', href: 'Atelier.dc.html' },
+ { k: 'journal', t: 'Journal', href: 'JournalHome.dc.html',
+   cols: [{ h: 'Desks', links: [['Workshop', JD], ['Topsheets', JD], ['People', JD], ['Mountains', JD], ['Training', JD]] },
+          { h: 'Start here', links: [['The Ski Buyer’s Guide', JD], ['Next Level Skiing podcast', JD], ['The Dispatch newsletter', 'JournalHome.dc.html']] }],
+   f: { k: 'Cover story', t: 'Artist Series 2026: Danielle Adams', cta: 'Read the story', href: 'JournalArticle.dc.html', img: '/_blob/fcbed86e14b0ccf047917ad9e134366f' } },
+ { k: 'designers', t: 'Ski Designers', href: 'SkiDesigners.dc.html', mobileOnly: true }
+];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: !!(p && p.menuOpen), exp: '' }; }
+  renderVals() {
+    const p = this.props || {}, s = this.state, active = p.active || 'home', theme = p.theme || 'light';
+    const items = NAV.map((n) => {
+      const menu = !!n.cols, exp = s.exp === n.k;
+      return {
+        t: n.t, href: n.href, cur: active === n.k ? 'page' : 'false', menu, exp, expStr: exp ? 'true' : 'false',
+        cls: 'wn-item' + (p.showPanel === n.k ? ' wn-item--open' : '') + (n.mobileOnly ? ' wn-only-m' : ''),
+        cols: menu ? n.cols.map((c) => ({ h: c.h, links: c.links.map((l) => ({ t: l[0], href: l[1] })) })) : [],
+        flat: menu ? [].concat(...n.cols.map((c) => c.links.map((l) => ({ t: l[0], href: l[1] })))) : [],
+        f: n.f || { k: '', t: '', cta: '', href: '#', img: '' },
+        tog: () => this.setState({ exp: exp ? '' : n.k }), togLabel: (exp ? 'Hide ' : 'Show ') + n.t + ' links', togPath: exp ? 'M2 7h10' : 'M2 7h10M7 2v10'
+      };
+    });
+    return {
+      theme, items, logo: theme === 'light' ? '/_blob/0bb48dfa00216687a44f31a179280205' : '/_blob/8cb7d7912a8b86f7a31e90eeded190df',
+      acctCur: active === 'account' ? 'page' : 'false', talkCur: active === 'designers' ? 'page' : 'false',
+      cartCount: Number(p.cartCount) || 0, hasCart: Number(p.cartCount) > 0, cartLabel: 'Cart' + (Number(p.cartCount) > 0 ? ', ' + p.cartCount + ' items' : ''),
+      open: s.open, openStr: s.open ? 'true' : 'false', toggle: () => this.setState({ open: !this.state.open, exp: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Factory</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#0b1118}
+a{color:#eceeea}
+
+.bw{filter:grayscale(1) contrast(1.08) brightness(0.92)}
+@supports (animation-timeline: view()){.rise{animation:wa-rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@keyframes wa-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}}
+a,button{transition:background-color 180ms cubic-bezier(0.2,0.7,0.2,1),color 180ms,border-color 180ms}
+.grind{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/cbd54fe1908b417322d86d57f1c6d113)}
+.grind--night{background-image:url(/_blob/a7220ca12c12057e677e2e54687abbfb)}
+.grind-line{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/09daaf4b0a7d66e1e03686a941e9b71c)}
+.grind-line--night{background-image:url(/_blob/f1572a32e41b188081d76fbe58b4ce6b)}
+.grind-glint{background:url(/_blob/083ec3a3c3110239747efb1927ef4924) center / 100% 100% no-repeat}
+@supports (animation-timeline: view()){.grind,.grind-line{animation:wa-grind-in linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes wa-grind-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion: reduce){.grind,.grind-line{animation:none}}
+</style>
+</helmet>
+<div class="wa-root" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; color: #0b1118; background: #f3f4f2">
+ <section style="background: #0b1118; color: #eceeea">
+  <dc-import name="SiteNav" active="tour" theme="dark" hint-size="100%,88px"></dc-import>
+  <div style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 11.11vw, 160px) clamp(19px, 3.33vw, 48px) clamp(48px, 8.33vw, 120px)">
+   <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa3ac">The Factory · At the base of the lifts, Telluride Ski Resort</p>
+   <h1 style="margin: 24px 0 0; max-width: 1100px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(64px, 9vw, 136px); line-height: 0.92; letter-spacing: -0.02em">Made where <em>it snows.</em></h1>
+   <p style="margin: clamp(16px, 2.78vw, 40px) 0 0; max-width: 560px; font-size: 19px; line-height: 30px; font-weight: 300; color: #9aa3ac">Pete Wagner started building skis in a converted gas station in 2006, bringing what he had learned designing custom golf clubs. Every pair is now built in our own factory at the base of the lifts at Telluride Ski Resort.</p>
+   <div aria-hidden="true" class="grind grind--night" style="height: 32px; margin-top: clamp(38px, 6.67vw, 96px); opacity: 0.8"></div>
+  </div>
+ </section>
+
+ <section style="max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr))">
+  <img class="bw" src="/_blob/51c46ffb6932a7ff360e12c4ba2592e4" alt="Hand-finishing a ski at the bench" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% 50%">
+  <img class="bw" src="/_blob/f4d9fea74dbc7b46685c52480f577861" alt="A builder at work in the Wagner factory" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+ </section>
+
+ <section class="rise" style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 11.11vw, 160px) clamp(19px, 3.33vw, 48px); display: flex; flex-wrap: wrap; gap: clamp(26px, 4.44vw, 64px)">
+  <p style="flex: 0 0 200px; margin: 8px 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Provenance</p>
+  <div style="flex: 1 1 640px; min-width: 0">
+   <h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.47vw, 56px); line-height: 1.04">Every pair carries a name, a number and <em>a file we keep.</em></h2>
+   <div style="margin-top: clamp(26px, 4.44vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(19px, 3.33vw, 48px)">
+    <div style="border-top: 1px solid #0b1118; padding-top: 20px"><h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Your ski designer</h3><p style="margin: 0; font-size: 15px; line-height: 24px; color: #59616a">One person designs your skis and talks you through the proposal. You talk to them, not a queue.</p></div>
+    <div style="border-top: 1px solid #0b1118; padding-top: 20px"><h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">The number</h3><p style="margin: 0; font-size: 15px; line-height: 24px; color: #59616a">Each commission is numbered and recorded with its full specification.</p></div>
+    <div style="border-top: 1px solid #0b1118; padding-top: 20px"><h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">The file</h3><p style="margin: 0; font-size: 15px; line-height: 24px; color: #59616a">Your next pair starts from this one. Tell us what changed in your skiing; we redraw from there.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section style="background: #0b1118; color: #eceeea">
+  <div style="max-width: 1360px; margin: 0 auto; padding: clamp(48px, 8.33vw, 120px) clamp(19px, 3.33vw, 48px)">
+   <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa3ac">From your fitting to your door</p>
+   <h2 style="margin: 16px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">Every stage <em>has a name on it.</em></h2>
+   <div style="margin-top: clamp(22px, 3.89vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+    <figure style="margin: 0">
+     <div style="aspect-ratio: 4 / 5; background: #1c2b38; display: flex; align-items: center; justify-content: center; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; color: #9aa3ac">[SKI DESIGNER PORTRAIT]</div>
+     <figcaption style="margin-top: 16px"><span style="display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #e58a5e">I · Designed</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.24vw, 28px); line-height: 1.1">Your ski designer</span><span style="display: block; margin-top: 8px; font-size: 14px; line-height: 22px; color: #9aa3ac">[NAME] works from your Skier DNA and your call, then sends your proposal.</span></figcaption>
+    </figure>
+    <figure style="margin: 0">
+     <img class="bw" src="/_blob/f4d9fea74dbc7b46685c52480f577861" alt="A builder at work in the Wagner factory" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+     <figcaption style="margin-top: 16px"><span style="display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #e58a5e">II · Laid up and pressed</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.24vw, 28px); line-height: 1.1">[NAME]</span><span style="display: block; margin-top: 8px; font-size: 14px; line-height: 22px; color: #9aa3ac">Core, laminates and base, laid up and pressed in the factory. [CONFIRM STAGE]</span></figcaption>
+    </figure>
+    <figure style="margin: 0">
+     <img class="bw" src="/_blob/51c46ffb6932a7ff360e12c4ba2592e4" alt="Hand-finishing a ski at the bench" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 75% 50%">
+     <figcaption style="margin-top: 16px"><span style="display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #e58a5e">III · Finished by hand</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.24vw, 28px); line-height: 1.1">[NAME]</span><span style="display: block; margin-top: 8px; font-size: 14px; line-height: 22px; color: #9aa3ac">Edges, base and finish, by hand at the bench. [CONFIRM STAGE]</span></figcaption>
+    </figure>
+    <figure style="margin: 0">
+     <img src="/_blob/d254b0bcc9b0144c271acfa53fa78e31" alt="A Wagner builder holding a finished pair in the factory" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+     <figcaption style="margin-top: 16px"><span style="display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #e58a5e">IV · Photographed and sent</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.24vw, 28px); line-height: 1.1">[NAME]</span><span style="display: block; margin-top: 8px; font-size: 14px; line-height: 22px; color: #9aa3ac">Your pair is photographed the day it is finished, then shipped or collected at the factory.</span></figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+
+ <figure style="margin: 0; position: relative; overflow: hidden">
+  <div aria-hidden="true" class="grind grind--night" style="position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 1"></div><div aria-hidden="true" class="grind-glint" style="position: absolute; left: 70%; top: 0; width: 12px; height: 32px; z-index: 2"></div>
+  <img class="bw" src="/_blob/2d1a782db529ce05b56f4d1b1229aef7" alt="The Wagner team outside a cabin in the snow with their skis and boards" style="display: block; width: 100%; aspect-ratio: 2400 / 1058; object-fit: cover">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,17,24,0) 50%, rgba(11,17,24,0.75) 100%)"></div>
+  <figcaption style="position: absolute; left: 48px; right: 48px; bottom: 40px; color: #eceeea"><span style="display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase">The team</span><span style="display: block; margin-top: 12px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(28px, 3.83vw, 48px); line-height: 1.05">A handful of skiers and snowboarders, <em>building skis.</em></span></figcaption>
+ </figure>
+
+ <section style="background: #e3d8c2">
+  <div style="max-width: 1360px; margin: 0 auto; padding: clamp(48px, 8.33vw, 120px) clamp(19px, 3.33vw, 48px)">
+   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">What goes <em>inside</em></h2>
+    <p style="margin: 0; max-width: 420px; font-size: 15px; line-height: 24px">Named as they appear on every Wagner proposal. The exact stack for each pair comes from the design app.</p>
+   </div>
+   <div class="wa-g3" style="margin: clamp(26px, 4.44vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+    <div style="position: relative; aspect-ratio: 3 / 4; background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); color: #eceeea; overflow: hidden">
+     <span style="position: absolute; left: 20px; top: 18px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(236,238,234,0.58)">01 · [MACRO PHOTO]</span>
+     <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">Sugar Maple and Aspen</span><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%">The core of every ski</span></div>
+    </div>
+    <div style="position: relative; aspect-ratio: 3 / 4; background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); color: #eceeea; overflow: hidden">
+     <span style="position: absolute; left: 20px; top: 18px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(236,238,234,0.58)">02 · [MACRO PHOTO]</span>
+     <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">Fiberglass</span><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%">Structural layers above and below</span></div>
+    </div>
+    <div style="position: relative; aspect-ratio: 3 / 4; background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); color: #eceeea; overflow: hidden">
+     <span style="position: absolute; left: 20px; top: 18px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(236,238,234,0.58)">03 · [MACRO PHOTO]</span>
+     <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">Carbon Fiber Torsion Box</span><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%">Smooth, stable, light</span></div>
+    </div>
+    <div style="position: relative; aspect-ratio: 3 / 4; background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); color: #eceeea; overflow: hidden">
+     <span style="position: absolute; left: 20px; top: 18px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(236,238,234,0.58)">04 · [MACRO PHOTO]</span>
+     <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">CarbonWrap</span><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%">Power and quick response · Silver</span></div>
+    </div>
+    <div style="position: relative; aspect-ratio: 3 / 4; background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); color: #eceeea; overflow: hidden">
+     <span style="position: absolute; left: 20px; top: 18px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(236,238,234,0.58)">05 · [MACRO PHOTO]</span>
+     <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">Aramid</span><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%">[ROLE: CONFIRM]</span></div>
+    </div>
+    <div style="position: relative; aspect-ratio: 3 / 4; background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); color: #eceeea; overflow: hidden">
+     <span style="position: absolute; left: 20px; top: 18px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(236,238,234,0.58)">06 · [MACRO PHOTO]</span>
+     <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">Super Durable Base</span><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%">Toughness and glide · Silver</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="rise" style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 11.11vw, 160px) clamp(19px, 3.33vw, 48px); display: flex; flex-wrap: wrap; gap: clamp(32px, 5.56vw, 80px); align-items: center">
+  <img class="bw" src="/_blob/59bc26e1df6257cdfa42f030822048cf" alt="A skier in deep powder in the San Juan Mountains" style="flex: 1 1 520px; min-width: 0; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 60%; display: block">
+  <div style="flex: 1 1 380px; min-width: 0">
+   <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Tested out the door</p>
+   <h2 style="margin: 16px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 5.11vw, 64px); line-height: 0.98">The San Juans <em>are the lab.</em></h2>
+   <p style="margin: 24px 0 0; max-width: 440px; font-size: 17px; line-height: 28px; font-weight: 300">Our factory sits at the base of the lifts at Telluride Ski Resort. The people who build your skis ski this mountain.</p>
+   <a href="#" style="display: inline-flex; align-items: center; margin-top: clamp(16px, 2.78vw, 40px); min-height: 56px; padding: 0 clamp(16px, 2.78vw, 40px); background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Talk to a Ski Designer</a>
+   <p style="margin: 20px 0 0; font-size: 14px; line-height: 22px; color: #59616a">620 Mountain Village Blvd, Unit 1B, Mountain Village, CO 81435 · Monday to Friday, 9 AM to 5 PM</p>
+  </div>
+ </section>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

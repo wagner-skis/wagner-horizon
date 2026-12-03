@@ -1,0 +1,393 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Atelier.dc.html": {
+      "expand": "fill",
+      "h": 6535,
+      "title": "The Factory",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Commission.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "title": "Custom Skis",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "title": "Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "SkiDesigners.dc.html": {
+      "expand": "fill",
+      "h": 2950,
+      "title": "Ski Designers",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "SkiFile.dc.html": {
+      "expand": "fill",
+      "h": 3321,
+      "title": "Your ski file and proposal",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "SkiFileBuild.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "title": "Ski file app: design, payment, build, messages, profile",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "SkierDNA.dc.html": {
+      "expand": "fill",
+      "h": 1800,
+      "is_interactive": true,
+      "title": "Skier DNA fitting",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "SkierDNAPhone1.dc.html": {
+      "h": 844,
+      "title": "Skier DNA on a phone: a chapter",
+      "w": 390,
+      "x": 10640,
+      "y": 0
+    },
+    "SkierDNAPhone2.dc.html": {
+      "h": 844,
+      "title": "Skier DNA on a phone: first sketch",
+      "w": 390,
+      "x": 11110,
+      "y": 0
+    },
+    "GraphicsGallery.dc.html": {
+      "expand": "fill",
+      "h": 3400,
+      "is_interactive": true,
+      "title": "Graphics gallery",
+      "w": 1440,
+      "x": 11580,
+      "y": 0
+    },
+    "GraphicDetail.dc.html": {
+      "expand": "fill",
+      "h": 2200,
+      "is_interactive": true,
+      "title": "Graphic: Genus (Ursine)",
+      "w": 1440,
+      "x": 13100,
+      "y": 0
+    },
+    "FactorySkis.dc.html": {
+      "expand": "fill",
+      "h": 4700,
+      "is_interactive": true,
+      "title": "Factory Skis (lineup)",
+      "w": 1440,
+      "x": 14620,
+      "y": 0
+    },
+    "FactoryBuilder.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Factory ski builder",
+      "w": 1440,
+      "x": 16140,
+      "y": 0
+    },
+    "JournalHome.dc.html": {
+      "expand": "fill",
+      "h": 6400,
+      "is_interactive": true,
+      "title": "Journal (home)",
+      "w": 1440,
+      "x": 17660,
+      "y": 0
+    },
+    "JournalDesk.dc.html": {
+      "expand": "fill",
+      "h": 4200,
+      "is_interactive": true,
+      "title": "Journal desk (category)",
+      "w": 1440,
+      "x": 19180,
+      "y": 0
+    },
+    "JournalArticle.dc.html": {
+      "expand": "fill",
+      "h": 6200,
+      "is_interactive": true,
+      "title": "Journal story: Danielle Adams",
+      "w": 1440,
+      "x": 20700,
+      "y": 0
+    },
+    "SiteNav.dc.html": {
+      "x": 0,
+      "y": 8440,
+      "w": 1440,
+      "h": 88,
+      "title": "Component: site navigation (every page)"
+    },
+    "NavDropdown.dc.html": {
+      "x": 0,
+      "y": 8648,
+      "w": 1440,
+      "h": 560,
+      "title": "Navigation: dropdown open (Custom Skis)",
+      "is_interactive": true
+    },
+    "SiteFooter.dc.html": {
+      "x": 0,
+      "y": 9328,
+      "w": 1440,
+      "h": 520,
+      "title": "Component: site footer (every page)"
+    },
+    "PhoneNavMenu.dc.html": {
+      "x": 1520,
+      "y": 8440,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: menu open",
+      "is_interactive": true
+    },
+    "PhoneMain.dc.html": {
+      "x": 1990,
+      "y": 8440,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: Home",
+      "is_interactive": true
+    },
+    "PhoneCommission.dc.html": {
+      "x": 2460,
+      "y": 8440,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: Custom Skis",
+      "is_interactive": true
+    },
+    "PhoneFactorySkis.dc.html": {
+      "x": 2930,
+      "y": 8440,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: Factory Skis",
+      "is_interactive": true
+    },
+    "PhoneFactoryBuilder.dc.html": {
+      "x": 3400,
+      "y": 8440,
+      "w": 390,
+      "h": 4200,
+      "title": "Phone: Factory ski builder",
+      "is_interactive": true
+    },
+    "PhoneSkierDNA.dc.html": {
+      "x": 3870,
+      "y": 8440,
+      "w": 390,
+      "h": 2600,
+      "title": "Phone: Skier DNA fitting",
+      "is_interactive": true
+    },
+    "PhoneGraphicsGallery.dc.html": {
+      "x": 4340,
+      "y": 8440,
+      "w": 390,
+      "h": 6400,
+      "title": "Phone: Graphics gallery",
+      "is_interactive": true
+    },
+    "PhoneJournalHome.dc.html": {
+      "x": 4810,
+      "y": 8440,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: Journal",
+      "is_interactive": true
+    },
+    "PhoneJournalArticle.dc.html": {
+      "x": 5280,
+      "y": 8440,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: Journal story",
+      "is_interactive": true
+    },
+    "PhoneAtelier.dc.html": {
+      "x": 5750,
+      "y": 8440,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: The Factory",
+      "is_interactive": true
+    },
+    "PhoneSkiFileBuild.dc.html": {
+      "x": 6220,
+      "y": 8440,
+      "w": 390,
+      "h": 4600,
+      "title": "Phone: Ski file app",
+      "is_interactive": true
+    },
+    "Shop.dc.html": {
+      "x": 0,
+      "y": 16860,
+      "w": 1440,
+      "h": 7600,
+      "title": "Shop: everything (collection page)",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "ShopBindings.dc.html": {
+      "x": 1520,
+      "y": 16860,
+      "w": 1440,
+      "h": 4400,
+      "title": "Shop: Bindings (category)",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "ShopProduct.dc.html": {
+      "x": 3040,
+      "y": 16860,
+      "w": 1440,
+      "h": 3300,
+      "title": "Product: Salomon Shift 2 binding",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "ShopProductBeanie.dc.html": {
+      "x": 4560,
+      "y": 16860,
+      "w": 1440,
+      "h": 3300,
+      "title": "Product: Any Day Beanie (13 colors)",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "ShopProductTee.dc.html": {
+      "x": 6080,
+      "y": 16860,
+      "w": 1440,
+      "h": 3300,
+      "title": "Product: Discreet Logo Tee (color and size)",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "PhoneShop.dc.html": {
+      "x": 7600,
+      "y": 16860,
+      "w": 390,
+      "h": 8000,
+      "title": "Phone: Shop",
+      "is_interactive": true
+    },
+    "PhoneShopProduct.dc.html": {
+      "x": 8070,
+      "y": 16860,
+      "w": 390,
+      "h": 5600,
+      "title": "Phone: product page",
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T23:41:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/YbA5LX5VLBJxBewUzzW8mX",
+      "copiedAt": "2026-12-03T01:55:00Z",
+      "namespace": "wagneratelier",
+      "title": "Wagner Atelier",
+      "version": "1796262816-988f"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "title": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Wagner Skis: page concepts in the Wagner Atelier language",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "phones": {
+      "kind": "title1",
+      "x": 0,
+      "y": 8140,
+      "text": "Shared navigation, footer and phone views (390 px)",
+      "maxW": 7000
+    },
+    "shop": {
+      "kind": "title1",
+      "x": 0,
+      "y": 16560,
+      "text": "Shop: collections and product pages",
+      "maxW": 9000
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "SkierDNA.dc.html",
+    "Commission.dc.html",
+    "SkiFile.dc.html",
+    "Atelier.dc.html",
+    "SkiDesigners.dc.html",
+    "SkiFileBuild.dc.html",
+    "SkierDNAPhone1.dc.html",
+    "SkierDNAPhone2.dc.html",
+    "GraphicsGallery.dc.html",
+    "GraphicDetail.dc.html",
+    "FactorySkis.dc.html",
+    "FactoryBuilder.dc.html",
+    "JournalHome.dc.html",
+    "JournalDesk.dc.html",
+    "JournalArticle.dc.html",
+    "SiteNav.dc.html",
+    "NavDropdown.dc.html",
+    "SiteFooter.dc.html",
+    "PhoneNavMenu.dc.html",
+    "PhoneMain.dc.html",
+    "PhoneCommission.dc.html",
+    "PhoneFactorySkis.dc.html",
+    "PhoneFactoryBuilder.dc.html",
+    "PhoneSkierDNA.dc.html",
+    "PhoneGraphicsGallery.dc.html",
+    "PhoneJournalHome.dc.html",
+    "PhoneJournalArticle.dc.html",
+    "PhoneAtelier.dc.html",
+    "PhoneSkiFileBuild.dc.html",
+    "Shop.dc.html",
+    "ShopBindings.dc.html",
+    "ShopProduct.dc.html",
+    "ShopProductBeanie.dc.html",
+    "ShopProductTee.dc.html",
+    "PhoneShop.dc.html",
+    "PhoneShopProduct.dc.html"
+  ],
+  "pages": [],
+  "title": "Wagner Skis: Page Concepts"
+}

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#f3f4f2}
+a{color:#0b1118}
+button{font-family:inherit;color:inherit}
+.mono{font-family:'Fragment Mono',ui-monospace,monospace;letter-spacing:0.16em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.fade{animation:fade 650ms cubic-bezier(0.2,0.7,0.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh-img{display:block;background-color:#ffffff;background-image:url(/_blob/60334839f9819967d180677a9f8407b7);background-repeat:no-repeat;mix-blend-mode:multiply}
+.sh-tile{position:relative;display:block;aspect-ratio:1/1;background:#f6f6f4;overflow:hidden}
+.sh-tile .sh-img{position:absolute;inset:0;transition:opacity 650ms cubic-bezier(.2,.7,.2,1),transform 650ms cubic-bezier(.2,.7,.2,1)}
+.sh-tile .sh-alt{opacity:0}
+.sh-card:hover .sh-tile .sh-alt{opacity:1}
+.sh-card:hover .sh-tile .sh-main.has-alt{opacity:0}
+.sh-card:hover .sh-tile .sh-img{transform:scale(1.03)}
+.sh-card a{color:inherit;text-decoration:none}
+.sh-card:hover .sh-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sh-pill{position:fixed;right:20px;bottom:20px;z-index:60;min-height:52px;padding:0 22px;border:0;background:#0b1118;color:#f3f4f2;font:500 12px/1 'DIN Next LT Pro',Barlow,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 32px -12px rgba(11,17,24,.5)}
+.sh-scrim{position:fixed;inset:0;z-index:70;background:rgba(11,17,24,.42)}
+.sh-drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100%);background:#fafaf8;color:#0b1118;display:flex;flex-direction:column;animation:sh-in 260ms cubic-bezier(.2,.7,.2,1);font-family:'DIN Next LT Pro',Barlow,Arial,sans-serif}
+@keyframes sh-in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.sh-chips{position:sticky;top:0;z-index:20;background:rgba(243,244,242,.97);border-bottom:1px solid #d5d9db}
+.pd-sticky{display:none}
+@media (max-width:899px){
+ .sh-chips .sh-chiprow{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+ .sh-chips .sh-chiprow::-webkit-scrollbar{display:none}
+ .sh-chips .sh-chiprow>*{flex:none}
+ .pd-sticky{display:flex;position:sticky;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fafaf8;border-top:1px solid #0b1118}
+ .pd-buy{position:static!important}
+ .pd-thumbs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+ .sh-pill{bottom:76px}
+}
+
+</style>
+</helmet>
+<div class="wa-root" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; color: #0b1118; background: #f3f4f2">
+ <dc-import name="SiteNav" active="shop" theme="light" cart-count="{{ cartCount }}" hint-size="100%,88px"></dc-import>
+
+ <section style="max-width: 1360px; margin: 0 auto; padding: clamp(28px, 3.9vw, 56px) clamp(20px, 3.33vw, 48px) clamp(20px, 2.2vw, 32px)">
+  <nav aria-label="Breadcrumb" class="mono" style="font-size: 11px; color: #59616a"><button type="button" onClick="{{ goAll }}" style="padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; min-height: 32px">Shop</button><sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}"> / {{ cat.t }}</sc-if></nav>
+  <div class="wa-ga" style="display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px 64px; align-items: end; margin-top: 10px">
+   <div>
+    <h1 class="serif" style="margin: 0; font-size: clamp(56px, 8.3vw, 120px); line-height: 0.9; letter-spacing: -0.02em">{{ h1 }}</h1>
+    <p class="serif" style="margin: 14px 0 0; max-width: 640px; font-style: italic; font-size: clamp(21px, 2vw, 28px); line-height: 1.2">{{ intro }}</p>
+   </div>
+   <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0b1118; font-size: 14px; line-height: 20px">
+    <li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #d5d9db"><span class="mono" style="flex: none; width: 92px; font-size: 10px; color: #59616a">Bindings</span><span>Mounted free on Wagner skis, by hand in Telluride.</span></li>
+    <li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #d5d9db"><span class="mono" style="flex: none; width: 92px; font-size: 10px; color: #59616a">Shipping</span><span>Ships from Telluride [CONFIRM timing and free-shipping threshold].</span></li>
+    <li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #d5d9db"><span class="mono" style="flex: none; width: 92px; font-size: 10px; color: #59616a">Questions</span><span><a href="tel:+19707280107">(970) 728-0107</a>, a real person at the factory.</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <sc-if value="{{ isAll }}" hint-placeholder-val="{{ true }}">
+  <section aria-label="Shop by category" style="max-width: 1360px; margin: 0 auto; padding: 8px clamp(20px, 3.33vw, 48px) clamp(28px, 3.9vw, 56px)">
+   <div class="wa-g6 wa-k2" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+    <sc-for list="{{ tiles }}" as="c" hint-placeholder-count="6">
+     <button type="button" class="sh-card" onClick="{{ c.pick }}" style="padding: 0; border: 0; background: none; text-align: left; cursor: pointer">
+      <span class="sh-tile" style="aspect-ratio: 4 / 5"><span class="sh-img sh-main" style="background-size: {{ c.bs }}; background-position: {{ c.bp }}"></span></span>
+      <span class="sh-name" style="display: block; margin-top: 12px; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.1">{{ c.t }}</span>
+      <span class="mono" style="display: block; margin-top: 4px; font-size: 10px; color: #59616a">{{ c.n }} · {{ c.g }}</span>
+     </button>
+    </sc-for>
+   </div>
+  </section>
+ </sc-if>
+
+ <div class="sh-chips">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 12px clamp(20px, 3.33vw, 48px); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between">
+   <div class="sh-chiprow" role="tablist" aria-label="Categories" style="display: flex; flex-wrap: wrap; gap: 8px">
+    <sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
+     <button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #0b1118; background: {{ c.bg }}; color: {{ c.fg }}; font-size: 14px; cursor: pointer; white-space: nowrap">{{ c.t }} <span class="mono" style="font-size: 10px; opacity: 0.7">{{ c.n }}</span></button>
+    </sc-for>
+   </div>
+   <sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}">
+    <div role="group" aria-label="Sort" style="display: flex; align-items: center; gap: 6px"><span class="mono" style="font-size: 10px; color: #59616a; margin-right: 4px">Sort</span>
+     <sc-for list="{{ sorts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="min-height: 40px; padding: 0 10px; border: 0; border-bottom: 2px solid {{ o.line }}; background: none; font-size: 13px; cursor: pointer">{{ o.t }}</button></sc-for>
+    </div>
+   </sc-if>
+  </div>
+ </div>
+
+ <sc-if value="{{ isAll }}" hint-placeholder-val="{{ true }}">
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+   <section style="max-width: 1360px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(20px, 3.33vw, 48px) 0">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; border-bottom: 1px solid #0b1118; padding-bottom: 14px">
+     <div><p class="mono" style="margin: 0; font-size: 10px; color: #59616a">{{ g.g }} · {{ g.n }}</p><h2 class="serif" style="margin: 6px 0 0; font-size: clamp(34px, 3.3vw, 48px); line-height: 1">{{ g.t }}</h2></div>
+     <p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 23px; color: #59616a">{{ g.line }} <button type="button" onClick="{{ g.pick }}" style="padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 32px">Shop {{ g.t }}</button></p>
+    </div>
+    <div class="wa-g4 wa-k2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; margin-top: 28px">
+     <sc-for list="{{ g.items }}" as="x" hint-placeholder-count="4"><article class="sh-card">
+       <a href="{{ x.href }}" aria-label="{{ x.t }}, {{ x.price }}">
+        <span class="sh-tile"><span class="{{ x.mainCls }}" style="background-size: {{ x.bs }}; background-position: {{ x.bp }}"></span><sc-if value="{{ x.hasAlt }}" hint-placeholder-val="{{ false }}"><span class="sh-img sh-alt" style="background-size: {{ x.bs }}; background-position: {{ x.bp2 }}"></span></sc-if>
+         <sc-if value="{{ x.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; left: 10px; top: 10px; padding: 6px 8px; background: {{ x.badgeBg }}; color: {{ x.badgeFg }}; font-size: 9.5px; letter-spacing: 0.12em">{{ x.badge }}</span></sc-if>
+        </span>
+        <span class="mono" style="display: block; margin-top: 14px; font-size: 10px; color: #59616a">{{ x.sub }}</span>
+        <span class="sh-name" style="display: block; margin-top: 4px; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.1">{{ x.t }}</span>
+       </a>
+       <span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 6px; font-size: 15px"><span>{{ x.price }}</span><span class="mono" style="font-size: 10px; color: #59616a; align-self: center">{{ x.colors }}{{ x.din }}</span></span>
+       <sc-if value="{{ x.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ x.add }}" style="width: 100%; margin-top: 12px; min-height: 44px; border: 1px solid #0b1118; background: transparent; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Add to cart</button></sc-if>
+       <sc-if value="{{ x.choose }}" hint-placeholder-val="{{ false }}"><a href="{{ x.href }}" style="display: flex; align-items: center; justify-content: center; margin-top: 12px; min-height: 44px; border: 1px solid #0b1118; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Choose options</a></sc-if>
+       <sc-if value="{{ x.sold }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ x.notifyMe }}" style="width: 100%; margin-top: 12px; min-height: 44px; border: 1px dashed #858e96; background: transparent; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Notify me when it’s back</button><sc-if value="{{ x.notified }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 6px; font-size: 12px; color: #59616a">We’ll email you when it’s back. [Email capture CONFIRM]</span></sc-if></sc-if>
+      </article>
+</sc-for>
+     <sc-if value="{{ g.hasStory }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 28px; background: #0b1118; color: #eceeea; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px">
+       <p class="mono" style="margin: 0; font-size: 10px; color: rgba(236,238,234,0.82)">{{ g.story.k }}</p>
+       <div><p class="serif" style="margin: 0; font-size: 30px; line-height: 1.1">{{ g.story.t }}</p><p style="margin: 12px 0 0; font-size: 14px; line-height: 21px; font-weight: 300">{{ g.story.d }}</p></div>
+      </div>
+     </sc-if>
+    </div>
+   </section>
+  </sc-for>
+ </sc-if>
+
+ <sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}">
+  <section class="fade" style="max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 3.33vw, 48px) 0">
+   <sc-if value="{{ hasSubs }}" hint-placeholder-val="{{ true }}">
+    <div role="group" aria-label="Narrow it down" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px">
+     <sc-for list="{{ subs }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #858e96; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 14px; cursor: pointer">{{ o.t }} <span class="mono" style="font-size: 10px; opacity: 0.7">{{ o.n }}</span></button></sc-for>
+    </div>
+   </sc-if>
+   <div class="wa-g4 wa-k2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px">
+    <sc-for list="{{ list }}" as="x" hint-placeholder-count="8"><article class="sh-card">
+       <a href="{{ x.href }}" aria-label="{{ x.t }}, {{ x.price }}">
+        <span class="sh-tile"><span class="{{ x.mainCls }}" style="background-size: {{ x.bs }}; background-position: {{ x.bp }}"></span><sc-if value="{{ x.hasAlt }}" hint-placeholder-val="{{ false }}"><span class="sh-img sh-alt" style="background-size: {{ x.bs }}; background-position: {{ x.bp2 }}"></span></sc-if>
+         <sc-if value="{{ x.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; left: 10px; top: 10px; padding: 6px 8px; background: {{ x.badgeBg }}; color: {{ x.badgeFg }}; font-size: 9.5px; letter-spacing: 0.12em">{{ x.badge }}</span></sc-if>
+        </span>
+        <span class="mono" style="display: block; margin-top: 14px; font-size: 10px; color: #59616a">{{ x.sub }}</span>
+        <span class="sh-name" style="display: block; margin-top: 4px; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.1">{{ x.t }}</span>
+       </a>
+       <span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 6px; font-size: 15px"><span>{{ x.price }}</span><span class="mono" style="font-size: 10px; color: #59616a; align-self: center">{{ x.colors }}{{ x.din }}</span></span>
+       <sc-if value="{{ x.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ x.add }}" style="width: 100%; margin-top: 12px; min-height: 44px; border: 1px solid #0b1118; background: transparent; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Add to cart</button></sc-if>
+       <sc-if value="{{ x.choose }}" hint-placeholder-val="{{ false }}"><a href="{{ x.href }}" style="display: flex; align-items: center; justify-content: center; margin-top: 12px; min-height: 44px; border: 1px solid #0b1118; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Choose options</a></sc-if>
+       <sc-if value="{{ x.sold }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ x.notifyMe }}" style="width: 100%; margin-top: 12px; min-height: 44px; border: 1px dashed #858e96; background: transparent; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Notify me when it’s back</button><sc-if value="{{ x.notified }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 6px; font-size: 12px; color: #59616a">We’ll email you when it’s back. [Email capture CONFIRM]</span></sc-if></sc-if>
+      </article>
+</sc-for>
+   </div>
+   <p class="mono" style="margin: 28px 0 0; font-size: 11px; color: #59616a">{{ countLine }}</p>
+  </section>
+
+  <sc-if value="{{ isBind }}" hint-placeholder-val="{{ true }}">
+   <section style="max-width: 1360px; margin: 0 auto; padding: clamp(48px, 6.6vw, 96px) clamp(20px, 3.33vw, 48px) 0">
+    <div class="wa-ga" style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 32px 64px; padding: clamp(24px, 3.9vw, 56px); background: #0b1118; color: #eceeea">
+     <div>
+      <p class="mono" style="margin: 0; font-size: 11px; color: rgba(236,238,234,0.82)">Choosing a binding</p>
+      <h2 class="serif" style="margin: 12px 0 0; font-size: clamp(34px, 3.9vw, 56px); line-height: 1">Three questions. <em>Or one phone call.</em></h2>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; font-weight: 300">Your ski designer sets the release value from your height, weight and ability, and mounts your bindings to your boots in Telluride.</p>
+      <a href="SkiDesigners.dc.html" style="display: inline-flex; align-items: center; margin-top: 22px; min-height: 52px; padding: 0 24px; background: #eceeea; color: #0b1118; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Talk to a Ski Designer</a>
+     </div>
+     <dl style="margin: 0; display: grid; gap: 0">
+      <div style="padding: 18px 0; border-top: 1px solid rgba(236,238,234,0.3)"><dt class="mono" style="font-size: 10.5px; color: rgba(236,238,234,0.82)">Only lifts?</dt><dd style="margin: 8px 0 0; font-size: 16px; line-height: 24px">A resort binding. Squire 10 or 11 and Strive 12 for most skiers; Griffon 13, Comp 12, Strive 14 and Jester as you get heavier, faster or more aggressive.</dd></div>
+      <div style="padding: 18px 0; border-top: 1px solid rgba(236,238,234,0.3)"><dt class="mono" style="font-size: 10.5px; color: rgba(236,238,234,0.82)">Lifts and skins?</dt><dd style="margin: 8px 0 0; font-size: 16px; line-height: 24px">The Salomon Shift 2: a full alpine binding that also walks uphill.</dd></div>
+      <div style="padding: 18px 0; border-top: 1px solid rgba(236,238,234,0.3); border-bottom: 1px solid rgba(236,238,234,0.3)"><dt class="mono" style="font-size: 10.5px; color: rgba(236,238,234,0.82)">Mostly earning turns?</dt><dd style="margin: 8px 0 0; font-size: 16px; line-height: 24px">The Salomon T MTN: under 400 grams with brakes, built for the skin track.</dd></div>
+     </dl>
+    </div>
+   </section>
+  </sc-if>
+  <sc-if value="{{ isTune }}" hint-placeholder-val="{{ false }}">
+   <section style="max-width: 1360px; margin: 0 auto; padding: clamp(48px, 6.6vw, 96px) clamp(20px, 3.33vw, 48px) 0">
+    <h2 class="serif" style="margin: 0; font-size: clamp(34px, 3.3vw, 48px)">What a Spa Tune includes</h2>
+    <ol class="wa-g4" style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; font-size: 15px; line-height: 22px">
+     <sc-for list="{{ tuneSteps }}" as="t" hint-placeholder-count="8"><li style="padding: 14px 0; border-top: 1px solid #0b1118"><span class="mono" style="display: block; font-size: 10px; color: #59616a">{{ t.n }}</span>{{ t.t }}</li></sc-for>
+    </ol>
+   </section>
+  </sc-if>
+
+  <section style="max-width: 1360px; margin: 0 auto; padding: clamp(48px, 6.6vw, 96px) clamp(20px, 3.33vw, 48px) 0">
+   <p class="mono" style="margin: 0 0 16px; font-size: 11px; color: #59616a">Also in the shop</p>
+   <div class="wa-g5 wa-k2" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+    <sc-for list="{{ others }}" as="c" hint-placeholder-count="5">
+     <button type="button" class="sh-card" onClick="{{ c.pick }}" style="padding: 0; border: 0; background: none; text-align: left; cursor: pointer">
+      <span class="sh-tile" style="aspect-ratio: 1 / 1"><span class="sh-img sh-main" style="background-size: {{ c.bs }}; background-position: {{ c.bp }}"></span></span>
+      <span class="sh-name" style="display: block; margin-top: 10px; font-family: 'Instrument Serif', Georgia, serif; font-size: 22px">{{ c.t }}</span>
+      <span class="mono" style="display: block; margin-top: 2px; font-size: 10px; color: #59616a">{{ c.n }}</span>
+     </button>
+    </sc-for>
+   </div>
+  </section>
+ </sc-if>
+
+ <section style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 7.8vw, 112px) clamp(20px, 3.33vw, 48px)">
+  <div class="wa-ga" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(24px, 2.8vw, 40px); border: 1px solid #0b1118">
+   <div><p class="mono" style="margin: 0; font-size: 11px; color: #59616a">The best thing we sell is not on this page</p><p class="serif" style="margin: 10px 0 0; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05">Skis designed for you. <em>Bindings mounted free.</em></p></div>
+   <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="SkierDNA.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Get Fitted</a><a href="FactorySkis.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border: 1px solid #0b1118; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Factory Skis</a></div>
+  </div>
+ </section>
+ <dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+ <sc-if value="{{ cartPill }}" hint-placeholder-val="{{ false }}">
+  <button type="button" class="sh-pill" onClick="{{ openCart }}">Cart · {{ cartCount }} · {{ cartSub }}</button>
+ </sc-if>
+ <sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="sh-scrim" aria-hidden="true"></div>
+  <aside class="sh-drawer" role="dialog" aria-modal="true" aria-label="Your cart">
+   <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid #d5d9db">
+    <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 30px">Your cart</p>
+    <button type="button" onClick="{{ closeCart }}" aria-label="Close cart" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer"><svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 5l12 12M17 5 5 17" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+   </div>
+   <div style="flex: 1; overflow-y: auto; padding: 8px 24px">
+    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0; font-size: 15px">Nothing here yet.</p></sc-if>
+    <sc-for list="{{ cartLines }}" as="l" hint-placeholder-count="2">
+     <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid #d5d9db">
+      <span class="sh-img" style="width: 76px; height: 76px; background-size: {{ l.bs }}; background-position: {{ l.bp }}"></span>
+      <span><span style="display: block; font-size: 15px; font-weight: 500">{{ l.t }}</span><span style="display: block; font-size: 13px; color: #59616a">{{ l.v }}</span>
+       <span style="display: inline-flex; align-items: center; margin-top: 8px; border: 1px solid #d5d9db"><button type="button" onClick="{{ l.dec }}" aria-label="One fewer" style="width: 36px; height: 36px; border: 0; background: none; cursor: pointer">−</button><span style="min-width: 24px; text-align: center; font-size: 14px">{{ l.q }}</span><button type="button" onClick="{{ l.inc }}" aria-label="One more" style="width: 36px; height: 36px; border: 0; background: none; cursor: pointer">+</button></span></span>
+      <span style="font-size: 15px">{{ l.p }}</span>
+     </div>
+    </sc-for>
+    <sc-if value="{{ cartBindNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 16px 0 0; padding: 12px 14px; background: #eef1f2; font-size: 13px; line-height: 20px">Your bindings are mounted free on Wagner skis. We’ll ask for your boot sole length at checkout if we don’t have it.</p></sc-if>
+   </div>
+   <div style="padding: 18px 24px 22px; border-top: 1px solid #0b1118">
+    <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Subtotal</span><span>{{ cartSub }}</span></div>
+    <p style="margin: 6px 0 0; font-size: 12px; color: #59616a">Shipping and tax at checkout. Ships from Telluride [CONFIRM timing].</p>
+    <a href="#" style="display: flex; align-items: center; justify-content: center; margin-top: 14px; min-height: 56px; background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Checkout</a>
+    <button type="button" onClick="{{ closeCart }}" style="width: 100%; margin-top: 8px; min-height: 48px; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Keep shopping</button>
+   </div>
+  </aside>
+ </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"category":{"editor":"enum","options":["all","bindings","apparel","hats","apres","travel","tune"],"default":"all"},"$preview":{"width":1440,"height":5600}}'>
+const S = {"atlas":[10,9],"items":[{"h":"marker-griffon-bindings","t":"Marker Griffon 13","c":"bindings","sub":"Resort binding","brand":"Marker","tags":["resort"],"opts":[["Color",["Black"]]],"v":[["Black",295,1,null]],"img":[[7,1],[8,1]],"avail":true,"p":[295,295],"d":["Marker Griffon 13 Bindings. Binding price includes mount on Wagner Skis."],"b":["Mounted free on Wagner skis"],"din":"13"},{"h":"marker-jester-id-bindings","t":"Marker Jester","c":"bindings","sub":"Resort binding","brand":"Marker","tags":["resort"],"opts":[],"v":[["Default Title",395,1,null]],"img":[[9,1]],"avail":true,"p":[395,395],"d":["Marker Jester Bindings.","Binding price includes mount on Wagner Skis."],"b":["Mounted free on Wagner skis"],"din":null},{"h":"marker-squire-10-bindings","t":"Marker Squire 10","c":"bindings","sub":"Resort binding","brand":"Marker","tags":["resort"],"opts":[["Color",["Black/Anthracite","White/Anthracite"]]],"v":[["Black/Anthracite",240,1,[0,2]],["White/Anthracite",240,1,[1,2]]],"img":[[0,2],[1,2]],"avail":true,"p":[240,240],"d":["Marker Squire ski bindings.","Binding price includes mount on Wagner Skis"],"b":["Mounted free on Wagner skis"],"din":"10"},{"h":"marker-squire-bindings","t":"Marker Squire 11","c":"bindings","sub":"Resort binding","brand":"Marker","tags":["resort"],"opts":[["Color",["Black","White"]]],"v":[["Black",240,1,[2,2]],["White",240,1,[3,2]]],"img":[[2,2],[3,2]],"avail":true,"p":[240,240],"d":["Marker Squire ski bindings.","Binding price includes mount on Wagner Skis"],"b":["Mounted free on Wagner skis"],"din":"11"},{"h":"marker-xcomp-12-gw-bindings","t":"Marker Comp 12 GW","c":"bindings","sub":"Resort binding","brand":"Marker","tags":["resort"],"opts":[],"v":[["Default Title",295,1,null]],"img":[[4,2]],"avail":true,"p":[295,295],"d":["Marker Comp 12  Bindings. Binding price includes mount on Wagner Skis."],"b":["Mounted free on Wagner skis"],"din":"12"},{"h":"salomon-shift-bindings","t":"Salomon Shift 2 MNC","c":"bindings","sub":"Hybrid binding","brand":"Salomon","tags":["resort","touring"],"opts":[["Size",["10 DIN","13 DIN"]]],"v":[["10 DIN",679.95,1,[1,4]],["13 DIN",679.95,1,[2,4]]],"img":[[1,4],[2,4]],"avail":true,"p":[679.95,679.95],"d":["Salomon Shift 2 13 MN Bindings. Binding price includes mounting to Wagner skis."],"b":["Mounted free on Wagner skis"],"din":"10 or 13"},{"h":"salomon-strive-14-gw","t":"Salomon Strive 14 MN","c":"bindings","sub":"Resort binding","brand":"Salomon","tags":["resort"],"opts":[],"v":[["Default Title",300,1,null]],"img":[[5,4]],"avail":true,"p":[300,300],"d":["Salomon Strive 14 Bindings.","Binding price includes mounting to Wagner skis."],"b":["Mounted free on Wagner skis"],"din":"14"},{"h":"salomon-strive-12","t":"Salomon Strive 12","c":"bindings","sub":"Resort binding","brand":"Salomon","tags":["resort"],"opts":[["Color",["Black/Silver","Shifted Silver/Gold"]]],"v":[["Black/Silver",250,1,[3,4]],["Shifted Silver/Gold",250,1,[4,4]]],"img":[[3,4],[4,4]],"avail":true,"p":[250,250],"d":["Salomon Strive 12 Bindings.","Binding price includes mounting to Wagner skis."],"b":["Mounted free on Wagner skis"],"din":"12"},{"h":"copy-of-salomon-t-mtn-brake-bindings","t":"Salomon T MTN with brakes","c":"bindings","sub":"Touring binding","brand":"Salomon","tags":["touring"],"opts":[],"v":[["Default Title",649,1,null]],"img":[[6,0]],"avail":true,"p":[649,649],"d":["The MTN heel body pivots underneath the binding top plate so the flippable lifters are always pointing forward. It features a wider 40 mm footprint, a full 30 mm of fore/aft heel adjustment, and three release value options (you need to swap the spring to change release value). At just under 400 grams for the version with brakes, the MTN is a minimalist touring binding with the guts to survive some seriously rigorous use.","Binding price includes mount to Wagner skis."],"b":["Mounted free on Wagner skis"],"din":null},{"h":"wagner-cutout-logo-unisex-tee","t":"Wagner Cutout Logo Unisex Tee","c":"apparel","sub":"T-Shirt","brand":"Wagner","tags":[],"opts":[["Color",["White","Asphalt","Black","Navy"]],["Size",["S","M","L","XL","2XL","3XL"]]],"v":[["White / S",35,1,[5,6]],["White / M",35,1,[5,6]],["White / L",35,1,[5,6]],["White / XL",35,1,[5,6]],["White / 2XL",35,1,[5,6]],["White / 3XL",35,1,[5,6]],["Asphalt / S",35,1,[9,6]],["Asphalt / M",35,1,[9,6]],["Asphalt / L",35,1,[9,6]],["Asphalt / XL",35,1,[9,6]],["Asphalt / 2XL",35,1,[9,6]],["Asphalt / 3XL",35,1,[9,6]],["Black / S",35,1,[7,6]],["Black / M",35,1,[7,6]],["Black / L",35,1,[7,6]],["Black / XL",35,1,[7,6]],["Black / 2XL",35,1,[7,6]],["Black / 3XL",35,1,[7,6]],["Navy / S",35,1,null],["Navy / M",35,1,null],["Navy / L",35,1,null],["Navy / XL",35,1,null],["Navy / 2XL",35,1,null],["Navy / 3XL",35,1,null]],"img":[[5,6],[6,6],[7,6],[8,6],[9,6]],"avail":true,"p":[35,35],"d":["This classic unisex jersey short sleeve tee fits like a well-loved favorite. Show your Wagner love with this inverted logo."],"b":[],"din":null},{"h":"unisex-jersey-short-sleeve-tee","t":"Discreet Wagner Logo Tee Unisex","c":"apparel","sub":"T-Shirt","brand":"Wagner","tags":[],"opts":[["Color",["Vintage Black","Heather Green","Solid Black Blend","White","Heather Columbia Blue","Ash","Heather Midnight Navy"]],["Size",["XS","S","M","L","XL","2XL","3XL"]]],"v":[["Vintage Black / XS",35,1,[2,5]],["Vintage Black / S",35,1,[2,5]],["Vintage Black / M",35,1,[2,5]],["Vintage Black / L",35,1,[2,5]],["Vintage Black / XL",35,1,[2,5]],["Vintage Black / 2XL",35,1,[2,5]],["Vintage Black / 3XL",35,1,[2,5]],["Heather Green / XS",35,1,[5,5]],["Heather Green / S",35,1,[5,5]],["Heather Green / M",35,1,[5,5]],["Heather Green / L",35,1,[5,5]],["Heather Green / XL",35,1,[5,5]],["Heather Green / 2XL",35,1,[5,5]],["Solid Black Blend / XS",35,1,[4,5]],["Solid Black Blend / S",35,1,[4,5]],["Solid Black Blend / M",35,1,[4,5]],["Solid Black Blend / L",35,1,[4,5]],["Solid Black Blend / XL",35,1,[4,5]],["Solid Black Blend / 3XL",35,1,[4,5]],["White / XS",35,1,[3,5]],["White / S",35,1,[3,5]],["White / M",35,1,[3,5]],["White / L",35,1,[3,5]],["White / XL",35,1,[3,5]],["White / 2XL",35,1,[3,5]],["White / 3XL",35,1,[3,5]],["Heather Columbia Blue / XS",35,1,[7,5]],["Heather Columbia Blue / S",35,1,[7,5]],["Heather Columbia Blue / L",35,1,[7,5]],["Heather Columbia Blue / XL",35,1,[7,5]],["Heather Columbia Blue / 2XL",35,1,[7,5]],["Ash / S",35,1,[6,5]],["Ash / M",35,1,[6,5]],["Ash / L",35,1,[6,5]],["Ash / XL",35,1,[6,5]],["Ash / 2XL",35,1,[6,5]],["Heather Midnight Navy / L",35,1,null]],"img":[[2,5],[3,5],[4,5],[5,5],[6,5],[7,5]],"avail":true,"p":[35,35],"d":["Give us a nod in your wardrobe by sporting our discreet Wagner Logo tee. 100% cotton (fiber content may vary slightly for different colors), retail-fit, tear-away label, and runs true to size. Comfortable, classic style that will look great anywhere."],"b":[],"din":null},{"h":"wagner-race-t","t":"Wagner Race Tee","c":"apparel","sub":"T-Shirt","brand":"Wagner","tags":[],"opts":[["Color",["Royal","Sport Grey","White","Black"]],["Size",["S","M","L","XL","2XL","3XL"]]],"v":[["Royal / S",35,1,[1,7]],["Sport Grey / S",35,1,[3,7]],["White / S",35,1,[2,7]],["Black / S",35,1,[0,7]],["Royal / M",35,1,[1,7]],["Sport Grey / M",35,1,[3,7]],["White / M",35,1,[2,7]],["Black / M",35,1,[0,7]],["Royal / L",35,1,[1,7]],["Sport Grey / L",35,1,[3,7]],["White / L",35,1,[2,7]],["Black / L",35,1,[0,7]],["Royal / XL",35,1,[1,7]],["Sport Grey / XL",35,1,[3,7]],["White / XL",35,1,[2,7]],["Black / XL",35,1,[0,7]],["Royal / 2XL",35,1,[1,7]],["Sport Grey / 2XL",35,1,[3,7]],["White / 2XL",35,1,[2,7]],["Black / 2XL",35,1,[0,7]],["Royal / 3XL",35,1,[1,7]],["Sport Grey / 3XL",35,1,[3,7]],["White / 3XL",35,1,[2,7]],["Black / 3XL",35,1,[0,7]]],"img":[[0,7],[1,7],[2,7],[3,7]],"avail":true,"p":[35,35],"d":["The unisex soft-style t-shirt puts a new spin on casual comfort. Made from very soft materials, this tee is 100% cotton for solid colors. Heather colors and sports grey include polyester. The shoulders have twill tape for improved durability. There are no side seams. The collar is made with ribbed knitting to prevent curling damage. .: 100% ring-spun cotton (fiber content may vary for different colors) .: Light fabric (4.5 oz/yd² (153 g/m²)) .: Eurofit .: Tear-away label .: Runs true to size"],"b":[],"din":null},{"h":"snowflake-t","t":"Snowflake Tee","c":"apparel","sub":"T-Shirt","brand":"Wagner","tags":[],"opts":[["Color",["White"]],["Size",["XS","S","M","L","XL","2XL","3XL"]]],"v":[["White / XS",35,1,[8,4]],["White / S",35,1,[8,4]],["White / M",35,1,[8,4]],["White / L",35,1,[8,4]],["White / XL",35,1,[8,4]],["White / 2XL",35,1,[8,4]],["White / 3XL",35,1,[8,4]]],"img":[[8,4],[9,4],[0,5],[1,5]],"avail":true,"p":[35,35],"d":["This unisex jersey t-shirt offers a timeless fit to last through its lifetime, with shoulder taping, double stitched seams, and 100% cotton fabric* for comfort. Its true-to-size fit, tear-away label, and various color options provide a great look.","*Fiber content may vary per color."],"b":[],"din":null},{"h":"wgnr-crewneck-sweatshirt","t":"WGNR Crewneck Sweatshirt","c":"apparel","sub":"Sweatshirt","brand":"Wagner","tags":[],"opts":[["Color",["Black"]],["Size",["M","L","XL","3XL"]]],"v":[["Black / M",60,1,[2,8]],["Black / L",60,1,[2,8]],["Black / XL",60,1,[2,8]],["Black / 3XL",60,1,[2,8]]],"img":[[2,8],[3,8],[4,8]],"avail":true,"p":[60,60],"d":["Wagner pride, but under the radar! This \"WGNR\" crewneck sweatshirt lets you rep your skiing roots, but only you’ll know what it means. Made from soft, ring-spun cotton with eco-friendly dyes, it blends comfort, style, and sustainable sourcing through the US Cotton Trust Protocol.","- 100% ring-spun cotton - Light fabric (6.4 oz/yd² (217 g/m²)) - Relaxed fit - Sewn-in twill label"],"b":[],"din":null},{"h":"wagner-custom-trucker-hat","t":"Wagner Custom Trucker Hat","c":"hats","sub":"Headwear","brand":"Wagner","tags":[],"opts":[["Color",["Black Wool","Gray Wool"]]],"v":[["Black Wool",38,0,[3,6]],["Gray Wool",38,0,[4,6]]],"img":[[1,6],[2,6],[3,6],[4,6]],"avail":false,"p":[38,38],"d":["Show your Wagner Pride year-round with the Wagner Custom Wool Trucker Hat. Designed to fit everyone with its adjustable snapback, the hat features a two-tone version of the logo that you won't find anywhere else.","Made in the USA."],"b":["Made in the USA"],"din":null},{"h":"powkiller-beanie","t":"Any Day Beanie","c":"hats","sub":"Headwear","brand":"Wagner","tags":[],"opts":[["Color",["Black","Army Green","Baby Blue","Orange-sickle","Lemon","Overcast","Navy","White Knit","Royal Blue","Bluesky","Heathered (Short)","Red","Olive Green"]]],"v":[["Black",15,0,[8,2]],["Army Green",15,0,[3,3]],["Baby Blue",15,1,[4,3]],["Orange-sickle",15,1,[5,3]],["Lemon",15,1,[6,3]],["Overcast",15,1,[7,3]],["Navy",15,1,[8,3]],["White Knit",15,1,[9,3]],["Royal Blue",15,1,[0,4]],["Bluesky",15,0,[9,2]],["Heathered (Short)",15,0,[0,3]],["Red",15,0,[1,3]],["Olive Green",15,0,[2,3]]],"img":[[7,2],[8,2],[3,3],[4,3],[5,3],[6,3]],"avail":true,"p":[15,15],"d":["Keep your head warm and snug no matter what the season with our classic 9\" acrylic knit \"Any Day\" beanie. One size, made in the USA."],"b":["Made in the USA"],"din":null},{"h":"hargreave-cap","t":"Hargreave Cap","c":"hats","sub":"Headwear","brand":"Wagner","tags":[],"opts":[["Color",["Scott Evergreen","Scott Orange","Scott Red"]]],"v":[["Scott Evergreen",35,0,[0,1]],["Scott Orange",35,0,[1,1]],["Scott Red",35,1,[2,1]]],"img":[[9,0],[0,1],[1,1],[2,1]],"avail":true,"p":[35,35],"d":["Rock the summer vibes and keep your noggin cool with this seven-panel mesh cap. Named after our factory manager and resident river rat, Scott Hargreave, this classic cap is as stylish as it is functional.","The Hargreave Cap features an open mesh back, snapback closure and curved brim to the sun out of your eyes, perfect for any summer activity."],"b":["Named for our factory manager"],"din":null},{"h":"monsieur-z-telluride-poster","t":"Monsieur Z “Telluride” Poster","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[["Material",["Paper Poster","Canvas Print"]]],"v":[["Paper Poster",40,0,[5,2]],["Canvas Print",225,0,[6,2]]],"img":[[5,2],[6,2]],"avail":false,"p":[40,225],"d":["Telluride Ski Poster by celebrated artist Monsieur Z, the illustrator responsible for our ski graphics \" Ski Patrol \" and \" Après Ski \".  Available on a museum quality stretched-canvas or in a traditional paper ski poster for you to frame on your own.","Both the canvas-stretched poster and traditional paper poster are 18\" x 24\".","The paper posted is printed on semi-gloss paper, has a white border, and can be framed. It will be shipped from us in a tube or picked up from the factory.","The canvas-stretched poster has a 1.5\" deep wrap and is \"luster\" finished. It is full-bleed with the wrapped edge in white. It is printed on-demand and will be drop-shipped to you. Please be sure to include your shipping address in your order."],"b":[],"din":null},{"h":"high-alpine-cuisine-cookbook","t":"High Alpine Cuisine Cookbook","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",22,1,null]],"img":[[3,1],[4,1],[5,1],[6,1]],"avail":true,"p":[22,22],"d":["Pack up your skis and hiking poles because we’re heading to the mountains. Marla Meridith, Telluride's own celebrity food and lifestyle blogger, travels the world on the quest for the best of the mountains.","Inspired by Marla’s travels to the mountains of the Swiss Alps, Austria, Utah and Colorado, these recipes for energy-packed comfort foods will fuel your active day while transporting you to high culture resorts and panoramic mountain vistas. Warm up after a frosty day on the slopes with recipes such as Chamonix Onion Soup Gratinée, One-Pot Swiss Alpine Macaroni, Elk Spaghetti Bolognese, Pizokel, Krautfleckrl and Rancher’s Bison Sliders. Cool down after a day of hiking with High Country Salad, Bourbon Peach Semifreddo and an Alpenglow Martini.","Featuring fresh, real ingredients; cured meats; game meats like bison, pheasant and fish; and local finds from hiking and easy foraging (like be"],"b":[],"din":null},{"h":"wall-clock","t":"Ski Season Wall Clock","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[["Color",["Wooden","Black","White"]],["Hands",["Black","White"]],["Size",["10\""]]],"v":[["Wooden / Black / 10\"",40,1,[5,7]],["Black / Black / 10\"",40,1,[9,7]],["Black / White / 10\"",40,1,[6,7]],["White / Black / 10\"",40,1,[0,8]],["White / White / 10\"",40,1,[7,7]],["Wooden / White / 10\"",40,1,[1,8]]],"img":[[4,7],[5,7],[8,7],[9,7],[0,8],[1,8]],"avail":true,"p":[40,40],"d":["Every second counts! Remind yourself that the season for skiing is short and to take advantage of the snow while we have it. Or, in the summer, remember that skiing is coming and will be here sooner than you realize.","• Wooden frame • Plexiglass face • Pre-installed backside hook • For indoor use • Requires one AA battery (NOT included) • Silent clock mechanism"],"b":[],"din":null},{"h":"enamel-camping-mug","t":"Wagner Custom Dead Mug","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[["Size",["12oz"]]],"v":[["12oz",20,1,null]],"img":[[7,0],[8,0]],"avail":true,"p":[20,20],"d":["We know how many Dead Heads love their Wagner Skis, so now you have the chance to show off both passions in all seasons."],"b":[],"din":null},{"h":"wagner-custom-ski-saber","t":"Wagner Custom Ski Saber","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",200,1,null]],"img":[[0,6]],"avail":true,"p":[200,200],"d":["Hack your way to apres-ski infamy by opening up a bottle of your favorite bubbles with a recycled ski saber. What better way to honor a retired Wagner Custom ski than to turn it into a ski saber (or shot ski )?","Our inventory of ski sabers is always changing. Call us and we'll send photos of what we currently have in stock.","If you are interested in having your personal Wagner Custom skis turned into a shot ski, give us a call or email us (info@wagnerskis.com) to make arrangements."],"b":["Made from retired Wagner skis"],"din":null},{"h":"wagner-custom-shot-ski","t":"Wagner Custom Shot Ski","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[["Color",["Nylon Top Sheet","Wood Veneer"]]],"v":[["Nylon Top Sheet",250,1,null],["Wood Veneer",350,1,null]],"img":[[9,5]],"avail":true,"p":[250,350],"d":["What better way to honor a retired Wagner Custom Ski than to turn it into a shot ski (or a ski saber )?","Our inventory of shot skis is always changing. Call us and we'll send photos of what we currently have in stock.","If you are interested in having your personal Wagner Custom skis turned into a shot ski, give us a call or email us (info@wagnerskis.com) to make arrangements. Depending on the length of the ski, we can set up three or four glasses on your new party toy."],"b":["Made from retired Wagner skis"],"din":null},{"h":"buy-the-shop-a-6-pack","t":"Buy the Shop a 6-Pack","c":"apres","sub":"Après and home","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",10,1,null]],"img":[[5,0]],"avail":true,"p":[10,10],"d":["Want to make some Ski Yetis very happy? Buy the shop a 6-pack! All monies from this purchase will go directly into the Factory's \"Beer Fund\" (literally, a can in the kitchen). When we have enough, someone will go for a beer run and stock the fridge. Thank you for supporting your local ski manufacturers!"],"b":[],"din":null},{"h":"ballistic-ski-travel-case","t":"Ballistic Ski Travel Case","c":"travel","sub":"Travel","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",250,1,null]],"img":[[1,0],[2,0],[3,0],[4,0]],"avail":true,"p":[250,250],"d":["Keep your skis fully secured during your upcoming trip up the mountain with this ballistic ski bag. Equipped with a full-length zippered closure, interior sleeves, and criss-cross straps, your skis will remain safe and secure in transit. A two-wheel system provides effortless mobility while a wrapped carry handle ensures versatile use as a shoulder bag or tote."],"b":[],"din":null},{"h":"backcountry-ski-strap","t":"Backcountry Ski Strap","c":"travel","sub":"Travel","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",12,1,[0,0]]],"img":[[0,0]],"avail":true,"p":[12,12],"d":["This endlessly useful strap is made of stretch polyurethane, with a UV-resistant additive to increase its lifespan.  Heat-treated aluminum buckle features a slim profile for packing efficiency and extra durability. 20\""],"b":[],"din":null},{"h":"velcro-ski-straps","t":"Velcro Ski Straps","c":"travel","sub":"Travel","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",8,1,null]],"img":[[8,5]],"avail":true,"p":[8,8],"d":["The classic velcro ski strap. Sold in pairs."],"b":[],"din":null},{"h":"ski-tune-no-shipping","t":"Spa Tune: drop off at the factory","c":"tune","sub":"Service","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",200,1,null]],"img":[[6,4]],"avail":true,"p":[200,200],"d":["Your Wagner Custom Spa Tune will restore your Wagner skis to the original factory condition, or as close as possible. We do not tune/Spa Tune any other brand of skis.","A Spa Tune includes: • Repair any base damage •  Grind skis flat •  Reinstall factory structure to bases •  Deburr and sharpen edges •  Reinstall factory specified edge bevels •  Clean up topsheet (this includes buffing out the topsheet-sidewall interface and repairing/cleaning cuts) •  Wax and Polish","Please fill out and submit the Spa Tune Form found   here  (you will get a copy via email)  and drop it off with your skis."],"b":[],"din":null},{"h":"ski-tune-return-shipping-only","t":"Spa Tune: ship to us, we ship back","c":"tune","sub":"Service","brand":"Wagner","tags":[],"opts":[],"v":[["Default Title",285,1,null]],"img":[[7,4]],"avail":true,"p":[285,285],"d":["Your Wagner Custom Spa Tune will restore your Wagner skis to the original factory condition, or as close as possible. We do not tune/Spa Tune any other brand of skis.","A Spa Tune with shipping includes: • Repair any base damage •  Grind skis flat •  Reinstall factory structure to bases •  Deburr and sharpen edges •  Reinstall factory specified edge bevels •  Clean up topsheet (this includes buffing out the topsheet-sidewall interface and repairing/cleaning cuts) •  Wax and Polish  • FedEx Ground shipping to a location in the US (lower 48)","Please fill out and submit the Spa Tune Form found   here (you will get a copy via email), print, and send it with your skis. You will find the address for shipping your skis on this form.","Need an easy and reliable way to ship your skis to us? We recommend using ShipSkis , and you'll get our special rate using the link. Call us (970) 728 0107 to make a"],"b":[],"din":null}]};
+const TITLE = { 'Discreet Wagner Logo Tee Unisex': 'Discreet Logo Tee', 'Wagner Cutout Logo Unisex Tee': 'Cutout Logo Tee', 'Wagner Custom Ski Saber': 'Ski Saber', 'Wagner Custom Shot Ski': 'Shot Ski', 'Wagner Custom Dead Mug': 'Dead Head Camp Mug', 'Wagner Custom Trucker Hat': 'Wool Trucker Hat' };
+const OPTNAME = { 'wagner-custom-shot-ski': { Color: 'Topsheet' }, 'salomon-shift-bindings': { Size: 'Release value' } };
+const CATS = [
+ { k: 'bindings', t: 'Bindings', g: 'Ski gear', line: 'Marker and Salomon, resort and touring. Mounted free when they go on Wagner skis.', subs: [['All', null], ['Resort', 'resort'], ['Touring and hybrid', 'touring']] },
+ { k: 'apparel', t: 'Apparel', g: 'Wagner goods', line: 'Tees and a crewneck, printed to order.', subs: [['All', null], ['Tees', 'T-Shirt'], ['Sweatshirts', 'Sweatshirt']] },
+ { k: 'hats', t: 'Hats & Beanies', g: 'Wagner goods', line: 'The beanie the factory wears, in thirteen colors.' },
+ { k: 'apres', t: 'Après & Home', g: 'Wagner goods', line: 'Shot skis and sabers from retired Wagners, and a few things for the cabin.' },
+ { k: 'travel', t: 'Travel', g: 'Ski gear', line: 'Get your skis there in one piece.' },
+ { k: 'tune', t: 'Spa Tune', g: 'Ski gear', line: 'Factory condition again, from the people who built them. Wagner skis only.' }];
+const money = (v) => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const atl = (p) => `${(p[0] / (S.atlas[0] - 1)) * 100}% ${(p[1] / (S.atlas[1] - 1)) * 100}%`;
+const ATS = () => `${S.atlas[0] * 100}% ${S.atlas[1] * 100}%`;
+const nameOf = (x) => TITLE[x.t] || x.t;
+const priceOf = (x) => x.p[0] === x.p[1] ? money(x.p[0]) : 'From ' + money(x.p[0]);
+const colorOpt = (x) => x.opts.find((o) => o[0] === 'Color' || o[0] === 'Material');
+function cartVals(self) {
+  const s = self.state, items = s.cart || [];
+  const count = items.reduce((n, i) => n + i.q, 0), sub = items.reduce((n, i) => n + i.q * i.p, 0);
+  const hasBind = items.some((i) => i.c === 'bindings');
+  return {
+    cartOpen: !!s.cartOpen, cartPill: count > 0 && !s.cartOpen, cartCount: count, cartSub: money(sub),
+    cartLines: items.map((i, k) => ({ t: i.t, v: i.v, p: money(i.p * i.q), q: i.q, bs: ATS(), bp: atl(i.img),
+      inc: () => { const c = self.state.cart.slice(); c[k] = { ...c[k], q: c[k].q + 1 }; self.setState({ cart: c }); },
+      dec: () => { const c = self.state.cart.slice(); if (c[k].q > 1) c[k] = { ...c[k], q: c[k].q - 1 }; else c.splice(k, 1); self.setState({ cart: c }); } })),
+    cartEmpty: items.length === 0, cartBindNote: hasBind,
+    openCart: () => self.setState({ cartOpen: true }), closeCart: () => self.setState({ cartOpen: false })
+  };
+}
+function addToCart(self, x, vTitle, price, img, q) {
+  const c = (self.state.cart || []).slice(), key = x.h + '|' + vTitle, i = c.findIndex((l) => l.key === key);
+  if (i >= 0) c[i] = { ...c[i], q: c[i].q + (q || 1) }; else c.push({ key, h: x.h, c: x.c, t: nameOf(x), v: vTitle === 'Default Title' ? '' : vTitle, p: price, img: img || x.img[0], q: q || 1 });
+  self.setState({ cart: c, cartOpen: true });
+}
+
+const STORY = {
+ bindings: { k: 'Mounted in Telluride', t: 'Buy the binding. We mount it free.', d: 'On new Wagners or the pair you already own. Send your boots and we set them to your sole length.' },
+ apres: { k: 'Second life', t: 'Retired Wagners make the best shot skis.', d: 'Our stock changes. Call and we’ll send photos of what’s on the bench, or turn your own old pair into one.' } };
+const SORTS = [['Featured', null], ['Price, low to high', 1], ['Price, high to low', -1]];
+class Component extends DCLogic {
+  constructor(p) { super(p); const c = (p && p.category) || 'all'; this.state = { cat: c, sub: null, sort: 0, cart: [], cartOpen: false, notify: {} }; }
+  card(x) {
+    const co = colorOpt(x), nv = x.v.length, single = nv === 1 && !x.opts.length;
+    const alt = x.img[1];
+    return { t: nameOf(x), sub: x.sub, price: priceOf(x), href: 'ShopProduct.dc.html', bs: ATS(), bp: atl(x.img[0]), hasAlt: !!alt, mainCls: alt ? 'sh-img sh-main has-alt' : 'sh-img sh-main', bp2: alt ? atl(alt) : atl(x.img[0]),
+      badge: x.avail ? (x.b[0] || '') : 'Sold out', hasBadge: !x.avail || x.b.length > 0, badgeBg: x.avail ? '#fafaf8' : '#0b1118', badgeFg: x.avail ? '#0b1118' : '#f3f4f2',
+      colors: co && co[1].length > 1 ? `${co[1].length} ${co[0] === 'Material' ? 'options' : 'colors'}` : '', din: x.din ? 'Max release ' + x.din : '',
+      canAdd: x.avail && single, choose: x.avail && !single, sold: !x.avail, notified: !!this.state.notify[x.h],
+      add: () => addToCart(this, x, x.v[0][0], x.v[0][1], x.img[0]), notifyMe: () => this.setState({ notify: { ...this.state.notify, [x.h]: true } }) };
+  }
+  renderVals() {
+    const s = this.state, I = S.items, set = (o) => () => this.setState(o);
+    const cat = CATS.find((c) => c.k === s.cat), isAll = !cat;
+    const inCat = (k) => I.filter((x) => x.c === k);
+    let list = cat ? inCat(cat.k) : [];
+    if (cat && cat.subs && s.sub) list = list.filter((x) => cat.k === 'bindings' ? x.tags.includes(s.sub) : x.sub === s.sub);
+    if (SORTS[s.sort][1]) list = list.slice().sort((a, b) => (a.p[0] - b.p[0]) * SORTS[s.sort][1]);
+    const tile = (c) => { const f = inCat(c.k)[0]; return { t: c.t, g: c.g, n: inCat(c.k).length + (inCat(c.k).length === 1 ? ' item' : ' items'), bs: ATS(), bp: atl(f.img[0]), pick: set({ cat: c.k, sub: null, sort: 0 }) }; };
+    const tuneP = I.find((x) => x.c === 'tune');
+    const tuneSteps = tuneP ? (tuneP.d.join(' ').split('•').slice(1).map((t) => t.trim()).filter((t) => t && !/^Please/.test(t)).map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t: t.replace(/\s*Please.*$/, '') }))) : [];
+    return Object.assign({
+      isAll, isCat: !isAll, cat: cat || { t: '' }, isBind: s.cat === 'bindings', isTune: s.cat === 'tune',
+      h1: cat ? cat.t : 'The Shop', intro: cat ? cat.line : 'Gear we ski on and things we make, from the factory in Telluride.',
+      goAll: set({ cat: 'all', sub: null }),
+      tiles: CATS.map(tile),
+      chips: [{ t: 'All', k: 'all', n: I.length }].concat(CATS.map((c) => ({ t: c.t, k: c.k, n: inCat(c.k).length }))).map((c) => ({ t: c.t, n: c.n, sel: s.cat === c.k ? 'true' : 'false', bg: s.cat === c.k ? '#0b1118' : 'transparent', fg: s.cat === c.k ? '#f3f4f2' : '#0b1118', pick: set({ cat: c.k, sub: null, sort: 0 }) })),
+      sorts: SORTS.map((o, i) => ({ t: o[0], sel: s.sort === i ? 'true' : 'false', line: s.sort === i ? '#0b1118' : 'transparent', pick: set({ sort: i }) })),
+      groups: CATS.map((c) => ({ t: c.t, g: c.g, line: c.line, n: inCat(c.k).length + ' items', pick: set({ cat: c.k, sub: null, sort: 0 }), items: inCat(c.k).map((x) => this.card(x)), hasStory: !!STORY[c.k], story: STORY[c.k] || { k: '', t: '', d: '' } })),
+      hasSubs: !!(cat && cat.subs), subs: cat && cat.subs ? cat.subs.map((o) => ({ t: o[0], n: o[1] ? inCat(cat.k).filter((x) => cat.k === 'bindings' ? x.tags.includes(o[1]) : x.sub === o[1]).length : inCat(cat.k).length, sel: s.sub === o[1] ? 'true' : 'false', bg: s.sub === o[1] ? '#0b1118' : 'transparent', fg: s.sub === o[1] ? '#f3f4f2' : '#0b1118', pick: set({ sub: o[1] }) })) : [],
+      list: list.map((x) => this.card(x)), countLine: `${list.length} of ${cat ? inCat(cat.k).length : I.length} ${cat ? cat.t.toLowerCase() : 'items'}`,
+      others: CATS.filter((c) => c.k !== s.cat).map(tile), tuneSteps
+    }, cartVals(this));
+  }
+}
+</script>
+</body>
+</html>

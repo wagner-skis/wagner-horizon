@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory ski builder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#f3f4f2}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1a3a5c;outline-offset:3px}
+a,button{transition:background-color 180ms cubic-bezier(0.2,0.7,0.2,1),color 180ms,border-color 180ms,opacity 180ms}
+.mono{font-family:'Fragment Mono',ui-monospace,monospace;letter-spacing:0.16em;text-transform:uppercase}
+.tile{background-repeat:no-repeat}
+.ski{transition:d 650ms cubic-bezier(0.2,0.7,0.2,1)}
+.fade{animation:fade 650ms cubic-bezier(0.2,0.7,0.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opt:hover{border-color:#0b1118 !important}
+.scroll::-webkit-scrollbar{width:8px}.scroll::-webkit-scrollbar-thumb{background:#d5d9db}
+.grind{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/cbd54fe1908b417322d86d57f1c6d113)}
+.atl0{background-image:url(/_blob/9ba9207d2cf3189d96c0323647ee22c0)}
+.atl1{background-image:url(/_blob/a46a058bebeda6617526ed6e9a94f557)}
+.atl2{background-image:url(/_blob/13f2151bfad93732887240417a204d7c)}
+</style>
+</helmet>
+<div class="wa-root fb-root" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; color: #0b1118; background: #f3f4f2; height: 1000px; display: flex; flex-direction: column; overflow: hidden">
+
+ <header class="fb-head" style="height: 68px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 32px; border-bottom: 1px solid #d5d9db; background: #fafaf8">
+  <div style="display: flex; align-items: center; gap: 20px">
+   <a href="Main.dc.html"><img src="/_blob/0bb48dfa00216687a44f31a179280205" alt="Wagner Custom, home" style="width: 40px; height: 40px; display: block"></a>
+   <a href="FactorySkis.dc.html" class="mono" style="font-size: 11px; color: #59616a; text-decoration: none">Factory Skis</a>
+   <span aria-hidden="true" style="color: #858e96">/</span>
+   <span class="mono" style="font-size: 11px">Build your {{ m.name }}</span>
+  </div>
+  <nav class="fb-steps" aria-label="Build steps" style="display: flex; gap: 4px">
+   <sc-for list="{{ steps }}" as="st" hint-placeholder-count="7">
+    <button onClick="{{ st.go }}" aria-current="{{ st.cur }}" class="mono" style="min-height: 40px; padding: 0 10px; border: 0; background: transparent; font-size: 10.5px; color: {{ st.col }}; border-bottom: 2px solid {{ st.line }}; cursor: pointer">{{ st.num }} {{ st.t }}</button>
+   </sc-for>
+  </nav>
+  <div style="display: flex; align-items: center; gap: 18px">
+   <button onClick="{{ save }}" class="mono" style="min-height: 40px; padding: 0 4px; border: 0; background: none; font-size: 11px; cursor: pointer">{{ saveLabel }}</button>
+   <a href="SkiDesigners.dc.html" class="mono wa-hide-s" style="font-size: 11px; color: #0b1118; text-decoration: none; border-bottom: 1px solid #0b1118; padding-bottom: 2px">Talk to a Ski Designer</a>
+  </div>
+ </header>
+
+ <div class="fb-main" style="flex: 1; min-height: 0; display: flex">
+  <!-- STAGE -->
+  <section aria-label="Your skis" style="flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; background: {{ stageBg }}; color: {{ stageFg }}; transition: background-color 650ms cubic-bezier(0.2,0.7,0.2,1), color 650ms">
+   <div class="fb-toprow" style="display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 36px 0">
+    <div>
+     <p class="mono" style="margin: 0; font-size: 11px; opacity: 0.7">Wagner Factory · {{ m.cat }}</p>
+     <h1 style="margin: 8px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 5.11vw, 64px); line-height: 0.95; letter-spacing: -0.02em">{{ m.name }}</h1>
+     <p style="margin: 8px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 22px; opacity: 0.8">{{ m.line }}</p>
+    </div>
+    <div class="wa-scrollx" role="tablist" aria-label="View" style="display: flex; border: 1px solid {{ tabBorder }}">
+     <sc-for list="{{ views }}" as="v" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{ v.sel }}" onClick="{{ v.go }}" class="mono" style="min-height: 40px; padding: 0 14px; border: 0; font-size: 10.5px; background: {{ v.bg }}; color: {{ v.fg }}; cursor: pointer">{{ v.t }}</button>
+     </sc-for>
+    </div>
+   </div>
+
+   <div class="fb-view" style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 36px; position: relative">
+    <sc-if value="{{ vTop }}" hint-placeholder-val="{{ true }}">
+     <div class="fade" style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+      <span role="img" aria-label="{{ topAlt }}" class="tile {{ g.cls }} fb-tile" style="display: block; width: 520px; height: 520px; background-size: {{ g.bs }}; background-position: {{ g.bp }}; max-width: 100%"></span>
+      <p class="mono" style="margin: 0; font-size: 11px; color: #59616a">{{ g.caption }}</p>
+     </div>
+    </sc-if>
+    <sc-if value="{{ vPlan }}" hint-placeholder-val="{{ false }}">
+     <div class="fade" style="width: 100%">
+      <svg viewBox="0 0 1000 340" width="100%" role="img" aria-label="{{ planAlt }}" style="display: block; overflow: visible">
+       <path d="{{ pl.ghost }}" fill="none" stroke="rgba(236,238,234,0.22)" stroke-width="1" stroke-dasharray="3 4"></path>
+       <path class="ski" d="{{ pl.d }}" fill="rgba(236,238,234,0.06)" stroke="#eceeea" stroke-width="1.5"></path>
+       <line x1="40" x2="960" y1="170" y2="170" stroke="rgba(236,238,234,0.22)" stroke-dasharray="2 6"></line>
+       <line x1="{{ pl.tailX }}" x2="{{ pl.tailX }}" y1="{{ pl.tailY1 }}" y2="{{ pl.tailY2 }}" stroke="#eceeea" stroke-width="1"></line>
+       <line x1="{{ pl.waistX }}" x2="{{ pl.waistX }}" y1="{{ pl.waistY1 }}" y2="{{ pl.waistY2 }}" stroke="#e8794a" stroke-width="1.5"></line>
+       <line x1="{{ pl.tipX }}" x2="{{ pl.tipX }}" y1="{{ pl.tipY1 }}" y2="{{ pl.tipY2 }}" stroke="#eceeea" stroke-width="1"></line>
+       <text x="{{ pl.tailX }}" y="{{ pl.labY }}" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">TAIL {{ sp.tail }}</text>
+       <text x="{{ pl.waistX }}" y="{{ pl.labY }}" text-anchor="middle" fill="#e8794a" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">WAIST {{ sp.waist }}</text>
+       <text x="{{ pl.tipX }}" y="{{ pl.labY }}" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">TIP {{ sp.tip }}</text>
+       <line x1="{{ pl.x0 }}" x2="{{ pl.x1 }}" y1="312" y2="312" stroke="rgba(236,238,234,0.58)"></line>
+       <line x1="{{ pl.x0 }}" x2="{{ pl.x0 }}" y1="304" y2="320" stroke="rgba(236,238,234,0.58)"></line>
+       <line x1="{{ pl.x1 }}" x2="{{ pl.x1 }}" y1="304" y2="320" stroke="rgba(236,238,234,0.58)"></line>
+       <text x="500" y="334" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ sp.len }} CM · RADIUS {{ sp.rad }} M</text>
+      </svg>
+      <p class="mono" style="margin: 18px 0 0; font-size: 10.5px; color: rgba(236,238,234,0.58); text-align: center">Top view to scale · widths drawn 2.2× · dashed outlines show the other lengths</p>
+     </div>
+    </sc-if>
+    <sc-if value="{{ vProfile }}" hint-placeholder-val="{{ false }}">
+     <div class="fade" style="width: 100%">
+      <svg viewBox="0 0 1000 220" width="100%" role="img" aria-label="{{ profAlt }}" style="display: block; overflow: visible">
+       <line x1="30" x2="970" y1="150" y2="150" stroke="rgba(236,238,234,0.3)" stroke-dasharray="2 6"></line>
+       <path class="ski" d="{{ pr.d }}" fill="none" stroke="#eceeea" stroke-width="7" stroke-linecap="round"></path>
+       <circle cx="{{ pr.tailC }}" cy="150" r="5" fill="#e8794a"></circle>
+       <circle cx="{{ pr.tipC }}" cy="150" r="5" fill="#e8794a"></circle>
+       <text x="{{ pr.tipC }}" y="186" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">TIP CONTACT</text>
+       <text x="{{ pr.tailC }}" y="186" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">TAIL CONTACT</text>
+       <text x="500" y="122" text-anchor="middle" fill="rgba(236,238,234,0.82)" style="font: 11px 'Fragment Mono', monospace; letter-spacing: 0.14em">{{ pr.mid }}</text>
+      </svg>
+      <p style="margin: 28px auto 0; max-width: 520px; text-align: center; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.08vw, 26px); line-height: 1.2">{{ m.shape }}</p>
+      <p class="mono" style="margin: 14px 0 0; font-size: 10.5px; color: rgba(236,238,234,0.58); text-align: center">Side view · heights drawn 8× · shape is illustrative until Wagner supplies rocker data [CONFIRM]</p>
+     </div>
+    </sc-if>
+    <sc-if value="{{ vBuild }}" hint-placeholder-val="{{ false }}">
+     <div class="fade" style="width: 100%; max-width: 760px">
+      <sc-for list="{{ layers }}" as="ly" hint-placeholder-count="8">
+       <div style="display: grid; grid-template-columns: 1fr 260px; align-items: center; gap: 24px; margin-top: 6px">
+        <div style="height: {{ ly.h }}; background: {{ ly.bg }}; border: 1px solid {{ ly.bd }}"></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+         <span style="font-size: 15px">{{ ly.t }}</span><span class="mono" style="font-size: 10px; color: {{ ly.tagc }}">{{ ly.tag }}</span>
+        </div>
+       </div>
+      </sc-for>
+      <p class="mono" style="margin: 26px 0 0; font-size: 10.5px; color: rgba(236,238,234,0.58)">Layer stack, tip to base · gold marks what your choices change</p>
+     </div>
+    </sc-if>
+   </div>
+
+   <dl class="wa-g6 wa-k3" style="flex: none; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid {{ tabBorder }}">
+    <sc-for list="{{ readouts }}" as="r" hint-placeholder-count="6">
+     <div style="padding: 18px 20px 22px; border-right: 1px solid {{ r.bd }}">
+      <dt class="mono" style="font-size: 10px; opacity: 0.62">{{ r.k }}</dt>
+      <dd style="margin: 8px 0 0; font-weight: 200; font-size: clamp(21px, 2.4vw, 30px); line-height: 1; letter-spacing: -0.01em">{{ r.v }}<span style="font-size: 13px; font-weight: 400; margin-left: 4px; opacity: 0.7">{{ r.u }}</span></dd>
+     </div>
+    </sc-for>
+   </dl>
+  </section>
+
+  <!-- PANEL -->
+  <aside class="fb-panel" aria-label="Build steps" style="width: 470px; flex: none; display: flex; flex-direction: column; background: #fafaf8; border-left: 1px solid #d5d9db; max-width: 100%">
+   <div class="scroll fb-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 32px 32px">
+    <sc-for list="{{ rows }}" as="rw" hint-placeholder-count="7">
+     <div style="border-bottom: 1px solid #d5d9db">
+      <button onClick="{{ rw.go }}" aria-expanded="{{ rw.open }}" style="width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 18px 0; border: 0; background: none; text-align: left; cursor: pointer">
+       <span class="mono" style="font-size: 11px; color: #59616a; width: 22px">{{ rw.num }}</span>
+       <span style="flex: 1; font-size: {{ rw.fs }}; font-family: {{ rw.ff }}; line-height: 1.1">{{ rw.t }}</span>
+       <span style="font-size: 13px; color: #59616a; text-align: right; max-width: 210px">{{ rw.sum }}</span>
+      </button>
+      <sc-if value="{{ rw.isModel }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <sc-for list="{{ modelOpts }}" as="o" hint-placeholder-count="5">
+         <button class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="width: 100%; display: block; margin-top: 10px; padding: 14px 16px 12px; border: {{ o.bd }}; background: #ffffff; text-align: left; cursor: pointer">
+          <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.08vw, 26px)">{{ o.name }}</span><span class="mono" style="font-size: 10px; color: #59616a">{{ o.cat }}</span></span>
+          <svg viewBox="0 0 380 44" width="100%" aria-hidden="true" style="display: block; margin: 8px 0 6px"><path d="{{ o.d }}" fill="{{ o.fill }}" stroke="#0b1118" stroke-width="1"></path></svg>
+          <span style="display: flex; justify-content: space-between; font-size: 13px; color: #59616a"><span>{{ o.line }}</span><span class="mono" style="font-size: 10px">{{ o.waist }}</span></span>
+         </button>
+        </sc-for>
+        <p style="margin: 16px 0 0; font-size: 13px; color: #59616a">Not sure which? <a href="FactorySkis.dc.html" style="color: #0b1118">Compare the five models</a></p>
+       </div>
+      </sc-if>
+      <sc-if value="{{ rw.isLength }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <div class="wa-g2 wa-k2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px">
+         <sc-for list="{{ lenOpts }}" as="o" hint-placeholder-count="4">
+          <button class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="padding: 14px 16px; border: {{ o.bd }}; background: #ffffff; text-align: left; cursor: pointer">
+           <span style="display: block; font-weight: 200; font-size: clamp(28px, 2.72vw, 34px); line-height: 1">{{ o.len }}<span style="font-size: 13px; font-weight: 400; margin-left: 4px">cm</span></span>
+           <span class="mono" style="display: block; margin-top: 8px; font-size: 10px; color: #59616a">{{ o.dims }} · R {{ o.rad }} m</span>
+          </button>
+         </sc-for>
+        </div>
+        <p style="margin: 16px 0 0; font-size: 14px; line-height: 22px">Shorter turns quicker. Longer gives more stability at speed and more float. A ski designer checks every Factory order before we press [CONFIRM].</p>
+       </div>
+      </sc-if>
+      <sc-if value="{{ rw.isGraphic }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <div role="tablist" aria-label="Graphic series" style="display: flex; gap: 6px; flex-wrap: wrap">
+         <sc-for list="{{ serOpts }}" as="o" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ o.sel }}" onClick="{{ o.pick }}" style="min-height: 40px; padding: 0 12px; border: 1px solid #0b1118; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 13px; cursor: pointer">{{ o.t }} <span class="mono" style="font-size: 10px; opacity: 0.75">{{ o.price }}</span></button>
+         </sc-for>
+        </div>
+        <div class="wa-g4 wa-k4" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px">
+         <sc-for list="{{ gOpts }}" as="o" hint-placeholder-count="12">
+          <button onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" aria-label="{{ o.t }}" title="{{ o.t }}" style="padding: 3px; border: {{ o.bd }}; background: #ffffff; cursor: pointer">
+           <span class="tile {{ o.cls }}" style="display: block; aspect-ratio: 1 / 1; background-size: {{ o.bs }}; background-position: {{ o.bp }}"></span>
+           <span style="display: block; margin-top: 4px; font-size: 11px; line-height: 13px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ o.t }}</span>
+          </button>
+         </sc-for>
+        </div>
+        <sc-if value="{{ hasCw }}" hint-placeholder-val="{{ true }}">
+         <p class="mono" style="margin: 18px 0 8px; font-size: 10px; color: #59616a">{{ g.t }} colorways</p>
+         <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ cwOpts }}" as="o" hint-placeholder-count="4">
+           <button onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="min-height: 36px; padding: 0 12px; border: {{ o.bd }}; background: #ffffff; font-size: 13px; cursor: pointer">{{ o.t }}</button>
+          </sc-for>
+         </div>
+        </sc-if>
+        <p style="margin: 16px 0 0; font-size: 13px; color: #59616a">{{ gCount }} · <a href="GraphicsGallery.dc.html" style="color: #0b1118">Open the full gallery</a></p>
+       </div>
+      </sc-if>
+      <sc-if value="{{ rw.isFlex }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <sc-for list="{{ flexOpts }}" as="o" hint-placeholder-count="3">
+         <button class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="width: 100%; display: block; margin-top: 10px; padding: 16px; border: {{ o.bd }}; background: #ffffff; text-align: left; cursor: pointer">
+          <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 500">{{ o.t }}</span><span class="mono" style="font-size: 10px; color: #59616a">Included</span></span>
+          <span aria-hidden="true" style="display: flex; gap: 3px; margin: 12px 0 10px"><sc-for list="{{ o.bars }}" as="b" hint-placeholder-count="10"><span style="flex: 1; height: 6px; background: {{ b.c }}"></span></sc-for></span>
+          <span style="display: block; font-size: 13px; line-height: 20px; color: #59616a">{{ o.d }}</span>
+         </button>
+        </sc-for>
+       </div>
+      </sc-if>
+      <sc-if value="{{ rw.isFlow }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <p style="margin: 0 0 6px; font-size: 14px; line-height: 22px">Faster and tougher. Two upgrades we fit in the factory, sold together.</p>
+        <ul style="margin: 0 0 8px; padding: 0 0 0 18px; font-size: 14px; line-height: 22px; color: #59616a">
+         <li><strong style="color: #0b1118; font-weight: 500">World Cup Base.</strong> P-tex 4000 Electra, a high-carbon base that glides better in every condition.</li>
+         <li><strong style="color: #0b1118; font-weight: 500">Aramid Impact Resistance.</strong> Aramid reinforcement in the sidewalls, edges and base.</li>
+        </ul>
+        <sc-for list="{{ flowOpts }}" as="o" hint-placeholder-count="2">
+         <button class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 16px; border: {{ o.bd }}; background: #ffffff; text-align: left; font-size: 15px; cursor: pointer"><span>{{ o.t }}</span><span class="mono" style="font-size: 11px">{{ o.p }}</span></button>
+        </sc-for>
+       </div>
+      </sc-if>
+      <sc-if value="{{ rw.isBind }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <p style="margin: 0; font-size: 14px; line-height: 22px">Optional. Add bindings and we mount them in Telluride, so your skis arrive ready to ski [CONFIRM mounting is included].</p>
+        <sc-for list="{{ bindGroups }}" as="bg" hint-placeholder-count="3">
+         <p class="mono" style="margin: 18px 0 2px; font-size: 10px; color: #59616a">{{ bg.t }}</p>
+         <sc-for list="{{ bg.opts }}" as="o" hint-placeholder-count="3">
+          <button class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 13px 16px; border: {{ o.bd }}; background: #ffffff; text-align: left; font-size: 14px; cursor: pointer"><span>{{ o.t }}</span><span class="mono" style="font-size: 11px">{{ o.p }}</span></button>
+         </sc-for>
+        </sc-for>
+        <sc-if value="{{ hasBind }}" hint-placeholder-val="{{ false }}">
+         <label style="display: block; margin-top: 20px; font-size: 14px; font-weight: 500">Boot sole length (mm)
+          <input inputmode="numeric" value="{{ bsl }}" onChange="{{ setBsl }}" placeholder="Printed on your boot heel, e.g. 305" style="display: block; width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 48px; padding: 0 14px; border: 1px solid #858e96; background: #ffffff; font: 15px 'DIN Next LT Pro', Barlow, Arial, sans-serif">
+         </label>
+         <p style="margin: 8px 0 0; font-size: 13px; color: #59616a">Not sure? Leave it blank and your ski designer will ask before mounting.</p>
+        </sc-if>
+       </div>
+      </sc-if>
+      <sc-if value="{{ rw.isReview }}" hint-placeholder-val="{{ false }}">
+       <div class="fade" style="padding: 0 0 24px">
+        <dl style="margin: 0; border-top: 1px solid #0b1118; font-size: 14px">
+         <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="6">
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #d5d9db"><dt style="color: #59616a">{{ ln.k }}</dt><dd style="margin: 0; text-align: right">{{ ln.v }} <span class="mono" style="font-size: 11px; margin-left: 8px">{{ ln.p }}</span></dd></div>
+         </sc-for>
+        </dl>
+        <label style="display: block; margin-top: 20px; font-size: 14px; font-weight: 500">Skiing soon? Your trip date (optional)
+         <input type="date" value="{{ trip }}" onChange="{{ setTrip }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 48px; padding: 0 14px; border: 1px solid #858e96; background: #ffffff; font: 15px 'DIN Next LT Pro', Barlow, Arial, sans-serif">
+        </label>
+        <p style="margin: 8px 0 0; font-size: 13px; color: #59616a">We plan the press schedule around trip dates where we can [CONFIRM].</p>
+        <div style="margin-top: 22px; padding: 16px; background: #0b1118; color: #eceeea">
+         <p class="mono" style="margin: 0; font-size: 10px; color: rgba(236,238,234,0.82)">Want it built around you instead?</p>
+         <p style="margin: 8px 0 0; font-size: 14px; line-height: 21px">Custom skis are designed from your Skier DNA by a ski designer, with your own shape, flex and layup. <a href="SkierDNA.dc.html" style="color: #eceeea">Start your Skier DNA</a></p>
+        </div>
+       </div>
+      </sc-if>
+     </div>
+    </sc-for>
+   </div>
+
+   <div class="fb-foot" style="flex: none; padding: 18px 32px 22px; border-top: 1px solid #0b1118; background: #fafaf8">
+    <sc-if value="{{ added }}" hint-placeholder-val="{{ false }}">
+     <p class="fade" style="margin: 0 0 12px; padding: 12px 14px; background: #e8efe9; font-size: 14px; line-height: 20px">Added to your cart. Your build is saved to your <a href="SkiFileBuild.dc.html" style="color: #0b1118">Ski File</a>, and your ski designer will confirm the details by email.</p>
+    </sc-if>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end">
+     <div>
+      <p class="mono" style="margin: 0; font-size: 10px; color: #59616a">Your build</p>
+      <p style="margin: 6px 0 0; font-weight: 200; font-size: clamp(28px, 3.19vw, 40px); line-height: 1; letter-spacing: -0.01em">{{ total }}</p>
+     </div>
+     <p class="mono" style="margin: 0; font-size: 10px; color: #59616a; text-align: right; line-height: 16px">Handbuilt in Telluride<br>Ships in [CONFIRM] business days</p>
+    </div>
+    <button onClick="{{ primary }}" style="width: 100%; margin-top: 14px; min-height: 56px; border: 0; background: #0b1118; color: #f3f4f2; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">{{ primaryLabel }}</button>
+   </div>
+  </aside>
+ </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startModel":{"editor":"int","default":1},"$preview":{"width":1440,"height":1000}}'>
+const G = {"atlas":[[12,11],[7,6],[5,4]],"items":[{"h":"genus","t":"Genus","s":0,"a":"Jack Plantz","p":[0,0],"v":[["Canine",[0,0]],["Cervine",[1,0]],["Feline",[2,0]],["Ursine",[3,0]]]},{"h":"rasta-curves-reboot","t":"Rasta Curves Reboot","s":0,"a":"","p":[4,0],"v":[]},{"h":"curls","t":"Curls","s":0,"a":"","p":[5,0],"v":[["Veilform",[6,0]],["Silent Current",[7,0]],["Whisperline",[5,0]]]},{"h":"calla-lily","t":"Calla Lily","s":0,"a":"","p":[8,0],"v":[]},{"h":"shockwave","t":"Shockwave","s":0,"a":"","p":[9,0],"v":[["Jam",[9,0]],["Rock",[10,0]],["Techno",[11,0]],["Pop",[0,1]]]},{"h":"glitch","t":"Glitch","s":0,"a":"","p":[1,1],"v":[["Equinox Veins",[1,1]],["Vernal Echoes",[2,1]],["Solstice Drift",[3,1]]]},{"h":"strata","t":"Strata","s":0,"a":"","p":[4,1],"v":[["Blue Stratum",[4,1]],["Pink Stratum",[5,1]],["Orange Stratum",[6,1]],["Green Stratum",[7,1]]]},{"h":"wall-bomb","t":"Wall Bomb","s":0,"a":"","p":[8,1],"v":[["Static Reverie",[8,1]],["Concrete Mirage",[9,1]]]},{"h":"dripped","t":"Dripped","s":0,"a":"","p":[10,1],"v":[["Void Pop",[10,1]],["Edgebeam",[11,1]],["Flatline Glow",[0,2]],["Hue Between",[1,2]]]},{"h":"abstraction","t":"Abstraction","s":0,"a":"","p":[2,2],"v":[["Ultramarine",[2,2]],["Cadmium",[3,2]],["Iridescence",[4,2]],["Saffron",[5,2]]]},{"h":"black-water","t":"Black Water","s":0,"a":"","p":[6,2],"v":[["Raven",[6,2]],["Wolf",[7,2]],["Stag",[8,2]],["Bison",[9,2]]]},{"h":"brutalist","t":"Brutalist","s":0,"a":"","p":[10,2],"v":[["V1",[10,2]],["V2",[11,2]],["V3",[0,3]],["V4",[1,3]]]},{"h":"pixelflaked","t":"Pixelflaked","s":0,"a":"","p":[2,3],"v":[["Snowberry",[2,3]],["Salmonberry",[3,3]],["Crabapple",[4,3]],["Buckthorn",[5,3]],["Juniper",[6,3]],["Damson",[7,3]]]},{"h":"plumage","t":"Plumage","s":0,"a":"","p":[8,3],"v":[["Rubra",[8,3]],["Rudolphi",[9,3]]]},{"h":"textured","t":"Textured","s":0,"a":"","p":[10,3],"v":[["Rusted",[10,3]],["Crazed",[11,3]],["Pitted",[0,4]],["Speckled",[1,4]]]},{"h":"local-redux","t":"Local Redux","s":0,"a":"","p":[2,4],"v":[["San Juans",[2,4]],["Cascades",[3,4]],["Tetons",[4,4]],["Sierra Nevadas",[5,4]]]},{"h":"ink","t":"Ink","s":0,"a":"","p":[6,4],"v":[["Inky Red",[6,4]],["Inky Green",[7,4]],["Inky Gold",[8,4]],["Inky Blue",[9,4]]]},{"h":"koozie","t":"Koozie","s":0,"a":"","p":[10,4],"v":[["Alpine",[10,4]],["West Coast",[11,4]],["Treeline",[0,5]],["High Desert",[1,5]]]},{"h":"focus","t":"Focus","s":0,"a":"","p":[2,5],"v":[["Red Giant",[2,5]],["White Dwarf",[3,5]],["Proto Star",[4,5]]]},{"h":"fidget","t":"Fidget","s":0,"a":"","p":[5,5],"v":[["Creek",[5,5]],["Riverrock",[6,5]],["Moss",[7,5]],["Campfire",[8,5]]]},{"h":"mountain-lines","t":"Mountain Lines","s":0,"a":"","p":[9,5],"v":[["Summertime",[9,5]],["Ocean Views",[10,5]],["Moonlight",[11,5]],["Blood Moon",[0,6]]]},{"h":"fleck","t":"Fleck","s":0,"a":"","p":[1,6],"v":[["Primavera",[1,6]],["Siren",[2,6]],["Steel",[3,6]],["Porcelain",[4,6]]]},{"h":"fibonacci","t":"Fibonacci","s":0,"a":"","p":[5,6],"v":[["Retro",[5,6]],["Eclipse",[6,6]],["Dahlia",[7,6]],["Corolla",[8,6]]]},{"h":"alt-rock","t":"Alt Rock","s":0,"a":"","p":[9,6],"v":[["Morning",[9,6]],["Haze",[10,6]],["90s",[11,6]]]},{"h":"addict","t":"Addict","s":0,"a":"","p":[0,7],"v":[["Ocean",[0,7]],["Orangesicle",[1,7]],["Mint",[2,7]]]},{"h":"sticks","t":"Sticks","s":0,"a":"","p":[3,7],"v":[["Red/Black",[3,7]],["Teal/Black",[4,7]],["Bronze/Black",[5,7]]]},{"h":"grateful","t":"Grateful","s":0,"a":"","p":[6,7],"v":[]},{"h":"dawn-patrol","t":"Dawn Patrol","s":0,"a":"","p":[7,7],"v":[]},{"h":"san-joaquin","t":"San Joaquin","s":0,"a":"","p":[8,7],"v":[["Colorado Proud",[8,7]],["Dust Storm",[9,7]],["Pow Day",[1,8]],["Rainbow Sky",[11,7]],["Sunset",[0,8]],["Night Ski",[10,7]]]},{"h":"summit","t":"Summit","s":0,"a":"","p":[2,8],"v":[["Sage",[2,8]],["Forest",[3,8]],["Stone",[4,8]],["Dusty",[5,8]],["Deep",[6,8]],["Lavender",[7,8]],["Sky",[8,8]]]},{"h":"ross","t":"Ross","s":0,"a":"","p":[9,8],"v":[["Alarm",[9,8]],["Stark",[10,8]],["Stratosphere",[11,8]],["Army",[0,9]]]},{"h":"flare","t":"Flare","s":0,"a":"","p":[1,9],"v":[]},{"h":"blaze","t":"Blaze","s":0,"a":"","p":[2,9],"v":[]},{"h":"topo","t":"Topo","s":0,"a":"","p":[3,9],"v":[["Carbondale",[3,9]],["Redvale",[4,9]],["Golden",[5,9]],["Evergreen",[6,9]],["Lake City",[7,9]]]},{"h":"solace","t":"Solace","s":0,"a":"","p":[8,9],"v":[]},{"h":"snowy-trees","t":"Snowy Trees","s":0,"a":"","p":[9,9],"v":[]},{"h":"favorite-places","t":"Favorite Places","s":0,"a":"","p":[10,9],"v":[["Hawaii",[10,9]],["Vermont",[11,9]],["Utah",[0,10]],["Colorado",[1,10]]]},{"h":"great-wave","t":"Great Wave","s":0,"a":"","p":[2,10],"v":[]},{"h":"carbon","t":"Carbon","s":0,"a":"","p":[3,10],"v":[["Carbon Orange",[3,10]],["Carbon Blue",[4,10]]]},{"h":"halftone","t":"Halftone","s":0,"a":"","p":[5,10],"v":[["Desert",[5,10]],["Bluebird",[6,10]],["Night",[7,10]],["Winter",[8,10]]]},{"h":"wild-1","t":"Wild","s":1,"a":"Gizem Akdag","p":[0,0],"v":[]},{"h":"roots","t":"Roots","s":1,"a":"Gizem Akdag","p":[1,0],"v":[]},{"h":"rider","t":"Rider","s":1,"a":"Gizem Akdag","p":[2,0],"v":[]},{"h":"arctic","t":"Arctic","s":1,"a":"Gizem Akdag","p":[3,0],"v":[]},{"h":"mid-coast-tangle","t":"Mid Coast Tangle","s":1,"a":"Danielle Adams","p":[4,0],"v":[]},{"h":"land-full-of-sky","t":"Land Full of Sky","s":1,"a":"Danielle Adams","p":[5,0],"v":[]},{"h":"coast-mountain-moonrise","t":"Coast Mountain Moonrise","s":1,"a":"Danielle Adams","p":[6,0],"v":[]},{"h":"canyon-sunset","t":"Canyon Sunset","s":1,"a":"Danielle Adams","p":[0,1],"v":[]},{"h":"tetons","t":"Tetons","s":1,"a":"Lexi Dowdall","p":[1,1],"v":[]},{"h":"jackson","t":"Jackson","s":1,"a":"Lexi Dowdall","p":[2,1],"v":[]},{"h":"big-sky","t":"Big Sky","s":1,"a":"Lexi Dowdall","p":[3,1],"v":[]},{"h":"alta","t":"Alta","s":1,"a":"Lexi Dowdall","p":[4,1],"v":[]},{"h":"snake-farm","t":"Snake Farm","s":1,"a":"Peggy Flavin","p":[5,1],"v":[]},{"h":"the-boss","t":"The Boss","s":1,"a":"Peggy Flavin","p":[6,1],"v":[]},{"h":"rat-pack","t":"Rat Pack","s":1,"a":"Peggy Flavin","p":[0,2],"v":[]},{"h":"powder-fox","t":"Powder Fox","s":1,"a":"Peggy Flavin","p":[1,2],"v":[]},{"h":"wild","t":"Wild","s":1,"a":"Pete McBride","p":[2,2],"v":[]},{"h":"rapid","t":"Rapid","s":1,"a":"Pete McBride","p":[3,2],"v":[]},{"h":"alpenglow","t":"Alpenglow","s":1,"a":"Pete McBride","p":[4,2],"v":[]},{"h":"flow","t":"Flow","s":1,"a":"Pete McBride","p":[5,2],"v":[]},{"h":"chameleon","t":"Chameleon","s":1,"a":"Charlotte Coughlin","p":[6,2],"v":[]},{"h":"disco","t":"Disco","s":1,"a":"Charlotte Coughlin","p":[0,3],"v":[]},{"h":"tangled","t":"Tangled","s":1,"a":"Charlotte Coughlin","p":[1,3],"v":[]},{"h":"tang","t":"Tang","s":1,"a":"Charlotte Coughlin","p":[2,3],"v":[]},{"h":"true-north","t":"True North","s":1,"a":"Andrew Barker","p":[3,3],"v":[]},{"h":"of-bloom","t":"Of Bloom","s":1,"a":"Andrew Barker","p":[4,3],"v":[]},{"h":"datura","t":"Datura","s":1,"a":"Andrew Barker","p":[5,3],"v":[]},{"h":"colony","t":"Colony","s":1,"a":"Andrew Barker","p":[6,3],"v":[]},{"h":"glacial-gumdrop","t":"Glacial Gumdrop","s":1,"a":"Brooke Einbender","p":[0,4],"v":[]},{"h":"honeycomb-haze","t":"Honeycomb Haze","s":1,"a":"Brooke Einbender","p":[1,4],"v":[]},{"h":"cosmic-candy","t":"Cosmic Candy","s":1,"a":"Brooke Einbender","p":[2,4],"v":[]},{"h":"sundae-slopes","t":"Sundae Slopes","s":1,"a":"Brooke Einbender","p":[3,4],"v":[]},{"h":"liquid","t":"Liquify","s":1,"a":"Zane Colton Lerew","p":[4,4],"v":[]},{"h":"orotund","t":"Orotund","s":1,"a":"Zane Colton Lerew","p":[5,4],"v":[]},{"h":"reverb","t":"Reverb","s":1,"a":"Zane Colton Lerew","p":[6,4],"v":[]},{"h":"sauce","t":"Sauce","s":1,"a":"Zane Colton Lerew","p":[0,5],"v":[]},{"h":"bowie","t":"Bowie","s":1,"a":"Shannon Foley Henn","p":[1,5],"v":[]},{"h":"dylan","t":"Dylan","s":1,"a":"Shannon Foley Henn","p":[2,5],"v":[]},{"h":"jerry","t":"Jerry","s":1,"a":"Shannon Foley Henn","p":[3,5],"v":[]},{"h":"jimi","t":"Jimi","s":1,"a":"Shannon Foley Henn","p":[4,5],"v":[]},{"h":"a-basin-1","t":"A-Basin","s":2,"a":"James Niehues","p":[0,0],"v":[]},{"h":"alta-snowbird","t":"Alta/Snowbird","s":2,"a":"James Niehues","p":[1,0],"v":[]},{"h":"breckenridge-town","t":"Breckenridge Town","s":2,"a":"James Niehues","p":[2,0],"v":[]},{"h":"deer-valley","t":"Deer Valley","s":2,"a":"James Niehues","p":[3,0],"v":[]},{"h":"glacier-peak","t":"Glacier Peak","s":2,"a":"James Niehues","p":[4,0],"v":[]},{"h":"grand-teton","t":"Grand Teton","s":2,"a":"James Niehues","p":[0,1],"v":[]},{"h":"jackson-hole","t":"Jackson Hole","s":2,"a":"James Niehues","p":[1,1],"v":[]},{"h":"maroon-bells","t":"Maroon Bells","s":2,"a":"James Niehues","p":[2,1],"v":[]},{"h":"palisades","t":"Palisades","s":2,"a":"James Niehues","p":[3,1],"v":[]},{"h":"shandoka","t":"Shandoka (Wilson Peak)","s":2,"a":"James Niehues","p":[4,1],"v":[]},{"h":"ski-santa-fe","t":"Ski Santa Fe","s":2,"a":"James Niehues","p":[0,2],"v":[]},{"h":"snowmass","t":"Snowmass","s":2,"a":"James Niehues","p":[1,2],"v":[]},{"h":"steamboat","t":"Steamboat","s":2,"a":"James Niehues","p":[2,2],"v":[]},{"h":"telluride-front-side","t":"Telluride Front Side","s":2,"a":"James Niehues","p":[3,2],"v":[]},{"h":"telluride-ski-resort","t":"Telluride Ski Resort","s":2,"a":"James Niehues","p":[4,2],"v":[]},{"h":"whistler-blackcomb","t":"Whistler/Blackcomb","s":2,"a":"James Niehues","p":[0,3],"v":[]},{"h":"yellowstone-club","t":"Yellowstone Club","s":2,"a":"James Niehues","p":[1,3],"v":[]}]};
+const MODELS = [
+ { n: '91', name: 'Summit 91', cat: 'On-Piste All Terrain', line: 'Quick, nimble rippers for hard snow.', core: 'Beech and aspen', struct: 'Titanal', shape: 'Early-rise tip, camber underfoot', best: 'Firm groomers, chalky steeps, bumps. An everyday ski for East Coast snow.', tipU: 0.86, tailU: 0.05, waistU: 0.53, rk: [0.13, 0.04, 6, 34, 10], tx: 0.12, ty: 0.18,
+   L: [[175, 132, 91, 114, 16.9], [182, 133, 91, 115, 17.7]] },
+ { n: '97', name: 'Summit 97', cat: 'All-Mountain Resort', line: 'The daily driver for every resort condition.', core: 'Maple and ash', struct: 'Titanal', shape: 'Early-rise tip, camber underfoot', best: 'Every resort day: wide enough for boot-top fluff, narrow enough for corduroy.', tipU: 0.85, tailU: 0.05, waistU: 0.53, rk: [0.15, 0.05, 5, 38, 12], tx: 0.38, ty: 0.22,
+   L: [[161, 132, 97, 116, 15.5], [168, 133, 97, 117, 16.5], [175, 134, 97, 118, 17.6], [182, 134, 97, 119, 19.0]] },
+ { n: '105', name: 'Summit 105', cat: 'Touring', line: 'Light on the way up, wide for the way down.', core: 'Paulownia', struct: 'Carbon-fiber torsion box', shape: 'Rockered tip and tail', best: 'Ski touring and soft-snow days far from the lift.', tipU: 0.82, tailU: 0.07, waistU: 0.52, rk: [0.2, 0.12, 3, 44, 22], tx: 0.74, ty: 0.86,
+   L: [[164, 135, 105, 123, 17.5], [171, 135, 105, 123, 19.4], [178, 135, 105, 123, 21.5], [185, 135, 105, 123, 23.8]] },
+ { n: '106', name: 'Summit 106', cat: '50/50', line: 'One ski for the resort and the skin track.', core: 'Aspen', struct: 'Carbon-fiber torsion box', shape: 'Low-slung rocker, subtle tip taper', best: 'Half resort, half backcountry, with no compromise on either.', tipU: 0.82, tailU: 0.06, waistU: 0.52, rk: [0.22, 0.1, 3, 40, 18], tx: 0.66, ty: 0.55,
+   L: [[165, 138, 106, 124, 16.4], [172, 139, 106, 125, 17.4], [179, 140, 106, 126, 18.7], [186, 141, 106, 127, 19.9]] },
+ { n: '107', name: 'Summit 107', cat: 'Off-Piste Resort', line: 'Smooth, stable and powerful off the groomer.', core: 'Aspen', struct: 'Titanal', shape: 'Early-rise tip, camber underfoot [CONFIRM]', best: 'Crud, chop and powder inside the ropes. Carves like a ski half as wide.', tipU: 0.83, tailU: 0.06, waistU: 0.52, rk: [0.17, 0.08, 4, 40, 14], tx: 0.84, ty: 0.24,
+   L: [[165, 140, 107, 126, 16.2], [172, 141, 107, 127, 17.3], [179, 142, 107, 128, 18.4], [186, 143, 107, 129, 19.6]] }
+];
+const r1 = (v) => Math.round(v * 10) / 10;
+function hw(m, s, u) {
+  const tip = s[1] / 2, waist = s[2] / 2, tail = s[3] / 2;
+  if (u < m.tailU) { const t = u / m.tailU; return tail * (0.5 + 0.5 * Math.sin(t * Math.PI / 2)); }
+  if (u < m.waistU) { const t = (u - m.tailU) / (m.waistU - m.tailU); return tail + (waist - tail) * (1 - Math.cos(t * Math.PI)) / 2; }
+  if (u < m.tipU) { const t = (u - m.waistU) / (m.tipU - m.waistU); return waist + (tip - waist) * (1 - Math.cos(t * Math.PI)) / 2; }
+  const t = (u - m.tipU) / (1 - m.tipU); return tip * Math.sqrt(Math.max(0, 1 - t * t));
+}
+// horizontal planform, tail left, tip right. sx = units per cm of length, k = units per mm of width
+function planPath(m, s, W, H, sx, k) {
+  const Lp = s[0] * sx, x0 = (W - Lp) / 2, cy = H / 2, N = 90, top = [], bot = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, x = x0 + u * Lp, h = hw(m, s, u) * k; top.push(r1(x) + ' ' + r1(cy - h)); bot.push(r1(x) + ' ' + r1(cy + h)); }
+  return { d: 'M' + top.join(' L') + ' L' + bot.reverse().join(' L') + ' Z', x0, Lp, cy,
+    tipX: r1(x0 + m.tipU * Lp), waistX: r1(x0 + m.waistU * Lp), tailX: r1(x0 + m.tailU * Lp),
+    tipH: s[1] / 2 * k, waistH: s[2] / 2 * k, tailH: s[3] / 2 * k };
+}
+// side profile, tail left, tip right
+function profilePath(m, s, W, base, sx) {
+  const Lp = s[0] * sx, x0 = (W - Lp) / 2, [ta, tb, cam, tipR, tailR] = [m.rk[1], m.rk[0], m.rk[2], m.rk[3], m.rk[4]], pts = [], N = 120;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N; let z = 0;
+    if (u < ta) z = tailR * Math.pow((ta - u) / ta, 2);
+    else if (u > 1 - tb) z = tipR * Math.pow((u - (1 - tb)) / tb, 2);
+    else z = cam * Math.sin(Math.PI * (u - ta) / (1 - ta - tb));
+    pts.push(r1(x0 + u * Lp) + ' ' + r1(base - z));
+  }
+  return { d: 'M' + pts.join(' L'), x0, Lp, tipC: r1(x0 + (1 - tb) * Lp), tailC: r1(x0 + ta * Lp) };
+}
+const money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+const SERIES = [['House Graphics', 100], ['James Niehues Collection', 300], ['Artist Series', 300]];
+const SERIES_ATLAS = [0, 2, 1];
+const FLEX = [['More forgiving (softer)', 'Easier to bend and turn at slower speeds. Friendly in bumps and trees.', 4], ['Standard flex', 'The flex this model was designed around. Our recommendation for most skiers.', 6], ['More aggressive (stiffer)', 'More support at speed and in crud. Rewards a strong, forward stance.', 8]];
+const BIND = [
+ ['Resort', [['Marker Squire 10', 240], ['Marker Squire 11', 240], ['Salomon Strive 12', 250], ['Marker Griffon 13', 295], ['Marker Comp 12 GW', 295], ['Salomon Strive 14 MN', 300], ['Marker Jester', 395]]],
+ ['Touring and hybrid', [['Salomon T MTN with brakes', 649], ['Salomon Shift 2', 679.95]]]];
+const BASE = 1550, FLOW = 350;
+const STEPS = ['Model', 'Length', 'Graphic', 'Flex', 'FLOW Bundle', 'Bindings', 'Review'];
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const m = Math.max(0, Math.min(4, Number(p && p.startModel) || 1));
+    const gi = G.items.findIndex((x) => x.h === 'genus');
+    this.state = { step: 0, view: 'top', m, li: Math.floor(MODELS[m].L.length / 2), ser: 0, g: gi < 0 ? 0 : gi, cw: 0, flex: 1, flow: false, bind: null, bsl: '', trip: '', added: false, saved: false };
+  }
+  renderVals() {
+    const s = this.state, m = MODELS[s.m], sp = m.L[Math.min(s.li, m.L.length - 1)];
+    const set = (o) => () => this.setState(o);
+    const pos = (ai, p) => { const a = G.atlas[ai]; return `${a[0] > 1 ? (p[0] / (a[0] - 1)) * 100 : 0}% ${a[1] > 1 ? (p[1] / (a[1] - 1)) * 100 : 0}%`; };
+    const size = (ai) => `${G.atlas[ai][0] * 100}% ${G.atlas[ai][1] * 100}%`;
+    const gi = G.items[s.g], gSer = SERIES_ATLAS.indexOf(gi.s), cw = gi.v.length ? gi.v[Math.min(s.cw, gi.v.length - 1)] : null;
+    const gPrice = SERIES[gSer][1];
+    let bindName = null, bindPrice = 0;
+    if (s.bind) { const b = BIND[s.bind[0]][1][s.bind[1]]; bindName = b[0]; bindPrice = b[1]; }
+    const total = BASE + gPrice + (s.flow ? FLOW : 0) + bindPrice;
+    const dark = s.view !== 'top';
+    const sel = (on) => (on ? '2px solid #0b1118' : '1px solid #d5d9db');
+    const flexName = FLEX[s.flex][0].replace(/ \(.*\)/, '');
+    const sums = [m.name, sp[0] + ' cm', (cw ? `${gi.t}, ${cw[0]}` : gi.t) + ' · +' + money(gPrice), flexName, s.flow ? 'Added · +' + money(FLOW) : 'Not added', bindName ? `${bindName} · +${money(bindPrice)}` : 'None', money(total)];
+    const autoView = (step) => (step === 0 || step === 1 ? 'plan' : step === 3 ? 'profile' : step === 4 ? 'build' : 'top');
+    const goStep = (i) => () => this.setState({ step: i, view: autoView(i) });
+
+    // planform
+    const W = 1000, H = 340, sx = 4.6, k = 1.0;
+    const P = planPath(m, sp, W, 300, sx, k);
+    const ghost = m.L.filter((x) => x[0] !== sp[0]).map((x) => planPath(m, x, W, 300, sx, k).d).join(' ');
+    const pl = { d: P.d, ghost, x0: r1(P.x0), x1: r1(P.x0 + P.Lp), tipX: P.tipX, waistX: P.waistX, tailX: P.tailX,
+      tipY1: r1(150 - P.tipH - 18), tipY2: r1(150 + P.tipH + 18), waistY1: r1(150 - P.waistH - 46), waistY2: r1(150 + P.waistH + 46), tailY1: r1(150 - P.tailH - 18), tailY2: r1(150 + P.tailH + 18), labY: r1(150 - 92) };
+    const PR = profilePath(m, sp, 1000, 150, 4.6);
+    const pr = { d: PR.d, tipC: PR.tipC, tailC: PR.tailC, mid: m.rk[2] >= 5 ? 'CAMBER UNDERFOOT' : 'CAMBER UNDERFOOT, ROCKER AT BOTH ENDS' };
+
+    // layers
+    const gold = '#c9a227';
+    const L = [
+      ['Topsheet: ' + gi.t, 'GRAPHIC', '14px', '#2a3138', gold],
+      ['Fiberglass', 'STANDARD', '8px', '#3b434b', 'rgba(236,238,234,0.58)'],
+      [m.struct, 'BY MODEL', '10px', m.struct === 'Titanal' ? '#9aa3aa' : '#1c1f22', 'rgba(236,238,234,0.58)'],
+      [m.core + ' wood core, ' + flexName.toLowerCase(), 'FLEX', '30px', '#8a6a44', gold],
+      ['Fiberglass', 'STANDARD', '8px', '#3b434b', 'rgba(236,238,234,0.58)'],
+      [s.flow ? 'Aramid impact layer' : 'Aramid impact layer (with FLOW)', s.flow ? 'FLOW' : 'OFF', '6px', s.flow ? '#d8b84a' : 'transparent', s.flow ? gold : 'rgba(236,238,234,0.38)'],
+      ['Oversized hardened-steel edges, P-tex sidewalls', 'STANDARD', '6px', '#b8bfc4', 'rgba(236,238,234,0.58)'],
+      [s.flow ? 'World Cup base: P-tex 4000 Electra' : 'Extra-thick base', s.flow ? 'FLOW' : 'STANDARD', '10px', s.flow ? '#14171a' : '#30363b', s.flow ? gold : 'rgba(236,238,234,0.58)']
+    ].map((x) => ({ t: x[0], tag: x[1], h: x[2], bg: x[3], bd: x[3] === 'transparent' ? 'rgba(236,238,234,0.38)' : 'rgba(236,238,234,0.12)', tagc: x[4] }));
+
+    const serItems = G.items.map((x, i) => i).filter((i) => G.items[i].s === SERIES_ATLAS[s.ser]);
+    const rows = STEPS.map((t, i) => ({ num: String(i + 1).padStart(2, '0'), t, sum: s.step === i ? '' : sums[i], open: s.step === i ? 'true' : 'false', go: goStep(i),
+      fs: s.step === i ? '30px' : '17px', ff: s.step === i ? "'Instrument Serif', Georgia, serif" : 'inherit',
+      isModel: s.step === i && i === 0, isLength: s.step === i && i === 1, isGraphic: s.step === i && i === 2, isFlex: s.step === i && i === 3, isFlow: s.step === i && i === 4, isBind: s.step === i && i === 5, isReview: s.step === i && i === 6 }));
+
+    return {
+      m, sp: { tip: sp[1], waist: sp[2], tail: sp[3], len: sp[0], rad: sp[4].toFixed(1) }, pl, pr, layers: L,
+      steps: STEPS.map((t, i) => ({ t, num: String(i + 1).padStart(2, '0'), go: goStep(i), cur: s.step === i ? 'step' : 'false', col: s.step === i ? '#0b1118' : i < s.step ? '#0b1118' : '#858e96', line: s.step === i ? '#0b1118' : 'transparent' })),
+      views: [['top', 'Topsheet'], ['plan', 'Planform'], ['profile', 'Profile'], ['build', 'Construction']].map((v) => ({ t: v[1], sel: s.view === v[0] ? 'true' : 'false', go: set({ view: v[0] }), bg: s.view === v[0] ? (dark ? '#eceeea' : '#0b1118') : 'transparent', fg: s.view === v[0] ? (dark ? '#0b1118' : '#f3f4f2') : (dark ? '#eceeea' : '#0b1118') })),
+      vTop: s.view === 'top', vPlan: s.view === 'plan', vProfile: s.view === 'profile', vBuild: s.view === 'build',
+      stageBg: dark ? '#0b1118' : '#f3f4f2', stageFg: dark ? '#eceeea' : '#0b1118', tabBorder: dark ? 'rgba(236,238,234,0.3)' : '#0b1118',
+      g: { t: gi.t, cls: 'atl' + gi.s, bs: size(gi.s), bp: pos(gi.s, cw ? cw[1] : gi.p), caption: `${SERIES[gSer][0]} · ${gi.t}${cw ? ' · ' + cw[0] : ''}${gi.a ? ' · ' + gi.a : ''}` },
+      topAlt: `${m.name} in the ${gi.t}${cw ? ' ' + cw[0] : ''} graphic`, planAlt: `Top view of the ${m.name} at ${sp[0]} cm: tip ${sp[1]}, waist ${sp[2]}, tail ${sp[3]} millimeters`, profAlt: `Side profile of the ${m.name}: ${m.shape}`,
+      readouts: [['Length', sp[0], 'cm'], ['Tip · Waist · Tail', `${sp[1]}·${sp[2]}·${sp[3]}`, 'mm'], ['Radius', sp[4].toFixed(1), 'm'], ['Core', m.core.split(' ')[0], ''], ['Structure', m.struct === 'Titanal' ? 'Titanal' : 'Carbon', ''], ['Flex', flexName.replace(' flex', ''), '']]
+        .map((r, i) => ({ k: r[0], v: r[1], u: r[2], bd: i < 5 ? (dark ? 'rgba(236,238,234,0.18)' : '#d5d9db') : 'transparent' })),
+      rows,
+      modelOpts: MODELS.map((x, i) => ({ name: x.name, cat: x.cat, line: x.line, waist: x.L[0][2] + ' MM WAIST', sel: i === s.m ? 'true' : 'false', bd: sel(i === s.m), fill: i === s.m ? '#0b1118' : '#ffffff',
+        d: planPath(x, x.L[x.L.length - 1], 380, 44, 2.0, 0.28).d, pick: set({ m: i, li: Math.floor(x.L.length / 2), view: 'plan' }) })),
+      lenOpts: m.L.map((x, i) => ({ len: x[0], dims: `${x[1]}·${x[2]}·${x[3]}`, rad: x[4].toFixed(1), sel: i === s.li ? 'true' : 'false', bd: sel(i === s.li), pick: set({ li: i, view: 'plan' }) })),
+      serOpts: SERIES.map((x, i) => ({ t: x[0], price: '+' + money(x[1]), sel: i === s.ser ? 'true' : 'false', bg: i === s.ser ? '#0b1118' : 'transparent', fg: i === s.ser ? '#f3f4f2' : '#0b1118', pick: set({ ser: i }) })),
+      gOpts: serItems.map((i) => { const x = G.items[i]; return { t: x.t, cls: 'atl' + x.s, bs: size(x.s), bp: pos(x.s, x.p), sel: i === s.g ? 'true' : 'false', bd: sel(i === s.g), pick: set({ g: i, cw: 0, view: 'top' }) }; }),
+      gCount: `${serItems.length} graphics in ${SERIES[s.ser][0]}`,
+      hasCw: gi.v.length > 0, cwOpts: gi.v.map((v, j) => ({ t: v[0], sel: j === s.cw ? 'true' : 'false', bd: sel(j === s.cw), pick: set({ cw: j, view: 'top' }) })),
+      flexOpts: FLEX.map((f, i) => ({ t: f[0], d: f[1], sel: i === s.flex ? 'true' : 'false', bd: sel(i === s.flex), pick: set({ flex: i }), bars: Array.from({ length: 10 }, (_, j) => ({ c: j < f[2] ? '#0b1118' : '#d5d9db' })) })),
+      flowOpts: [['No, thank you', false, 'Included'], ['Yes, add the FLOW Bundle', true, '+' + money(FLOW)]].map((o) => ({ t: o[0], p: o[2], sel: s.flow === o[1] ? 'true' : 'false', bd: sel(s.flow === o[1]), pick: set({ flow: o[1], view: 'build' }) })),
+      bindGroups: [{ t: 'No bindings', opts: [{ t: 'Skis only, flat', p: 'Included', sel: !s.bind ? 'true' : 'false', bd: sel(!s.bind), pick: set({ bind: null }) }] }].concat(BIND.map((g, gI) => ({ t: g[0], opts: g[1].map((b, bI) => { const on = !!s.bind && s.bind[0] === gI && s.bind[1] === bI; return { t: b[0], p: money(b[1]), sel: on ? 'true' : 'false', bd: sel(on), pick: set({ bind: [gI, bI] }) }; }) }))),
+      hasBind: !!s.bind, bsl: s.bsl, setBsl: (e) => this.setState({ bsl: e && e.target ? e.target.value : '' }),
+      trip: s.trip, setTrip: (e) => this.setState({ trip: e && e.target ? e.target.value : '' }),
+      lines: [[m.name + ' · ' + m.cat, sp[0] + ' cm', money(BASE)], ['Graphic', cw ? `${gi.t}, ${cw[0]}` : gi.t, '+' + money(gPrice)], ['Flex', flexName, 'Included'], ['FLOW Bundle', s.flow ? 'Added' : 'Not added', s.flow ? '+' + money(FLOW) : ''], ['Bindings', bindName ? bindName + (s.bsl ? ` · BSL ${s.bsl} mm` : '') : 'None', bindName ? '+' + money(bindPrice) : '']].map((x) => ({ k: x[0], v: x[1], p: x[2] })),
+      total: money(total), added: s.added,
+      primaryLabel: s.step < 6 ? `Continue to ${STEPS[s.step + 1]}` : s.added ? 'Go to checkout' : `Add to cart · ${money(total)}`,
+      primary: () => { if (this.state.step < 6) { const n = this.state.step + 1; this.setState({ step: n, view: autoView(n) }); } else this.setState({ added: true }); },
+      save: set({ saved: true }), saveLabel: s.saved ? 'Saved to your Ski File' : 'Save build'
+    };
+  }
+}
+</script>
+</body>
+</html>

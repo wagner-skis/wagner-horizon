@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ski file app</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#f3f4f2}
+a{color:#0b1118}a:hover{color:#1a3a5c}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1a3a5c;outline-offset:2px}
+
+.bw{filter:grayscale(1) contrast(1.08) brightness(0.92)}
+@supports (animation-timeline: view()){.rise{animation:wa-rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@keyframes wa-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}}
+a,button{transition:background-color 180ms cubic-bezier(0.2,0.7,0.2,1),color 180ms,border-color 180ms}
+.grind{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/cbd54fe1908b417322d86d57f1c6d113)}
+.grind--night{background-image:url(/_blob/a7220ca12c12057e677e2e54687abbfb)}
+.grind-line{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/09daaf4b0a7d66e1e03686a941e9b71c)}
+.grind-line--night{background-image:url(/_blob/f1572a32e41b188081d76fbe58b4ce6b)}
+.grind-glint{background:url(/_blob/083ec3a3c3110239747efb1927ef4924) center / 100% 100% no-repeat}
+@supports (animation-timeline: view()){.grind,.grind-line{animation:wa-grind-in linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes wa-grind-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion: reduce){.grind,.grind-line{animation:none}}
+</style>
+</helmet>
+<div class="wa-root" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; color: #0b1118; background: #f3f4f2; min-height: clamp(800px, 111.11vw, 1600px); display: flex; flex-direction: column">
+ <dc-import name="SiteNav" active="account" theme="light" hint-size="100%,88px"></dc-import>
+ <div style="background: #0b1118; color: #eceeea"><div style="max-width: 1440px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px"><span style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">Your ski file</span><span style="display: flex; align-items: center; gap: 20px; font-size: 14px"><span>Brian Lorence</span><a href="#" style="color: #eceeea; display: inline-flex; align-items: center; min-height: 44px">Sign out</a></span></div></div>
+ <div aria-hidden="true" class="grind grind--night" style="height: 16px; background-color: #0b1118"></div>
+
+ <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap">
+  <nav aria-label="Your ski file" style="flex: 0 1 280px; min-width: 240px; border-right: 1px solid #d5d9db; background: #fafaf8; padding: 28px 20px">
+   <p style="margin: 0 0 10px 8px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Your skis</p>
+   <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="2">
+    <button onClick="{{ p.pick }}" aria-current="{{ p.current }}" style="display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 12px; background: {{ p.bg }}; border: 0; border-left: 3px solid {{ p.rule }}; font-family: inherit; color: #0b1118; cursor: pointer">
+     <span style="display: block; font-size: 14px; font-weight: 500">{{ p.label }}</span>
+     <span style="display: block; margin-top: 2px; font-size: 12px; color: #59616a">{{ p.note }}</span>
+     <span style="display: block; margin-top: 4px; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: {{ p.statusColor }}">{{ p.status }}</span>
+    </button>
+   </sc-for>
+   <p style="margin: 22px 0 10px 8px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Skier DNA results</p>
+   <sc-for list="{{ dnas }}" as="d" hint-placeholder-count="2">
+    <button onClick="{{ d.pick }}" aria-current="{{ d.current }}" style="display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 12px; background: {{ d.bg }}; border: 0; border-left: 3px solid {{ d.rule }}; font-family: inherit; color: #0b1118; cursor: pointer">
+     <span style="display: block; font-size: 14px; font-weight: 500">{{ d.label }}</span>
+     <span style="display: block; margin-top: 2px; font-size: 12px; color: #59616a">{{ d.note }}</span>
+    </button>
+   </sc-for>
+   <a href="SkierDNA.dc.html" style="display: block; margin: 4px 0 0 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">+ Get Fitted again</a>
+   <div style="margin-top: 26px; border-top: 1px solid #d5d9db; padding-top: 14px">
+    <sc-for list="{{ links }}" as="l" hint-placeholder-count="2">
+     <button onClick="{{ l.pick }}" aria-current="{{ l.current }}" style="display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; padding: 12px; background: {{ l.bg }}; border: 0; border-left: 3px solid {{ l.rule }}; font-family: inherit; font-size: 14px; font-weight: 500; color: #0b1118; cursor: pointer">{{ l.label }} <span style="font-size: 11px; color: #a9481f">{{ l.badge }}</span></button>
+    </sc-for>
+   </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; padding: 36px clamp(19px, 3.33vw, 48px) clamp(26px, 4.44vw, 64px)">
+
+   <sc-if value="{{ vPair }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+     <div>
+      <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #a9481f">Commission No. 0417 · {{ stageWord }}</p>
+      <h1 style="margin: 12px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.79vw, 60px); line-height: 0.98; letter-spacing: -0.015em">{{ headA }} <em>{{ headB }}</em></h1>
+     </div>
+     <div role="group" aria-label="Concept control: show the page before or after payment" style="display: flex; border: 1px dashed #858e96; padding: 4px; gap: 4px; font-size: 11px">
+      <span style="align-self: center; padding: 0 8px; color: #59616a; letter-spacing: 0.12em">CONCEPT VIEW</span>
+      <button onClick="{{ showUnpaid }}" aria-pressed="{{ unpaidPressed }}" style="min-height: 34px; padding: 0 12px; border: 0; background: {{ unpaidBg }}; color: {{ unpaidFg }}; font-family: inherit; font-size: 12px; cursor: pointer">Before payment</button>
+      <button onClick="{{ showPaid }}" aria-pressed="{{ paidPressed }}" style="min-height: 34px; padding: 0 12px; border: 0; background: {{ paidBg }}; color: {{ paidFg }}; font-family: inherit; font-size: 12px; cursor: pointer">After payment</button>
+     </div>
+    </div>
+
+    <ol class="wa-g7 sfb-track" aria-label="Progress" style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+     <sc-for list="{{ track }}" as="t" hint-placeholder-count="7">
+      <li style="border-top: 3px solid {{ t.color }}; padding-top: 8px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: {{ t.text }}">{{ t.label }}</li>
+     </sc-for>
+    </ol>
+
+    <sc-if value="{{ unpaid }}" hint-placeholder-val="{{ true }}">
+     <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <div style="flex: 999 1 460px; min-width: 0; background: #ffffff; border: 1px solid #d5d9db; padding: 28px">
+       <div class="wa-g5 wa-k3" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; border-top: 1px solid #0b1118; padding-top: 12px">
+        <div><div style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">LENGTH</div><div style="font-size: clamp(28px, 2.72vw, 34px); font-weight: 200">185<span style="font-size: 11px; color: #59616a"> CM</span></div></div>
+        <div><div style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">TIP</div><div style="font-size: clamp(28px, 2.72vw, 34px); font-weight: 200">145<span style="font-size: 11px; color: #59616a"> MM</span></div></div>
+        <div><div style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">WAIST</div><div style="font-size: clamp(28px, 2.72vw, 34px); font-weight: 200">112<span style="font-size: 11px; color: #59616a"> MM</span></div></div>
+        <div><div style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">TAIL</div><div style="font-size: clamp(28px, 2.72vw, 34px); font-weight: 200">131<span style="font-size: 11px; color: #59616a"> MM</span></div></div>
+        <div><div style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">RADIUS</div><div style="font-size: clamp(28px, 2.72vw, 34px); font-weight: 200">20.4<span style="font-size: 11px; color: #59616a"> M</span></div></div>
+       </div>
+       <img src="/_blob/5994aca394cfe7d6d956a7ba8ecff202" alt="Your design: top view with dimensions" style="display: block; width: 100%; height: auto; margin-top: 24px">
+       <img src="/_blob/4d6fe774b636d39b855a00e6df965a8c" alt="Your design: rocker and camber profile" style="display: block; width: 100%; height: auto; margin-top: 8px">
+       <p style="margin: 20px 0 0; font-size: 15px; line-height: 24px">Tapered Off-Piste tip with 15-10 rocker, All-Mountain Tour tail, low camber. Sugar Maple and Aspen core, Carbon Fiber Torsion Box, Silver package. Topsheet: Wiebe.</p>
+       <a href="SkiFile.dc.html" style="display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Open the full design spec</a>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0; border: 2px solid #0b1118; background: #fafaf8; padding: 28px">
+       <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Your price</p>
+       <dl style="margin: 14px 0 0; font-size: 14px; line-height: 22px">
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #d5d9db"><dt>Custom build</dt><dd style="margin: 0">[PRICE]</dd></div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #d5d9db"><dt>Silver package</dt><dd style="margin: 0">[PRICE]</dd></div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #d5d9db"><dt>Bindings and mounting</dt><dd style="margin: 0">[PRICE]</dd></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0 0; font-size: 17px; font-weight: 500"><dt>Total</dt><dd style="margin: 0">[TOTAL]</dd></div>
+       </dl>
+       <a href="#" style="display: flex; align-items: center; justify-content: center; margin-top: 20px; min-height: 56px; background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Approve and pay</a>
+       <button onClick="{{ goMessages }}" style="margin-top: 10px; width: 100%; min-height: 52px; background: transparent; border: 1px solid #0b1118; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Ask Anna for a change</button>
+       <p style="margin: 16px 0 0; font-size: 13px; line-height: 20px; color: #59616a">Nothing goes into the press until you pay. Your build slot is held until [DATE]. Checkout is Shopify's secure checkout.</p>
+      </div>
+     </div>
+    </sc-if>
+
+    <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
+     <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <div style="flex: 999 1 460px; min-width: 0">
+       <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">What happens next</p>
+       <ol style="list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #0b1118">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+         <li style="display: grid; grid-template-columns: 18px 110px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid #d5d9db">
+          <span aria-hidden="true" style="width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; background: {{ s.dot }}; border: 2px solid {{ s.ring }}"></span>
+          <span style="font-size: 12px; color: {{ s.whenColor }}; padding-top: 2px">{{ s.when }}</span>
+          <span><strong style="display: block; font-size: 16px; font-weight: 500">{{ s.title }}</strong><span style="display: block; margin-top: 3px; font-size: 14px; line-height: 21px; color: #59616a">{{ s.body }}</span></span>
+         </li>
+        </sc-for>
+       </ol>
+      </div>
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+       <div style="border: 2px solid #a9481f; background: #fafaf8; padding: 26px">
+        <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #a9481f">Needed from you</p>
+        <h2 style="margin: 10px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.1">Send us your boots</h2>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 22px">We mount your bindings to your own boots, so they fit perfectly the first day. Your boots come back with your skis.</p>
+        <ol style="margin: 12px 0 0; padding-left: 18px; font-size: 14px; line-height: 22px">
+         <li>Print your shipping label [CONFIRM: PREPAID?]</li>
+         <li>Ship by [DATE] so your skis stay on schedule</li>
+         <li>We email you when your boots arrive at the factory</li>
+        </ol>
+        <a href="#" style="display: flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 52px; background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Get my shipping label</a>
+        <p style="margin: 12px 0 0; font-size: 13px; line-height: 20px; color: #59616a">Bringing your own mounted bindings, or skipping bindings? <button onClick="{{ goMessages }}" style="padding: 0; border: 0; border-bottom: 1px solid #59616a; background: transparent; font-family: inherit; font-size: 13px; color: #59616a; cursor: pointer">Tell Anna</button></p>
+       </div>
+       <div style="background: #0b1118; color: #eceeea; padding: 24px">
+        <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa3ac">Share your Skier DNA</p>
+        <p style="margin: 10px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; line-height: 1.2">Made for one skier. <em>Get fitted like I did.</em></p>
+        <a href="#" style="display: flex; align-items: center; justify-content: center; margin-top: 14px; min-height: 48px; background: #eceeea; color: #0b1118; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Share my card</a>
+        <p style="margin: 10px 0 0; font-size: 12px; line-height: 18px; color: #9aa3ac">Friends who order from your link: [REFERRAL TERMS]</p>
+       </div>
+      </div>
+     </div>
+    </sc-if>
+   </sc-if>
+
+   <sc-if value="{{ vPast }}" hint-placeholder-val="{{ false }}">
+    <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">[PAST COMMISSION] · Delivered [DATE]</p>
+    <h1 style="margin: 12px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.79vw, 60px); line-height: 0.98">Your <em>[previous pair]</em></h1>
+    <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 32px">
+     <div style="flex: 1 1 420px; aspect-ratio: 16 / 9; background: #c9d6df; display: flex; align-items: center; justify-content: center; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">[BIRTH PHOTO OF THIS PAIR]</div>
+     <div style="flex: 1 1 280px; font-size: 15px; line-height: 24px">
+      <p style="margin: 0">[LENGTH] cm · [WAIST] mm · [RADIUS] m · [TOPSHEET]</p>
+      <p style="margin: 12px 0 0; color: #59616a">Proposal, spec render, receipt and tune history stay here.</p>
+      <a href="#" style="display: inline-flex; align-items: center; margin-top: 20px; min-height: 52px; padding: 0 24px; background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Start my next pair from this one</a>
+      <a href="#" style="display: block; margin-top: 14px; font-size: 13px">Book a tune</a>
+     </div>
+    </div>
+   </sc-if>
+
+   <sc-if value="{{ vDna }}" hint-placeholder-val="{{ false }}">
+    <p style="margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">{{ dnaWhen }} · First sketch, not a final design</p>
+    <h1 style="margin: 12px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.47vw, 56px); line-height: 0.98">{{ dnaTitle }}</h1>
+    <p style="margin: 16px 0 0; max-width: 760px; font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; line-height: 31px; color: #1a3a5c">{{ dnaSentence }}</p>
+    <div class="wa-g4" style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 760px; border-top: 1px solid #0b1118; padding-top: 12px">
+     <sc-for list="{{ dnaReadout }}" as="r" hint-placeholder-count="4">
+      <div><div style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: #59616a">{{ r.label }}</div><div style="font-size: clamp(28px, 2.72vw, 34px); font-weight: 200">{{ r.value }}</div></div>
+     </sc-for>
+    </div>
+    <p style="margin: 24px 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Your questions</p>
+    <ol style="margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 24px"><sc-for list="{{ dnaQs }}" as="q" hint-placeholder-count="2"><li>{{ q.text }}</li></sc-for></ol>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+     <a href="#" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: #0b1118; color: #f3f4f2; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Talk to a Ski Designer about this sketch</a>
+     <a href="SkierDNA.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid #0b1118; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Open and explore</a>
+    </div>
+   </sc-if>
+
+   <sc-if value="{{ vMessages }}" hint-placeholder-val="{{ false }}">
+    <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.15vw, 52px); line-height: 1">You and <em>Wagner</em></h1>
+    <p style="margin: 10px 0 0; font-size: 15px; color: #59616a">Every text, email, call and update, in one place. Replies go to Anna.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px">
+     <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+      <button onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 38px; padding: 0 14px; background: {{ f.bg }}; color: {{ f.fg }}; border: 1px solid #0b1118; font-family: inherit; font-size: 13px; cursor: pointer">{{ f.label }}</button>
+     </sc-for>
+    </div>
+    <div style="margin-top: 20px; max-width: 860px; border: 1px solid #d5d9db; background: #ffffff; padding: 16px">
+     <label for="msg" style="font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">Message Anna</label>
+     <textarea id="msg" rows="3" value="{{ draft }}" onChange="{{ setDraft }}" placeholder="Ask a question or request a change" style="display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px 12px; border: 1px solid #858e96; font-family: inherit; font-size: 15px; resize: vertical"></textarea>
+     <div style="display: flex; justify-content: flex-end; margin-top: 10px"><button onClick="{{ send }}" style="min-height: 44px; padding: 0 22px; background: #0b1118; color: #f3f4f2; border: 0; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Send</button></div>
+    </div>
+    <ol style="list-style: none; margin: 20px 0 0; padding: 0; max-width: 860px">
+     <sc-for list="{{ log }}" as="m" hint-placeholder-count="6">
+      <li style="display: grid; grid-template-columns: 96px 90px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #d5d9db; font-size: 14px; line-height: 21px">
+       <span style="color: #59616a">{{ m.when }}</span>
+       <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: {{ m.color }}">{{ m.channel }}</span>
+       <span><strong style="display: block; font-weight: 500">{{ m.who }}</strong><span style="display: block; margin-top: 2px">{{ m.text }}</span></span>
+      </li>
+     </sc-for>
+    </ol>
+    <p style="margin: 12px 0 0; font-size: 12px; color: #59616a">Sample history. Live, it combines Klaviyo texts and emails, call notes and ski file updates.</p>
+   </sc-if>
+
+   <sc-if value="{{ vProfile }}" hint-placeholder-val="{{ false }}">
+    <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.15vw, 52px); line-height: 1">Your <em>profile</em></h1>
+    <p style="margin: 10px 0 0; font-size: 15px; color: #59616a">Your ski designer uses this for every pair. Change anything, any time.</p>
+    <div class="wa-g2" style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 980px">
+     <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+      <fieldset style="margin: 0; padding: 0; border: 0; border-top: 1px solid #0b1118">
+       <legend style="padding: 12px 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">{{ g.title }}</legend>
+       <sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="3">
+        <label style="display: block; margin-top: 14px; font-size: 13px; color: #59616a">{{ f.label }}<input type="text" value="{{ f.value }}" onChange="{{ f.set }}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 44px; padding: 0 12px; border: 1px solid #858e96; background: #ffffff; font-family: inherit; font-size: 15px; color: #0b1118"></label>
+       </sc-for>
+      </fieldset>
+     </sc-for>
+    </div>
+    <fieldset style="margin: 32px 0 0; padding: 0; border: 0; border-top: 1px solid #0b1118; max-width: 980px">
+     <legend style="padding: 12px 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #59616a">How we reach you</legend>
+     <sc-for list="{{ prefs }}" as="p" hint-placeholder-count="3">
+      <label style="display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 15px"><input type="checkbox" checked="{{ p.on }}" onChange="{{ p.toggle }}" style="width: 18px; height: 18px"> {{ p.label }}</label>
+     </sc-for>
+    </fieldset>
+    <button onClick="{{ saveProfile }}" style="margin-top: 28px; min-height: 52px; padding: 0 28px; background: #0b1118; color: #f3f4f2; border: 0; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">{{ saveLabel }}</button>
+   </sc-if>
+  </main>
+ </div>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { view: 'pair', paid: false, dna: 0, filter: 0, draft: '', sent: [], saved: false,
+      profile: { name: 'Brian Lorence', email: '[EMAIL]', phone: '[PHONE]', address: '[SHIPPING ADDRESS]', height: '183 cm', weight: '82 kg', age: '[AGE RANGE]', mountain: '[HOME MOUNTAIN]', boot: '[BOOT BRAND AND MODEL]', bsl: '[BOOT SOLE LENGTH] mm', bindings: '[BINDING PREFERENCE]', stance: '[NOTES FOR YOUR SKI DESIGNER]' },
+      prefs: { text: true, email: true, news: false } };
+  }
+  renderVals() {
+    const s = this.state, go = (v, extra) => () => this.setState(Object.assign({ view: v, saved: false }, extra || {}));
+    const sel = (on) => ({ bg: on ? '#e9ecee' : 'transparent', rule: on ? '#0b1118' : 'transparent', current: on ? 'page' : 'false' });
+    const pairs = [
+      Object.assign({ label: 'No. 0417', note: '185/112/20.4 · Wiebe · Silver', status: s.paid ? 'Paid · Boots needed' : 'Design ready · Awaiting payment', statusColor: '#a9481f', pick: go('pair') }, sel(s.view === 'pair')),
+      Object.assign({ label: '[Past commission]', note: '[LENGTH] cm · [TOPSHEET]', status: 'Delivered [YEAR]', statusColor: '#59616a', pick: go('past') }, sel(s.view === 'past'))];
+    const DNA = [
+      { label: 'First sketch · Dec 2, 2026', note: '185 cm · 112 mm · 20.4 m', when: 'Skier DNA · December 2, 2026', title: 'The everyday western ski', sentence: 'You live on the whole mountain, turn round and medium, chase whatever falls, and want a ski that feels calm and quiet.', ro: ['185', '112', '20.4', 'Medium+'], qs: ['What would 186 cm do instead of 185?', 'Can I bring my own artwork for the topsheet?'] },
+      { label: '[Earlier sketch] · [DATE]', note: '[A second Skier DNA result]', when: 'Skier DNA · [DATE]', title: '[A second ski, for example a powder pair]', sentence: '[The Skier DNA summary for this result.]', ro: ['[L]', '[W]', '[R]', '[S]'], qs: ['[Questions saved with this sketch]'] }];
+    const dnas = DNA.map((d, i) => Object.assign({ label: d.label, note: d.note, pick: go('dna', { dna: i }) }, sel(s.view === 'dna' && s.dna === i)));
+    const unread = s.view === 'messages' ? '' : '2 new';
+    const links = [Object.assign({ label: 'Messages', badge: unread, pick: go('messages') }, sel(s.view === 'messages')), Object.assign({ label: 'Profile', badge: '', pick: go('profile') }, sel(s.view === 'profile'))];
+
+    const TRACK = ['Design ready', 'Paid', 'Boots received', 'In the press', 'Birth photo', 'Shipped', 'First week'];
+    const at = s.paid ? 1 : 0;
+    const track = TRACK.map((label, i) => ({ label, color: i < at ? '#0b1118' : i === at ? '#a9481f' : '#d5d9db', text: i <= at ? '#0b1118' : '#59616a' }));
+    const STEPS = [
+      ['done', '[DATE]', 'Paid', 'Commission No. 0417 confirmed. Build slot [DATE] with Anna.'],
+      ['now', 'Needed now', 'Send us your boots', 'We mount your bindings to your boots. They come back with your skis.'],
+      ['next', 'After boots', 'Boots received', 'We email you when they arrive at the factory.'],
+      ['next', '[DATE]', 'In the press', 'Built by [BUILDER NAME] in the factory at the base of the lifts.'],
+      ['next', '[DATE]', 'Birth photo', 'Your finished pair, photographed in the factory, saved here.'],
+      ['next', '[DATE]', 'Shipped with your boots', 'Tracking link and a note from Anna. Or collect at the factory.'],
+      ['next', 'First week', 'First days on them', 'Anna checks in. Anything to adjust, tell her in Messages.']];
+    const steps = STEPS.map((x) => ({ when: x[1], title: x[2], body: x[3], dot: x[0] === 'done' ? '#0b1118' : x[0] === 'now' ? '#a9481f' : 'transparent', ring: x[0] === 'done' ? '#0b1118' : x[0] === 'now' ? '#a9481f' : '#858e96', whenColor: x[0] === 'now' ? '#a9481f' : '#59616a' }));
+
+    const LOG = [
+      { when: 'Dec 2', channel: 'Text', who: 'Wagner Custom Skis', text: 'Brian, your custom ski design is ready: wagnerskis.com/f/0417', c: 1 },
+      { when: 'Dec 2', channel: 'Email', who: 'Anna, ski designer', text: 'Your custom ski design, proposal P01, with the spec render and pricing.', c: 2 },
+      { when: 'Nov 30', channel: 'Call', who: 'Anna, ski designer · [MINUTES] min', text: 'Talked through trees and chop. Kept low camber, added a little length. [SAMPLE NOTE]', c: 3 },
+      { when: 'Nov 28', channel: 'Email', who: 'Wagner Custom Skis', text: 'Your Skier DNA first sketch and your two questions for Anna.', c: 2 },
+      { when: 'Nov 28', channel: 'Update', who: 'Skier DNA', text: 'Fitting completed. Call booked with Anna for Nov 30.', c: 4 }];
+    const FILTERS = ['All', 'Texts', 'Emails', 'Calls', 'Updates'];
+    const filters = FILTERS.map((label, i) => ({ label, pressed: s.filter === i ? 'true' : 'false', bg: s.filter === i ? '#0b1118' : 'transparent', fg: s.filter === i ? '#f3f4f2' : '#0b1118', pick: () => this.setState({ filter: i }) }));
+    const mine = s.sent.map((text) => ({ when: 'Now', channel: 'Message', who: 'You, to Anna', text, c: 0 }));
+    const COL = ['#1a3a5c', '#a9481f', '#1a3a5c', '#0b1118', '#59616a'];
+    const log = mine.concat(LOG).filter((m) => s.filter === 0 || m.c === s.filter || (m.c === 0 && s.filter === 0)).map((m) => Object.assign({}, m, { color: COL[m.c] }));
+
+    const P = s.profile, setP = (k) => (e) => { const np = Object.assign({}, this.state.profile); np[k] = e && e.target ? e.target.value : ''; this.setState({ profile: np, saved: false }); };
+    const G = [['Contact', [['Name', 'name'], ['Email', 'email'], ['Mobile, for texts', 'phone'], ['Shipping address', 'address']]],
+      ['Your Skier DNA basics', [['Height', 'height'], ['Weight', 'weight'], ['Age range', 'age'], ['Home mountain', 'mountain']]],
+      ['Boots and bindings', [['Boot brand and model', 'boot'], ['Boot sole length', 'bsl'], ['Binding preference', 'bindings']]],
+      ['For your ski designer', [['Anything else we should know', 'stance']]]];
+    const groups = G.map((g) => ({ title: g[0], fields: g[1].map((f) => ({ label: f[0], value: P[f[1]], set: setP(f[1]) })) }));
+    const PR = [['Text me about my skis', 'text'], ['Email me about my skis', 'email'], ['Send me Wagner news (optional)', 'news']];
+    const prefs = PR.map((p) => ({ label: p[0], on: !!s.prefs[p[1]], toggle: () => { const np = Object.assign({}, this.state.prefs); np[p[1]] = !np[p[1]]; this.setState({ prefs: np }); } }));
+
+    const d = DNA[s.dna];
+    return {
+      pairs, dnas, links, vPair: s.view === 'pair', vPast: s.view === 'past', vDna: s.view === 'dna', vMessages: s.view === 'messages', vProfile: s.view === 'profile',
+      unpaid: !s.paid, paid: s.paid, track, steps,
+      stageWord: s.paid ? 'Paid · Boots needed' : 'Design ready',
+      headA: s.paid ? 'Next, we need' : 'Your design is', headB: s.paid ? 'your boots.' : 'ready.',
+      showUnpaid: () => this.setState({ paid: false }), showPaid: () => this.setState({ paid: true }),
+      unpaidPressed: s.paid ? 'false' : 'true', paidPressed: s.paid ? 'true' : 'false',
+      unpaidBg: s.paid ? 'transparent' : '#0b1118', unpaidFg: s.paid ? '#0b1118' : '#f3f4f2', paidBg: s.paid ? '#0b1118' : 'transparent', paidFg: s.paid ? '#f3f4f2' : '#0b1118',
+      goMessages: go('messages'),
+      dnaWhen: d.when, dnaTitle: d.title, dnaSentence: d.sentence, dnaReadout: ['LENGTH', 'WAIST', 'RADIUS', 'STIFFNESS'].map((label, i) => ({ label, value: d.ro[i] })), dnaQs: d.qs.map((text) => ({ text })),
+      filters, log, draft: s.draft,
+      setDraft: (e) => this.setState({ draft: e && e.target ? e.target.value : '' }),
+      send: () => { const t = (this.state.draft || '').trim(); if (t) this.setState({ sent: [t].concat(this.state.sent), draft: '' }); },
+      groups, prefs, saveProfile: () => this.setState({ saved: true }), saveLabel: s.saved ? 'Saved' : 'Save changes'
+    };
+  }
+}
+</script>
+</body>
+</html>

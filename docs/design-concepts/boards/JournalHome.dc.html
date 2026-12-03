@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6c80196e8fd3a96d09caf2c006f82f8a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@200;300;400;500&amp;family=Fragment+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#f3f4f2}
+button{font-family:inherit;color:inherit}
+a{color:#0b1118}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1a3a5c;outline-offset:3px}
+a,button{transition:background-color 180ms cubic-bezier(0.2,0.7,0.2,1),color 180ms,border-color 180ms,opacity 180ms}
+.mono{font-family:'Fragment Mono',ui-monospace,monospace;letter-spacing:0.16em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.ph{overflow:hidden;background:#d5d9db}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 650ms cubic-bezier(0.2,0.7,0.2,1)}
+.card:hover .ph img{transform:scale(1.03)}
+.card:hover .ttl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card{text-decoration:none;color:inherit;display:block}
+.fade{animation:fade 650ms cubic-bezier(0.2,0.7,0.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.grind{background-repeat:repeat-x;background-size:auto 100%;background-image:url(/_blob/cbd54fe1908b417322d86d57f1c6d113)}
+.grind--night{background-image:url(/_blob/a7220ca12c12057e677e2e54687abbfb)}
+.grind-glint{background:url(/_blob/083ec3a3c3110239747efb1927ef4924) center / 100% 100% no-repeat}
+.prog{transform-origin:0 50%;animation:prog linear both;animation-timeline:scroll(nearest)}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.drop::first-letter{font-family:'Instrument Serif',Georgia,serif;float:left;font-size:96px;line-height:0.8;padding:8px 12px 0 0}
+.bw{filter:grayscale(1) contrast(1.05)}
+.atl1{background-image:url(/_blob/a46a058bebeda6617526ed6e9a94f557)}
+</style>
+</helmet>
+<div class="wa-root" style="font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; color: #0b1118; background: #f3f4f2">
+ <dc-import name="SiteNav" active="journal" theme="light" hint-size="100%,88px"></dc-import>
+
+ <!-- MASTHEAD -->
+ <section style="max-width: 1360px; margin: 0 auto; padding: clamp(16px, 2.78vw, 40px) clamp(19px, 3.33vw, 48px) 0">
+  <div class="wa-wrap" style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #0b1118; padding-bottom: 12px">
+   <p class="mono" style="margin: 0; font-size: 11px">Winter 2026/27 · Telluride, Colorado</p>
+   <p class="mono" style="margin: 0; font-size: 11px">{{ total }} stories · {{ epCount }} episodes</p>
+  </div>
+  <div class="wa-ga" style="display: grid; grid-template-columns: 1fr 380px; align-items: end; gap: clamp(19px, 3.33vw, 48px); padding: 8px 0 20px">
+   <h1 class="serif" style="margin: 0; font-size: clamp(99px, 20.76vw, 260px); line-height: 0.86; letter-spacing: -0.04em">Journal</h1>
+   <p class="serif" style="margin: 0 0 28px; font-style: italic; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.15">Notes from the bench, the skin track and the chairlift.</p>
+  </div>
+  <nav class="wa-scrollx" aria-label="Journal desks" style="display: flex; flex-wrap: wrap; border-top: 1px solid #0b1118; border-bottom: 1px solid #0b1118">
+   <sc-for list="{{ deskNav }}" as="d" hint-placeholder-count="6">
+    <a href="JournalDesk.dc.html" style="flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px; border-right: 1px solid #d5d9db; text-decoration: none"><span style="font-size: 15px; font-weight: 500">{{ d.n }}</span><span class="mono" style="font-size: 10px; color: #59616a">{{ d.c }}</span></a>
+   </sc-for>
+  </nav>
+ </section>
+
+ <!-- COVER + TOC -->
+ <section class="wa-ga" style="max-width: 1360px; margin: 0 auto; padding: clamp(16px, 2.78vw, 40px) clamp(19px, 3.33vw, 48px) clamp(38px, 6.67vw, 96px); display: grid; grid-template-columns: 1fr 400px; gap: clamp(22px, 3.89vw, 56px)">
+  <a class="card" href="JournalArticle.dc.html">
+   <div class="ph" style="aspect-ratio: 16 / 10"><img src="{{ cover.img }}" alt="{{ cover.alt }}"></div>
+   <p class="mono" style="margin: 22px 0 0; font-size: 11px; color: #59616a">Cover story · {{ cover.desk }} · {{ cover.m }} min read</p>
+   <h2 class="serif ttl" style="margin: 12px 0 0; font-size: clamp(28px, 5.75vw, 72px); line-height: 0.95; letter-spacing: -0.01em">{{ cover.t }}</h2>
+   <p style="margin: 16px 0 0; max-width: 680px; font-size: 18px; line-height: 28px; font-weight: 300">{{ cover.x }}</p>
+  </a>
+  <div>
+   <p class="mono" style="margin: 0; padding-bottom: 12px; border-bottom: 1px solid #0b1118; font-size: 11px">In this issue</p>
+   <sc-for list="{{ toc }}" as="a" hint-placeholder-count="6">
+    <a class="card" href="JournalArticle.dc.html" style="display: grid; grid-template-columns: 32px 1fr 88px; gap: 14px; padding: 16px 0; border-bottom: 1px solid #d5d9db">
+     <span class="mono" style="font-size: 11px; color: #59616a; padding-top: 4px">{{ a.n }}</span>
+     <span><span class="mono" style="display: block; font-size: 10px; color: #59616a">{{ a.desk }} · {{ a.m }} min</span><span class="serif ttl" style="display: block; margin-top: 6px; font-size: 22px; line-height: 1.1">{{ a.t }}</span></span>
+     <span class="ph" style="display: block; width: 88px; height: 88px"><img src="{{ a.img }}" alt=""></span>
+    </a>
+   </sc-for>
+   <a href="#archive" class="mono" style="display: inline-block; margin-top: 18px; font-size: 11px">The full archive</a>
+  </div>
+ </section>
+
+ <!-- BUYER'S GUIDE COURSE -->
+ <section aria-labelledby="course" style="position: relative; background: #0b1118; color: #eceeea">
+  <div style="max-width: 1360px; margin: 0 auto; padding: clamp(38px, 6.67vw, 96px) clamp(19px, 3.33vw, 48px) clamp(35px, 6.11vw, 88px)">
+   <div class="wa-ga" style="display: grid; grid-template-columns: 1fr 380px; gap: clamp(26px, 4.44vw, 64px); align-items: end">
+    <div>
+     <p class="mono" style="margin: 0; font-size: 12px; color: rgba(236,238,234,0.82)">From the Workshop · A course in six parts · {{ courseMin }} min</p>
+     <h2 id="course" class="serif" style="margin: 16px 0 0; font-size: clamp(30px, 6.39vw, 80px); line-height: 0.95">The Ski Buyer’s Guide. <em>Everything a ski designer knows, in six reads.</em></h2>
+    </div>
+    <div style="padding: 24px; border: 1px solid rgba(236,238,234,0.3)">
+     <p class="serif" style="margin: 0; font-size: clamp(20px, 2.24vw, 28px); line-height: 1.15">Or skip to the answer.</p>
+     <p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; font-weight: 300">Skier DNA turns how you ski into a starting spec in about four minutes. A ski designer takes it from there.</p>
+     <a href="SkierDNA.dc.html" style="display: flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 52px; background: #eceeea; color: #0b1118; text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Start your Skier DNA</a>
+    </div>
+   </div>
+   <div class="wa-g6 wa-k2" style="margin-top: clamp(22px, 3.89vw, 56px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+    <sc-for list="{{ course }}" as="c" hint-placeholder-count="6">
+     <a class="card rise" href="JournalArticle.dc.html" style="color: #eceeea">
+      <div class="ph" style="aspect-ratio: 3 / 4"><img src="{{ c.img }}" alt="" class="bw"></div>
+      <p style="margin: 14px 0 0; font-weight: 200; font-size: clamp(28px, 3.51vw, 44px); line-height: 1">{{ c.n }}</p>
+      <p class="serif ttl" style="margin: 6px 0 0; font-size: 24px; line-height: 1.1">{{ c.t }}</p>
+      <p class="mono" style="margin: 8px 0 0; font-size: 10px; color: rgba(236,238,234,0.58)">{{ c.m }} min read</p>
+     </a>
+    </sc-for>
+   </div>
+  </div>
+  <div aria-hidden="true" class="grind grind--night" style="height: 32px"></div>
+  <div aria-hidden="true" class="grind-glint" style="position: absolute; left: 71%; bottom: 0; width: 12px; height: 32px"></div>
+ </section>
+
+ <!-- ARTISTS -->
+ <section aria-labelledby="artists" style="max-width: 1360px; margin: 0 auto; padding: clamp(42px, 7.22vw, 104px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px)">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+   <div>
+    <p class="mono" style="margin: 0; font-size: 12px; color: #59616a">From Topsheets · The Artist Series</p>
+    <h2 id="artists" class="serif" style="margin: 14px 0 0; font-size: clamp(28px, 5.11vw, 64px); line-height: 1">The people behind the topsheets.</h2>
+   </div>
+   <a href="GraphicsGallery.dc.html" style="font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">See every Artist Series graphic</a>
+  </div>
+  <div class="wa-g4 wa-k2" style="margin-top: clamp(16px, 2.78vw, 40px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+   <sc-for list="{{ artists }}" as="a" hint-placeholder-count="8">
+    <a class="card rise" href="JournalArticle.dc.html">
+     <div class="ph" style="aspect-ratio: 4 / 5"><img src="{{ a.img }}" alt="{{ a.alt }}"></div>
+     <p class="mono" style="margin: 14px 0 0; font-size: 10px; color: #59616a">Artist Series {{ a.year }} · {{ a.m }} min</p>
+     <p class="serif ttl" style="margin: 6px 0 0; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">{{ a.name }}</p>
+    </a>
+   </sc-for>
+  </div>
+ </section>
+
+ <!-- PODCAST -->
+ <section aria-labelledby="pod" style="max-width: 1360px; margin: clamp(26px, 4.44vw, 64px) auto 0; padding: 0 clamp(19px, 3.33vw, 48px)">
+  <div class="wa-ga" style="background: #1a3a5c; color: #eceeea; display: grid; grid-template-columns: 520px 1fr">
+   <div style="position: relative; min-height: clamp(320px, 44.44vw, 640px)">
+    <img src="{{ ep.img }}" alt="{{ ep.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+    <div style="position: absolute; inset: auto 0 0 0; padding: 28px; background: linear-gradient(transparent, rgba(11,17,24,0.92))">
+     <p class="mono" style="margin: 0; font-size: 11px; color: rgba(236,238,234,0.82)">Now playing · {{ ep.pod }}</p>
+     <p class="serif" style="margin: 8px 0 0; font-size: clamp(22px, 2.56vw, 32px); line-height: 1.05">{{ ep.t }}</p>
+     <div style="display: flex; align-items: center; gap: 14px; margin-top: 18px">
+      <button onClick="{{ togglePlay }}" aria-label="{{ playLabel }}" style="width: 56px; height: 56px; border-radius: 50%; border: 0; background: #eceeea; color: #0b1118; font-size: 18px; cursor: pointer">{{ playIcon }}</button>
+      <div style="flex: 1; height: 2px; background: rgba(236,238,234,0.3)"><div style="width: {{ ep.prog }}; height: 2px; background: #e8794a"></div></div>
+      <span class="mono" style="font-size: 10px; color: rgba(236,238,234,0.82)">{{ ep.time }}</span>
+     </div>
+    </div>
+   </div>
+   <div style="padding: clamp(19px, 3.33vw, 48px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px)">
+    <p class="mono" style="margin: 0; font-size: 12px; color: rgba(236,238,234,0.82)">The podcast · Season 8</p>
+    <h2 id="pod" class="serif" style="margin: 12px 0 0; font-size: clamp(28px, 5.75vw, 72px); line-height: 0.95">Next Level Skiing</h2>
+    <p style="margin: 14px 0 0; max-width: 520px; font-size: 15px; line-height: 24px; font-weight: 300">Coaches, guides and pros on how to ski better, train smarter and keep loving it. Audio plays from the podcast host [CONFIRM].</p>
+    <ol style="list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(236,238,234,0.3)">
+     <sc-for list="{{ eps }}" as="e" hint-placeholder-count="7">
+      <li><button onClick="{{ e.pick }}" aria-pressed="{{ e.sel }}" style="width: 100%; display: grid; grid-template-columns: 84px 1fr 56px; gap: 16px; align-items: baseline; padding: 14px 0; border: 0; border-bottom: 1px solid rgba(236,238,234,0.18); background: none; color: #eceeea; text-align: left; cursor: pointer; opacity: {{ e.op }}">
+       <span class="mono" style="font-size: 10.5px">{{ e.pod }}</span><span style="font-size: 16px">{{ e.t }}</span><span class="mono" style="font-size: 10px; text-align: right">{{ e.mark }}</span>
+      </button></li>
+     </sc-for>
+    </ol>
+    <a href="JournalDesk.dc.html" style="display: inline-block; margin-top: 22px; color: #eceeea; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">All episodes</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- FROM EVERY DESK -->
+ <section aria-labelledby="desks" style="max-width: 1360px; margin: 0 auto; padding: clamp(42px, 7.22vw, 104px) clamp(19px, 3.33vw, 48px) clamp(16px, 2.78vw, 40px)">
+  <h2 id="desks" class="serif" style="margin: 0; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">Out there.</h2>
+  <div class="wa-g3" style="margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.78vw, 40px)">
+   <sc-for list="{{ cols }}" as="c" hint-placeholder-count="3">
+    <div style="border-top: 1px solid #0b1118; padding-top: 14px">
+     <div style="display: flex; justify-content: space-between"><span class="mono" style="font-size: 11px">{{ c.n }}</span><a href="JournalDesk.dc.html" class="mono" style="font-size: 10px; color: #59616a">All {{ c.c }}</a></div>
+     <a class="card" href="JournalArticle.dc.html" style="margin-top: 16px">
+      <div class="ph" style="aspect-ratio: 3 / 2"><img src="{{ c.lead.img }}" alt=""></div>
+      <p class="serif ttl" style="margin: 14px 0 0; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.05">{{ c.lead.t }}</p>
+      <p style="margin: 8px 0 0; font-size: 14px; line-height: 22px; color: #59616a">{{ c.lead.x }}</p>
+     </a>
+     <sc-for list="{{ c.more }}" as="a" hint-placeholder-count="2">
+      <a class="card" href="JournalArticle.dc.html" style="padding: 14px 0; border-bottom: 1px solid #d5d9db"><span class="serif ttl" style="font-size: 21px; line-height: 1.15">{{ a.t }}</span> <span class="mono" style="font-size: 10px; color: #59616a">{{ a.m }} min</span></a>
+     </sc-for>
+    </div>
+   </sc-for>
+  </div>
+ </section>
+
+ <!-- ARCHIVE -->
+ <section id="archive" aria-labelledby="arch" style="max-width: 1360px; margin: 0 auto; padding: clamp(35px, 6.11vw, 88px) clamp(19px, 3.33vw, 48px) clamp(48px, 8.33vw, 120px)">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+   <h2 id="arch" class="serif" style="margin: 0; font-size: clamp(28px, 4.47vw, 56px); line-height: 1">The archive.</h2>
+   <label class="mono wa-full-m" style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: #59616a">Search<input type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Title or topic" style="min-height: 44px; width: 240px; box-sizing: border-box; padding: 0 12px; border: 1px solid #858e96; background: #ffffff; font: 15px 'DIN Next LT Pro', Barlow, Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #0b1118"></label>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; padding: 14px 0; border-top: 1px solid #0b1118; border-bottom: 1px solid #d5d9db">
+   <div role="group" aria-label="Desk" style="display: flex; flex-wrap: wrap; gap: 6px">
+    <sc-for list="{{ fDesk }}" as="f" hint-placeholder-count="7"><button onClick="{{ f.pick }}" aria-pressed="{{ f.sel }}" style="min-height: 40px; padding: 0 12px; border: 1px solid #0b1118; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 13px; cursor: pointer">{{ f.t }}</button></sc-for>
+   </div>
+   <div role="group" aria-label="Length" style="display: flex; flex-wrap: wrap; gap: 6px">
+    <sc-for list="{{ fLen }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" aria-pressed="{{ f.sel }}" style="min-height: 40px; padding: 0 12px; border: 1px solid #858e96; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 13px; cursor: pointer">{{ f.t }}</button></sc-for>
+   </div>
+  </div>
+  <ol style="list-style: none; margin: 0; padding: 0">
+   <sc-for list="{{ rows }}" as="a" hint-placeholder-count="12">
+    <li><a class="card wa-ga jh-arch" href="JournalArticle.dc.html" style="display: grid; grid-template-columns: 130px 170px 1fr 90px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #d5d9db">
+     <span class="mono" style="font-size: 10.5px; color: #59616a">{{ a.d }}</span>
+     <span class="mono" style="font-size: 10.5px">{{ a.desk }}</span>
+     <span class="serif ttl" style="font-size: clamp(20px, 2.08vw, 26px); line-height: 1.1">{{ a.t }}</span>
+     <span class="mono" style="font-size: 10.5px; color: #59616a; text-align: right">{{ a.len }}</span>
+    </a></li>
+   </sc-for>
+  </ol>
+  <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 28px 0 0; font-size: 16px">Nothing matches. Try another desk, or ask a ski designer: they have read all of it.</p></sc-if>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: clamp(16px, 2.78vw, 40px)">
+   <p class="mono" style="margin: 0; font-size: 11px; color: #59616a">Showing {{ shown }} of {{ matched }}</p>
+   <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}"><button onClick="{{ loadMore }}" style="min-height: 52px; padding: 0 32px; border: 1px solid #0b1118; background: transparent; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">More stories</button></sc-if>
+  </div>
+ </section>
+ <section aria-labelledby="dispatch" style="position: relative; background: #0b1118; color: #eceeea">
+  <div aria-hidden="true" class="grind grind--night" style="height: 32px"></div>
+  <div class="wa-ga" style="max-width: 1360px; margin: 0 auto; padding: clamp(35px, 6.11vw, 88px) clamp(19px, 3.33vw, 48px) clamp(42px, 7.22vw, 104px); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(26px, 4.44vw, 64px); align-items: end">
+   <div>
+    <p class="mono" style="margin: 0; font-size: 12px; color: rgba(236,238,234,0.82)">The Dispatch · Once a month from Telluride</p>
+    <h2 id="dispatch" class="serif" style="margin: 16px 0 0; font-size: clamp(28px, 5.75vw, 72px); line-height: 0.95">The best of the Journal, <em>in your inbox.</em></h2>
+    <p style="margin: 20px 0 0; max-width: 520px; font-size: 16px; line-height: 26px; font-weight: 300">New stories, new episodes, new topsheets, and what came off the press this month. No sales blasts.</p>
+   </div>
+   <div>
+    <sc-if value="{{ notSubbed }}" hint-placeholder-val="{{ true }}">
+     <label class="mono" style="display: block; font-size: 11px; color: rgba(236,238,234,0.82)">Email address
+      <input type="email" placeholder="you@example.com" style="display: block; width: 100%; box-sizing: border-box; margin-top: 10px; min-height: 56px; padding: 0 16px; border: 1px solid rgba(236,238,234,0.58); background: transparent; color: #eceeea; font: 16px 'DIN Next LT Pro', Barlow, Arial, sans-serif; letter-spacing: 0; text-transform: none">
+     </label>
+     <button onClick="{{ subscribe }}" style="width: 100%; margin-top: 12px; min-height: 56px; border: 0; background: #eceeea; color: #0b1118; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Get the Dispatch</button>
+    </sc-if>
+    <sc-if value="{{ subbed }}" hint-placeholder-val="{{ false }}">
+     <p class="fade serif" style="margin: 0; font-size: clamp(28px, 2.72vw, 34px); line-height: 1.15">You’re on the list. The next Dispatch leaves Telluride on the first of the month.</p>
+    </sc-if>
+   </div>
+  </div>
+ </section>
+
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+const J = {"desks":[["Workshop","How skis are designed, chosen, tuned and cared for.",["Buyer's Guide","Hard Goods","Factory Tour"]],["Topsheets","The Artist Series, house graphics and the people who draw them.",["Topsheet Graphics"]],["People","Guides, athletes and the characters who make mountain towns.",["Athletes and Creators"]],["Mountains","Trips, towns, guides and coming home safe.",["Adventure Travel","Snow Safety"]],["Training","Strength, mobility and getting your body ready for winter.",["Fitness and Nutrition"]],["Next Level Skiing","The podcast. Coaches, guides and pros on skiing better.",["Skiing Podcast"]]],"arts":[{"h":"artist-series-2026-gizem-akdag","t":"Artist Series 2026: Gizem Akdag","dk":1,"sub":["Athletes and Creators","Topsheet Graphics"],"m":6,"d":"Dec 3, 2026","x":"Meet Gizem Akdag, the Turkey-based AI artist whose Wagner Artist Series ski topsheets set bold color against snow, built around motion and wildlife.","img":"/_blob/86f6418acf5d98518627d9e3bacf1d7f","ar":1.778,"pod":""},{"h":"ski-tips-from-the-pros-next-level-skiing-season-1","t":"What the Pros Taught Us: 10 Instruction Tips From Next Level Skiing","dk":4,"sub":["Athletes and Creators","Fitness and Nutrition"],"m":4,"d":"Nov 30, 2026","x":"Our first-season podcast guests, from Angel Collinson to Klaus Obermeyer, share the 10 tips that made them better skiers. Read up before your first…","img":"/_blob/6de36358a7779b62374a6987a1083c98","ar":1.501,"pod":""},{"h":"how-to-buy-boots","t":"How to Buy Boots","dk":0,"sub":["Hard Goods"],"m":6,"d":"Nov 16, 2026","x":"We know that there is nothing sexier than a shiny new pair of skis. (Especially if they’re custom made from Wagner.) But listen up, people: The…","img":"/_blob/5369ddc8bf22be20253b34c10082314a","ar":1.0,"pod":""},{"h":"dolores-lachapelle-deep-powder-snow","t":"Yard Sale: Played by Gravity","dk":2,"sub":["Athletes and Creators"],"m":5,"d":"Nov 16, 2026","x":"Stuck in Silverton, Colo., by a storm, Heather Hansman read Dolores LaChapelle’s out-of-print “Deep Powder Snow.” It taught a skeptic to listen to…","img":"/_blob/dba7c63c1fd226521e0fe944ef2000c2","ar":1.777,"pod":""},{"h":"artist-series-2026-danielle-adams","t":"Artist Series 2026: Danielle Adams","dk":1,"sub":["Athletes and Creators","Topsheet Graphics"],"m":5,"d":"Nov 5, 2026","x":"Meet Danielle Adams, the Squamish, B.C., painter behind Wagner Custom's newest Artist Series topsheets, who sees beauty everywhere.","img":"/_blob/fcbed86e14b0ccf047917ad9e134366f","ar":1.872,"pod":""},{"h":"the-one-of-a-kind-gift","t":"Give The Gift Of More Fun","dk":0,"sub":["Hard Goods"],"m":3,"d":"Nov 4, 2026","x":"Give the best gift in the world to the skier in your life: a pair of Wagner Custom Skis.What gift could be better than that?","img":"/_blob/bdb459addb82fa013d9e73cd60762e80","ar":1.333,"pod":""},{"h":"the-good-life-wes-wylie","t":"The Good Life: Wes Wylie","dk":3,"sub":["Adventure Travel","Athletes and Creators"],"m":5,"d":"Nov 2, 2026","x":"Wes Wylie guides heliskiers at Tordrillo Mountain Lodge in Alaska and runs a medical practice in Park City. What makes him nervous? Talking about…","img":"/_blob/f31a974fba168ea23706a6032d105a57","ar":2.147,"pod":""},{"h":"jake-hutchinsons-2026-6-week-ski-prep-program","t":"Jake Hutchinson's 2026 6-Week Ski Prep Program","dk":4,"sub":["Fitness and Nutrition"],"m":3,"d":"Oct 22, 2026","x":"A six-week ski fitness program from Jake Hutchinson, a ski patroller for 26 years. Three workouts a week, a few kettlebells or dumbbells, and a…","img":"/_blob/8e63afcd188ca292fcbcb227a8f711f7","ar":1.332,"pod":""},{"h":"why-tuning-matters","t":"Why Tuning Matters","dk":0,"sub":["Hard Goods"],"m":3,"d":"Oct 15, 2026","x":"If you live on the East Coast, you can skip this article and move on to your next procrastination, you folks know what a sharp edge is. But the rest…","img":"/_blob/79f11cd306d24211bd032572f3619864","ar":1.874,"pod":""},{"h":"artist-series-2026-lexi-dowdall","t":"Artist Series 2026: Lexi Dowdall","dk":1,"sub":[],"m":5,"d":"Oct 7, 2026","x":"Lexi Dowdall is an artist, a supremely talented one at that, but her art is just one (beautiful) bullet on her diverse resume. A fifth-generation…","img":"/_blob/c329808848758b6d9b4973a924b46154","ar":1.874,"pod":""},{"h":"the-wagner-custom-promise-more-fun","t":"The Wagner Custom Promise: More Fun","dk":0,"sub":[],"m":4,"d":"Oct 1, 2026","x":"We don’t all ski the same way. A ski that’s built just for you will perform exactly the way you want it to, everywhere you take it. We know you have…","img":"/_blob/304f35eb3125cacdcb68ee5735d02e32","ar":1.874,"pod":""},{"h":"the-art-of-creating-custom-graphics","t":"Design Your Graphics Like a Pro","dk":1,"sub":["Topsheet Graphics"],"m":3,"d":"Sep 23, 2026","x":"Tips from Wagner's In-House Design Team When it comes to building custom skis, half of the fun is choosing your graphics. Seeing your ski designs…","img":"/_blob/7dc8954022ad77e440ada150a4d551fc","ar":1.874,"pod":""},{"h":"the-idiot-s-guide-to-buying-skis","t":"A Ski-Building Cheat Sheet","dk":0,"sub":["Hard Goods"],"m":6,"d":"Sep 23, 2026","x":"Walking into a ski shop and being confronted with a dizzying array of skis can be overwhelming. Get the knowledge you need to make an informed…","img":"/_blob/acc9953b694bb30ea363a18542b6d105","ar":1.874,"pod":""},{"h":"how-to-store-ski-gear","t":"How to Store Ski Gear","dk":0,"sub":[],"m":4,"d":"Apr 9, 2026","x":"End-of-Season Checklist: Put Your Gear to Bed Right We know, you’re probably already tinkering with your mountain bike derailleur and wishing you’d…","img":"/_blob/90ddae6751d62ab1f7550e1de908e7bb","ar":1.874,"pod":""},{"h":"2026-fan-favorite-graphics","t":"2026 Fan Favorite Graphics: Winners","dk":1,"sub":["Topsheet Graphics"],"m":2,"d":"Mar 29, 2026","x":"Vote in the 2026 Wagner Custom Graphics Fan Favorite Awards and celebrate the season’s most creative custom designs from our talented artists and…","img":"/_blob/c67399d7355d08a10dc92d5938895ace","ar":2.5,"pod":""},{"h":"the-evolution-of-apres","t":"The Evolution of Après","dk":3,"sub":["Adventure Travel"],"m":4,"d":"Mar 26, 2026","x":"The Long, Glorious, Slightly Scandalous History of Après-Ski Quaffing a frosty beer at the end of the ski day is one of skiing’s oldest and most…","img":"/_blob/a1bcbe63e7fecc766371da1496eada85","ar":1.874,"pod":""},{"h":"how-to-hire-a-backcountry-ski-guide","t":"How To Hire a Backcountry Ski Guide","dk":3,"sub":["Adventure Travel"],"m":4,"d":"Mar 5, 2026","x":"Hiring a backcountry ski guide can vastly increase your safety and access, but certification alone isn’t enough, you need to vet their…","img":"/_blob/a60587b5d6d95f83a56126b8f340fc21","ar":1.874,"pod":""},{"h":"how-will-i-know-its-time-to-buy-new-skis","t":"Signs You Need New Skis: A Quick Guide","dk":0,"sub":["Buyer's Guide","Hard Goods"],"m":5,"d":"Feb 26, 2026","x":"Eventually, any ski will reach retirement. How long can you expect solid performance from an older ski? Here, we look at when it's time to get new…","img":"/_blob/70a0e5ca2b5bce481ac03858a916e4a2","ar":1.874,"pod":""},{"h":"ski-trip-checklist","t":"Ski Trip Checklist","dk":3,"sub":["Adventure Travel"],"m":4,"d":"Feb 19, 2026","x":"The Only Ski Trip Checklist You Need Planning a ski trip should feel exciting, not stressful. But we’ve all been there: borrowing sunscreen from…","img":"/_blob/1054e928a71c5e5148e87358ac97ec15","ar":1.335,"pod":""},{"h":"artist-series-2025-peggy-flavin","t":"Artist Series 2025: Peggy Flavin","dk":1,"sub":["Athletes and Creators","Topsheet Graphics"],"m":6,"d":"Feb 12, 2026","x":"Artist and mountain guide Peggy Flavin brings animal-inspired storytelling to Wagner ski topsheets, merging creativity, resilience, and mountain…","img":"/_blob/3ecc732d6485f76098d37bb19638161e","ar":1.501,"pod":""},{"h":"next-level-skiing-s8e9-advice-for-every-skier","t":"Advice for Every Skier","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"Feb 9, 2026","x":"Eight seasons of wisdom from skiing’s top voices. Tune in to the Next Level Skiing podcast for tips, mindset, and better days on snow.","img":"/_blob/2dd9328ee142a2cd0ae33de729318005","ar":1.731,"pod":"S8 · E9"},{"h":"the-ultimate-guide-to-skiing-europe","t":"The Ultimate Guide to Skiing Europe","dk":3,"sub":["Adventure Travel"],"m":5,"d":"Feb 5, 2026","x":"Ski Europe like an insider. From Chamonix and Andermatt to St. Anton and La Grave, our guide breaks down the best Alpine destinations for terrain,…","img":"/_blob/e3274df1237753a8a81134949c6a7869","ar":1.501,"pod":""},{"h":"next-level-skiing-s8e8-smarter-and-harder-skiing-with-ingrid-backstrom","t":"Smarter and Harder Skiing with Ingrid Backstrom","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"Feb 2, 2026","x":"Pro skier Ingrid Backstrom shares insights on training smarter, mindset in the backcountry, coaching, recovery, and skiing strong at every stage of…","img":"/_blob/ef12751f5058d1221b9a2846f3706463","ar":0.8,"pod":"S8 · E8"},{"h":"next-level-skiing-s8e7-marcus-goguen-s-body-is-his-armor","t":"Marcus Goguen’s Body is his Armor","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"Jan 26, 2026","x":"FWT champion Marcus Goguen breaks down his training philosophy, injury prevention, and why making your body your armor leads to confidence on comp…","img":"/_blob/de206bd51c1f52eb44dcfdf62cd95fc7","ar":0.803,"pod":"S8 · E7"},{"h":"how-to-know-if-you-re-skiing-the-wrong-skis","t":"How to Know If You’re Skiing the Wrong Skis","dk":0,"sub":["Hard Goods"],"m":4,"d":"Jan 22, 2026","x":"Struggling on new skis? Learn the most common ski fit mistakes and how flex, length, and width impact performance and confidence.","img":"/_blob/628c7595e1d30ffb1bb1576f01b63cef","ar":1.5,"pod":""},{"h":"next-level-skiing-s8e6","t":"McRae Williams is the Mindful Mountain Athlete","dk":5,"sub":[],"m":3,"d":"Jan 19, 2026","x":"Olympian McRae Williams explores the mental game of skiing, mindfulness, and how diverse mountain sports fuel longevity and performance.","img":"/_blob/7d9c9660ef0a6666a7eb831a38659ace","ar":1.5,"pod":"S8 · E6"},{"h":"next-level-skiing-s8e5","t":"Skiing For the Right Reasons with Josh Daiek","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"Jan 12, 2026","x":"Freeride World Tour veteran Josh Daiek discusses remote ski exploration, fast-twitch skiing, and filming overlooked Nevada lines on Next Level Skiing.","img":"/_blob/41bfc30ded9f7cf5bb40c831bb20bedd","ar":1.333,"pod":"S8 · E5"},{"h":"winter-travel-guide-steamboat-springs","t":"Winter Travel Guide: Steamboat Springs","dk":3,"sub":["Adventure Travel"],"m":4,"d":"Jan 8, 2026","x":"A local’s guide to Steamboat Springs, CO: deep Champagne powder, endless glades, real-town charm, and where to ski, eat, après, and stay.","img":"/_blob/9064978706f1764d84efbe9fa1bcac9f","ar":1.669,"pod":""},{"h":"next-level-skiing-s8e4","t":"Tom Wallisch is skiing’s jack of all trades","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"Jan 5, 2026","x":"Tom Wallisch on urban roots, creative progression, and sustaining a ski career from rails to big mountains. A deep dive into mind, body, and style.","img":"/_blob/9e902f0f9df30371c70008f71c5728e3","ar":1.497,"pod":"S8 · E4"},{"h":"next-level-skiing-s8e3-fun-comes-first-with-maggie-voisin","t":"Fun Comes First with Maggie Voisin","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"Dec 29, 2025","x":"From X Games to Alaska lines, Maggie Voisin shares how resilience, healing, and joy shaped her skiing, and why fun always comes first.","img":"/_blob/42c248c59e627846984db120f0bb4276","ar":1.499,"pod":"S8 · E3"},{"h":"next-level-skiing-s8e1-mali-noyes-is-the-insatiable-skier","t":"Mali Noyes is The Insatiable Skier","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"","x":"Mali Noyes skied all 93 lines in The Chuting Gallery in just 47 days. Hear how Nordic roots, grit, and intuition fueled an epic feat.","img":"/_blob/52ca48fcfc314ccd0651ee5ec57fef27","ar":1.501,"pod":"S8 · E2"},{"h":"winter-travel-guide-crested-butte","t":"Winter Travel Guide: Crested Butte","dk":3,"sub":["Adventure Travel"],"m":4,"d":"","x":"Discover Crested Butte, Colorado’s steepest terrain, great food, lively après, and the best places to ski, eat, stay, and drink.","img":"/_blob/da0292dcec6935aa38b569795d685e55","ar":1.494,"pod":""},{"h":"next-level-skiing-podcast-s8-e1-parkin-costain","t":"Pillow Popping with Parkin Costain","dk":5,"sub":["Skiing Podcast"],"m":3,"d":"","x":"26-year-old Parkin Costain grew up in Whitefish as a skiing prodigy. For the last decade, he has been pushing big-mountain skiing.","img":"/_blob/4a7a552a92fada635926db8ce9b10f42","ar":1.499,"pod":"S8 · E1"},{"h":"artist-series-2025-charlotte-coughlin","t":"Artist Series 2025: Charlotte Coughlin","dk":1,"sub":["Athletes and Creators","Topsheet Graphics"],"m":4,"d":"","x":"Discover how artist Charlotte Coughlin turns nature, color, and playful pattern-making into bold ski topsheets for Wagner Custom.","img":"/_blob/305313cfdc8bb6839254a5d741f5bd1c","ar":1.899,"pod":""},{"h":"trees-to-skis-heros-spruce","t":"Trees to Skis: Hero's Spruce","dk":2,"sub":["Athletes and Creators"],"m":4,"d":"","x":"Discover the story behind Aspen Mountain’s new Hero’s terrain and how reclaimed Engelmann spruce became Wagner’s limited-edition Hero Spruce custom…","img":"/_blob/893f1846563dd7aa71579ed9b33f2d83","ar":1.501,"pod":""},{"h":"apres-ski-stretches","t":"Après-Ski Stretches","dk":4,"sub":["Fitness and Nutrition"],"m":4,"d":"","x":"Here are all the best apres ski stretches to help you be the best skier possible, from spinning on a bike to using the roller ball and scheduling a…","img":"/_blob/fa65925bdfdf68e808f0bedbd4de2e01","ar":1.501,"pod":""},{"h":"artist-series-2025-andrew-barker","t":"Artist Series 2025: Andrew Barker","dk":1,"sub":["Athletes and Creators"],"m":5,"d":"","x":"Boulder-based artist Andrew Barker draws inspiration from the Rockies, wildlife, and his experiences to create vivid, geometric interpretations of…","img":"/_blob/e0e30f58ad1d723d7d96575c5b474c09","ar":1.549,"pod":""},{"h":"what-wagner-skis-can-do-for-women","t":"What Wagner Skis Can Do for Women","dk":0,"sub":["Buyer's Guide","Hard Goods"],"m":4,"d":"","x":"At Wagner Custom, we don’t make women’s skis, we make skis for women, each one custom-built to fit the individual skier perfectly.","img":"/_blob/fd80eb4095f78de871a4e0e0b9b8f8de","ar":1.501,"pod":""},{"h":"artist-series-2025-brooke-einbender","t":"Artist Series 2025: Brooke Einbender","dk":1,"sub":["Athletes and Creators"],"m":5,"d":"","x":"Telluride artist Brooke Einbender’s brain is so abuzz with ideas that simply talking to her is like participating in one of her interactive art…","img":"/_blob/4c03e3c3b8a4d59ef098563860b8ec6f","ar":1.481,"pod":""},{"h":"the-complete-ski-fitness-plan-strength-mobility-injury-prevention","t":"The Complete Ski Fitness Plan: Strength, Mobility & Injury Prevention","dk":4,"sub":["Fitness and Nutrition"],"m":10,"d":"","x":"It’s never too early to start thinking about ski fitness. In a perfect world, we’d all have the time, energy, and focus to stay in shape year-round,…","img":"/_blob/a9eb36b7eb6e45cf182b481778fcf803","ar":1.499,"pod":""},{"h":"custom-skis-vs-mass-produced-skis","t":"Custom Skis vs Mass-Produced Skis","dk":0,"sub":["Buyer's Guide","Hard Goods"],"m":5,"d":"","x":"The truth is there are a lot of good skis out there, wrapped in cellophane and priced competitively on the ski shop rack. With all these offerings,…","img":"/_blob/58c6af4265f721e5113183a9682ce70c","ar":1.501,"pod":""},{"h":"chase-snow-like-the-pros-powderchaser-steve","t":"Chase Snow Like the Pros: PowderChaser Steve","dk":2,"sub":["Athletes and Creators"],"m":5,"d":"","x":"PowderChaser Steve has spent 35 years tracking storms and staying anonymous. Here’s how he finds the best snow for Open Snow (and himself).","img":"/_blob/2275660947a361b53d1c88f098ce0dbb","ar":1.333,"pod":""},{"h":"why-choose-wagner-custom","t":"Why Choose Wagner Custom?","dk":0,"sub":["Factory Tour"],"m":4,"d":"","x":"We know you have a lot of options out there when it comes to skis, and we also know Wagner Custom skis are a big investment. So why buy Wagner as…","img":"/_blob/8146a57e74a9bc5e4b9d305864aed914","ar":2.0,"pod":""},{"h":"get-ready-to-ski-with-our-pre-season-checklist","t":"Get Ready to Ski With Our Pre-Season Checklist","dk":0,"sub":["Adventure Travel","Hard Goods"],"m":4,"d":"","x":"The leaves are turning, your mountain bike is hopelessly out of tune, and you’ve lost all motivation to keep your flower pots alive… These are all…","img":"/_blob/79eab3aeb9795611cc8d584dc68c5698","ar":1.499,"pod":""},{"h":"ski-buyers-guide-part-1-ski-length","t":"Ski Buyer’s Guide, Part 1: Ski Length","dk":0,"sub":["Buyer's Guide"],"m":4,"d":"","x":"Skiers often crux on one of the simplest parts of designing a new ski: the length. There are a lot of factors that influence the right length for…","img":"/_blob/4ab4156ff06c4b50c5bb1d496a82ab39","ar":1.501,"pod":""},{"h":"ski-buyers-guide-part-2-ski-width","t":"Ski Buyer’s Guide, Part 2: Ski Width","dk":0,"sub":["Buyer's Guide"],"m":4,"d":"","x":"Choosing your ski’s waist-width is one of the most important parts of the ski-buying process. It’s the biggest determining factor of what terrain…","img":"/_blob/886032075e4c0116ccf960618e6a71f3","ar":1.501,"pod":""},{"h":"ski-buyers-guide-part-3-ski-shape","t":"Ski Buyer’s Guide, Part 3: Ski Shape","dk":0,"sub":["Buyer's Guide"],"m":5,"d":"","x":"Shape means exactly what it sounds like: the dimensions of the tip, waist, and tail, as well as the profile (camber and rocker). While the…","img":"/_blob/d5f210773dc77f45a0b8de8a542ff19a","ar":1.0,"pod":""},{"h":"ski-buyers-guide-part-4-ski-materials","t":"Ski Buyer’s Guide, Part 4: Ski Materials","dk":0,"sub":["Buyer's Guide"],"m":5,"d":"","x":"Sure, shape, profile, and length determine many attributes of a ski, but the materials are really the meat, and bread, of the proverbial sandwich.…","img":"/_blob/d32707030b912a792af1bb6897296ca0","ar":1.592,"pod":""},{"h":"ski-buyers-guide-part-5-ski-stiffness-and-flex-pattern","t":"Ski Buyer’s Guide, Part 5: Ski Stiffness and Flex Pattern","dk":0,"sub":["Buyer's Guide"],"m":3,"d":"","x":"A ski that’s too stiff will tire you out and feel unresponsive. A ski that’s too soft will be overpowered and make you feel like you’re “going over…","img":"/_blob/c027cb94bdfb5aa79f830e1732d4f8d1","ar":1.333,"pod":""},{"h":"ski-buyers-guide-part-6-putting-it-all-together","t":"Ski Buyer’s Guide, Part 6: Putting It All Together","dk":0,"sub":["Buyer's Guide"],"m":4,"d":"","x":"Too long, didn’t read? Here are the cliff notes on ski width, length, camber, stiffness, and materials by category. A bite-size guide with everything…","img":"/_blob/19d937ffdfc9c3c5932e29e9c5babbc2","ar":1.305,"pod":""},{"h":"2026-house-graphics-release","t":"2026 House Graphics Release","dk":1,"sub":["Topsheet Graphics"],"m":2,"d":"","x":"Every year, Wagner Custom Skis rolls out a fresh set of House Graphics, and 2026 is shaping up to be one of our brightest and most colorful yet. This…","img":"/_blob/e79b7407fa8836ba539d314ad6bf2bd4","ar":1.404,"pod":""},{"h":"powder-groomers-bumps","t":"How to Ski Powder, Groomers, and Bumps","dk":0,"sub":["Hard Goods"],"m":8,"d":"","x":"There is always more to learn about skiing different terrain, but here are some tips from us at Wagner on how to ski our favorite conditions.","img":"/_blob/69e54e9960fa5e03de2f6a39b2a1d05c","ar":1.594,"pod":""},{"h":"5-things-your-pt-suggests-to-stay-healthy-this-ski-season","t":"5 Things Your PT Suggests to Stay Healthy This Ski Season","dk":4,"sub":["Fitness and Nutrition"],"m":4,"d":"","x":"Every winter, we ask ourselves the same question: How many days can I ski this season?  While snowpack, available PTO days, and sometimes a bit of…","img":"/_blob/364cb275ef90305e43f5744d6d724331","ar":1.837,"pod":""},{"h":"the-right-way-to-store-your-skis","t":"The Right Way to Store Your Skis","dk":0,"sub":["Hard Goods"],"m":4,"d":"","x":"We know, you’re already eyeing your bike and jonesing to take the rocket box off your car... But before you do, you have a little work to do so you…","img":"/_blob/016837d637673061f0798433329f14cf","ar":1.174,"pod":""},{"h":"the-right-way-to-store-your-boots","t":"The Right Way to Store Your Boots","dk":0,"sub":["Hard Goods"],"m":2,"d":"","x":"You’ve lovingly packed away your skis, but boots need summer love, too. When you’re done prepping your skis for storage, it's time to put your boots…","img":"/_blob/a0d8852bdc04b4512a6add7f17192835","ar":2.047,"pod":""},{"h":"next-level-skiing-s7-e8-a-ski-for-every-skier-with-pete-wagner","t":"A Ski for Every Skier with Pete Wagner","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"","x":"Pete Wagner shares how custom skis are made and why they matter, as Jason Blevins flips the script in this special Next Level Skiing episode.","img":"/_blob/b3382861eb237670bdf1e47c899996d2","ar":1.517,"pod":"S7 · E8"},{"h":"south-american-ski-adventures","t":"Book Your South American Ski Adventure","dk":3,"sub":["Adventure Travel"],"m":4,"d":"","x":"Skip spring cleaning, plan a ski trip to South America! Swap chores for powder turns and pisco sours. Here are our top 5 Andean ski destinations.","img":"/_blob/2e6c744437046a2d754b95c81289eecb","ar":2.14,"pod":""},{"h":"next-level-skiing-s7-e7-the-perfect-turn-is-the-next-turn-with-willie-volckhausen","t":"The perfect turn is the next turn with Willie Volckhausen","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"","x":"Aspen ski instructor and coach Willie Volckhausen shares key drills, coaching insights, and how farming shaped his approach to skiing and the perfect…","img":"/_blob/a8a445bbf35c62fc970197710aa192db","ar":2.166,"pod":"S7 · E7"},{"h":"the-secret-season-late-spring-resorts","t":"The Secret Season: Late Spring Resorts","dk":3,"sub":["Adventure Travel"],"m":4,"d":"","x":"Late spring skiing is the best, no crowds, just goggle tans. Here are top resorts for late-season and early-summer snow.","img":"/_blob/7d84be22c7afe4dde23b910b36d216aa","ar":1.515,"pod":""},{"h":"next-level-skiing-s7-e6-staying-balanced-with-brody-leven","t":"Staying Balanced with Brody Leven","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"","x":"Brody Leven ditched chairlifts for climbing, hasn’t missed a day outside in 4+ years, and is redefining what it means to be a modern ski mountaineer.","img":"/_blob/4fbd507e15bd4fcfd0024b9d6fd51a2a","ar":1.742,"pod":"S7 · E6"},{"h":"next-level-skiing-s7-e5-staying-aggressive-in-the-sharky-and-spicy-with-rob-dickinson","t":"Staying Aggressive In The Sharky and Spicy with Rob Dickinson","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"","x":"Rob Dickinson, a Crested Butte local and skilled skier, shares insights on technical terrain, clutch riding, and navigating steep lines with style.","img":"/_blob/e355005b4a64cfe755a5ccc9562c1bbb","ar":1.502,"pod":"S7 · E5"},{"h":"2025-fan-favorite-graphics","t":"2025 Fan Favorite Graphics: Winners","dk":1,"sub":["Topsheet Graphics"],"m":2,"d":"","x":"The 2025 Wagner Custom Fan Favorite Graphics results are here!","img":"/_blob/4bf4a6193d0b42bd42259676b4d19974","ar":2.5,"pod":""},{"h":"good-and-ridiculous-ways-to-use-old-skis","t":"Good (and Maybe Ridiculous) Ways To Use Old Skis","dk":0,"sub":["Hard Goods"],"m":3,"d":"","x":"Repurpose your old skis into creative projects, keep them out of the landfill, and show off your skier pride with fun DIY ideas.","img":"/_blob/ac699a65bf56de1b9414559bcae400d2","ar":3.762,"pod":""},{"h":"next-level-skiing-s7-e4-the-skintrack-artist-with-lou-dawson","t":"The Skintrack Artist with Lou Dawson","dk":5,"sub":["Skiing Podcast"],"m":2,"d":"","x":"Ski pioneer Lou Dawson reflects on his journey from daring skier to thoughtful alpinist in this episode, sharing his evolution and insights on gear.","img":"/_blob/7db4ee60af457e7ea4587acff8a0a646","ar":1.528,"pod":"S7 · E4"}]};
+const LENS = [['Any length', () => true], ['Under 5 min', (a) => !a.pod && a.m < 5], ['Long reads', (a) => !a.pod && a.m >= 5], ['Listen', (a) => !!a.pod]];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ep: 0, playing: false, desk: -1, len: 0, q: '', limit: 12, subbed: false }; }
+  renderVals() {
+    const s = this.state, A = J.arts, D = J.desks, set = (o) => () => this.setState(o);
+    const desk = (a) => D[a.dk][0];
+    const ci = A.findIndex((a) => a.h === 'artist-series-2026-danielle-adams'), cover = A[ci];
+    const toc = A.filter((a, i) => i !== ci).slice(0, 6).map((a, i) => ({ n: String(i + 2).padStart(2, '0'), t: a.t, desk: desk(a), m: a.m, img: a.img }));
+    const course = A.filter((a) => a.h.startsWith('ski-buyers-guide-part')).map((a) => { const m = a.t.match(/Part (\d+):\s*(.*)/i); return { n: '0' + m[1], t: m[2].replace(/^Ski /, ''), m: a.m, img: a.img }; });
+    const artists = A.filter((a) => a.h.startsWith('artist-series')).slice(0, 8).map((a) => { const m = a.t.match(/Artist Series (\d{4}):\s*(.*)/); return { year: m[1], name: m[2], m: a.m, img: a.img, alt: 'Portrait of ' + m[2] }; });
+    const pods = A.filter((a) => a.pod);
+    const e = pods[s.ep];
+    const cols = [3, 2, 4].map((k) => { const L = A.filter((a) => a.dk === k); return { n: D[k][0], c: L.length, lead: L[0], more: L.slice(1, 3).map((a) => ({ t: a.t, m: a.m })) }; });
+    const q = s.q.trim().toLowerCase();
+    const match = A.filter((a) => (s.desk < 0 || a.dk === s.desk) && LENS[s.len][1](a) && (!q || (a.t + ' ' + a.x + ' ' + a.sub.join(' ')).toLowerCase().includes(q)));
+    return {
+      total: A.length, epCount: pods.length, deskNav: D.map((d, i) => ({ n: d[0], c: A.filter((a) => a.dk === i).length })),
+      cover: { t: cover.t, x: cover.x, m: cover.m, desk: desk(cover), img: cover.img, alt: 'Danielle Adams with one of her paintings' },
+      toc, course, courseMin: course.reduce((n, c) => n + c.m, 0), artists,
+      ep: { t: e.t, pod: e.pod, img: e.img, alt: e.t, prog: s.playing ? '34%' : '0%', time: s.playing ? '18:42 / 54:10' : '54:10 [CONFIRM]' },
+      togglePlay: set({ playing: !s.playing }), playIcon: s.playing ? 'II' : '▶', playLabel: s.playing ? 'Pause episode' : 'Play episode',
+      eps: pods.slice(0, 7).map((p, i) => ({ t: p.t, pod: p.pod, sel: i === s.ep ? 'true' : 'false', op: i === s.ep ? '1' : '0.72', mark: i === s.ep ? (s.playing ? 'Playing' : 'Ready') : 'Play', pick: set({ ep: i, playing: true }) })),
+      cols,
+      q: s.q, setQ: (ev) => this.setState({ q: ev && ev.target ? ev.target.value : '', limit: 12 }),
+      fDesk: [{ t: 'Every desk', i: -1 }].concat(D.map((d, i) => ({ t: d[0], i }))).map((f) => ({ t: f.t, sel: s.desk === f.i ? 'true' : 'false', bg: s.desk === f.i ? '#0b1118' : 'transparent', fg: s.desk === f.i ? '#f3f4f2' : '#0b1118', pick: set({ desk: f.i, limit: 12 }) })),
+      fLen: LENS.map((l, i) => ({ t: l[0], sel: s.len === i ? 'true' : 'false', bg: s.len === i ? '#0b1118' : 'transparent', fg: s.len === i ? '#f3f4f2' : '#0b1118', pick: set({ len: i, limit: 12 }) })),
+      rows: match.slice(0, s.limit).map((a) => ({ t: (a.pod ? a.pod + ': ' : '') + a.t, d: a.d || 'From the archive', desk: desk(a), len: a.pod ? 'Listen' : a.m + ' min' })),
+      shown: Math.min(s.limit, match.length), matched: match.length, more: match.length > s.limit, none: match.length === 0, loadMore: set({ limit: s.limit + 12 }),
+      subscribe: set({ subbed: true }), subbed: s.subbed, notSubbed: !s.subbed
+    };
+  }
+}
+</script>
+</body>
+</html>
