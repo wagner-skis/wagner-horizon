@@ -1,0 +1,105 @@
+{%- doc -%}
+  Wagner mobile drawer footer: the calls to action and shop contact details
+  shown below the navigation tree — Get Fitted, Talk to a Ski Designer, My Ski
+  File (when customer accounts are on), then phone, address and hours. Every
+  value comes from the Wagner theme settings, so the drawer, header and footer
+  stay in sync. Each line is optional and omitted when its setting is blank.
+{%- enddoc -%}
+
+{%- liquid
+  assign talk_url = settings.wagner_talk_url | default: '/pages/ski-talk'
+  assign talk_label = settings.wagner_talk_label | default: 'Talk to a Ski Designer'
+  assign fit_url = settings.wagner_get_fitted_url | default: '/pages/skierdna'
+  assign fit_label = settings.wagner_get_fitted_label | default: 'Get Fitted'
+  assign ski_file_label = settings.wagner_ski_file_label | default: 'My Ski File'
+  assign phone = settings.wagner_phone
+  assign phone_tel = settings.wagner_phone_tel | default: phone
+  assign address = settings.wagner_address
+  assign hours = settings.wagner_hours
+-%}
+
+<div class="wagner-drawer-contact">
+  {%- if fit_label != blank -%}
+    <a class="wagner-drawer-contact__cta button" href="{{ fit_url }}">{{ fit_label }}</a>
+  {%- endif -%}
+
+  <div class="wagner-drawer-contact__links">
+    {%- if talk_label != blank -%}
+      <a class="wagner-drawer-contact__link" href="{{ talk_url }}">{{ talk_label }}</a>
+    {%- endif -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="wagner-drawer-contact__link" href="{{ routes.account_url }}">{{ ski_file_label }}</a>
+    {%- endif -%}
+  </div>
+
+  {%- if phone != blank or address != blank or hours != blank -%}
+    <div class="wagner-drawer-contact__shop">
+      {%- if phone != blank -%}
+        <a class="wagner-drawer-contact__phone" href="tel:{{ phone_tel | remove: ' ' | remove: '-' }}">{{ phone }}</a>
+      {%- endif -%}
+      {%- if address != blank -%}
+        <p class="wagner-drawer-contact__address">{{ address | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if hours != blank -%}
+        <p class="wagner-drawer-contact__hours">{{ hours }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .wagner-drawer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md, 1rem);
+    padding: var(--padding-lg, 1.5rem) var(--drawer-padding, 1.5rem);
+    border-block-start: var(--style-border-width, 1px) solid var(--color-border);
+    margin-block-start: var(--margin-sm, 1rem);
+  }
+
+  .wagner-drawer-contact__cta.button {
+    width: 100%;
+    min-height: var(--minimum-touch-target, 44px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wagner-drawer-contact__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-2xs, 0.5rem);
+  }
+
+  .wagner-drawer-contact__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--minimum-touch-target, 44px);
+    text-decoration: none;
+    color: var(--color-foreground);
+    font-family: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .wagner-drawer-contact__shop {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-2xs, 0.5rem);
+    font-family: var(--font-body--family);
+    font-size: var(--font-size--sm, 0.875rem);
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .wagner-drawer-contact__phone {
+    width: max-content;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .wagner-drawer-contact__shop p {
+    margin: 0;
+  }
+{% endstylesheet %}

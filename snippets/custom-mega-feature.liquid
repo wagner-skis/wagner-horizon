@@ -1,0 +1,129 @@
+{%- doc -%}
+  Mega-menu feature card.
+
+  Renders the `mega_menu_feature` metaobject entry whose "Menu item title"
+  matches the given top-level menu item, if one exists. The image is optional,
+  so a text-only entry (eyebrow + title + CTA) still renders. Renders nothing
+  when the metaobject type is absent or has no matching entry, so the mega panel
+  degrades gracefully before any entries are created.
+
+  @param {string} link_title - the top-level menu item title to match against
+{%- enddoc -%}
+
+{%- liquid
+  assign found = false
+  for feature in shop.metaobjects.mega_menu_feature.values
+    if feature.menu_item_title.value == link_title
+      assign match = feature
+      assign found = true
+      break
+    endif
+  endfor
+-%}
+
+{%- if found -%}
+  {%- assign feat_url = match.url.value | default: '#' -%}
+  <div class="mega-menu__column mega-menu__column--span-2 wagner-mega-feature">
+    <a class="wagner-mega-feature__link" href="{{ feat_url }}">
+      {%- if match.image.value != blank -%}
+        <span class="wagner-mega-feature__media">
+          {{
+            match.image.value
+            | image_url: width: 640
+            | image_tag:
+              loading: 'lazy',
+              widths: '320, 480, 640',
+              sizes: '(min-width: 990px) 320px, 60vw',
+              class: 'wagner-mega-feature__img',
+              alt: match.title.value | default: link_title
+          }}
+        </span>
+      {%- endif -%}
+      <span class="wagner-mega-feature__body">
+        {%- if match.eyebrow.value != blank -%}
+          <span class="wagner-eyebrow wagner-mega-feature__eyebrow">{{ match.eyebrow.value }}</span>
+        {%- endif -%}
+        {%- if match.title.value != blank -%}
+          <span class="wagner-mega-feature__title">{{ match.title.value }}</span>
+        {%- endif -%}
+        {%- if match.cta_label.value != blank -%}
+          <span class="wagner-mega-feature__cta">
+            {{ match.cta_label.value }}
+            <span class="wagner-mega-feature__arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        {%- endif -%}
+      </span>
+    </a>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .wagner-mega-feature {
+    align-self: start;
+  }
+
+  .wagner-mega-feature__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm, 0.75rem);
+    text-decoration: none;
+    color: var(--color-foreground);
+    padding: var(--padding-md, 1rem);
+    border: var(--style-border-width, 1px) solid var(--color-border);
+    background-color: rgb(var(--color-foreground-rgb) / 0.02);
+    height: 100%;
+    transition: background-color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+
+  .wagner-mega-feature__link:hover {
+    background-color: rgb(var(--color-foreground-rgb) / 0.05);
+  }
+
+  .wagner-mega-feature__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .wagner-mega-feature__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wagner-mega-feature__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-2xs, 0.5rem);
+  }
+
+  .wagner-mega-feature__eyebrow {
+    margin: 0;
+  }
+
+  .wagner-mega-feature__title {
+    font-family: var(--font-heading--family);
+    font-size: var(--font-size--lg, 1.25rem);
+    line-height: 1.15;
+  }
+
+  .wagner-mega-feature__cta {
+    font-family: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--wagner-navy, #1a3a5c);
+  }
+
+  .wagner-mega-feature__link:hover .wagner-mega-feature__arrow {
+    transform: translateX(3px);
+  }
+
+  .wagner-mega-feature__arrow {
+    transition: transform var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+{% endstylesheet %}

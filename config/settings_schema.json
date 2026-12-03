@@ -2297,5 +2297,109 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Wagner",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Contact"
+      },
+      {
+        "type": "paragraph",
+        "content": "Edited once here, read by the header drawer, footer visit block, cart and contact blocks."
+      },
+      {
+        "type": "text",
+        "id": "wagner_phone",
+        "label": "Phone (display)",
+        "default": "970-728-0107"
+      },
+      {
+        "type": "text",
+        "id": "wagner_phone_tel",
+        "label": "Phone (dial)",
+        "info": "Digits only, no spaces or dashes. Used for the tel: link.",
+        "default": "9707280107"
+      },
+      {
+        "type": "textarea",
+        "id": "wagner_address",
+        "label": "Address",
+        "default": "200 South Fir Street\nTelluride, CO 81435"
+      },
+      {
+        "type": "text",
+        "id": "wagner_hours",
+        "label": "Hours",
+        "default": "Mon–Fri · 9–5 MT"
+      },
+      {
+        "type": "text",
+        "id": "wagner_map_url",
+        "label": "Map link",
+        "default": "https://maps.google.com/?q=200+South+Fir+Street+Telluride+CO+81435"
+      },
+      {
+        "type": "header",
+        "content": "Calls to action"
+      },
+      {
+        "type": "text",
+        "id": "wagner_talk_label",
+        "label": "Talk link label",
+        "default": "Talk to a Ski Designer"
+      },
+      {
+        "type": "url",
+        "id": "wagner_talk_url",
+        "label": "Talk link URL",
+        "info": "Defaults to the Start a Call page when blank."
+      },
+      {
+        "type": "text",
+        "id": "wagner_get_fitted_label",
+        "label": "Get Fitted button label",
+        "default": "Get Fitted"
+      },
+      {
+        "type": "url",
+        "id": "wagner_get_fitted_url",
+        "label": "Get Fitted button URL",
+        "info": "Defaults to the Get Fitted page when blank."
+      },
+      {
+        "type": "text",
+        "id": "wagner_ski_file_label",
+        "label": "My Ski File label",
+        "default": "My Ski File"
+      },
+      {
+        "type": "header",
+        "content": "Commerce"
+      },
+      {
+        "type": "number",
+        "id": "wagner_free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store currency, e.g. 500. Leave blank to hide the shipping meter."
+      },
+      {
+        "type": "header",
+        "content": "Integrations"
+      },
+      {
+        "type": "text",
+        "id": "wagner_skierdna_api_base",
+        "label": "Skier DNA API base URL",
+        "info": "Used by the Get Fitted / ski file flows in later phases."
+      },
+      {
+        "type": "text",
+        "id": "wagner_klaviyo_list_dispatch",
+        "label": "Klaviyo list ID — The Dispatch",
+        "info": "Newsletter sign-up list used by footer and journal."
+      }
+    ]
   }
 ]

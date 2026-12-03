@@ -1,0 +1,63 @@
+{%- doc -%}
+  Wagner free-mounting note.
+
+  Shown in the cart (drawer + cart page) when the cart holds both a Wagner ski
+  and a binding. The mounting choice and boot sole length themselves ride as
+  line item properties and are rendered as readable lines by cart-products.
+
+  Binding detection prefers the `wagner.free_mounting` product metafield
+  (created in a later phase) and falls back to the product type while that
+  metafield is unpopulated.
+{%- enddoc -%}
+
+{%- liquid
+  assign has_ski = false
+  assign has_binding = false
+  for item in cart.items
+    assign ptype = item.product.type
+    if ptype == 'Skis' or ptype == 'Factory Skis'
+      assign has_ski = true
+    endif
+    if item.product.metafields.wagner.free_mounting.value == true
+      assign has_binding = true
+    elsif ptype contains 'Binding'
+      assign has_binding = true
+    endif
+  endfor
+-%}
+
+{%- if has_ski and has_binding -%}
+  <div class="wagner-mount-note" role="note">
+    <span class="wagner-mount-note__icon" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="wagner-mount-note__text">
+      Free mounting included with your Wagner skis.
+    </span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .wagner-mount-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-2xs, 0.5rem);
+    width: 100%;
+    padding: var(--padding-sm, 0.75rem) var(--padding-md, 1rem);
+    border: var(--style-border-width, 1px) solid var(--color-border);
+    background-color: rgb(var(--color-foreground-rgb) / 0.03);
+    font-family: var(--font-body--family);
+    font-size: var(--font-size--sm, 0.875rem);
+    line-height: 1.4;
+    color: var(--color-foreground);
+  }
+
+  .wagner-mount-note__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    margin-block-start: 1px;
+    color: var(--wagner-alpen, #e8794a);
+  }
+{% endstylesheet %}

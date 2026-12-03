@@ -14,110 +14,61 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "group_visit": {
-          "type": "group",
+        "visit": {
+          "type": "custom-footer-visit",
           "name": "Visit",
           "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "none",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "heading": "Visit"
           },
-          "blocks": {
-            "visit_heading": {
-              "type": "text",
-              "name": "Heading",
-              "settings": {
-                "text": "<p>Visit</p>",
-                "width": "100%",
-                "alignment": "left",
-                "type_preset": "h6",
-                "case": "uppercase",
-                "letter_spacing": "0.18em",
-                "color": "var(--color-foreground)"
-              },
-              "blocks": {}
-            },
-            "visit_address": {
-              "type": "text",
-              "name": "Address",
-              "settings": {
-                "text": "<p>200 South Fir Street<br>Telluride, CO 81435<br>970-728-0107</p>",
-                "width": "100%",
-                "alignment": "left",
-                "type_preset": "rte",
-                "color": "var(--color-foreground)"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": ["visit_heading", "visit_address"]
+          "blocks": {}
         },
-        "group_help": {
-          "type": "group",
-          "name": "Help",
+        "menu_skis": {
+          "type": "menu",
+          "name": "Skis",
           "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
+            "menu": "footer-skis",
+            "heading": "Skis",
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
             "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "none",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "heading_preset": "h6",
+            "link_preset": "paragraph"
           },
-          "blocks": {
-            "help_heading": {
-              "type": "text",
-              "name": "Heading",
-              "settings": {
-                "text": "<p>Help</p>",
-                "width": "100%",
-                "alignment": "left",
-                "type_preset": "h6",
-                "case": "uppercase",
-                "letter_spacing": "0.18em",
-                "color": "var(--color-foreground)"
-              },
-              "blocks": {}
-            },
-            "help_menu": {
-              "type": "menu",
-              "name": "Footer menu",
-              "settings": {
-                "menu": "footer"
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "menu_learn": {
+          "type": "menu",
+          "name": "Learn",
+          "settings": {
+            "menu": "footer-learn",
+            "heading": "Learn",
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
+            "inherit_color_scheme": true,
+            "heading_preset": "h6",
+            "link_preset": "paragraph"
           },
-          "block_order": ["help_heading", "help_menu"]
+          "blocks": {}
+        },
+        "menu_service": {
+          "type": "menu",
+          "name": "Service",
+          "settings": {
+            "menu": "footer-service",
+            "heading": "Service",
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
+            "inherit_color_scheme": true,
+            "heading_preset": "h6",
+            "link_preset": "paragraph"
+          },
+          "blocks": {}
         },
         "group_newsletter": {
           "type": "group",
@@ -148,7 +99,7 @@
               "type": "text",
               "name": "Heading",
               "settings": {
-                "text": "<p>Stay in the loop</p>",
+                "text": "<p>The Dispatch</p>",
                 "width": "100%",
                 "alignment": "left",
                 "type_preset": "h6",
@@ -187,18 +138,24 @@
                 "youtube_url": "https://www.youtube.com/@wagnerskis"
               },
               "blocks": {}
+            },
+            "newsletter_payment": {
+              "type": "payment-icons",
+              "name": "Payment icons",
+              "settings": {},
+              "blocks": {}
             }
           },
-          "block_order": ["newsletter_heading", "newsletter_text", "newsletter_signup", "newsletter_social"]
-        },
-        "payment_icons": {
-          "type": "payment-icons",
-          "name": "Payment icons",
-          "settings": {},
-          "blocks": {}
+          "block_order": [
+            "newsletter_heading",
+            "newsletter_text",
+            "newsletter_signup",
+            "newsletter_social",
+            "newsletter_payment"
+          ]
         }
       },
-      "block_order": ["group_visit", "group_help", "group_newsletter", "payment_icons"],
+      "block_order": ["visit", "menu_skis", "menu_learn", "menu_service", "group_newsletter"],
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",

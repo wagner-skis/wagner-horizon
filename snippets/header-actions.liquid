@@ -49,6 +49,29 @@
   {% endif %}
   {{- block.shopify_attributes -}}
 >
+  {%- liquid
+    assign talk_url = settings.wagner_talk_url | default: '/pages/ski-talk'
+    assign talk_label = settings.wagner_talk_label | default: 'Talk to a Ski Designer'
+    assign fit_url = settings.wagner_get_fitted_url | default: '/pages/skierdna'
+    assign fit_label = settings.wagner_get_fitted_label | default: 'Get Fitted'
+  -%}
+  {%- if talk_label != blank -%}
+    <a
+      class="header-actions__action header-actions__talk"
+      href="{{ talk_url }}"
+    >
+      {{- talk_label -}}
+    </a>
+  {%- endif -%}
+  {%- if fit_label != blank -%}
+    <a
+      class="header-actions__action header-actions__get-fitted button"
+      href="{{ fit_url }}"
+    >
+      {{- fit_label -}}
+    </a>
+  {%- endif -%}
+
   {% if shop.customer_accounts_enabled %}
     {% liquid
       assign account_actions_style = ''
@@ -683,6 +706,55 @@
 
     .header__column--right .header-actions--text {
       margin-inline-start: 0;
+    }
+  }
+
+  /* ---- Wagner header CTAs: Talk to a Ski Designer + Get Fitted ---- */
+  header-actions {
+    align-items: center;
+    gap: var(--gap-md, 1rem);
+  }
+
+  a.header-actions__talk {
+    display: none;
+    align-items: center;
+    white-space: nowrap;
+    font-family: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-foreground);
+    transition: opacity var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+
+  a.header-actions__talk:hover,
+  a.header-actions__talk:focus-visible {
+    opacity: 0.6;
+  }
+
+  a.header-actions__get-fitted.button {
+    display: none;
+    align-items: center;
+    white-space: nowrap;
+    height: auto;
+    min-height: var(--minimum-touch-target, 44px);
+    padding-block: 0;
+    padding-inline: var(--padding-md, 1rem);
+    font-size: var(--font-size--sm, 0.875rem);
+  }
+
+  /* Get Fitted from tablet up */
+  @media screen and (min-width: 750px) {
+    a.header-actions__get-fitted.button {
+      display: inline-flex;
+    }
+  }
+
+  /* Talk link only when there is room (wide desktop) */
+  @media screen and (min-width: 1360px) {
+    a.header-actions__talk {
+      display: inline-flex;
     }
   }
 {% endstylesheet %}

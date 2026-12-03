@@ -327,3 +327,41 @@
   .wa-hide-s { display: none !important; }
   .wa-full-s { width: 100% !important; box-sizing: border-box; }
 }
+
+/* ============================================================
+   Footer — Phase 2 brand polish over Horizon's footer blocks
+   (footer runs on color scheme 2 / Night)
+   ============================================================ */
+.footer-content .menu__heading,
+.footer-content .menu__heading.h6 {
+  font-family: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: var(--wagner-eyebrow-tracking, 0.18em);
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground-rgb) / 0.6);
+}
+
+.footer-content .menu__item a,
+.wagner-visit__body a {
+  text-decoration: none;
+  color: var(--color-foreground);
+  transition: opacity var(--wagner-fast, 180ms) var(--wagner-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+
+.footer-content .menu__item a:hover,
+.footer-content .menu__item a:focus-visible,
+.wagner-visit__body a:hover,
+.wagner-visit__body a:focus-visible {
+  opacity: 0.6;
+}
+
+.footer-content .social-links {
+  margin-top: var(--margin-sm, 1rem);
+}
+
+@media (min-width: 990px) {
+  .footer-content {
+    align-items: start;
+  }
+}
