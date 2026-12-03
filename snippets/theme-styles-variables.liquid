@@ -38,9 +38,10 @@
     --font-subheading--family: 'DIN Next LT Pro', sans-serif;
     --font-subheading--style: normal;
     --font-subheading--weight: {{ settings.type_subheading_weight }};
-    --font-heading--family: 'DIN Next LT Pro', sans-serif;
+    --font-heading--family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --font-heading--style: normal;
-    --font-heading--weight: {{ settings.type_heading_weight }};
+    /* Instrument Serif ships a single 400 weight; pin to 400 so headings never faux-bold. */
+    --font-heading--weight: 400;
     --font-accent--family: 'DIN Next LT Pro', sans-serif;
     --font-accent--style: normal;
     --font-accent--weight: {{ settings.type_accent_weight }};

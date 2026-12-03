@@ -1,10 +1,24 @@
 /* Wagner brand layer — additive only. Loads after base.css. */
 
 :root {
-  --wagner-navy: #1a3a5c;
-  --wagner-ink: #0a0a0a;
+  /* Palette (concept: see docs/design-concepts/wagner-site.css) */
+  --wagner-ink: #0b1118; /* Night / ink — dark sections, headings on paper */
+  --wagner-night: #0b1118;
+  --wagner-paper: #f3f4f2; /* page background */
+  --wagner-mist: #eceeea; /* text on night */
+  --wagner-card: #fafaf8; /* raised card surface */
+  --wagner-line: #d5d9db; /* hairline borders */
+  --wagner-slate: #59616a; /* secondary / meta text */
+  --wagner-navy: #1a3a5c; /* focus, links */
+  --wagner-alpen: #e8794a; /* single live mark: cart badge, waist marks, progress */
+
   --wagner-eyebrow-tracking: 0.18em;
   --wagner-link-underline-duration: 240ms;
+
+  /* Motion */
+  --wagner-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wagner-slow: 650ms;
+  --wagner-fast: 180ms;
 }
 
 /* ---------- Scrollbar ---------- */
@@ -35,9 +49,9 @@
 /* Use on small text overlays above headings: "CUSTOM SKIS", "01 — TALK". */
 .wagner-eyebrow {
   display: inline-block;
-  font-family: var(--font-subheading--family, var(--font-body--family));
-  font-weight: 500;
-  font-size: 0.75rem;
+  font-family: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-weight: 400;
+  font-size: 0.6875rem; /* 11px */
   line-height: 1;
   letter-spacing: var(--wagner-eyebrow-tracking);
   text-transform: uppercase;
@@ -129,7 +143,7 @@
   display: block;
 }
 .wagner-img-hover img {
-  transition: transform 600ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  transition: transform var(--wagner-slow) var(--wagner-ease);
   will-change: transform;
 }
 .wagner-img-hover:hover img,
@@ -144,4 +158,172 @@
   .wagner-img-hover img {
     transition: none;
   }
+}
+
+/* =====================================================================
+   Brand layer: display type, scroll reveal, grind, monochrome, accent
+   ===================================================================== */
+
+/* ---------- Display type (fluid, Instrument Serif) ---------- */
+/* Sized from a 1440px target; floor ~38% but never below the min. */
+.wagner-display {
+  font-family: var(--font-heading--family, 'Instrument Serif', Georgia, serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+.wagner-display--sm {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.08;
+}
+.wagner-display em,
+.wagner-display i { font-style: italic; }
+
+/* ---------- Scroll reveal ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wagner-rise {
+      animation: wagner-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    @keyframes wagner-rise {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+}
+
+/* ---------- Grind texture ----------
+   Fine technical hatch, currentColor-weighted so it reads on paper or night.
+   Drop in brand grind SVGs later by overriding background-image. */
+.wagner-grind {
+  --wagner-grind-color: rgba(11, 17, 24, 0.06);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--wagner-grind-color) 0 1px,
+    transparent 1px 7px
+  );
+}
+.wagner-grind--night { --wagner-grind-color: rgba(236, 238, 234, 0.08); }
+
+.wagner-grind-glint { position: relative; overflow: hidden; }
+.wagner-grind-glint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(232, 121, 74, 0.16) 50%,
+    transparent 58%
+  );
+  transform: translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wagner-grind-glint::after {
+      animation: wagner-glint linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    @keyframes wagner-glint { to { transform: translateX(120%); } }
+  }
+}
+
+/* ---------- Monochrome photography (mood photos; skis/graphics stay color) ---------- */
+.wagner-bw { filter: grayscale(1) contrast(1.05); }
+
+/* ---------- Alpenglow accent (the single live mark) ---------- */
+.wagner-accent { color: var(--wagner-alpen); }
+.wagner-accent-bg { background-color: var(--wagner-alpen); color: var(--wagner-ink); }
+
+/* =====================================================================
+   Responsive utilities (wa-*) — grids, hide-on-phone, scroll box,
+   table-to-cards. Additive; opt-in per element.
+   ===================================================================== */
+.wa-g2, .wa-g3, .wa-g4, .wa-g5, .wa-g6, .wa-g7, .wa-g8,
+.wa-ga, .wa-k2, .wa-k3, .wa-k4 {
+  display: grid;
+  gap: clamp(16px, 2vw, 32px);
+}
+.wa-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wa-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wa-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wa-g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.wa-g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.wa-g7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.wa-g8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+/* auto grid */
+.wa-ga { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+/* picture grids: stay multi-column on phones (do not collapse to 1) */
+.wa-k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wa-k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wa-k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* horizontal scroll row */
+.wa-scrollx { display: flex; gap: clamp(12px, 1.5vw, 20px); }
+/* wide-content scroll box (comparison tables etc.) */
+.wa-xbox { max-width: 100%; }
+
+/* tap target helper */
+.wa-tap { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 1023px) {
+  .wa-g5, .wa-g6, .wa-g7, .wa-g8 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .wa-ga { grid-template-columns: minmax(0, 1fr); }
+  .wa-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wa-hide-m { display: none !important; }
+  .wa-static { position: static !important; top: auto !important; }
+  .wa-hauto { height: auto !important; min-height: 0 !important; }
+  .wa-col { flex-direction: column !important; align-items: stretch !important; }
+  .wa-scrollx {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .wa-scrollx::-webkit-scrollbar { display: none; }
+  .wa-scrollx > * { flex: none; scroll-snap-align: start; }
+  .wa-xbox { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .wa-xbox > * { min-width: 720px; }
+  /* table -> labeled cards */
+  .wa-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .wa-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--wagner-line);
+  }
+  .wa-table th[scope="row"] { grid-column: 1 / -1; padding: 0 !important; }
+  .wa-table td { padding: 0 !important; }
+  .wa-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: 'Fragment Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--wagner-slate);
+  }
+}
+@media (max-width: 767px) {
+  .wa-g3 { grid-template-columns: minmax(0, 1fr); }
+  .wa-g5, .wa-g6, .wa-g7, .wa-g8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wa-pad-m { padding-left: 20px !important; padding-right: 20px !important; }
+}
+@media (max-width: 559px) {
+  .wa-g2, .wa-g4, .wa-g5, .wa-g6, .wa-g7, .wa-g8 { grid-template-columns: minmax(0, 1fr); }
+  /* picture grids hold at 2 columns on the smallest screens */
+  .wa-k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wa-hide-s { display: none !important; }
+  .wa-full-s { width: 100% !important; box-sizing: border-box; }
 }

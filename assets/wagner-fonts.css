@@ -45,3 +45,29 @@
   font-display: swap;
   src: url('DINNextLTPro-BoldItalic.woff2') format('woff2');
 }
+
+/* ---------- Instrument Serif (display serif) — OFL, self-hosted ---------- */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('InstrumentSerif-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('InstrumentSerif-Italic.woff2') format('woff2');
+}
+
+/* ---------- Fragment Mono (labels / eyebrows) — OFL, self-hosted ---------- */
+@font-face {
+  font-family: 'Fragment Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('FragmentMono-Regular.woff2') format('woff2');
+}

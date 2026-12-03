@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "style_guide": {
+      "type": "custom-style-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "style_guide"
+  ]
+}

@@ -1,0 +1,290 @@
+{%- comment -%}
+  Wagner foundations style guide (phase 1).
+  Hidden dev page: assign template "page.style-guide" to a page kept out of nav.
+  Demonstrates type scale, color tokens, color schemes, buttons, chips and the
+  responsive grid utilities at 390 / 768 / 1280 / 1440. Styles below are
+  demo-only (sg-*); the real foundations live in wagner-brand.css + settings.
+{%- endcomment -%}
+
+<div class="sg color-scheme-1">
+  <div class="sg-wrap">
+
+    <header class="sg-block wagner-rise">
+      <span class="wagner-eyebrow wagner-eyebrow--with-rule">Foundations</span>
+      <h1 class="wagner-display">Built in Telluride,<br><em>for one skier.</em></h1>
+      <p class="sg-lede">A living reference for the Wagner design language — type, color, controls and layout. Resize the window to 390, 768, 1280 and 1440&nbsp;px to check the responsive behaviour.</p>
+    </header>
+
+    <hr class="wagner-rule">
+
+    {%- comment -%} TYPE SCALE {%- endcomment -%}
+    <section class="sg-block wagner-rise">
+      <span class="wagner-eyebrow">Type scale</span>
+      <div class="sg-type">
+        <p class="wagner-display wagner-display--sm">Display — Instrument Serif <em>italic</em></p>
+        <h1>Heading 1 — the quiet confidence of a hand-built ski</h1>
+        <h2>Heading 2 — the quiet confidence of a hand-built ski</h2>
+        <h3>Heading 3 — the quiet confidence of a hand-built ski</h3>
+        <h4>Heading 4 — the quiet confidence of a hand-built ski</h4>
+        <h5>Heading 5 — the quiet confidence of a hand-built ski</h5>
+        <h6>Heading 6 — the quiet confidence of a hand-built ski</h6>
+        <p class="sg-body">Body — DIN Next LT Pro. Every pair is designed around one skier: how they ski, where they ski, and what they want more of. The result is a ski that disappears underfoot and does exactly what you ask.</p>
+        <p class="sg-meta">Meta / secondary text — slate, DIN 14px</p>
+        <p><span class="wagner-eyebrow">Fragment Mono label · 01 — Talk</span></p>
+        <p>
+          <a href="#" class="wagner-link">Slide-underline link</a>
+          &nbsp;&nbsp;
+          <a href="#" class="wagner-arrow-link">Arrow link <span aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </section>
+
+    <hr class="wagner-rule">
+
+    {%- comment -%} COLOR TOKENS {%- endcomment -%}
+    <section class="sg-block wagner-rise">
+      <span class="wagner-eyebrow">Color tokens</span>
+      <div class="wa-k4 sg-swatches">
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-paper)"></span>Paper<code>#f3f4f2</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-night)"></span>Night / Ink<code>#0b1118</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-mist)"></span>Mist<code>#eceeea</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-card)"></span>Card<code>#fafaf8</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-line)"></span>Line<code>#d5d9db</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-slate)"></span>Slate<code>#59616a</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-navy)"></span>Navy<code>#1a3a5c</code></div>
+        <div class="sg-swatch"><span class="sg-chip-sw" style="background:var(--wagner-alpen)"></span>Alpenglow<code>#e8794a</code></div>
+      </div>
+    </section>
+
+    <hr class="wagner-rule">
+
+    {%- comment -%} SCHEMES + CONTROLS {%- endcomment -%}
+    <section class="sg-block wagner-rise">
+      <span class="wagner-eyebrow">Color schemes &amp; controls</span>
+      <div class="wa-g3 sg-schemes">
+        {%- assign scheme_names = 'Scheme 1 — Paper,Scheme 2 — Night,Scheme 3 — Card' | split: ',' -%}
+        {%- assign scheme_ids = 'color-scheme-1,color-scheme-2,color-scheme-3' | split: ',' -%}
+        {%- for id in scheme_ids -%}
+          <div class="sg-scheme {{ id }}">
+            <p class="wagner-eyebrow">{{ scheme_names[forloop.index0] }}</p>
+            <h4 class="sg-scheme-h">Hand-built</h4>
+            <p class="sg-scheme-b">Buttons &amp; inputs ship square (radius&nbsp;0).</p>
+            <div class="sg-actions">
+              <a href="#" class="button">Get fitted</a>
+              <a href="#" class="button button-secondary">Learn more</a>
+            </div>
+            <div class="field sg-field">
+              <input class="field__input" id="sg-input-{{ forloop.index }}" type="text" placeholder="you@example.com">
+              <label class="field__label" for="sg-input-{{ forloop.index }}">Email</label>
+            </div>
+            <div class="sg-chips">
+              <button type="button" class="sg-chip sg-chip--active">All</button>
+              <button type="button" class="sg-chip">Powder</button>
+              <button type="button" class="sg-chip">All-mountain</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </section>
+
+    <hr class="wagner-rule">
+
+    {%- comment -%} GRIDS {%- endcomment -%}
+    <section class="sg-block wagner-rise">
+      <span class="wagner-eyebrow">Grids &amp; layout</span>
+
+      <p class="sg-meta">3-up (collapses 3&rarr;1 at 767px)</p>
+      <div class="wa-g3 sg-demo-grid">
+        <div class="sg-box">1</div><div class="sg-box">2</div><div class="sg-box">3</div>
+      </div>
+
+      <p class="sg-meta">4-up (4&rarr;2 at 899px &rarr;1 at 559px)</p>
+      <div class="wa-g4 sg-demo-grid">
+        <div class="sg-box">1</div><div class="sg-box">2</div><div class="sg-box">3</div><div class="sg-box">4</div>
+      </div>
+
+      <p class="sg-meta">Picture grid (holds 2 columns on phones)</p>
+      <div class="wa-k2 sg-demo-grid">
+        <div class="sg-pic"></div><div class="sg-pic"></div><div class="sg-pic"></div><div class="sg-pic"></div>
+      </div>
+
+      <p class="sg-meta">Horizontal scroll row on phones (wa-scrollx)</p>
+      <div class="wa-scrollx sg-scroll">
+        <div class="sg-box sg-box--wide">A</div><div class="sg-box sg-box--wide">B</div>
+        <div class="sg-box sg-box--wide">C</div><div class="sg-box sg-box--wide">D</div>
+        <div class="sg-box sg-box--wide">E</div>
+      </div>
+
+      <p class="sg-meta">Comparison table &rarr; labeled cards under 900px (wa-table)</p>
+      <table class="wa-table sg-table">
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">Waist</th><th scope="col">Radius</th><th scope="col">Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Summit 97</th>
+            <td data-label="Waist">97 mm</td>
+            <td data-label="Radius">18 m</td>
+            <td data-label="Best for">All-mountain</td>
+          </tr>
+          <tr>
+            <th scope="row">Summit 106</th>
+            <td data-label="Waist">106 mm</td>
+            <td data-label="Radius">20 m</td>
+            <td data-label="Best for">50 / 50</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="wagner-rule">
+
+    {%- comment -%} GRIND + MOTION {%- endcomment -%}
+    <section class="sg-block wagner-rise">
+      <span class="wagner-eyebrow">Grind texture &amp; motion</span>
+      <div class="wa-g2 sg-demo-grid">
+        <div class="sg-grind-demo wagner-grind wagner-grind-glint">
+          <span class="wagner-eyebrow">Grind · paper</span>
+        </div>
+        <div class="sg-grind-demo sg-grind-demo--night color-scheme-2 wagner-grind wagner-grind--night wagner-grind-glint">
+          <span class="wagner-eyebrow">Grind · night</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+{% stylesheet %}
+  .sg {
+    background: var(--color-background, var(--wagner-paper));
+    color: var(--color-foreground, var(--wagner-ink));
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  .sg-wrap {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 3.33vw, 48px);
+  }
+  .sg-block { margin-block: clamp(2rem, 5vw, 3.5rem); }
+  .sg-block > .wagner-eyebrow { display: block; margin-bottom: 1.25rem; color: var(--wagner-slate); }
+  .sg-lede {
+    max-width: 44ch;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--wagner-slate);
+  }
+  .sg-type > * { margin-block: 0.4em; }
+  .sg-body { max-width: 60ch; line-height: 1.6; }
+  .sg-meta { color: var(--wagner-slate); font-size: 0.875rem; margin-top: 2rem; }
+
+  /* swatches */
+  .sg-swatches { gap: 16px; }
+  .sg-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.8125rem;
+  }
+  .sg-swatch code { color: var(--wagner-slate); font-size: 0.75rem; }
+  .sg-chip-sw {
+    display: block;
+    height: 72px;
+    border: 1px solid var(--wagner-line);
+  }
+
+  /* schemes */
+  .sg-scheme {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border, var(--wagner-line));
+    padding: 24px;
+  }
+  .sg-scheme-h { margin: 0.25rem 0 0.25rem; }
+  .sg-scheme-b { margin: 0 0 1.25rem; opacity: 0.85; font-size: 0.9375rem; }
+  .sg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.25rem; }
+  .sg-field { margin-bottom: 1.25rem; }
+
+  /* chips */
+  .sg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sg-chip {
+    appearance: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    min-height: 40px;
+    background: transparent;
+    color: inherit;
+    border: 1px solid var(--color-border, var(--wagner-line));
+    transition: background-color var(--wagner-fast) var(--wagner-ease), color var(--wagner-fast) var(--wagner-ease);
+  }
+  .sg-chip:hover { border-color: currentColor; }
+  .sg-chip--active {
+    background: var(--color-foreground, var(--wagner-ink));
+    color: var(--color-background, var(--wagner-paper));
+    border-color: var(--color-foreground, var(--wagner-ink));
+  }
+
+  /* grid demos */
+  .sg-demo-grid { margin-top: 0.75rem; }
+  .sg-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    background: var(--wagner-card);
+    border: 1px solid var(--wagner-line);
+    font-family: 'Fragment Mono', ui-monospace, monospace;
+    color: var(--wagner-slate);
+  }
+  .sg-box--wide { min-width: 220px; }
+  .sg-pic { aspect-ratio: 4 / 3; background: var(--wagner-mist); border: 1px solid var(--wagner-line); }
+  .sg-scroll { margin-top: 0.75rem; }
+  .sg-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+  .sg-table th, .sg-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--wagner-line); }
+  .sg-table thead th {
+    font-family: 'Fragment Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--wagner-slate);
+    font-weight: 400;
+  }
+
+  /* grind demos */
+  .sg-grind-demo {
+    display: flex;
+    align-items: flex-end;
+    min-height: 180px;
+    padding: 20px;
+    background-color: var(--wagner-paper);
+    border: 1px solid var(--wagner-line);
+  }
+  .sg-grind-demo--night {
+    background-color: var(--color-background, var(--wagner-night));
+    color: var(--color-foreground, var(--wagner-mist));
+    border-color: #222a33;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Style guide",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "class": "custom-style-guide-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Style guide",
+      "category": "Wagner"
+    }
+  ]
+}
+{% endschema %}
