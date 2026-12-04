@@ -1,0 +1,10 @@
+# Theme Check configuration for wagner-horizon.
+# Lint only real theme code. The docs/ folder is a reference handoff package
+# (including the Skier DNA scaffold) and workers/ holds Cloudflare Worker code —
+# neither is deployed theme code (see .shopifyignore), so they are not linted.
+extends: :default
+
+ignore:
+  - docs/**
+  - workers/**
+  - node_modules/**
