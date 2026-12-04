@@ -47,7 +47,7 @@
 /* Normalize UA chrome only. Each component button below sets its own
    background / border / padding, so we must NOT zero those here — an
    id-scoped reset would outrank the component classes by specificity. */
-#skier-dna-root button { cursor: pointer; font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+#skier-dna-root button { cursor: pointer; font: inherit; -webkit-appearance: none; appearance: none; }
 #skier-dna-root input,
 #skier-dna-root textarea { font: inherit; }
 #skier-dna-root a { color: inherit; }
@@ -608,6 +608,8 @@
   .sd-reveal__cta { width: 100%; }
 
   .sd-pair-col { flex-basis: 100%; }
+  /* Let the stage grow to the to-scale pair so tall skis don't overlap the head */
+  .sd-pair-stage { height: auto; min-height: 320px; padding: 8px 0 4px; }
   .sd-reveal__main { flex-basis: 100%; }
   .sd-qaside { flex-basis: 100%; border-left: 0; border-top: 1px solid var(--sd-line); }
 
