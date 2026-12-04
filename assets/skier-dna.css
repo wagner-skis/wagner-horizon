@@ -334,6 +334,58 @@
   font-family: 'Fragment Mono', ui-monospace, monospace;
 }
 
+/* ── Anna framing (fitting screens, board SkierDNA.dc.html) ───────────────────
+   Anna's "A" monogram next to the chapter label, an italic acknowledgement in
+   her voice, and a "Why I ask" rationale. Sits on the light form column. */
+.sd-anna {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+.sd-anna__avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #c9d6df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading--family, Georgia, serif);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--wagner-navy, #1a3a5c);
+}
+.sd-anna__body { min-width: 0; }
+.sd-anna__chapter {
+  margin: 0;
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sd-ink) 60%, transparent);
+}
+.sd-anna__ack {
+  margin: 8px 0 0;
+  font-family: var(--font-heading--family, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.35;
+  color: var(--wagner-navy, #1a3a5c);
+}
+.sd-anna__why {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--sd-ink) 68%, transparent);
+}
+.sd-anna__why span {
+  font-weight: 600;
+  color: var(--sd-ink);
+}
+
 /* ── typography ───────────────────────────────────────────────────────────── */
 .sd-eyebrow {
   font-family: var(--font-heading--family, sans-serif);

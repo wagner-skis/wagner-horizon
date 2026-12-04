@@ -636,6 +636,22 @@ function renderAct1(state, config) {
     </div>`;
 }
 
+// ── Anna framing (fitting screens) ──────────────────────────────────────────────
+// Board SkierDNA.dc.html: each fitting step opens with Anna's "A" monogram, the
+// chapter label, an italic acknowledgement in her voice, and a "Why I ask"
+// rationale. Copy is provisional house microcopy (edit to taste).
+function annaIntro(chapter, ack, why) {
+  return `
+          <div class="sd-anna">
+            <div class="sd-anna__avatar" aria-hidden="true">A</div>
+            <div class="sd-anna__body">
+              <p class="sd-anna__chapter">${esc(chapter)}</p>
+              ${ack ? `<p class="sd-anna__ack">${esc(ack)}</p>` : ''}
+              ${why ? `<p class="sd-anna__why"><span>Why I ask:</span> ${esc(why)}</p>` : ''}
+            </div>
+          </div>`;
+}
+
 // ── Act 2 ──────────────────────────────────────────────────────────────────────
 function renderAct2(state, config) {
   const regionDefs = config.regions?.length ? config.regions : [
@@ -709,7 +725,7 @@ function renderAct2(state, config) {
     <div class="sd-act sd-act--2">
       <div class="sd-split sd-split--scroll">
         <div class="sd-form-col sd-form-col--scroll">
-          <div class="sd-eyebrow">Where &amp; when</div>
+          ${annaIntro('Where & when', "Let's start with where and when you ski — it shapes the ski more than anything else.", 'Region, conditions and terrain set the waist width and the profile.')}
           <div class="sd-q-block${errRegion?' sd-q-block--error':''}">
             <h2 class="sd-h2">Where do you want to ski with these?</h2>
             <p class="sd-body">Pick up to three regions.</p>
@@ -766,7 +782,7 @@ function renderAct3(state, config) {
     <div class="sd-act sd-act--3">
       <div class="sd-split">
         <div class="sd-form-col sd-form-col--scroll">
-          <div class="sd-eyebrow">How should it feel?</div>
+          ${annaIntro('How should it feel?', "Now the feel — this is the character I'll tune the ski around.", 'Stability and your bindings decide the layup and how damp the ski rides.')}
           <div class="sd-q-block">
             <h3 class="sd-h3">Stability vs Weight</h3>
             <div class="sd-slider-wrap">
@@ -863,7 +879,7 @@ function renderAct4(state, config) {
     <div class="sd-act sd-act--4">
       <div class="sd-split">
         <div class="sd-form-col">
-          <div class="sd-eyebrow">A few personal details</div>
+          ${annaIntro('A few personal details', 'Last few details, so I can scale the ski to you.', 'Height, weight and ability set the length, the stiffness and where we mount it.')}
           <h1 class="sd-h1" style="font-size:clamp(22px,2.8vw,34px)">${esc(copy.gateCopy || 'Ready for some personal questions?')}</h1>
           <p class="sd-sub">These help us nail your spec.</p>
           <div class="sd-grid-2" style="margin-bottom:0">
