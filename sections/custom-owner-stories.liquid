@@ -41,7 +41,7 @@
               {%- endif -%}
             </div>
             {%- if story.client_name.value != blank -%}<p class="owner-stories__who">{{ story.client_name.value }}</p>{%- endif -%}
-            {%- if story.short_description.value != blank -%}<div class="owner-stories__quote">{{ story.short_description.value }}</div>{%- endif -%}
+            {%- if story.short_description.value != blank -%}<div class="owner-stories__quote rte">{{ story.short_description | metafield_tag }}</div>{%- endif -%}
             {%- if story.title.value != blank -%}<p class="owner-stories__spec">{{ story.title.value }}</p>{%- endif -%}
           </li>
         {%- endfor -%}

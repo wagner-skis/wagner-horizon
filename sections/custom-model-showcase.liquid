@@ -49,7 +49,7 @@
             {%- if model.category.value != blank -%}<p class="wagner-eyebrow">{{ model.category.value }}</p>{%- endif -%}
             <h3 class="model-showcase__name">{{ model.name.value }}</h3>
             {%- if model.tagline.value != blank -%}<p class="model-showcase__tagline">{{ model.tagline.value }}</p>{%- endif -%}
-            {%- if model.story.value != blank -%}<div class="model-showcase__story rte">{{ model.story.value }}</div>{%- endif -%}
+            {%- if model.story.value != blank -%}<div class="model-showcase__story rte">{{ model.story | metafield_tag }}</div>{%- endif -%}
 
             <dl class="model-showcase__facts">
               {%- if model.core.value != blank -%}<div><dt>Core</dt><dd>{{ model.core.value }}</dd></div>{%- endif -%}

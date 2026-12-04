@@ -39,7 +39,7 @@
                 <span>{{ entry.question.value }}</span>
                 <span class="custom-faq__icon" aria-hidden="true"></span>
               </summary>
-              <div class="custom-faq__a rte">{{ entry.answer.value }}</div>
+              <div class="custom-faq__a rte">{{ entry.answer | metafield_tag }}</div>
             </details>
           {%- endif -%}
         {%- endfor -%}

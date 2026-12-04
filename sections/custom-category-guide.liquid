@@ -35,7 +35,7 @@
           {%- for item in guide.items.value -%}
             <li class="custom-guide__q">
               <p class="custom-guide__q-title">{{ item.question.value }}</p>
-              {%- if item.answer.value != blank -%}<div class="custom-guide__q-body rte">{{ item.answer.value }}</div>{%- endif -%}
+              {%- if item.answer.value != blank -%}<div class="custom-guide__q-body rte">{{ item.answer | metafield_tag }}</div>{%- endif -%}
             </li>
           {%- endfor -%}
         </ol>

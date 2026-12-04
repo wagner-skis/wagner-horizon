@@ -43,7 +43,7 @@
                 {{ m.name.value }}
                 {%- if role != blank -%}<span class="layer-explainer__role">{{ role }}</span>{%- endif -%}
               </p>
-              {%- if m.description.value != blank -%}<div class="layer-explainer__desc">{{ m.description.value }}</div>{%- endif -%}
+              {%- if m.description.value != blank -%}<div class="layer-explainer__desc rte">{{ m.description | metafield_tag }}</div>{%- endif -%}
             </div>
           </li>
         {%- endfor -%}

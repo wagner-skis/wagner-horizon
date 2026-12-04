@@ -742,6 +742,19 @@
     padding-block: 0;
     padding-inline: var(--padding-md, 1rem);
     font-size: var(--font-size--sm, 0.875rem);
+    /* Pin readable CTA colors so the button stays legible in every header
+       state (solid and transparent-over-hero scheme-6), independent of the
+       header color scheme's primary-button tokens. */
+    background: var(--wagner-ink, #0a0a0a);
+    border: 1px solid var(--wagner-ink, #0a0a0a);
+    color: #fff;
+  }
+
+  a.header-actions__get-fitted.button:hover,
+  a.header-actions__get-fitted.button:focus-visible {
+    background: var(--wagner-navy, #1a3a5c);
+    border-color: var(--wagner-navy, #1a3a5c);
+    color: #fff;
   }
 
   /* Get Fitted from tablet up */
