@@ -1,0 +1,37 @@
+{%- doc -%}
+  Wagner "what we control" condition — a data-only theme block. Its settings are
+  read by the parent section (sections/custom-what-we-control.liquid) from
+  section.blocks and serialized for the <wagner-levers> component; the block
+  renders no markup of its own.
+{%- enddoc -%}
+
+{% schema %}
+{
+  "name": "Condition",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Chip label" },
+    { "type": "textarea", "id": "goal", "label": "Goal line" },
+    { "type": "textarea", "id": "trade", "label": "Trade-off text" },
+    { "type": "header", "content": "Lever 1" },
+    { "type": "range", "id": "pos1", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "set1", "label": "Setting" },
+    { "type": "textarea", "id": "why1", "label": "Why" },
+    { "type": "header", "content": "Lever 2" },
+    { "type": "range", "id": "pos2", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "set2", "label": "Setting" },
+    { "type": "textarea", "id": "why2", "label": "Why" },
+    { "type": "header", "content": "Lever 3" },
+    { "type": "range", "id": "pos3", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "set3", "label": "Setting" },
+    { "type": "textarea", "id": "why3", "label": "Why" },
+    { "type": "header", "content": "Lever 4" },
+    { "type": "range", "id": "pos4", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "set4", "label": "Setting" },
+    { "type": "textarea", "id": "why4", "label": "Why" },
+    { "type": "header", "content": "Lever 5" },
+    { "type": "range", "id": "pos5", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "set5", "label": "Setting" },
+    { "type": "textarea", "id": "why5", "label": "Why" }
+  ]
+}
+{% endschema %}

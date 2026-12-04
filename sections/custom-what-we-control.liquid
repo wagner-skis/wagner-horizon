@@ -233,43 +233,9 @@
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
   "blocks": [
-    { "type": "custom_condition", "name": "Condition", "settings": [
-      { "type": "text", "id": "label", "label": "Chip label" },
-      { "type": "textarea", "id": "goal", "label": "Goal line" },
-      { "type": "textarea", "id": "trade", "label": "Trade-off text" },
-      { "type": "header", "content": "Lever 1" },
-      { "type": "range", "id": "pos1", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
-      { "type": "text", "id": "set1", "label": "Setting" },
-      { "type": "textarea", "id": "why1", "label": "Why" },
-      { "type": "header", "content": "Lever 2" },
-      { "type": "range", "id": "pos2", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
-      { "type": "text", "id": "set2", "label": "Setting" },
-      { "type": "textarea", "id": "why2", "label": "Why" },
-      { "type": "header", "content": "Lever 3" },
-      { "type": "range", "id": "pos3", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
-      { "type": "text", "id": "set3", "label": "Setting" },
-      { "type": "textarea", "id": "why3", "label": "Why" },
-      { "type": "header", "content": "Lever 4" },
-      { "type": "range", "id": "pos4", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
-      { "type": "text", "id": "set4", "label": "Setting" },
-      { "type": "textarea", "id": "why4", "label": "Why" },
-      { "type": "header", "content": "Lever 5" },
-      { "type": "range", "id": "pos5", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
-      { "type": "text", "id": "set5", "label": "Setting" },
-      { "type": "textarea", "id": "why5", "label": "Why" }
-    ] },
-    { "type": "custom_terrain", "name": "Spec preview: terrain", "settings": [
-      { "type": "text", "id": "label", "label": "Chip label" },
-      { "type": "number", "id": "waist", "label": "Waist (mm)" },
-      { "type": "text", "id": "radius", "label": "Radius (m)" },
-      { "type": "textarea", "id": "line", "label": "Line" }
-    ] },
-    { "type": "custom_feel", "name": "Spec preview: feel", "settings": [
-      { "type": "text", "id": "label", "label": "Chip label" },
-      { "type": "number", "id": "dl", "label": "Length change (cm)" },
-      { "type": "text", "id": "dr", "label": "Radius change (m)" },
-      { "type": "textarea", "id": "line", "label": "Line" }
-    ] }
+    { "type": "custom_condition" },
+    { "type": "custom_terrain" },
+    { "type": "custom_feel" }
   ],
   "presets": [ {
     "name": "Wagner what we control",
