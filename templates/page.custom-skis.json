@@ -3,36 +3,71 @@
     "hero": {
       "type": "custom-page-hero",
       "settings": {
-        "eyebrow": "Custom Skis",
-        "title_line_1": "Your skis,",
-        "title_line_2": "built around you",
-        "price_line": "From $1,750",
+        "night": true,
+        "overlay": true,
+        "overlay_opacity": 45,
+        "height": "large",
+        "eyebrow": "Wagner Custom Skis · The whole process, opened up",
+        "title_line_1": "From your first answer",
+        "title_line_2": "to your first chair.",
+        "intro": "<p>Seven steps, one ski designer, one factory at the base of the lifts in Telluride. Here is every step, who does it, and what you get.</p>",
+        "price_line": "From $2,095. Every step on this page is included.",
         "button_1_label": "Get Fitted",
         "button_1_url": "/pages/skierdna",
         "button_2_label": "Talk to a Ski Designer",
         "button_2_url": "/pages/ski-talk",
         "show_grind_band": true,
-        "color_scheme": "scheme-6"
+        "color_scheme": "scheme-2"
       }
     },
     "sticky": {
       "type": "custom-sticky-cta",
       "settings": {
-        "price_line": "Custom skis from $1,750",
+        "price_line": "From $2,095",
+        "phone": "(970) 728-0107",
         "primary_label": "Get Fitted",
         "primary_url": "/pages/skierdna",
         "secondary_label": "Schedule a Call",
         "secondary_url": "/pages/ski-talk",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-2"
       }
     },
     "audience": {
-      "type": "custom-feature-grid",
-      "settings": { "eyebrow": "Who it's for", "heading": "Built for how you ski", "columns": "3", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-reasons-grid",
+      "settings": {
+        "heading": "Custom is not for experts. <em>It is for you.</em>",
+        "intro": "A ski is a set of choices about length, width, shape, flex and stiffness. Off the shelf, someone made them for an average skier. Here, they are made for you.",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
+      "blocks": {
+        "r1": { "type": "reason", "settings": { "title": "If you are still learning", "body": "Skis set up for your height, weight and ability are easier to turn and easier to stop. You spend the day skiing, not fighting your equipment." } },
+        "r2": { "type": "reason", "settings": { "title": "If you ski a lot", "body": "A pair designed for your terrain and your turns, built to last, so you stop replacing skis every few seasons and stop demoing to find the next one." } },
+        "r3": { "type": "reason", "settings": { "title": "If your body talks back", "body": "Flex, stiffness and release are set around your knees, hips, back and ankles. Less strain means longer days, and more of them." } },
+        "r4": { "type": "reason", "settings": { "title": "If you have tried everything", "body": "Nothing off a shelf was built for you. Tell your ski designer what never worked; that is where your design starts." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"]
     },
     "compare": {
-      "type": "custom-factory-vs-custom",
-      "settings": { "eyebrow": "Factory or custom", "heading": "Which path is yours?", "custom_cta_label": "Get Fitted", "custom_cta_url": "/pages/skierdna", "factory_cta_label": "Shop Factory Skis", "factory_cta_url": "/collections/factory-skis", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-comparison-table",
+      "settings": {
+        "off_label": "Off the shelf",
+        "custom_label": "Wagner Custom Skis",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
+      "blocks": {
+        "c1": { "type": "row", "settings": { "label": "Length", "off": "A few lengths per model, usually", "custom": "Designed to your height, terrain and feel" } },
+        "c2": { "type": "row", "settings": { "label": "Width and sidecut", "off": "Fixed for the model", "custom": "Set from your snow and the turns you make" } },
+        "c3": { "type": "row", "settings": { "label": "Flex and stiffness", "off": "Usually one flex for every skier on that model", "custom": "Calibrated to your height and weight" } },
+        "c4": { "type": "row", "settings": { "label": "Built around", "off": "An average skier of that size", "custom": "Your Skier DNA and a call with your ski designer" } },
+        "c5": { "type": "row", "settings": { "label": "Who you talk to", "off": "Whoever is working at the shop", "custom": "The ski designer who designs your pair" } },
+        "c6": { "type": "row", "settings": { "label": "Where it is made", "off": "Usually not disclosed", "custom": "Our factory at the base of the lifts, Telluride Ski Resort" } },
+        "c7": { "type": "row", "settings": { "label": "After you buy", "off": "A receipt", "custom": "Your ski file: every number, photo and message, ready for your next pair" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]
     },
     "process": {
       "type": "custom-process-walkthrough",
