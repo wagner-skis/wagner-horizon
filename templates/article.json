@@ -17,6 +17,8 @@
       "settings": {
         "content_direction": "column",
         "gap": 32,
+        "show_header": false,
+        "show_featured_image": false,
         "color_scheme": "",
         "padding-block-start": 40,
         "padding-block-end": 64

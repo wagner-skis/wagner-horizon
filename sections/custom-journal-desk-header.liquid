@@ -37,6 +37,7 @@
     <div class="jdesk__inner page-width">
       {%- if desks.size > 0 -%}
         <nav class="jdesk__switch" aria-label="Journal desks">
+          <a class="jdesk__wordmark" href="{{ blog.url }}">Journal</a>
           <a class="jdesk__switch-link" href="{{ blog.url }}">All</a>
           {%- for i in (1..12) -%}
             {%- for desk in desks -%}
@@ -80,14 +81,18 @@
 {% stylesheet %}
   .jdesk { background-color: var(--color-background); color: var(--color-foreground); }
   .jdesk__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
-  .jdesk__switch { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
+  .jdesk__switch { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); align-items: center; }
+  .jdesk__wordmark {
+    font-family: var(--font-heading--family); font-size: clamp(1.3rem, 2.4vw, 1.875rem);
+    text-decoration: none; color: inherit; margin-inline-end: var(--margin-xs, 0.5rem);
+  }
   .jdesk__switch-link {
     font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.06em;
     text-transform: uppercase; text-decoration: none; color: inherit; padding: 0.3rem 0.7rem;
     border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px);
   }
   .jdesk__switch-link.is-active { background: var(--color-foreground); color: var(--color-background); }
-  .jdesk__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.02; margin: 0; text-transform: uppercase; }
+  .jdesk__title { font-family: var(--font-heading--family); font-size: clamp(2.5rem, 13vw, 10.5rem); line-height: 0.88; letter-spacing: -0.03em; margin: 0; }
   .jdesk__intro { max-width: 46rem; line-height: 1.6; }
   .jdesk__chips { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
   .jdesk__chip { font-size: 0.75rem; text-decoration: none; color: inherit; padding: 0.25rem 0.6rem; border: var(--style-border-width, 1px) solid var(--color-border); }

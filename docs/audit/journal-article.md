@@ -13,3 +13,20 @@
 | SiteNav active=journal / SiteFooter | header/footer groups | — | — | — | — | — | — | — | — | Match (out of scope) | — |
 
 **Counts — Match: 2, Partial: 3, Missing: 3** (reading bar; table of contents; related "Her topsheets" rail). The article is missing its three signature furniture pieces (reading bar, TOC, related-products rail) and the article body currently renders in a single centered column with the title/image duplicated by `main-blog-post`.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Fixed the duplicate-hero bug and newsletter copy. Theme Check: 69 warnings / 0 errors.
+
+**Fixed:**
+- **Duplicate title/featured image** — `main-blog-post` re-rendered the article title + featured image, duplicating the dark `custom-journal-article-header` hero. Added `show_header` / `show_featured_image` section settings (default true, so other article templates are unaffected) and set both false on `article.json`. The article now shows the dark hero once, then the body.
+- Newsletter (Dispatch) copy fixed globally via the journal-home work (same `custom-newsletter`).
+
+**Still Missing / Partial (reasons):**
+- **Reading bar** (sticky breadcrumb + read-time + Save + Share + scroll progress) — `_custom-article-reading-bar` not built; needs a web component (Save/Share state, scroll progress) and a read-time source.
+- **Table of contents** aside (sticky, from body H2 anchors) — not built; needs JS to extract H2s and a sticky left rail.
+- **"Her topsheets" related rail** — `_custom-related-rail` not built; needs `journal.related_products` (unregistered) for the graphic tiles, `+$300 on Factory` line and Build-with-graphic (`?graphic=`) links.
+- **Article body treatment** (drop-cap, pull-quote, author bio, tag chips, 3-col layout with side rails) — body renders from `article.content` in a single centered column; purpose-built styling deferred.
+- **Next-story** (`custom-next-story`) — still a light card + text-only related list; board wants a dark `Next in <desk>` card with `N min read · Keep reading` and 3 image related cards with `<desk> · N min` meta. Label/desk detection + image cards deferred.

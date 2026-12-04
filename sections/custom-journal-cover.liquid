@@ -26,7 +26,7 @@
           {%- endif -%}
         </span>
         <span class="jcover__body">
-          {%- if cover.tags.size > 0 -%}<span class="wagner-eyebrow">{{ cover.tags.first | replace: '-', ' ' }}</span>{%- endif -%}
+          <span class="wagner-eyebrow">Cover story{% if cover.tags.size > 0 %} · {{ cover.tags.first | replace: '-', ' ' }}{% endif %}{% if cover.metafields.journal.read_min != blank %} · {{ cover.metafields.journal.read_min }} min read{% endif %}</span>
           <span class="jcover__title">{{ cover.title }}</span>
           {%- assign dek = cover.metafields.journal.dek.value -%}
           {%- if dek != blank -%}<span class="jcover__dek">{{ dek }}</span>
@@ -41,10 +41,12 @@
           {%- for article in blog.articles -%}
             {%- if article.handle == cover.handle -%}{%- continue -%}{%- endif -%}
             {%- if shown >= per -%}{%- break -%}{%- endif -%}
+            {%- assign num = shown | plus: 1 -%}
             <li class="jcover__issue-item">
               <a class="jcover__issue-link" href="{{ article.url }}">
+                <span class="jcover__issue-num">{{ num | prepend: '0' | slice: -2, 2 }}</span>
                 <span class="jcover__issue-text">
-                  {%- if article.tags.size > 0 -%}<span class="jcover__issue-tag">{{ article.tags.first | replace: '-', ' ' }}</span>{%- endif -%}
+                  {%- if article.tags.size > 0 -%}<span class="jcover__issue-tag">{{ article.tags.first | replace: '-', ' ' }}{% if article.metafields.journal.read_min != blank %} · {{ article.metafields.journal.read_min }} min{% endif %}</span>{%- endif -%}
                   <span class="jcover__issue-title">{{ article.title }}</span>
                 </span>
                 <span class="jcover__issue-thumb">
@@ -55,6 +57,7 @@
             {%- assign shown = shown | plus: 1 -%}
           {%- endfor -%}
         </ul>
+        <a class="jcover__archive-link wagner-arrow-link" href="{{ s.archive_url | default: '#archive' }}">{{ s.archive_label | default: 'The full archive' }} <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -73,8 +76,10 @@
   .jcover__dek { display: block; line-height: 1.55; font-size: clamp(1rem, 1.3vw, 1.15rem); opacity: 0.85; max-width: 42ch; }
   .jcover__issue-label { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; margin: 0 0 0.25rem; padding-block-end: 0.75rem; border-block-end: var(--style-border-width, 1px) solid var(--color-foreground); }
   .jcover__issue-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .jcover__issue-link { display: grid; grid-template-columns: 1fr 88px; gap: 1rem; align-items: center; text-decoration: none; color: inherit; padding-block: var(--padding-md, 1rem); border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
+  .jcover__issue-link { display: grid; grid-template-columns: 2rem 1fr 88px; gap: 1rem; align-items: center; text-decoration: none; color: inherit; padding-block: var(--padding-md, 1rem); border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
+  .jcover__issue-num { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.7rem; opacity: 0.5; align-self: start; padding-block-start: 0.15rem; }
   .jcover__issue-text { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .jcover__archive-link { display: inline-flex; margin-block-start: var(--margin-md, 1rem); }
   .jcover__issue-title { font-family: var(--font-heading--family); font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.12; }
   .jcover__issue-tag { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; }
   .jcover__issue-thumb { display: block; width: 88px; height: 88px; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.05); }
@@ -91,6 +96,8 @@
     { "type": "article", "id": "cover_article", "label": "Cover story", "info": "Defaults to the latest article." },
     { "type": "text", "id": "issue_label", "label": "List label", "default": "In this issue" },
     { "type": "range", "id": "issue_count", "label": "Stories in list", "min": 3, "max": 10, "step": 1, "default": 5 },
+    { "type": "text", "id": "archive_label", "label": "Archive link label", "default": "The full archive" },
+    { "type": "url", "id": "archive_url", "label": "Archive link", "info": "Defaults to #archive (the archive section on this page)." },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

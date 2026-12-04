@@ -13,3 +13,24 @@
 | Component SiteNav active=journal theme=light / SiteFooter | header-group / footer-group (audited separately) | — | — | — | — | — | — | — | — | Match (out of scope) | Verified on Header/Footer audits |
 
 **Counts — Match: 2, Partial: 6, Missing: 0** (Missing behaviors — podcast player, archive length filter + load more — are scored inside their Partial section rows.)
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Copy and type fixes via `blog.json` settings + targeted edits to `custom-journal-masthead` and `custom-journal-cover`. Theme Check: 69 warnings / 0 errors.
+
+**Fixed:**
+- **Masthead** — season → `Winter 2026/27 · Telluride, Colorado`; intro set to `Notes from the bench, the skin track and the chairlift.`; count label → `stories` (board `N stories · M episodes` — episode count needs an episode source, left Partial); title restyled to board scale `clamp(4rem, 20vw, 16rem)`, line-height 0.86, mixed-case (was uppercase ~5rem max).
+- **Cover** — `issue_count` 5 → 6; added `Cover story ·` eyebrow prefix (+ `· N min read` when `journal.read_min` set); added a two-digit **number column** to the TOC rows (+ `· N min` on the tag line when set); added **The full archive →** link (defaults to `#archive`). Gave the archive section an `id="archive"` anchor.
+- **Guide** — heading → `The Ski Buyer's Guide. Everything a ski designer knows, in six reads.` (second sentence added; italic treatment lost in a text field).
+- **Podcast** — intro gains `Audio plays from the podcast host [CONFIRM].`; featured label → `Now playing`.
+- **Archive** — search placeholder → `Title or topic`; empty copy → board `Nothing matches. Try another desk, or ask a ski designer: they have read all of it.`; eyebrow blanked (board has none here).
+- **Newsletter (Dispatch)** — eyebrow → `The Dispatch · Once a month from Telluride`; heading → `The best of the Journal, in your inbox.`; body set to the board paragraph; placeholder → `you@example.com`; button → `Get the Dispatch`.
+
+**Still Partial (reasons):**
+- **Episode count** in the masthead count line, **courseMin** in the guide eyebrow, and per-part `N min read` — need an episode/read-time source (podcast tag count / `journal.read_min`), not yet seeded.
+- **cover_article** left on "latest" — setting a specific article (Danielle Adams) by hand in JSON is fragile and store-data-dependent; set it in the editor once the article exists.
+- **Podcast player** (play/pause, progress, time, episode select, `Now playing · <pod>` mark column) — not built; needs a web component and `journal.audio_url` (unregistered). Episode list stays static links.
+- **Archive length filter + load-more + `Showing X of N` count** — not built; the archive is a client-side desk/search component but has no length filter, 12-per-page load more, or count line yet.
+- **Desk nav per-desk counts / seeding** — nav reads `journal_desk` metaobjects (unregistered), empty until seeded.

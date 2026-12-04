@@ -15,3 +15,21 @@
 | SiteNav active=journal / SiteFooter | header/footer groups | — | — | — | — | — | — | — | — | Match (out of scope) | — |
 
 **Counts — Match: 0, Partial: 6, Missing: 2** (latest-story lead; series rail not wired / load-more grid). The desk view is the weakest: the theme currently serves a tag view as desk-header + archive-rows + newsletter, missing the board's latest-story lead, the per-desk series rail, and the 3-col every-story grid with 9-per-page load more.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Edited `custom-journal-desk-header` (shared tag-view header). Theme Check: 69 warnings / 0 errors.
+
+**Fixed:**
+- Added a serif **`Journal` wordmark** linking home at the start of the desk switcher (board first link).
+- Desk **H1 restyled** to board scale `clamp(2.5rem, 13vw, 10.5rem)`, line-height 0.88, mixed-case (was uppercase ~3.5rem max).
+- Newsletter (Dispatch) copy fixed globally via the journal-home work (same `custom-newsletter`).
+
+**Still Partial / Missing (reasons):**
+- **`Desk N of 6 · N stories` meta, `All` chip + per-topic counts, desk intros/tags** — all read `journal_desk` metaobjects (unregistered); empty until seeded.
+- **Latest-story lead** (board §2) — **not built**. Achievable from `blog.articles.first` on a tag view with a Read/Listen CTA; deferred this pass (the archive already lists the desk's stories).
+- **Series rail** (board §3) — `custom-journal-series` exists but intentionally left **unwired**: the board rail is desk-driven (desks 0/1/5) while the section is `journal.series`-metafield-driven, so wiring it as-is would both mis-match and risk rendering on the home view. Needs per-desk logic + seeding.
+- **Every-story grid** (board §4) — the tag view still uses the archive **row list**, not the board's 3-col image cards; **load-more (+9)** and `Showing X of N` not built.
+- **Bridge CTA** — `custom-journal-desk-header` reads `journal_desk` bridge_* fields; copy must be seeded from the board BRIDGE array (keep `[CONFIRM]` on desks 3 and 5).

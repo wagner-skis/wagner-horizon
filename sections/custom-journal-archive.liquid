@@ -35,6 +35,7 @@
 
 {%- if blog.articles_count > 0 -%}
   <custom-journal-archive
+    id="archive"
     class="color-{{ s.color_scheme }} jarch spacing-style"
     style="{% render 'spacing-style', settings: s %}"
     {% if active_desk != nil %}data-active-desk="{{ active_desk.system.handle }}"{% endif %}
