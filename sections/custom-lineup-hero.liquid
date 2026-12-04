@@ -1,0 +1,108 @@
+{%- comment -%}
+  Wagner Factory Skis lineup hero. Draws every `ski_model` to scale from its
+  planform widths and longest length, side by side, with number + waist +
+  category. Each ski links to its product. Reads only the ski_model metaobjects,
+  so it renders nothing until they exist.
+
+  @data ski_model metaobjects (shop.metaobjects.ski_model)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign models = shop.metaobjects.ski_model.values
+  assign ppm = 0.52
+  assign ppc = 1.55
+-%}
+
+{%- if models.size > 0 -%}
+  <div
+    class="color-{{ s.color_scheme }} lineup-hero spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="lineup-hero__inner page-width">
+      {%- if s.eyebrow != blank or s.heading != blank -%}
+        <div class="lineup-hero__head">
+          {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="lineup-hero__heading">{{ s.heading }}</h2>{%- endif -%}
+          {%- if s.intro != blank -%}<div class="lineup-hero__intro">{{ s.intro }}</div>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <ol class="lineup-hero__row" role="list">
+        {%- for model in models -%}
+          {%- assign pf = model.planform.value -%}
+          {%- assign row = pf.lengths | last -%}
+          {%- if row == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign url = model.product.value.url | default: '#' -%}
+          <li class="lineup-hero__item">
+            <a class="lineup-hero__link" href="{{ url }}">
+              <span class="lineup-hero__drawing">
+                {% render 'ski-silhouette',
+                  tip: row[1], waist: row[2], tail: row[3], length: row[0],
+                  tip_pos: pf.tip_pos, waist_pos: pf.waist_pos, tail_pos: pf.tail_pos,
+                  px_per_mm: ppm, px_per_cm: ppc,
+                  label: model.name.value %}
+              </span>
+              <span class="lineup-hero__num">{{ model.number.value }}</span>
+              <span class="lineup-hero__waist">{{ row[2] }}mm</span>
+              {%- if model.category.value != blank -%}
+                <span class="lineup-hero__cat">{{ model.category.value }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .lineup-hero { background-color: var(--color-background); color: var(--color-foreground); }
+  .lineup-hero__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .lineup-hero__heading { font-family: var(--font-heading--family); font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.04; margin: 0.25rem 0 0; }
+  .lineup-hero__intro { max-width: 46rem; line-height: 1.5; }
+
+  .lineup-hero__row {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: var(--gap-sm, 0.75rem); align-items: end;
+    overflow-x: auto; scroll-snap-type: x proximity;
+  }
+  @media (max-width: 749px) {
+    .lineup-hero__row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 38%; }
+  }
+  .lineup-hero__item { scroll-snap-align: start; }
+  .lineup-hero__link {
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    text-decoration: none; color: inherit; padding-block-end: 0.5rem;
+    transition: transform var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+  .lineup-hero__link:hover { transform: translateY(-4px); }
+  .lineup-hero__drawing { display: flex; align-items: flex-end; justify-content: center; min-height: 300px; color: var(--color-foreground); }
+  .lineup-hero__drawing .ski-silhouette { height: auto; max-height: 300px; width: auto; }
+  .lineup-hero__num { font-family: var(--font-heading--family); font-size: clamp(1.1rem, 2vw, 1.6rem); margin-top: 0.5rem; }
+  .lineup-hero__waist { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.7; }
+  .lineup-hero__cat { font-size: 0.78rem; text-align: center; opacity: 0.85; max-width: 12ch; }
+  @media (prefers-reduced-motion: reduce) { .lineup-hero__link:hover { transform: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner lineup hero",
+  "tag": "section",
+  "class": "custom-lineup-hero-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The lineup" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Five shapes, drawn to scale" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "paragraph", "content": "Draws every Factory Ski model from its ski_model planform data. Nothing renders until the ski_model entries exist." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner lineup hero", "category": "Wagner" } ]
+}
+{% endschema %}

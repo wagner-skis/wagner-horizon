@@ -1,0 +1,71 @@
+{%- doc -%}
+  Draws one Factory Ski silhouette as an inline SVG from its planform widths.
+  Pure/schematic — a vertical ski (nose at top), edges mirrored around a
+  centerline, widest at the tip, narrow at the waist, slight tail flare.
+
+  Parameters:
+    tip, waist, tail  — widths in mm (numbers)
+    length            — length in cm (number)
+    tip_pos, waist_pos, tail_pos — 0..1 positions along the ski (from tail)
+    px_per_mm         — width scale (px per mm)
+    px_per_cm         — length scale (px per cm)
+    color             — stroke/fill color (CSS, optional; defaults currentColor)
+    label             — optional accessible label
+{%- enddoc -%}
+
+{%- liquid
+  assign ppm = px_per_mm | default: 0.9
+  assign ppc = px_per_cm | default: 1.7
+  assign h = length | times: ppc
+  assign tip_w = tip | times: ppm
+  assign waist_w = waist | times: ppm
+  assign tail_w = tail | times: ppm
+  # center x = widest half-width plus a little padding; viewBox width = 2x that
+  assign cx = tip_w | divided_by: 2.0 | plus: 2
+  assign vb_w = cx | times: 2
+  # vertical positions measured from the top (planform positions run from the tail)
+  assign tip_y = 1 | minus: tip_pos | times: h
+  assign waist_y = 1 | minus: waist_pos | times: h
+  assign tail_y = 1 | minus: tail_pos | times: h
+  # right-edge x at each control point
+  assign rx_tip = tip_w | divided_by: 2.0 | plus: cx
+  assign rx_waist = waist_w | divided_by: 2.0 | plus: cx
+  assign rx_tail = tail_w | divided_by: 2.0 | plus: cx
+  # mirrored left-edge x
+  assign lx_tip = cx | times: 2 | minus: rx_tip
+  assign lx_waist = cx | times: 2 | minus: rx_waist
+  assign lx_tail = cx | times: 2 | minus: rx_tail
+  assign tip_cy = tip_y | divided_by: 2.0
+  assign tail_cy = tail_y | plus: h | divided_by: 2.0
+  assign fill = color | default: 'currentColor'
+-%}
+
+<svg
+  class="ski-silhouette"
+  viewBox="0 0 {{ vb_w }} {{ h }}"
+  width="{{ vb_w }}"
+  height="{{ h }}"
+  role="img"
+  {% if label != blank %}aria-label="{{ label | escape }}"{% else %}aria-hidden="true"{% endif %}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="
+      M {{ cx }} 0
+      Q {{ rx_tip }} {{ tip_cy }} {{ rx_tip }} {{ tip_y }}
+      L {{ rx_waist }} {{ waist_y }}
+      L {{ rx_tail }} {{ tail_y }}
+      Q {{ rx_tail }} {{ tail_cy }} {{ cx }} {{ h }}
+      Q {{ lx_tail }} {{ tail_cy }} {{ lx_tail }} {{ tail_y }}
+      L {{ lx_waist }} {{ waist_y }}
+      L {{ lx_tip }} {{ tip_y }}
+      Q {{ lx_tip }} {{ tip_cy }} {{ cx }} 0
+      Z
+    "
+    fill="{{ fill }}"
+    fill-opacity="0.12"
+    stroke="{{ fill }}"
+    stroke-width="1.25"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>

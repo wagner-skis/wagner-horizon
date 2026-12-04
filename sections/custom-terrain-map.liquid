@@ -1,0 +1,112 @@
+{%- comment -%}
+  Wagner Factory Skis terrain map. Plots each `ski_model` on a firm-to-soft (x)
+  and lift-to-touring (y) field from its terrain_x / terrain_y values. Each
+  point links to the model's product. Pure CSS positioning, no script. Renders
+  nothing until ski_model entries exist.
+
+  @data ski_model terrain_x / terrain_y (shop.metaobjects.ski_model)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign models = shop.metaobjects.ski_model.values
+-%}
+
+{%- if models.size > 0 -%}
+  <div
+    class="color-{{ s.color_scheme }} terrain-map spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="terrain-map__inner page-width">
+      <div class="terrain-map__head">
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="terrain-map__heading">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+
+      <div class="terrain-map__field" role="group" aria-label="Terrain map">
+        <span class="terrain-map__axis terrain-map__axis--x-start">{{ s.x_start | default: 'Firm' }}</span>
+        <span class="terrain-map__axis terrain-map__axis--x-end">{{ s.x_end | default: 'Soft' }}</span>
+        <span class="terrain-map__axis terrain-map__axis--y-start">{{ s.y_start | default: 'Lift-served' }}</span>
+        <span class="terrain-map__axis terrain-map__axis--y-end">{{ s.y_end | default: 'Touring' }}</span>
+
+        {%- for model in models -%}
+          {%- assign tx = model.terrain_x.value -%}
+          {%- assign ty = model.terrain_y.value -%}
+          {%- if tx == blank and ty == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign left = tx | times: 100 -%}
+          {%- assign top = 1 | minus: ty | times: 100 -%}
+          <a
+            class="terrain-map__point"
+            href="{{ model.product.value.url | default: '#' }}"
+            style="left: {{ left }}%; top: {{ top }}%;"
+          >
+            <span class="terrain-map__dot" aria-hidden="true"></span>
+            <span class="terrain-map__label">{{ model.number.value }}<small>{{ model.category.value }}</small></span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .terrain-map { background-color: var(--color-background); color: var(--color-foreground); }
+  .terrain-map__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .terrain-map__heading { font-family: var(--font-heading--family); font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.04; margin: 0.25rem 0 0; }
+
+  .terrain-map__field {
+    position: relative; aspect-ratio: 16 / 10; max-width: 52rem; width: 100%;
+    border: var(--style-border-width, 1px) solid var(--color-border);
+    background-image:
+      linear-gradient(to right, rgb(var(--color-foreground-rgb) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--color-foreground-rgb) / 0.06) 1px, transparent 1px);
+    background-size: 25% 25%;
+  }
+  .terrain-map__axis {
+    position: absolute; font-family: 'Fragment Mono', ui-monospace, monospace;
+    font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6;
+  }
+  .terrain-map__axis--x-start { inset-block-end: 0.4rem; inset-inline-start: 0.5rem; }
+  .terrain-map__axis--x-end { inset-block-end: 0.4rem; inset-inline-end: 0.5rem; }
+  .terrain-map__axis--y-start { inset-block-end: 0.4rem; inset-inline-start: 0.5rem; writing-mode: vertical-rl; transform: rotate(180deg); inset-block-end: auto; inset-block-start: 0.5rem; }
+  .terrain-map__axis--y-end { inset-block-start: 0.5rem; inset-inline-start: 0.5rem; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+  .terrain-map__point {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    text-decoration: none; color: inherit; text-align: center;
+  }
+  .terrain-map__dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--wagner-alpen, #e8794a);
+    box-shadow: 0 0 0 4px rgb(var(--color-background-rgb) / 0.9);
+    transition: transform var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+  .terrain-map__point:hover .terrain-map__dot { transform: scale(1.3); }
+  .terrain-map__label { font-family: var(--font-heading--family); font-size: 1rem; display: flex; flex-direction: column; line-height: 1.1; }
+  .terrain-map__label small { font-family: var(--font-body--family); font-size: 0.6rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; }
+  @media (prefers-reduced-motion: reduce) { .terrain-map__point:hover .terrain-map__dot { transform: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner terrain map",
+  "tag": "section",
+  "class": "custom-terrain-map-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your model" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Where each ski lives" },
+    { "type": "text", "id": "x_start", "label": "X axis start", "default": "Firm" },
+    { "type": "text", "id": "x_end", "label": "X axis end", "default": "Soft" },
+    { "type": "text", "id": "y_start", "label": "Y axis start", "default": "Lift-served" },
+    { "type": "text", "id": "y_end", "label": "Y axis end", "default": "Touring" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner terrain map", "category": "Wagner" } ]
+}
+{% endschema %}
