@@ -96,20 +96,31 @@ function makeState() {
 }
 
 // ── ski SVG ────────────────────────────────────────────────────────────────────
+// Realistic Wagner ski planform (nose up): a rounded, upturned shovel, a smooth
+// parabolic sidecut through the waist, and a flat/rounded tail — not the pointed
+// tip/tail of the old schematic. Keeps the sh/wa/ta inputs so the ski still
+// morphs live with the skier's answers.
+//   sh = shovel (tip) half-width · wa = waist half-width · ta = tail half-width
 function skiOutlinePath(sh, wa, ta, cx) {
-  const r = w => cx + w;
-  const l = w => cx - w;
+  const r = w => +(cx + w).toFixed(1);
+  const l = w => +(cx - w).toFixed(1);
+  const noseW = 6;                        // rounded nose half-width
+  const tailW = Math.max(12, Math.round(ta * 0.74)); // flat tail half-width
   return [
-    `M ${cx} 22`,
-    `C ${cx} 40 ${r(sh)} 56 ${r(sh)} 80`,
-    `C ${r(sh)} 152 ${r(wa)} 212 ${r(wa)} 290`,
-    `C ${r(wa)} 382 ${r(ta)} 432 ${r(ta)} 500`,
-    `C ${r(ta)} 520 ${r(4)} 532 ${r(4)} 542`,
-    `L ${l(4)} 542`,
-    `C ${l(4)} 532 ${l(ta)} 520 ${l(ta)} 500`,
-    `C ${l(ta)} 432 ${l(wa)} 382 ${l(wa)} 290`,
-    `C ${l(wa)} 212 ${l(sh)} 152 ${l(sh)} 80`,
-    `C ${l(sh)} 56 ${cx} 40 ${cx} 22 Z`,
+    `M ${r(noseW)} 24`,
+    `C ${r(sh * 0.72)} 26 ${r(sh)} 46 ${r(sh)} 78`,   // shovel widens out
+    `C ${r(sh)} 150 ${r(wa)} 226 ${r(wa)} 300`,        // sidecut in to waist
+    `C ${r(wa)} 382 ${r(ta)} 452 ${r(ta)} 500`,        // widens out to tail
+    `C ${r(ta)} 520 ${r(tailW)} 528 ${r(tailW)} 538`,  // ease toward tail end
+    `Q ${r(tailW)} 547 ${r(tailW - 4)} 548`,           // round bottom-right corner
+    `L ${l(tailW - 4)} 548`,                           // flat tail edge
+    `Q ${l(tailW)} 547 ${l(tailW)} 538`,               // round bottom-left corner
+    `C ${l(tailW)} 528 ${l(ta)} 520 ${l(ta)} 500`,
+    `C ${l(ta)} 452 ${l(wa)} 382 ${l(wa)} 300`,
+    `C ${l(wa)} 226 ${l(sh)} 150 ${l(sh)} 78`,
+    `C ${l(sh)} 46 ${l(sh * 0.72)} 26 ${l(noseW)} 24`,
+    `Q ${cx} 15 ${r(noseW)} 24`,                       // rounded nose cap
+    `Z`,
   ].join(' ');
 }
 
@@ -264,7 +275,7 @@ function skiAside(state, opts) {
           <div class="sd-ski-panel sd-ski-panel--sketch">
             <div aria-hidden="true" class="wagner-grind wagner-grind--night sd-sketch-grind"></div>
             <div class="sd-ski-panel-heading sd-ski-panel-heading--sketch">${heading}${who}</div>
-            ${renderSkiSVG(params)}
+            <div class="sd-sketch-card">${renderSkiSVG(params)}</div>
           </div>
         </div>`;
 }

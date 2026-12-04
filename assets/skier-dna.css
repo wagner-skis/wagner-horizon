@@ -310,15 +310,23 @@
   overflow: hidden;
 }
 .sd-ski-panel--sketch {
-  --sd-ink: var(--wagner-mist, #eceeea);
-  --sd-accent: #c9d6df;
   color: var(--wagner-mist, #eceeea);
   padding-top: 0;
+}
+/* The ski itself sits on a light "paper" card inside the dark aside (board
+   SkierDNA.dc.html) — so the outline keeps its default dark ink and reads as a
+   technical sketch, while the surrounding label/readout stay light on dark. */
+.sd-sketch-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  background: var(--sd-surface, #f3f4f2);
+  padding: 16px;
 }
 .sd-sketch-grind {
   height: 24px;
   width: auto;
-  margin: 0 -20px 20px;
+  margin: 0 -20px 16px;
   opacity: 0.75;
 }
 .sd-ski-panel-heading--sketch {
