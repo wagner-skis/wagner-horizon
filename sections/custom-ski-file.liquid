@@ -44,6 +44,12 @@
           endif
         endfor
       -%}
+      <div class="skifile__account">
+        <span class="skifile__account-label">{{ s.account_label | default: 'Your ski file' }}</span>
+        {%- if customer.name != blank -%}<span class="skifile__account-name">{{ customer.name }}</span>{%- endif -%}
+        <a class="skifile__account-signout" href="{{ routes.account_logout_url }}">{{ s.signout_label | default: 'Sign out' }}</a>
+      </div>
+
       <div class="skifile__head">
         {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
         <h1 class="skifile__title">{{ s.heading | default: 'Your ski file' }}{% if customer.first_name != blank %}, {{ customer.first_name }}{% endif %}</h1>
@@ -128,6 +134,7 @@
             </li>
           {%- endfor -%}
         </ul>
+        <a class="wagner-arrow-link skifile__refit" href="{{ s.start_url | default: '/pages/skierdna' }}">{{ s.refit_label | default: 'Get Fitted again' }} <span aria-hidden="true">&rarr;</span></a>
       {%- endif -%}
 
       {%- comment -%} Nothing yet {%- endcomment -%}
@@ -144,7 +151,12 @@
 {% stylesheet %}
   .skifile { background-color: var(--color-background); color: var(--color-foreground); }
   .skifile__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .skifile__account { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block-end: var(--padding-sm, 0.75rem); border-block-end: var(--style-border-width, 1px) solid var(--color-border); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .skifile__account-label { opacity: 0.6; }
+  .skifile__account-name { font-weight: 500; }
+  .skifile__account-signout { margin-inline-start: auto; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .skifile__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 4rem); line-height: 0.98; margin: 0.3rem 0 0; }
+  .skifile__refit { display: inline-flex; margin-block-start: 0.25rem; }
   .skifile__gate-text, .skifile__gate { max-width: 44rem; }
   .skifile__gate { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
   .skifile__gate-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block-start: 0.5rem; }
@@ -184,6 +196,9 @@
     { "type": "paragraph", "content": "Login-gated. Reads the signed-in customer's saved designs and their commissions. Shows a sign-in prompt when logged out and a start state when empty." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wagner" },
     { "type": "text", "id": "heading", "label": "Heading (signed in)", "default": "Your ski file" },
+    { "type": "text", "id": "account_label", "label": "Account strip label", "default": "Your ski file" },
+    { "type": "text", "id": "signout_label", "label": "Sign-out label", "default": "Sign out" },
+    { "type": "text", "id": "refit_label", "label": "Get Fitted again label", "default": "Get Fitted again" },
     { "type": "text", "id": "commissions_label", "label": "Builds heading", "default": "Your builds" },
     { "type": "text", "id": "designs_label", "label": "Designs heading", "default": "Your saved designs" },
     { "type": "text", "id": "stages", "label": "Stage order (comma-separated)", "default": "Fitted,Design spec,Proposal,Deposit,In the press,Born,Shipped,Delivered" },

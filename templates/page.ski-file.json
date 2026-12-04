@@ -5,6 +5,7 @@
       "settings": {
         "eyebrow": "Wagner",
         "heading": "Your ski file",
+        "stages": "Design ready,Paid,Boots received,In the press,Birth photo,Shipped,First week",
         "spec_url": "/pages/design-spec",
         "start_url": "/pages/skierdna",
         "color_scheme": "scheme-1",

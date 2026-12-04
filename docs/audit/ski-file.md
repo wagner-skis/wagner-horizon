@@ -30,3 +30,23 @@
 - Messaging (board Messages view) and the profile editor depend on BUILD-PLAN integrations not yet built (decisions 22/23); they cannot be completed in Stage 2 without those owners.
 - The theme deliberately splits the spec/price detail into `custom-design-spec` (`/pages/design-spec?c=<handle>`), which the ski-file build card already links to. The board keeps that detail inside the pair view.
 </content>
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+The theme's `custom-ski-file` is a server-rendered scroll (logged-out gate → builds → saved designs → empty). The board is a 5-view client app (pair/past/dna/messages/profile) with view switching, a concept toggle, a message composer and an editable profile — most of which depend on integrations not yet built (messaging = decision 23; profile editor writes customer metafields). This pass makes the safe, non-integration fixes. Theme Check: 69 warnings / 0 errors.
+
+**Fixed:**
+- **Stage tracker labels** → board's 7 (`Design ready, Paid, Boots received, In the press, Birth photo, Shipped, First week`) via the template `stages` setting (was `Fitted,Design spec,Proposal,Deposit,In the press,Born,Shipped,Delivered`). **Dependency:** the tracker highlights the current step by matching `commission.stage.value` against these labels, so the commission metaobject's stage values must use these same 7 strings (seed) or no step highlights — degrades gracefully (no highlight), same as the empty state.
+- **Account strip** — added a mono strip above the heading: `Your ski file` · `{{ customer.name }}` · **Sign out** (`routes.account_logout_url`), matching the board account bar.
+- **"Get Fitted again"** link added after the saved-designs grid (board left-nav `+ Get Fitted again` → `/pages/skierdna`).
+
+**Still Missing / Partial (reasons):**
+- **5-view client app (pair / past / dna / messages / profile) with left-nav switching** — the theme is intentionally a single server-rendered scroll; adding client-side view switching is a structural rebuild, deferred.
+- **Messages view** (composer + log) — integration-dependent (decision 23, messaging source not built).
+- **Profile editor** — writes customer + `skier_dna.*` / `wagner.*` metafields; needs the customer-metafield write path, not built.
+- **Paid/boots/share flow, DNA detail view, past-pair layout, pair-view price breakdown** — the spec/price detail is intentionally split to `custom-design-spec` (`/pages/design-spec?c=<handle>`, already linked). The post-payment boots/share flow and DNA detail (sentence/readout/saved questions) need commission `stage`/`boots_received` state and extra `skier_dna.designs` fields (seed). Deferred.
+- All bracketed values (`[LENGTH]`, `[EMAIL]`, `[DATE]`, `[PRICE]`, `[TOTAL]`, …) are commission/customer **data** the section reads, not literal copy.
+
+**Kept (Match):** logged-out gate (Sign in + Get Fitted), commission + `skier_dna.designs` reads, per-customer scoping.
