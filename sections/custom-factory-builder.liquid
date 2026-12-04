@@ -16,7 +16,10 @@
 
 {%- liquid
   assign s = section.settings
-  assign product = closest.product
+  # On a product template the global `product` is the page product (Summit 97).
+  # `closest.product` resolves unreliably for a top-level section (it returned the
+  # Flow Bundle product), so prefer the global and only fall back to closest.
+  assign product = product | default: closest.product
   assign cv = product.selected_or_first_available_variant
 -%}
 
