@@ -44,8 +44,10 @@
 #skier-dna-root *::before,
 #skier-dna-root *::after { box-sizing: border-box; }
 
-#skier-dna-root button { cursor: pointer; font: inherit; color: inherit; }
-#skier-dna-root button:not(.sd-btn):not(.sd-stepper__btn) { background: none; border: none; padding: 0; }
+/* Normalize UA chrome only. Each component button below sets its own
+   background / border / padding, so we must NOT zero those here — an
+   id-scoped reset would outrank the component classes by specificity. */
+#skier-dna-root button { cursor: pointer; font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
 #skier-dna-root input,
 #skier-dna-root textarea { font: inherit; }
 #skier-dna-root a { color: inherit; }
@@ -521,7 +523,7 @@
 .sd-resume-icon { font-size: 16px; }
 .sd-resume-banner .sd-body { flex: 1 1 auto; }
 .sd-resume-banner strong { font-weight: 600; }
-.sd-resume-close { margin-left: auto; background: none; border: 0; color: var(--sd-invert); font-size: 20px; line-height: 1; cursor: pointer; }
+.sd-resume-close { margin-left: auto; padding: 0; background: none; border: 0; color: var(--sd-invert); font-size: 20px; line-height: 1; cursor: pointer; }
 
 /* =============================================================================
    Design picker (returning logged-in customers)
@@ -565,7 +567,7 @@
    ============================================================================= */
 .sd-modal-backdrop { position: fixed; inset: 0; background: rgba(11,17,24,0.5); display: flex; align-items: center; justify-content: center; z-index: var(--layer-modal, 10); padding: 24px; }
 .sd-modal { background: var(--sd-white); max-width: 440px; width: 100%; padding: 32px; position: relative; }
-.sd-modal-close { position: absolute; top: 16px; right: 16px; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; }
+.sd-modal-close { position: absolute; top: 16px; right: 16px; padding: 0; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; }
 .sd-modal-header { font-family: var(--sd-serif); font-size: 24px; }
 .sd-modal-sub { margin-top: 8px; font-size: 14px; color: var(--sd-slate); }
 .sd-modal-body { margin-top: 20px; }
