@@ -1,0 +1,100 @@
+{%- comment -%}
+  Wagner "The build, in four turns" — a dark process band on the home page.
+  Heading plus a row of numbered turn cards (number, title, body) from blocks,
+  and an optional call to action. Safe with zero turns.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} bturns spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  {%- if s.show_grind_band -%}<div class="bturns__grind" aria-hidden="true"></div>{%- endif -%}
+  <div class="bturns__inner page-width">
+    <div class="bturns__head">
+      {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="bturns__heading">{{ s.heading }}</h2>{%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="bturns__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <li class="bturns__turn" {{ block.shopify_attributes }}>
+            <p class="bturns__num">{{ b.number | default: forloop.index }}</p>
+            {%- if b.title != blank -%}<h3 class="bturns__turn-title">{{ b.title }}</h3>{%- endif -%}
+            {%- if b.body != blank -%}<div class="bturns__turn-body">{{ b.body }}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- if s.button_label != blank and s.button_url != blank -%}
+      <a class="button bturns__cta" href="{{ s.button_url }}">{{ s.button_label }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .bturns { background-color: var(--color-background); color: var(--color-foreground); }
+  .bturns__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
+  .bturns__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .bturns__heading { font-family: var(--font-heading--family); font-size: clamp(1.8rem, 4.4vw, 3.5rem); line-height: 1.02; margin: 0.4rem 0 0; }
+  .bturns__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; counter-reset: turn; }
+  @media (min-width: 750px) { .bturns__list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 990px) { .bturns__list { grid-template-columns: repeat(4, 1fr); } }
+  .bturns__turn { display: flex; flex-direction: column; gap: 0.6rem; padding-block-start: var(--padding-md, 1rem); border-block-start: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / 0.3); }
+  .bturns__num { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.14em; opacity: 0.6; margin: 0; }
+  .bturns__turn-title { font-family: var(--font-heading--family); font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.1; margin: 0; }
+  .bturns__turn-body { font-size: 0.92rem; line-height: 1.55; opacity: 0.85; }
+  .bturns__turn-body p { margin: 0; }
+  .bturns__cta { align-self: flex-start; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner build turns",
+  "tag": "section",
+  "class": "custom-bturns-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The build, in four turns" },
+    { "type": "checkbox", "id": "show_grind_band", "label": "Show grind band at top", "default": true },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Start with Get Fitted" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "turn",
+      "name": "Turn",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "body", "label": "Body" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wagner build turns",
+      "category": "Wagner",
+      "blocks": [
+        { "type": "turn", "settings": { "number": "01", "title": "Get Fitted" } },
+        { "type": "turn", "settings": { "number": "02", "title": "Your spec" } },
+        { "type": "turn", "settings": { "number": "03", "title": "We build" } },
+        { "type": "turn", "settings": { "number": "04", "title": "You ski" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

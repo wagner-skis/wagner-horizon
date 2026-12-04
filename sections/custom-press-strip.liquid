@@ -1,0 +1,73 @@
+{%- comment -%}
+  Wagner "As covered by" press strip. A quiet row of outlet names (or logos) from
+  the press_mention metaobjects (outlet, headline, url, logo, date). Each outlet
+  links to its URL when set. Renders nothing when there are no press mentions.
+
+  @data press_mention metaobjects (shop.metaobjects.press_mention)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign press = shop.metaobjects.press_mention.values
+-%}
+
+{%- if press.size > 0 -%}
+  <div
+    class="color-{{ s.color_scheme }} press spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="press__inner page-width">
+      {%- if s.eyebrow != blank -%}<p class="press__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <ul class="press__list{% if s.show_logos %} press__list--logos{% endif %}" role="list">
+        {%- for item in press -%}
+          {%- assign outlet = item.outlet.value -%}
+          {%- if outlet == blank -%}{%- continue -%}{%- endif -%}
+          <li class="press__item">
+            {%- if item.url.value != blank -%}
+              <a class="press__link" href="{{ item.url.value }}" target="_blank" rel="noopener"{% if item.headline.value != blank %} title="{{ item.headline.value | escape }}"{% endif %}>
+            {%- endif -%}
+            {%- if s.show_logos and item.logo.value != blank -%}
+              {{ item.logo.value | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', class: 'press__logo', alt: outlet }}
+            {%- else -%}
+              <span class="press__outlet">{{ outlet }}</span>
+            {%- endif -%}
+            {%- if item.url.value != blank -%}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .press { background-color: var(--color-background); color: var(--color-foreground); }
+  .press__inner { padding-block: var(--padding-lg, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.4rem, 3.5vw, 3rem); }
+  .press__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin: 0; }
+  .press__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.2rem, 3.3vw, 3rem); }
+  .press__item { display: inline-flex; align-items: center; }
+  .press__link { color: inherit; text-decoration: none; display: inline-flex; align-items: center; transition: opacity var(--wagner-fast, 180ms) var(--wagner-ease, ease); }
+  .press__link:hover { opacity: 0.65; }
+  .press__outlet { font-family: var(--font-heading--family); font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1; }
+  .press__logo { height: clamp(18px, 2.2vw, 28px); width: auto; display: block; filter: grayscale(1); opacity: 0.8; }
+  .press__list--logos { gap: 1.2rem clamp(1.6rem, 4vw, 3.5rem); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner press strip",
+  "tag": "section",
+  "class": "custom-press-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Reads the press_mention metaobjects. Hidden when there are no press mentions." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "As covered by" },
+    { "type": "checkbox", "id": "show_logos", "label": "Show logos instead of names (when a logo is set)", "default": false },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner press strip", "category": "Wagner" } ]
+}
+{% endschema %}
