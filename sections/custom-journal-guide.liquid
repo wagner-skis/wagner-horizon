@@ -89,7 +89,7 @@
             {%- if article == blank -%}{%- continue -%}{%- endif -%}
             {%- assign after = article.title | split: ': ' | last -%}
             {%- assign label = after | remove_first: 'Ski ' | remove_first: 'SKI ' -%}
-            {%- assign words = article.content | strip_html | number_of_words -%}
+            {%- assign words = article.content | strip_html | split: ' ' | size -%}
             {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
             <li class="jguide__part">
               <a class="jguide__part-link" href="{{ article.url }}">

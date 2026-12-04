@@ -44,7 +44,7 @@
           {%- if shown >= limit -%}{%- break -%}{%- endif -%}
           {%- assign name = article.title | split: ': ' | last -%}
           {%- assign year = article.title | remove: 'Artist Series ' | split: ':' | first -%}
-          {%- assign words = article.content | strip_html | number_of_words -%}
+          {%- assign words = article.content | strip_html | split: ' ' | size -%}
           {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
           <li class="jartists__item">
             <a class="jartists__link" href="{{ article.url }}">

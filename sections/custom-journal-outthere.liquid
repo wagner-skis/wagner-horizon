@@ -56,28 +56,31 @@
               {%- assign placed = 0 -%}
               {%- for article in blog.articles -%}
                 {%- unless article.tags contains col_tag -%}{%- continue -%}{%- endunless -%}
-                {%- if placed == 0 -%}
-                  <a class="jout__lead" href="{{ article.url }}">
-                    <span class="jout__lead-media wagner-img-hover">
-                      {%- if article.image != blank -%}
-                        {{ article.image | image_url: width: 760 | image_tag: loading: 'lazy', widths: '380, 760', sizes: '(min-width: 750px) 33vw, 100vw', class: 'jout__lead-img', alt: article.title }}
-                      {%- endif -%}
-                    </span>
-                    <span class="jout__lead-title">{{ article.title }}</span>
-                    {%- if article.excerpt != blank -%}
-                      <span class="jout__lead-ex">{{ article.excerpt | strip_html | truncatewords: 20 }}</span>
+                {%- if placed > 0 -%}{%- break -%}{%- endif -%}
+                <a class="jout__lead" href="{{ article.url }}">
+                  <span class="jout__lead-media wagner-img-hover">
+                    {%- if article.image != blank -%}
+                      {{ article.image | image_url: width: 760 | image_tag: loading: 'lazy', widths: '380, 760', sizes: '(min-width: 750px) 33vw, 100vw', class: 'jout__lead-img', alt: article.title }}
                     {%- endif -%}
-                  </a>
-                  <ul class="jout__more" role="list">
-                {%- elsif placed < 3 -%}
-                    {%- assign words = article.content | strip_html | number_of_words -%}
-                    {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
-                    <li><a class="jout__more-link" href="{{ article.url }}"><span class="jout__more-title">{{ article.title }}</span> <span class="jout__more-min">{{ mins }} min</span></a></li>
-                {%- else -%}
-                    {%- break -%}
-                {%- endif -%}
+                  </span>
+                  <span class="jout__lead-title">{{ article.title }}</span>
+                  {%- if article.excerpt != blank -%}
+                    <span class="jout__lead-ex">{{ article.excerpt | strip_html | truncatewords: 20 }}</span>
+                  {%- endif -%}
+                </a>
                 {%- assign placed = placed | plus: 1 -%}
               {%- endfor -%}
+              <ul class="jout__more" role="list">
+                {%- assign seen = 0 -%}
+                {%- for article in blog.articles -%}
+                  {%- unless article.tags contains col_tag -%}{%- continue -%}{%- endunless -%}
+                  {%- assign seen = seen | plus: 1 -%}
+                  {%- if seen == 1 -%}{%- continue -%}{%- endif -%}
+                  {%- if seen > 3 -%}{%- break -%}{%- endif -%}
+                  {%- assign words = article.content | strip_html | split: ' ' | size -%}
+                  {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+                  <li><a class="jout__more-link" href="{{ article.url }}"><span class="jout__more-title">{{ article.title }}</span> <span class="jout__more-min">{{ mins }} min</span></a></li>
+                {%- endfor -%}
               </ul>
             </div>
           {%- endif -%}
