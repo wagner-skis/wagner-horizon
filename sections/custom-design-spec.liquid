@@ -47,7 +47,23 @@
         <custom-design-spec class="dspec__app">
           <div class="dspec__head">
             {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-            <h1 class="dspec__title">{{ s.heading | default: 'Your design spec' }}</h1>
+            <h1 class="dspec__title">{{ s.heading | default: 'Your custom ski design.' }}</h1>
+            {%- if customer.name != blank -%}
+              <p class="dspec__handcrafted">{{ s.handcrafted_prefix | default: 'Handcrafted for' }} {{ customer.name }}</p>
+            {%- endif -%}
+            {%- assign rail = s.progress_steps | default: 'Skier DNA,Call,Proposal,Build,Delivered' | split: ',' -%}
+            {%- assign rail_current = s.progress_current | default: 'Proposal' | strip -%}
+            {%- if rail.size > 0 -%}
+              <ol class="dspec__rail" aria-label="Where your commission is">
+                {%- assign passed = true -%}
+                {%- for step in rail -%}
+                  {%- assign step_name = step | strip -%}
+                  {%- assign is_current = false -%}
+                  {%- if step_name == rail_current -%}{%- assign is_current = true -%}{%- assign passed = false -%}{%- endif -%}
+                  <li class="dspec__rail-step{% if is_current %} is-current{% elsif passed %} is-done{% endif %}"{% if is_current %} aria-current="step"{% endif %}>{{ step_name }}</li>
+                {%- endfor -%}
+              </ol>
+            {%- endif -%}
           </div>
 
           {%- if my_count > 1 -%}
@@ -107,6 +123,11 @@
                       </li>
                     {%- endfor -%}
                   </ul>
+                  {%- assign price_caption = c.price_caption.value | default: s.price_caption -%}
+                  {%- if price_caption != blank -%}<p class="dspec__price-caption">{{ price_caption }}</p>{%- endif -%}
+                  {%- if s.change_label != blank -%}
+                    <a class="wagner-link dspec__change" href="{{ s.change_url | default: s.file_url | default: '/pages/ski-file' }}">{{ s.change_label }}</a>
+                  {%- endif -%}
                 </div>
               {%- endif -%}
 
@@ -129,6 +150,22 @@
             </section>
           {%- endfor -%}
         </custom-design-spec>
+
+        {%- if s.born_heading != blank or s.born_body != blank or s.born_image != blank -%}
+          <aside class="dspec__born">
+            {%- if s.born_image != blank -%}
+              <div class="dspec__born-media">
+                {{ s.born_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600, 1200', class: 'dspec__born-img', alt: '' }}
+                {%- if s.born_caption != blank -%}<p class="dspec__born-caption">{{ s.born_caption }}</p>{%- endif -%}
+              </div>
+            {%- endif -%}
+            <div class="dspec__born-text">
+              {%- if s.born_eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.born_eyebrow }}</p>{%- endif -%}
+              {%- if s.born_heading != blank -%}<h2 class="dspec__born-heading">{{ s.born_heading }}</h2>{%- endif -%}
+              {%- if s.born_body != blank -%}<p class="dspec__born-body">{{ s.born_body }}</p>{%- endif -%}
+            </div>
+          </aside>
+        {%- endif -%}
       {%- endif -%}
     {%- endif -%}
   </div>
@@ -172,7 +209,22 @@
   .dspec__app { display: block; }
   .dspec__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.98; margin: 0.3rem 0 0; }
   .dspec__gate, .dspec__empty { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; max-width: 44rem; }
-  .dspec__head { margin-block-end: var(--gap-lg, 1.5rem); }
+  .dspec__head { margin-block-end: var(--gap-lg, 1.5rem); display: flex; flex-direction: column; gap: 0.6rem; }
+  .dspec__handcrafted { font-family: var(--font-heading--family); font-size: clamp(1.05rem, 2vw, 1.5rem); margin: 0; opacity: 0.85; }
+  .dspec__rail { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; list-style: none; margin: 0.6rem 0 0; padding: 0; counter-reset: dspec-rail; }
+  .dspec__rail-step { position: relative; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.4; padding-inline-end: 0.75rem; }
+  .dspec__rail-step:not(:last-child)::after { content: '·'; position: absolute; inset-inline-end: 0; opacity: 0.5; }
+  .dspec__rail-step.is-done { opacity: 0.7; }
+  .dspec__rail-step.is-current { opacity: 1; font-weight: 600; }
+  .dspec__price-caption { margin: 0.6rem 0 0; font-size: 0.85rem; opacity: 0.7; max-width: 48ch; }
+  .dspec__change { margin-block-start: 0.6rem; display: inline-block; }
+  .dspec__born { margin-block-start: clamp(3rem, 7vw, 6rem); display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; border-block-start: var(--style-border-width, 1px) solid var(--color-border); padding-block-start: clamp(2rem, 5vw, 4rem); }
+  .dspec__born-media { display: flex; flex-direction: column; gap: 0.5rem; }
+  .dspec__born-img { width: 100%; height: auto; display: block; object-fit: cover; background: rgb(var(--color-foreground-rgb) / 0.05); }
+  .dspec__born-caption { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; }
+  .dspec__born-heading { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 0.98; margin: 0.3rem 0 0.6rem; }
+  .dspec__born-body { margin: 0; max-width: 52ch; line-height: 1.6; }
+  @media (min-width: 750px) { .dspec__born { grid-template-columns: 1.1fr 1fr; align-items: center; } }
   .dspec__chooser { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--gap-lg, 1.5rem); }
   .dspec__chooser-btn { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; cursor: pointer; color: inherit; background: transparent; border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px); }
   .dspec__chooser-btn.is-active { background: var(--color-foreground); color: var(--color-background); }
@@ -205,9 +257,15 @@
   "settings": [
     { "type": "paragraph", "content": "Login-gated. Renders the signed-in customer's own commissions; ?c=<handle> selects which one to show. Pay button appears only when the backend has set an invoice URL." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wagner" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Your design spec" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your custom ski design." },
+    { "type": "text", "id": "handcrafted_prefix", "label": "Handcrafted-for prefix", "default": "Handcrafted for" },
+    { "type": "text", "id": "progress_steps", "label": "Progress rail steps (comma-separated)", "default": "Skier DNA,Call,Proposal,Build,Delivered" },
+    { "type": "text", "id": "progress_current", "label": "Current rail step", "default": "Proposal" },
     { "type": "text", "id": "spec_label", "label": "Spec heading", "default": "The spec" },
     { "type": "text", "id": "price_label", "label": "Proposal heading", "default": "Your proposal" },
+    { "type": "text", "id": "price_caption", "label": "Pricing caption", "default": "Itemized on your invoice." },
+    { "type": "text", "id": "change_label", "label": "Ask-for-a-change label", "default": "Ask for a change" },
+    { "type": "url", "id": "change_url", "label": "Ask-for-a-change link" },
     { "type": "header", "content": "Sign-in gate" },
     { "type": "text", "id": "gate_heading", "label": "Gate heading", "default": "Your design spec" },
     { "type": "textarea", "id": "gate_text", "label": "Gate text", "default": "Sign in to see your design and proposal." },
@@ -221,6 +279,12 @@
     { "type": "text", "id": "start_label", "label": "Start label", "default": "Start with Get Fitted" },
     { "type": "url", "id": "start_url", "label": "Get Fitted page" },
     { "type": "textarea", "id": "empty_text", "label": "Empty text", "default": "Your design is being prepared. We will email you when your spec is ready." },
+    { "type": "header", "content": "The day they are born" },
+    { "type": "image_picker", "id": "born_image", "label": "Factory image" },
+    { "type": "text", "id": "born_caption", "label": "Image caption", "default": "Example · your own pair appears here the day it leaves the press" },
+    { "type": "text", "id": "born_eyebrow", "label": "Eyebrow", "default": "Next in your ski file" },
+    { "type": "text", "id": "born_heading", "label": "Heading", "default": "The day they are born." },
+    { "type": "textarea", "id": "born_body", "label": "Body", "default": "Your pair out of the press, photographed in the factory. Kept here with every proposal, for your next commission." },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

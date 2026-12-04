@@ -23,3 +23,28 @@
 - Every number and sentence in this board (185/112/20.4, "Wiebe", the ride narrative, `[ITEMIZED TOTAL]`) is **commission data the section reads**, not literal copy — per README rule 3. The static-looking strings exist because the board hard-codes sample commission 0417.
 - The current `commission` metaobject model (per BUILD-PLAN data model: number, customer, skier_dna_design, ski_designer, stage, proposal_pdf, spec JSON, planform/profile/layup images, price_lines JSON, invoice_url, build/ship dates, birth_photo, boots_received, tracking_url) does **not** include a free-text ride narrative or discrete profile (TIP/TAIL/CAMBER) fields — the theme currently flattens `spec` into a generic key/value `<dl>`. To rebuild the board's labelled bands (Dimensions, Profile, Your build, How they'll ride) the `commission.spec` JSON needs agreed keys, or new fields. See SEED-flows.md.
 </content>
+
+## Stage 2 result
+
+**Date:** 2026-12-03 · **Theme Check:** 69 warnings / 0 errors (baseline held)
+
+### Fixed (board-faithful, data-model-independent)
+- **H1** → "Your custom ski design." (`heading` default + `templates/page.design-spec.json`).
+- **"Handcrafted for {{ customer.name }}"** line added under H1 (rendered only when the signed-in customer has a name). Prefix is a setting (`handcrafted_prefix`).
+- **5-step progress rail** — Skier DNA · Call · Proposal · Build · Delivered, as an `<ol>` with `aria-current="step"`. Steps and current step are settings (`progress_steps`, `progress_current`); current defaults to "Proposal" (board marks Proposal current on the proposal view). Steps before current render `is-done`, after render dimmed. No animation, so no reduced-motion guard needed.
+- **Pricing caption** — board "…itemized on your invoice." added as `price_caption` (per-commission `commission.price_caption` override falls back to the section default "Itemized on your invoice.").
+- **"Ask for a change"** link added under the price lines (`change_label` / `change_url`, defaults to the ski-file link).
+- **"The day they are born." closing band** — board Section 4 rebuilt as an additive `<aside>` after the commissions app: optional factory `image_picker`, caption "Example · your own pair appears here the day it leaves the press", eyebrow "Next in your ski file", H2 "The day they are born.", body "Your pair out of the press, photographed in the factory. Kept here with every proposal, for your next commission." Renders only when any of its fields are set, so it is empty-safe until Brian adds the factory image.
+
+### Match (left untouched)
+- Login gate, empty state, `?c=<handle>` panel selector, per-customer filtering, generic `spec` `<dl>`, price lines, proposal PDF, review-and-pay button (invoice-gated), multi-commission chooser.
+
+### Still Partial — data-model-dependent (NOT built)
+The board's designed Section 2/3 bands are **not individually built**, because each needs `commission.spec` JSON keys and factory render images that do not exist in the metaobject schema today. Building them with guessed key names would render empty or mismatch the backend, and would risk inventing visible copy. The existing generic `spec` `<dl>` already renders whatever label/value pairs the backend populates, so the data is not lost — only the bespoke layouts are deferred:
+- **Dimensions hero** (big LENGTH 185 cm / TIP 145 / WAIST 112 / TAIL 131 / RADIUS 20.4 numbers + planform image). Needs numeric spec keys + planform render.
+- **Profile band** (TIP / TAIL / CAMBER narratives + profile image). Needs three narrative keys + profile render.
+- **Your build** (construction, flex pattern, stiffness, package, topsheet graphic + exploded-layup image). Needs those keys + layup render.
+- **"How they'll ride"** narrative paragraph + attribution. Needs a `ride_narrative` key.
+- **Top status line** ("Proposal P01 · 0417 · 185/112/20.4 · Ready for your review"). Composed from number + spec + stage; deferred with the spec keys above.
+
+**To finish fidelity:** agree the `commission.spec` key names (and add image fields for planform / profile / layup / factory photo) with Brian, then the bands can be built as empty-safe conditional renders keyed to those names.
