@@ -257,25 +257,104 @@ function renderSkiSVG(opts) {
   return `<div class="sd-ski-panel-inner">${topSvg}${profileSvg}</div>`;
 }
 
+// ── fitting-aside: readout + Anna's running notes ────────────────────────────────
+// Board SkierDNA.dc.html: the dark aside carries a spec readout that fills in as
+// answers land, plus a "Just changed" line and "Anna's notes". All values are
+// derived from computeSpec()/state (never invented); the prose is provisional
+// house microcopy. Each readout item dims until its answer exists.
+function asideReadout(state, spec, act) {
+  const waistKnown = state.dayTypes.length > 0;
+  const sideKnown  = act >= 3;
+  const lenKnown   = !!state.heightVal || !!state.weightVal;
+  const sidecut    = String(spec.sidecut).replace(/\s*m\s*$/, '');
+  const item = (label, value, unit, known) =>
+    `<div class="sd-read__item${known ? '' : ' is-pending'}">
+       <div class="sd-read__label">${esc(label)}</div>
+       <div class="sd-read__val"><span class="sd-read__num">${known ? esc(value) : '—'}</span>${known && unit ? ` <span class="sd-read__unit">${esc(unit)}</span>` : ''}</div>
+     </div>`;
+  return `<div class="sd-read">
+    ${item('Waist',   spec.waistMid,  'mm', waistKnown)}
+    ${item('Sidecut', sidecut,        'm',  sideKnown)}
+    ${item('Length',  spec.lengthMid, 'cm', lenKnown)}
+  </div>`;
+}
+
+function annaChanged(state, spec, act) {
+  const hasPowder = state.dayTypes.indexOf('powder') >= 0 || state.dayTypes.indexOf('touring') >= 0;
+  const hasHard   = state.dayTypes.indexOf('hard_firm') >= 0;
+  if (act === 2) {
+    if (state.dayTypes.length === 0) return '';
+    if (hasPowder && !hasHard) return 'Soft-snow days — I widened the waist for float.';
+    if (hasHard && !hasPowder) return 'Hard, firm days — I brought the waist in for edge grip.';
+    return 'All-mountain days — a balanced waist that does a bit of everything.';
+  }
+  if (act === 3) {
+    if (state.stability < 0.33) return 'You want it planted — more Titanal and a damper ride.';
+    if (state.stability > 0.66) return 'You want it light — carbon stringers and a livelier flex.';
+    return 'Balanced — one Titanal sheet, versatile underfoot.';
+  }
+  if (act === 4 && state.heightVal) {
+    return `Scaled to about ${spec.lengthMid} cm for your height and ability.`;
+  }
+  return '';
+}
+
+function annaNotes(state) {
+  const notes = [];
+  const hasPowder = state.dayTypes.indexOf('powder') >= 0 || state.dayTypes.indexOf('touring') >= 0;
+  const hasHard   = state.dayTypes.indexOf('hard_firm') >= 0;
+  if (state.dayTypes.length) {
+    if (hasPowder && !hasHard)      notes.push('Float matters to you, so I keep the ski calm in soft snow.');
+    else if (hasHard && !hasPowder) notes.push('Edge grip first — this ski should trust its edges at speed.');
+    else                            notes.push('One ski for most of the mountain, so I keep it versatile.');
+  }
+  if (state.terrain.length) {
+    const deep = state.terrain.some(t => ['bowls', 'trees', 'backcountry'].indexOf(t) >= 0);
+    notes.push(deep ? 'Off-piste in the mix — a touch more rocker up front.'
+                    : 'Mostly in-bounds — a tighter, more precise shape.');
+  }
+  if (state.act >= 3 && typeof state.stability === 'number') {
+    notes.push(state.stability < 0.5 ? 'You lean stable, so I favour damping over swing weight.'
+                                     : 'You lean light, so I trim weight where I can.');
+  }
+  if (state.bindings && state.bindings !== "I don't know") {
+    notes.push(`${state.bindings} bindings — I'll plan the mount around them.`);
+  }
+  return notes.slice(0, 4);
+}
+
 // ── fitting-aside panel (Acts 2–4) ──────────────────────────────────────────────
-// Dark "first sketch" readout (board SkierDNA.dc.html): a night grind band, the
-// "First sketch · for {name}" label, and the evolving ski drawing on dark. The
-// ski face stays light so it reads as a crisp sketch; --sd-ink/--sd-accent are
-// flipped light inside .sd-ski-panel--sketch (see skier-dna.css) so the skier
-// figure and rocker labels stay visible on the dark surface.
+// Dark "first sketch" aside (board SkierDNA.dc.html): a night grind band, the
+// "First sketch · for {name}" label, a spec readout, the evolving ski on a light
+// paper card, then "Just changed" and "Anna's notes". The ski face stays light so
+// it reads as a crisp sketch; the surrounding label/readout/notes are light on
+// the dark ground.
 function skiAside(state, opts) {
   const o       = opts || {};
   const name    = (state.name || '').trim();
   const who     = name ? ` · for ${esc(name)}` : '';
   const heading = o.heading || 'First sketch';
   const sticky  = o.sticky ? ' sd-ski-col--sticky' : '';
+  const act     = o.act !== undefined ? o.act : state.act;
   const params  = o.act !== undefined ? skiParams(state, o.act) : skiParams(state);
+  const spec    = computeSpec(state);
+  const changed = annaChanged(state, spec, act);
+  const notes   = annaNotes(state);
+  const changedHtml = changed
+    ? `<p class="sd-aside-label sd-aside-label--changed">Just changed</p>
+       <p class="sd-changed">${esc(changed)}</p>` : '';
+  const notesHtml = notes.length
+    ? `<p class="sd-aside-label">Anna's notes</p>
+       <ol class="sd-notes">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '';
   return `
         <div class="sd-ski-col sd-ski-col--sketch${sticky}">
           <div class="sd-ski-panel sd-ski-panel--sketch">
             <div aria-hidden="true" class="wagner-grind wagner-grind--night sd-sketch-grind"></div>
             <div class="sd-ski-panel-heading sd-ski-panel-heading--sketch">${heading}${who}</div>
+            ${asideReadout(state, spec, act)}
             <div class="sd-sketch-card">${renderSkiSVG(params)}</div>
+            ${changedHtml}
+            ${notesHtml}
           </div>
         </div>`;
 }
@@ -755,7 +834,7 @@ function renderAct2(state, config) {
             <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act2-continue">Continue →</button>
           </div>
         </div>
-        ${skiAside(state, { sticky: true })}
+        ${skiAside(state)}
       </div>
     </div>`;
 }

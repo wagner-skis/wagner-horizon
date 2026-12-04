@@ -307,19 +307,24 @@
 .sd-ski-col--sketch {
   background: var(--wagner-ink, #0b1118);
   border-left: 0;
-  overflow: hidden;
+  overflow-x: hidden;
 }
+/* Grow to fit the readout + ski + notes rather than clipping at a fixed height;
+   stay pinned at the top via position:sticky. */
+.sd-ski-col--sketch.sd-ski-col--sticky { height: auto; }
 .sd-ski-panel--sketch {
   color: var(--wagner-mist, #eceeea);
   padding-top: 0;
 }
+.sd-ski-panel--sketch .sd-ski-topview { height: clamp(220px, 30vh, 300px); max-height: none; }
 /* The ski itself sits on a light "paper" card inside the dark aside (board
    SkierDNA.dc.html) — so the outline keeps its default dark ink and reads as a
    technical sketch, while the surrounding label/readout stay light on dark. */
 .sd-sketch-card {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 0 0 auto;
   display: flex;
+  justify-content: center;
+  margin-top: 22px;
   background: var(--sd-surface, #f3f4f2);
   padding: 16px;
 }
@@ -328,6 +333,59 @@
   width: auto;
   margin: 0 -20px 16px;
   opacity: 0.75;
+}
+
+/* Spec readout: fills in as answers land; unknown values dim. */
+.sd-read {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--wagner-mist, #eceeea) 28%, transparent);
+}
+.sd-read__item.is-pending { opacity: 0.4; }
+.sd-read__label {
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--wagner-mist, #eceeea) 60%, transparent);
+}
+.sd-read__val { margin-top: 6px; white-space: nowrap; }
+.sd-read__num { font-size: clamp(24px, 2.4vw, 32px); font-weight: 200; letter-spacing: -0.02em; }
+.sd-read__unit {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--wagner-mist, #eceeea) 60%, transparent);
+}
+
+/* "Just changed" + "Anna's notes" */
+.sd-aside-label {
+  margin: 24px 0 0;
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--wagner-mist, #eceeea) 55%, transparent);
+}
+.sd-aside-label--changed { color: #e58a5e; }
+.sd-changed {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--wagner-mist, #eceeea);
+}
+.sd-notes { list-style: none; margin: 10px 0 0; padding: 0; }
+.sd-notes li {
+  padding: 8px 0;
+  border-top: 1px solid color-mix(in srgb, var(--wagner-mist, #eceeea) 14%, transparent);
+  font-family: var(--font-heading--family, Georgia, serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c9d6df;
 }
 .sd-ski-panel-heading--sketch {
   color: color-mix(in srgb, var(--wagner-mist, #eceeea) 60%, transparent);
@@ -1310,6 +1368,9 @@
      the grind bleeding past the panel so there is no horizontal overflow. */
   .sd-ski-col--sketch { height: auto; overflow: visible; }
   .sd-sketch-grind { margin-left: 0; margin-right: 0; }
+  /* Keep the top-of-screen mobile aside compact: readout + ski only, drop the
+     running commentary (still shown on the desktop side panel). */
+  .sd-aside-label, .sd-changed, .sd-notes { display: none; }
 
   .sd-split--act5 { flex-direction: column; }
   .sd-hero-ski-col {
