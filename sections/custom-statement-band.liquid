@@ -9,7 +9,7 @@
 -%}
 
 <div
-  class="color-{{ s.color_scheme }} statement{% if s.image != blank %} statement--media{% endif %} spacing-style"
+  class="color-{{ s.color_scheme }} statement statement--{{ s.layout | default: 'center' }}{% if s.image != blank %} statement--media{% endif %} spacing-style"
   style="{% render 'spacing-style', settings: s %}"
 >
   {%- if s.image != blank -%}
@@ -20,9 +20,12 @@
   {%- endif -%}
   <div class="statement__inner page-width">
     {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow statement__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-    {%- if s.text != blank -%}<p class="statement__text statement__text--{{ s.size }}">{{ s.text }}</p>{%- endif -%}
-    {%- if s.attribution != blank -%}<p class="statement__attr">{{ s.attribution }}</p>{%- endif -%}
+    <div class="statement__body">
+      {%- if s.text != blank -%}<p class="statement__text statement__text--{{ s.size }}">{{ s.text }}</p>{%- endif -%}
+      {%- if s.attribution != blank -%}<p class="statement__attr">{{ s.attribution }}</p>{%- endif -%}
+    </div>
   </div>
+  {%- if s.show_grind -%}<div class="statement__grind" aria-hidden="true"></div>{%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -32,12 +35,22 @@
   .statement__overlay { position: absolute; inset: 0; background: rgb(10 10 10 / 0.5); }
   .statement--media .statement__inner { color: #fff; }
   .statement__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--gap-sm, 0.75rem); padding-block: var(--padding-3xl, 4rem); }
+  .statement__body { display: contents; }
   .statement__eyebrow { margin: 0; }
   .statement__text { font-family: var(--font-heading--family); line-height: 1.08; margin: 0; max-width: 24ch; }
   .statement__text--md { font-size: clamp(1.6rem, 3.5vw, 2.6rem); }
   .statement__text--lg { font-size: clamp(2rem, 5vw, 3.75rem); }
   .statement__text--xl { font-size: clamp(2.5rem, 7vw, 5.5rem); }
   .statement__attr { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; margin: 0; }
+
+  /* Split layout (board "The house" Pete Wagner quote): eyebrow in a left column,
+     quote + attribution in a right column, both left-aligned, with a grind rule below. */
+  .statement--split .statement__inner { align-items: start; text-align: left; flex-direction: row; flex-wrap: wrap; gap: clamp(1.5rem, 4.44vw, 4rem); }
+  .statement--split .statement__eyebrow { flex: 0 0 200px; padding-top: 0.5rem; }
+  .statement--split .statement__body { display: block; flex: 1 1 560px; min-width: 0; }
+  .statement--split .statement__text { max-width: 20ch; }
+  .statement--split .statement__attr { margin-top: 1.5rem; }
+  .statement__grind { height: 1px; width: 100%; max-width: var(--wagner-page-width, 1360px); margin: 0 auto; background-image: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 22px); opacity: 0.18; }
 {% endstylesheet %}
 
 {% schema %}
@@ -50,6 +63,9 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "textarea", "id": "text", "label": "Statement", "default": "Made for one skier." },
     { "type": "text", "id": "attribution", "label": "Attribution" },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [
+      { "value": "center", "label": "Centered" }, { "value": "split", "label": "Eyebrow left, quote right" } ], "default": "center" },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind rule below", "default": false },
     { "type": "select", "id": "size", "label": "Size", "options": [
       { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }, { "value": "xl", "label": "Extra large" } ], "default": "lg" },
     { "type": "image_picker", "id": "image", "label": "Background image (optional)" },

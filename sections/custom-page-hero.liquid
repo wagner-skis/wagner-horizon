@@ -15,7 +15,7 @@
 -%}
 
 <div
-  class="color-{{ s.color_scheme }} custom-hero custom-hero--{{ s.height }}{% if s.night %} custom-hero--night{% endif %}{% if s.image == blank %} custom-hero--plain{% endif %} spacing-style"
+  class="color-{{ s.color_scheme }} custom-hero custom-hero--{{ s.height }}{% if s.title_size == 'display' %} custom-hero--display{% endif %}{% if s.night %} custom-hero--night{% endif %}{% if s.image == blank %} custom-hero--plain{% endif %} spacing-style"
   style="{% render 'spacing-style', settings: s %}"
 >
   {%- if s.image != blank -%}
@@ -61,8 +61,11 @@
       <div class="custom-hero__intro">{{ s.intro }}</div>
     {%- endif -%}
 
-    {%- if s.price_line != blank -%}
-      <p class="custom-hero__price">{{ s.price_line }}</p>
+    {%- if s.price_line != blank or s.price_link_label != blank -%}
+      <p class="custom-hero__price">
+        {%- if s.price_line != blank -%}{{ s.price_line }} {% endif -%}
+        {%- if s.price_link_label != blank -%}<a class="custom-hero__price-link" href="{{ s.price_link_url | default: '#' }}">{{ s.price_link_label }}</a>{%- endif -%}
+      </p>
     {%- endif -%}
 
     {%- if has_buttons -%}
@@ -128,6 +131,8 @@
     line-height: 1.02;
     font-size: clamp(2.5rem, 6vw, 5rem);
   }
+  .custom-hero--display .custom-hero__title { font-size: clamp(2.75rem, 9vw, 9.25rem); line-height: 0.92; }
+  .custom-hero__price-link { color: inherit; text-underline-offset: 0.2em; }
   .custom-hero__title-2 {
     font-family: var(--font-accent--family, var(--font-heading--family));
     font-style: italic;
@@ -190,6 +195,11 @@
     { "type": "text", "id": "title_line_2", "label": "Title line 2 (serif italic)" },
     { "type": "richtext", "id": "intro", "label": "Intro" },
     { "type": "text", "id": "price_line", "label": "Price line", "info": "e.g. From $1,750" },
+    { "type": "text", "id": "price_link_label", "label": "Price line link label" },
+    { "type": "url", "id": "price_link_url", "label": "Price line link" },
+    { "type": "select", "id": "title_size", "label": "Title size", "options": [
+      { "value": "normal", "label": "Normal" },
+      { "value": "display", "label": "Display (home)" } ], "default": "normal" },
     { "type": "checkbox", "id": "show_grind_band", "label": "Show grind band rule", "default": false },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "button_1_label", "label": "Button 1 label" },

@@ -1,19 +1,53 @@
 {%- comment -%}
   Wagner home "What we control" — the interactive education panel from Main.dc.html.
   Left: a sticky intro column. Right: a bordered panel where the visitor picks the
-  snow they ski (5 conditions) and sees the five levers we tune — waist, profile,
-  turn radius, flex, length — each with its setting, a track marker and a "why"
-  sentence, plus the trade-off. Below, a live spec preview (length / waist /
-  radius) that responds to "where you ski" and "how it should feel".
+  snow they ski and sees the five levers we tune — each with its setting, a track
+  marker and a "why" sentence, plus the trade-off.
 
-  Self-contained: server-rendered in its default state (deep powder / whole
-  mountain / balanced) so it reads with JavaScript off, then hydrated by the
-  inline <wagner-levers> element for the chip interactions.
+  All copy and data are editable: the five conditions are `_custom-condition` blocks
+  (label, goal, trade-off, and for each of the five levers a marker position, setting
+  and why). The lever names and end labels are section settings. An optional spec
+  preview (length / waist / radius with "where you ski" and "how it should feel"
+  chips) is built from `_custom-terrain` and `_custom-feel` blocks and is hidden
+  unless "Show spec preview" is on.
+
+  Server-rendered in its first-condition state so it reads with JavaScript off, then
+  hydrated by <wagner-levers> (assets/wagner-levers.js). See HOME-WHAT-WE-CONTROL.md.
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
-%}
+  assign conds = section.blocks | where: 'type', '_custom-condition'
+  assign terrains = section.blocks | where: 'type', '_custom-terrain'
+  assign feels = section.blocks | where: 'type', '_custom-feel'
+  assign first = conds.first
+
+  assign names = s.lever_names | split: ','
+  assign los = s.lever_los | split: ','
+  assign his = s.lever_his | split: ','
+
+  assign show_preview = false
+  if s.show_spec_preview and terrains.size > 0 and feels.size > 0
+    assign show_preview = true
+  endif
+
+  assign base_length = s.base_length | default: 185
+  assign tdef = 0
+  if terrains.size > 1
+    assign tdef = 1
+  endif
+  assign fdef = 0
+  if feels.size > 1
+    assign fdef = 1
+  endif
+
+  assign cta_href = s.cta_url | default: '/pages/skierdna'
+  if cta_href contains '?'
+    assign cta_href = cta_href | append: '&from=levers'
+  else
+    assign cta_href = cta_href | append: '?from=levers'
+  endif
+-%}
 
 <div class="color-{{ s.color_scheme }} wwc spacing-style" style="{% render 'spacing-style', settings: s %}">
   <wagner-levers class="wwc__inner page-width">
@@ -21,163 +55,107 @@
       {%- if s.eyebrow != blank -%}<p class="wwc__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="wwc__heading">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.body != blank -%}<p class="wwc__body">{{ s.body }}</p>{%- endif -%}
-      {%- if s.cta_label != blank -%}<a class="wwc__cta" href="{{ s.cta_url | default: '/pages/skierdna' }}">{{ s.cta_label }}</a>{%- endif -%}
+      {%- if s.cta_label != blank -%}<a class="wwc__cta" href="{{ cta_href }}">{{ s.cta_label }}</a>{%- endif -%}
     </div>
 
     <div class="wwc__panel">
-      <p class="wwc__kicker">{{ s.panel_kicker | default: 'The five things we tune · and why' }}</p>
+      {%- if s.panel_kicker != blank -%}<p class="wwc__kicker">{{ s.panel_kicker }}</p>{%- endif -%}
 
-      <fieldset class="wwc__field">
-        <legend class="wwc__legend">The snow you ski</legend>
-        <div class="wwc__chips" role="group">
-          <button type="button" class="wwc__chip is-on" data-wl-cond="0" aria-pressed="true">Deep powder</button>
-          <button type="button" class="wwc__chip" data-wl-cond="1" aria-pressed="false">Hard groomers</button>
-          <button type="button" class="wwc__chip" data-wl-cond="2" aria-pressed="false">Chop and crud</button>
-          <button type="button" class="wwc__chip" data-wl-cond="3" aria-pressed="false">Trees and bumps</button>
-          <button type="button" class="wwc__chip" data-wl-cond="4" aria-pressed="false">Backcountry</button>
-        </div>
-      </fieldset>
-
-      <p class="wwc__goal" data-wl-goal aria-live="polite">In deep snow, the goal is float: staying on top with less effort.</p>
-
-      <dl class="wwc__levers">
-        {%- assign names = 'Waist width,Profile,Turn radius,Flex,Length' | split: ',' -%}
-        {%- assign los = 'Narrow,Camber,Short,Soft,Shorter' | split: ',' -%}
-        {%- assign his = 'Wide,Rocker,Long,Stiff,Longer' | split: ',' -%}
-        {%- assign dset = 'Wide,Rocker tip and tail,Longer,Softer tip solid middle,Longer' | split: ',' -%}
-        {%- assign dpos = '85,80,70,40,65' | split: ',' -%}
-        {%- assign dwhy = 'More surface under your foot lifts you up, so you ski on the snow instead of through it.|The tip rises over deep snow and the ski pivots easily, so turns take less work.|Long, open turns that stay calm and quiet at speed in soft snow.|A softer tip bends up and planes; a supportive middle keeps you stable.|More length means more float and more stability when the snow is deep.' | split: '|' -%}
-        {%- for name in names -%}
-          {%- assign idx = forloop.index0 -%}
-          <div class="wwc__lever" data-wl-lever="{{ idx }}">
-            <dt class="wwc__lever-dt">
-              <span class="wwc__lever-name">{{ name }}</span>
-              <span class="wwc__lever-setting" data-wl-setting>{{ dset[idx] }}</span>
-              <span class="wwc__track" aria-hidden="true"><span class="wwc__track-rail"></span><span class="wwc__track-marker" data-wl-marker style="left: {{ dpos[idx] }}%;"></span></span>
-              <span class="wwc__lever-ends" aria-hidden="true"><span>{{ los[idx] }}</span><span>{{ his[idx] }}</span></span>
-            </dt>
-            <dd class="wwc__lever-why" data-wl-why>{{ dwhy[idx] }}</dd>
+      {%- if conds.size > 0 -%}
+        <fieldset class="wwc__field">
+          <legend class="wwc__legend">{{ s.chip_legend | default: 'The snow you ski' }}</legend>
+          <div class="wwc__chips" role="group">
+            {%- for b in conds -%}
+              <button type="button" class="wwc__chip{% if forloop.first %} is-on{% endif %}" data-wl-cond="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ b.settings.label }}</button>
+            {%- endfor -%}
           </div>
-        {%- endfor -%}
-      </dl>
+        </fieldset>
 
-      <p class="wwc__trade"><strong>The trade-off:</strong> <span data-wl-trade>wide, rockered skis are slower edge to edge and hold less on ice.</span></p>
+        <p class="wwc__goal" data-wl-goal aria-live="polite">{{ first.settings.goal }}</p>
 
-      <div class="wwc__spec">
-        <div class="wwc__ski" aria-hidden="true"><span class="wwc__ski-shape"></span><span class="wwc__ski-shape"></span></div>
-        <div class="wwc__spec-body">
-          <div class="wwc__readout">
-            <div class="wwc__metric"><span class="wwc__metric-k">Length</span><span class="wwc__metric-v"><span data-wl-r1>185</span> <span class="wwc__metric-u">CM</span></span></div>
-            <div class="wwc__metric"><span class="wwc__metric-k">Waist</span><span class="wwc__metric-v"><span data-wl-r2>112</span> <span class="wwc__metric-u">MM</span></span></div>
-            <div class="wwc__metric"><span class="wwc__metric-k">Radius</span><span class="wwc__metric-v"><span data-wl-r3>20.4</span> <span class="wwc__metric-u">M</span></span></div>
+        <dl class="wwc__levers">
+          {%- for i in (1..5) -%}
+            {%- assign idx = forloop.index0 -%}
+            {%- assign pos_key = 'pos' | append: i -%}
+            {%- assign set_key = 'set' | append: i -%}
+            {%- assign why_key = 'why' | append: i -%}
+            <div class="wwc__lever" data-wl-lever="{{ idx }}">
+              <dt class="wwc__lever-dt">
+                <span class="wwc__lever-name">{{ names[idx] | strip }}</span>
+                <span class="wwc__lever-setting" data-wl-setting>{{ first.settings[set_key] }}</span>
+                <span class="wwc__track" aria-hidden="true"><span class="wwc__track-rail"></span><span class="wwc__track-marker" data-wl-marker style="left: {{ first.settings[pos_key] | default: 0 }}%;"></span></span>
+                <span class="wwc__lever-ends" aria-hidden="true"><span>{{ los[idx] | strip }}</span><span>{{ his[idx] | strip }}</span></span>
+              </dt>
+              <dd class="wwc__lever-why" data-wl-why>{{ first.settings[why_key] }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+
+        <p class="wwc__trade"><strong>{{ s.trade_label | default: 'The trade-off:' }}</strong> <span data-wl-trade>{{ first.settings.trade }}</span></p>
+      {%- endif -%}
+
+      {%- if show_preview -%}
+        {%- assign t0 = terrains[tdef] -%}
+        {%- assign f0 = feels[fdef] -%}
+        {%- assign r1 = base_length | plus: f0.settings.dl -%}
+        {%- assign r3 = t0.settings.radius | plus: f0.settings.dr | round: 1 -%}
+        <div class="wwc__spec">
+          <div class="wwc__ski" aria-hidden="true"><span class="wwc__ski-shape"></span><span class="wwc__ski-shape"></span></div>
+          <div class="wwc__spec-body">
+            <div class="wwc__readout">
+              <div class="wwc__metric"><span class="wwc__metric-k">Length</span><span class="wwc__metric-v"><span data-wl-r1>{{ r1 }}</span> <span class="wwc__metric-u">CM</span></span></div>
+              <div class="wwc__metric"><span class="wwc__metric-k">Waist</span><span class="wwc__metric-v"><span data-wl-r2>{{ t0.settings.waist }}</span> <span class="wwc__metric-u">MM</span></span></div>
+              <div class="wwc__metric"><span class="wwc__metric-k">Radius</span><span class="wwc__metric-v"><span data-wl-r3>{{ r3 }}</span> <span class="wwc__metric-u">M</span></span></div>
+            </div>
+            <p class="wwc__onsnow" data-wl-onsnow aria-live="polite">{{ t0.settings.line }} {{ f0.settings.line }}</p>
+
+            <fieldset class="wwc__field">
+              <legend class="wwc__legend">{{ s.terrain_legend | default: 'Where you ski' }}</legend>
+              <div class="wwc__chips" role="group">
+                {%- for b in terrains -%}
+                  <button type="button" class="wwc__chip{% if forloop.index0 == tdef %} is-on{% endif %}" data-wl-terrain="{{ forloop.index0 }}" aria-pressed="{% if forloop.index0 == tdef %}true{% else %}false{% endif %}">{{ b.settings.label }}</button>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+
+            <fieldset class="wwc__field">
+              <legend class="wwc__legend">{{ s.feel_legend | default: 'How it should feel' }}</legend>
+              <div class="wwc__chips" role="group">
+                {%- for b in feels -%}
+                  <button type="button" class="wwc__chip{% if forloop.index0 == fdef %} is-on{% endif %}" data-wl-feel="{{ forloop.index0 }}" aria-pressed="{% if forloop.index0 == fdef %}true{% else %}false{% endif %}">{{ b.settings.label }}</button>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+
+            {%- if s.graphics_note != blank -%}
+              <p class="wwc__note">{{ s.graphics_note }} {% if s.graphics_url != blank %}<a href="{{ s.graphics_url }}">{{ s.graphics_link_label | default: 'See the graphics' }}</a>{% endif %}</p>
+            {%- endif -%}
           </div>
-          <p class="wwc__onsnow" data-wl-onsnow aria-live="polite">Floats in soft snow and still holds an edge on groomers. A wide range of turn shapes.</p>
-
-          <fieldset class="wwc__field">
-            <legend class="wwc__legend">Where you ski</legend>
-            <div class="wwc__chips" role="group">
-              <button type="button" class="wwc__chip" data-wl-terrain="0" aria-pressed="false">Groomers</button>
-              <button type="button" class="wwc__chip is-on" data-wl-terrain="1" aria-pressed="true">The whole mountain</button>
-              <button type="button" class="wwc__chip" data-wl-terrain="2" aria-pressed="false">Bowls and off-piste</button>
-              <button type="button" class="wwc__chip" data-wl-terrain="3" aria-pressed="false">Backcountry and heli</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="wwc__field">
-            <legend class="wwc__legend">How it should feel</legend>
-            <div class="wwc__chips" role="group">
-              <button type="button" class="wwc__chip" data-wl-feel="0" aria-pressed="false">Quick</button>
-              <button type="button" class="wwc__chip is-on" data-wl-feel="1" aria-pressed="true">Balanced</button>
-              <button type="button" class="wwc__chip" data-wl-feel="2" aria-pressed="false">Stable</button>
-            </div>
-          </fieldset>
-
-          <p class="wwc__note">Topsheet graphics are fully customizable. <a href="{{ s.graphics_url | default: '/collections/graphics' }}">See the graphics</a></p>
         </div>
-      </div>
+      {%- endif -%}
 
-      <p class="wwc__guidance">General guidance · Your ski designer balances all five for the snow you ski most</p>
+      {%- if s.guidance != blank -%}<p class="wwc__guidance">{{ s.guidance }}</p>{%- endif -%}
+
+      <script type="application/json" data-wl-data>
+{ "C": [
+{%- for b in conds -%}
+{ "goal": {{ b.settings.goal | json }}, "trade": {{ b.settings.trade | json }}, "set": [{%- for i in (1..5) -%}{%- assign pk = 'pos' | append: i -%}{%- assign sk = 'set' | append: i -%}{%- assign wk = 'why' | append: i -%}[{{ b.settings[pk] | default: 0 }}, {{ b.settings[sk] | json }}, {{ b.settings[wk] | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] }{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]{%- if show_preview -%}, "T": [{%- for b in terrains -%}{ "w": {{ b.settings.waist | default: 0 }}, "r": {{ b.settings.radius | default: 0 }}, "line": {{ b.settings.line | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}], "F": [{%- for b in feels -%}{ "dl": {{ b.settings.dl | default: 0 }}, "dr": {{ b.settings.dr | default: 0 }}, "line": {{ b.settings.line | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}], "baseLength": {{ base_length }}{%- endif -%} }
+      </script>
     </div>
-
-    <script type="application/json" data-wl-data>
-{
-  "C": [
-    { "goal": "In deep snow, the goal is float: staying on top with less effort.", "trade": "wide, rockered skis are slower edge to edge and hold less on ice.", "set": [[85,"Wide","More surface under your foot lifts you up, so you ski on the snow instead of through it."],[80,"Rocker tip and tail","The tip rises over deep snow and the ski pivots easily, so turns take less work."],[70,"Longer","Long, open turns that stay calm and quiet at speed in soft snow."],[40,"Softer tip, solid middle","A softer tip bends up and planes; a supportive middle keeps you stable."],[65,"Longer","More length means more float and more stability when the snow is deep."]] },
-    { "goal": "On firm snow, the goal is grip: an edge that holds from tip to tail.", "trade": "a narrow, cambered ski sinks in soft snow and feels demanding in bumps.", "set": [[15,"Narrow","A narrow waist rolls onto its edge quickly, from one turn into the next."],[15,"Mostly camber","Camber presses the full length of the edge into the snow for grip on ice."],[30,"Shorter","A tighter sidecut pulls the ski into a clean, carved arc."],[75,"Stiffer","Stiffness and torsional strength keep the edge biting at speed and on ice."],[50,"Matched to you","Set to your height and speed: shorter turns quicker, longer holds more speed."]] },
-    { "goal": "In cut-up snow, the goal is calm: a ski that stays on line.", "trade": "more weight and more effort in tight terrain.", "set": [[60,"Medium-wide","Enough float for soft piles without feeling slow on the firm patches between."],[50,"Tip rocker, camber underfoot","The rockered tip deflects less in chop; camber underfoot keeps your grip."],[60,"Medium-long","Steady through uneven snow, without wanting to hook into a turn."],[75,"Stiffer, damp","A stiff, damp build stops the ski getting knocked around by the snow."],[65,"Longer","More length is more stable when the snow under you keeps changing."]] },
-    { "goal": "In tight terrain, the goal is quickness: a ski that turns the moment you ask.", "trade": "less stability at high speed in open terrain.", "set": [[45,"Medium","Narrow enough to turn quickly, wide enough for the soft snow between the trees."],[65,"Rocker tip and tail","Easy to pivot and release, so the ski goes where you look."],[25,"Shorter","Quick, short turns where there is no room for long ones."],[35,"Softer","A softer flex absorbs bumps and forgives a late turn."],[35,"Shorter","Less ski to swing around in tight spaces."]] },
-    { "goal": "Out of bounds, the goal is range: light on the climb, trusted on the way down.", "trade": "a lighter ski is less damp in crud and at speed.", "set": [[55,"Medium-wide","Wide enough for untracked snow, narrow enough to carry up the climb."],[50,"Tip rocker, camber underfoot","Float on the way down, grip on icy traverses and skin tracks."],[50,"Medium","Versatile for whatever snow the day brings."],[50,"Medium, light build","Light to carry, supportive enough to trust on the descent."],[50,"Matched to you","Long enough to float, short enough for kick turns on the climb."]] }
-  ],
-  "T": [
-    { "w": 88, "r": 15.5, "line": "Narrow and quick edge to edge, made to carve hard snow." },
-    { "w": 112, "r": 20.4, "line": "Floats in soft snow and still holds an edge on groomers." },
-    { "w": 118, "r": 22.0, "line": "More float and calm in deep, broken snow." },
-    { "w": 106, "r": 21.0, "line": "Light for the climb, wide enough for the run down." }
-  ],
-  "F": [
-    { "dl": -4, "dr": -2.0, "line": "Shorter turns, easy to throw around." },
-    { "dl": 0, "dr": 0, "line": "A wide range of turn shapes." },
-    { "dl": 4, "dr": 2.5, "line": "Longer turns, calm at speed." }
-  ]
-}
-    </script>
   </wagner-levers>
 </div>
 
 <script type="module">
-  class WagnerLevers extends HTMLElement {
-    connectedCallback() {
-      if (this.dataset.ready) return;
-      this.dataset.ready = '1';
-      const data = this.querySelector('[data-wl-data]');
-      if (!data) return;
-      try { this.D = JSON.parse(data.textContent); } catch (e) { return; }
-      this.state = { cond: 0, terrain: 1, feel: 1 };
-      this.addEventListener('click', (e) => {
-        const b = e.target.closest('button[data-wl-cond], button[data-wl-terrain], button[data-wl-feel]');
-        if (!b) return;
-        if (b.dataset.wlCond !== undefined) { this.state.cond = +b.dataset.wlCond; this.renderCond(); }
-        else if (b.dataset.wlTerrain !== undefined) { this.state.terrain = +b.dataset.wlTerrain; this.renderSpec(); }
-        else if (b.dataset.wlFeel !== undefined) { this.state.feel = +b.dataset.wlFeel; this.renderSpec(); }
-      });
-    }
-    setPressed(attr, idx) {
-      this.querySelectorAll('button[data-wl-' + attr + ']').forEach((b) => {
-        const on = +b.dataset['wl' + attr.charAt(0).toUpperCase() + attr.slice(1)] === idx;
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-    renderCond() {
-      const c = this.D.C[this.state.cond];
-      this.setPressed('cond', this.state.cond);
-      this.querySelector('[data-wl-goal]').textContent = c.goal;
-      this.querySelector('[data-wl-trade]').textContent = c.trade;
-      this.querySelectorAll('[data-wl-lever]').forEach((row, i) => {
-        const l = c.set[i];
-        row.querySelector('[data-wl-setting]').textContent = l[1];
-        row.querySelector('[data-wl-marker]').style.left = l[0] + '%';
-        row.querySelector('[data-wl-why]').textContent = l[2];
-      });
-    }
-    renderSpec() {
-      this.setPressed('terrain', this.state.terrain);
-      this.setPressed('feel', this.state.feel);
-      const T = this.D.T[this.state.terrain], F = this.D.F[this.state.feel];
-      this.querySelector('[data-wl-r1]').textContent = 185 + F.dl;
-      this.querySelector('[data-wl-r2]').textContent = T.w;
-      this.querySelector('[data-wl-r3]').textContent = (Math.round((T.r + F.dr) * 10) / 10).toFixed(1);
-      this.querySelector('[data-wl-onsnow]').textContent = T.line + ' ' + F.line;
-    }
-  }
-  if (!customElements.get('wagner-levers')) customElements.define('wagner-levers', WagnerLevers);
+  import '@theme/wagner-levers';
 </script>
 
 {% stylesheet %}
   .wwc { background-color: var(--color-background); color: var(--color-foreground); }
   .wwc__inner { display: flex; flex-wrap: wrap; gap: clamp(1.75rem, 4.44vw, 4rem); align-items: center; padding-block: clamp(3rem, 6vw, 6.5rem); }
   .wwc__intro { flex: 1 1 420px; min-width: 0; }
-  @media (min-width: 1200px) { .wwc__intro { position: sticky; top: 48px; } }
+  @media (min-width: 1200px) { .wwc__intro { position: sticky; top: 48px; align-self: flex-start; } }
   .wwc__eyebrow { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
   .wwc__heading { margin: 1rem 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
   .wwc__heading em { font-style: italic; }
@@ -190,7 +168,8 @@
   .wwc__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .wwc__chip { min-height: 44px; padding: 0 14px; background: transparent; color: var(--wagner-ink, #0b1118); border: 1px solid #858e96; font-family: inherit; font-size: 0.875rem; cursor: pointer; transition: background-color 180ms, color 180ms, border-color 180ms; }
   .wwc__chip.is-on { background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); border-color: var(--wagner-ink, #0b1118); }
-  .wwc__goal { margin: 1.75rem 0 0; font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.08vw, 1.625rem); line-height: 1.2; color: var(--wagner-navy, #1a3a5c); }
+  .wwc__chip:focus-visible { outline: 2px solid var(--wagner-navy, #1a3a5c); outline-offset: 2px; }
+  .wwc__goal { margin: 1.75rem 0 0; min-height: 2.4em; font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.08vw, 1.625rem); line-height: 1.2; color: var(--wagner-navy, #1a3a5c); }
   .wwc__levers { margin: 1.5rem 0 0; border-top: 1px solid var(--wagner-ink, #0b1118); }
   .wwc__lever { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 18px 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); }
   .wwc__lever-dt { flex: 0 1 190px; min-width: 0; }
@@ -230,8 +209,22 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Every ski is a set of choices. <em>We make them for your snow.</em>" },
     { "type": "textarea", "id": "body", "label": "Body", "default": "Width, profile, turn radius, flex and length each change how a ski behaves. Pick the snow you ski and see what each one does for you, and what it costs. Your Skier DNA tells your ski designer which ones matter most for you." },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get Fitted" },
-    { "type": "url", "id": "cta_url", "label": "Button link" },
+    { "type": "url", "id": "cta_url", "label": "Button link", "info": "?from=levers is added automatically." },
     { "type": "text", "id": "panel_kicker", "label": "Panel kicker", "default": "The five things we tune · and why" },
+    { "type": "text", "id": "chip_legend", "label": "Chip legend", "default": "The snow you ski" },
+    { "type": "text", "id": "trade_label", "label": "Trade-off label", "default": "The trade-off:" },
+    { "type": "text", "id": "guidance", "label": "Guidance line", "default": "General guidance · Your ski designer balances all five for the snow you ski most" },
+    { "type": "header", "content": "Lever names and end labels" },
+    { "type": "text", "id": "lever_names", "label": "Lever names (5, comma separated)", "default": "Waist width,Profile,Turn radius,Flex,Length" },
+    { "type": "text", "id": "lever_los", "label": "Low-end labels (5, comma separated)", "default": "Narrow,Camber,Short,Soft,Shorter" },
+    { "type": "text", "id": "lever_his", "label": "High-end labels (5, comma separated)", "default": "Wide,Rocker,Long,Stiff,Longer" },
+    { "type": "header", "content": "Spec preview (optional)" },
+    { "type": "checkbox", "id": "show_spec_preview", "label": "Show spec preview", "default": false },
+    { "type": "range", "id": "base_length", "label": "Base length", "min": 150, "max": 200, "step": 1, "unit": "cm", "default": 185 },
+    { "type": "text", "id": "terrain_legend", "label": "Terrain legend", "default": "Where you ski" },
+    { "type": "text", "id": "feel_legend", "label": "Feel legend", "default": "How it should feel" },
+    { "type": "text", "id": "graphics_note", "label": "Graphics note", "default": "Topsheet graphics are fully customizable." },
+    { "type": "text", "id": "graphics_link_label", "label": "Graphics link label", "default": "See the graphics" },
     { "type": "url", "id": "graphics_url", "label": "Graphics link" },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
@@ -239,6 +232,62 @@
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
-  "presets": [ { "name": "Wagner what we control", "category": "Wagner" } ]
+  "blocks": [
+    { "type": "_custom-condition", "name": "Condition", "settings": [
+      { "type": "text", "id": "label", "label": "Chip label" },
+      { "type": "textarea", "id": "goal", "label": "Goal line" },
+      { "type": "textarea", "id": "trade", "label": "Trade-off text" },
+      { "type": "header", "content": "Lever 1" },
+      { "type": "range", "id": "pos1", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+      { "type": "text", "id": "set1", "label": "Setting" },
+      { "type": "textarea", "id": "why1", "label": "Why" },
+      { "type": "header", "content": "Lever 2" },
+      { "type": "range", "id": "pos2", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+      { "type": "text", "id": "set2", "label": "Setting" },
+      { "type": "textarea", "id": "why2", "label": "Why" },
+      { "type": "header", "content": "Lever 3" },
+      { "type": "range", "id": "pos3", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+      { "type": "text", "id": "set3", "label": "Setting" },
+      { "type": "textarea", "id": "why3", "label": "Why" },
+      { "type": "header", "content": "Lever 4" },
+      { "type": "range", "id": "pos4", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+      { "type": "text", "id": "set4", "label": "Setting" },
+      { "type": "textarea", "id": "why4", "label": "Why" },
+      { "type": "header", "content": "Lever 5" },
+      { "type": "range", "id": "pos5", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+      { "type": "text", "id": "set5", "label": "Setting" },
+      { "type": "textarea", "id": "why5", "label": "Why" }
+    ] },
+    { "type": "_custom-terrain", "name": "Spec preview: terrain", "settings": [
+      { "type": "text", "id": "label", "label": "Chip label" },
+      { "type": "number", "id": "waist", "label": "Waist (mm)" },
+      { "type": "text", "id": "radius", "label": "Radius (m)" },
+      { "type": "textarea", "id": "line", "label": "Line" }
+    ] },
+    { "type": "_custom-feel", "name": "Spec preview: feel", "settings": [
+      { "type": "text", "id": "label", "label": "Chip label" },
+      { "type": "number", "id": "dl", "label": "Length change (cm)" },
+      { "type": "text", "id": "dr", "label": "Radius change (m)" },
+      { "type": "textarea", "id": "line", "label": "Line" }
+    ] }
+  ],
+  "presets": [ {
+    "name": "Wagner what we control",
+    "category": "Wagner",
+    "blocks": [
+      { "type": "_custom-condition", "settings": { "label": "Deep powder", "goal": "In deep snow, the goal is float: staying on top with less effort.", "trade": "wide, rockered skis are slower edge to edge and hold less on ice.", "pos1": 85, "set1": "Wide", "why1": "More surface under your foot lifts you up, so you ski on the snow instead of through it.", "pos2": 80, "set2": "Rocker tip and tail", "why2": "The tip rises over deep snow and the ski pivots easily, so turns take less work.", "pos3": 70, "set3": "Longer", "why3": "Long, open turns that stay calm and quiet at speed in soft snow.", "pos4": 40, "set4": "Softer tip, solid middle", "why4": "A softer tip bends up and planes; a supportive middle keeps you stable.", "pos5": 65, "set5": "Longer", "why5": "More length means more float and more stability when the snow is deep." } },
+      { "type": "_custom-condition", "settings": { "label": "Hard groomers", "goal": "On firm snow, the goal is grip: an edge that holds from tip to tail.", "trade": "a narrow, cambered ski sinks in soft snow and feels demanding in bumps.", "pos1": 15, "set1": "Narrow", "why1": "A narrow waist rolls onto its edge quickly, from one turn into the next.", "pos2": 15, "set2": "Mostly camber", "why2": "Camber presses the full length of the edge into the snow for grip on ice.", "pos3": 30, "set3": "Shorter", "why3": "A tighter sidecut pulls the ski into a clean, carved arc.", "pos4": 75, "set4": "Stiffer", "why4": "Stiffness and torsional strength keep the edge biting at speed and on ice.", "pos5": 50, "set5": "Matched to you", "why5": "Set to your height and speed: shorter turns quicker, longer holds more speed." } },
+      { "type": "_custom-condition", "settings": { "label": "Chop and crud", "goal": "In cut-up snow, the goal is calm: a ski that stays on line.", "trade": "more weight and more effort in tight terrain.", "pos1": 60, "set1": "Medium-wide", "why1": "Enough float for soft piles without feeling slow on the firm patches between.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "The rockered tip deflects less in chop; camber underfoot keeps your grip.", "pos3": 60, "set3": "Medium-long", "why3": "Steady through uneven snow, without wanting to hook into a turn.", "pos4": 75, "set4": "Stiffer, damp", "why4": "A stiff, damp build stops the ski getting knocked around by the snow.", "pos5": 65, "set5": "Longer", "why5": "More length is more stable when the snow under you keeps changing." } },
+      { "type": "_custom-condition", "settings": { "label": "Trees and bumps", "goal": "In tight terrain, the goal is quickness: a ski that turns the moment you ask.", "trade": "less stability at high speed in open terrain.", "pos1": 45, "set1": "Medium", "why1": "Narrow enough to turn quickly, wide enough for the soft snow between the trees.", "pos2": 65, "set2": "Rocker tip and tail", "why2": "Easy to pivot and release, so the ski goes where you look.", "pos3": 25, "set3": "Shorter", "why3": "Quick, short turns where there is no room for long ones.", "pos4": 35, "set4": "Softer", "why4": "A softer flex absorbs bumps and forgives a late turn.", "pos5": 35, "set5": "Shorter", "why5": "Less ski to swing around in tight spaces." } },
+      { "type": "_custom-condition", "settings": { "label": "Backcountry", "goal": "Out of bounds, the goal is range: light on the climb, trusted on the way down.", "trade": "a lighter ski is less damp in crud and at speed.", "pos1": 55, "set1": "Medium-wide", "why1": "Wide enough for untracked snow, narrow enough to carry up the climb.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "Float on the way down, grip on icy traverses and skin tracks.", "pos3": 50, "set3": "Medium", "why3": "Versatile for whatever snow the day brings.", "pos4": 50, "set4": "Medium, light build", "why4": "Light to carry, supportive enough to trust on the descent.", "pos5": 50, "set5": "Matched to you", "why5": "Long enough to float, short enough for kick turns on the climb." } },
+      { "type": "_custom-terrain", "settings": { "label": "Groomers", "waist": 88, "radius": "15.5", "line": "Narrow and quick edge to edge, made to carve hard snow." } },
+      { "type": "_custom-terrain", "settings": { "label": "The whole mountain", "waist": 112, "radius": "20.4", "line": "Floats in soft snow and still holds an edge on groomers." } },
+      { "type": "_custom-terrain", "settings": { "label": "Bowls and off-piste", "waist": 118, "radius": "22.0", "line": "More float and calm in deep, broken snow." } },
+      { "type": "_custom-terrain", "settings": { "label": "Backcountry and heli", "waist": 106, "radius": "21.0", "line": "Light for the climb, wide enough for the run down." } },
+      { "type": "_custom-feel", "settings": { "label": "Quick", "dl": -4, "dr": "-2.0", "line": "Shorter turns, easy to throw around." } },
+      { "type": "_custom-feel", "settings": { "label": "Balanced", "dl": 0, "dr": "0", "line": "A wide range of turn shapes." } },
+      { "type": "_custom-feel", "settings": { "label": "Stable", "dl": 4, "dr": "2.5", "line": "Longer turns, calm at speed." } }
+    ]
+  } ]
 }
 {% endschema %}

@@ -67,6 +67,26 @@
   }
 }
 
+/* ---------- Heading case: mixed case site-wide ----------
+   AUDIT-DECISIONS #2: the boards set every serif heading in mixed case, but the
+   theme's type_case_h1..h6 settings are "uppercase" (config/settings_data.json,
+   which must not be hand-edited). base.css applies `text-transform: var(--font-hN--case)`
+   to the heading selectors; the setting value is injected inline AFTER this file
+   loads, so overriding the variable loses the cascade. Instead override
+   text-transform directly, matching base.css's selector shapes (plain tag + .hN.hN,
+   up to 0,2,0 specificity) so source order (this layer loads after base.css) wins.
+   Components that intentionally uppercase (eyebrows, DIN banner headlines, buttons,
+   badges) set text-transform on their own classes, not these heading rules, so they
+   are unaffected. */
+h1, .h1.h1, .text-block.h1 > *, .text-block.h1 :is(h1, h2, h3, h4, h5, h6),
+h2, .h2.h2, .text-block.h2 > *, .text-block.h2 :is(h1, h2, h3, h4, h5, h6),
+h3, .h3.h3, .text-block.h3 > *, .text-block.h3 :is(h1, h2, h3, h4, h5, h6),
+h4, .h4.h4, .text-block.h4 > *, .text-block.h4 :is(h1, h2, h3, h4, h5, h6),
+h5, .h5.h5, .text-block.h5 > *, .text-block.h5 :is(h1, h2, h3, h4, h5, h6),
+h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
+  text-transform: none;
+}
+
 /* ---------- Eyebrow / kicker label ---------- */
 /* Use on small text overlays above headings: "CUSTOM SKIS", "01 — TALK". */
 .wagner-eyebrow {

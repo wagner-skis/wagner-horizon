@@ -20,8 +20,11 @@
   {%- endif -%}
 
   <div class="custom-cta__inner page-width">
-    {%- if s.stamp != blank -%}
-      <p class="custom-cta__stamp">{{ s.stamp }}</p>
+    {%- if s.stamp != blank or s.stamp_accent != blank -%}
+      <p class="custom-cta__stamp">
+        {%- if s.stamp != blank -%}{{ s.stamp }} {% endif -%}
+        {%- if s.stamp_accent != blank -%}<span class="custom-cta__stamp-accent">{{ s.stamp_accent }}</span>{%- endif -%}
+      </p>
     {%- endif -%}
     {%- if s.heading != blank -%}
       <h2 class="custom-cta__heading">{{ s.heading }}</h2>
@@ -68,12 +71,20 @@
     margin: 0;
     opacity: 0.8;
   }
+  .custom-cta__stamp-accent {
+    font-family: var(--font-heading--family);
+    font-style: italic;
+    font-size: 1.15rem;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 1;
+  }
   .custom-cta__heading {
     font-family: var(--font-heading--family);
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(3rem, 7vw, 6.5rem);
     line-height: 1.05;
     margin: 0;
-    max-width: 22ch;
+    max-width: 16ch;
   }
   .custom-cta__actions { display: flex; flex-wrap: wrap; gap: var(--gap-sm, 0.75rem); justify-content: center; }
 {% endstylesheet %}
@@ -86,6 +97,7 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "text", "id": "stamp", "label": "Spec stamp line", "info": "Small mono line above the headline" },
+    { "type": "text", "id": "stamp_accent", "label": "Stamp accent (serif italic)", "info": "Rendered in serif italic after the mono stamp, e.g. Uniquely yours." },
     { "type": "text", "id": "heading", "label": "Headline", "default": "Made for one skier." },
     { "type": "image_picker", "id": "image", "label": "Background image (optional)" },
     { "type": "header", "content": "Buttons" },

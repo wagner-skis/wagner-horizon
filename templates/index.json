@@ -7,15 +7,19 @@
         "overlay": true,
         "overlay_opacity": 40,
         "height": "large",
-        "eyebrow": "Wagner Custom Skis",
+        "eyebrow": "Mountain Village, Colorado · 37.93° N 107.87° W · 2,910 m",
         "title_line_1": "Uniquely",
         "title_line_2": "yours.",
-        "intro": "<p>Skis built one pair at a time, to your snow and the way you ski.</p>",
+        "title_size": "display",
+        "intro": "<p>Skis designed for your body and the way you ski, built by hand in our own factory at the base of the lifts at Telluride Ski Resort.</p>",
+        "price_line": "Wagner Custom Skis from [PRICE] ·",
+        "price_link_label": "See what is included",
+        "price_link_url": "/pages/wagner-custom-skis",
         "show_grind_band": true,
         "button_1_label": "Get Fitted",
         "button_1_url": "/pages/skierdna",
-        "button_2_label": "Custom Skis",
-        "button_2_url": "/pages/wagner-custom-skis",
+        "button_2_label": "Schedule a Call",
+        "button_2_url": "/pages/ski-designers",
         "color_scheme": "scheme-2",
         "padding-block-start": 0,
         "padding-block-end": 0
@@ -24,7 +28,11 @@
     "quote": {
       "type": "custom-statement-band",
       "settings": {
-        "text": "We're not trying to fit people into the exact right model. We're making the model exactly right for them.",
+        "eyebrow": "The house",
+        "text": "\"We're not trying to fit people into the exact right model. We're making the model exactly right for them.\"",
+        "attribution": "Pete Wagner · Founder, Wagner Custom Skis",
+        "layout": "split",
+        "show_grind": true,
         "size": "xl",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
@@ -39,10 +47,26 @@
         "body": "Width, profile, turn radius, flex and length each change how a ski behaves. Pick the snow you ski and see what each one does for you, and what it costs. Your Skier DNA tells your ski designer which ones matter most for you.",
         "cta_label": "Get Fitted",
         "cta_url": "/pages/skierdna",
+        "show_spec_preview": false,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "blocks": {
+        "c1": { "type": "_custom-condition", "settings": { "label": "Deep powder", "goal": "In deep snow, the goal is float: staying on top with less effort.", "trade": "wide, rockered skis are slower edge to edge and hold less on ice.", "pos1": 85, "set1": "Wide", "why1": "More surface under your foot lifts you up, so you ski on the snow instead of through it.", "pos2": 80, "set2": "Rocker tip and tail", "why2": "The tip rises over deep snow and the ski pivots easily, so turns take less work.", "pos3": 70, "set3": "Longer", "why3": "Long, open turns that stay calm and quiet at speed in soft snow.", "pos4": 40, "set4": "Softer tip, solid middle", "why4": "A softer tip bends up and planes; a supportive middle keeps you stable.", "pos5": 65, "set5": "Longer", "why5": "More length means more float and more stability when the snow is deep." } },
+        "c2": { "type": "_custom-condition", "settings": { "label": "Hard groomers", "goal": "On firm snow, the goal is grip: an edge that holds from tip to tail.", "trade": "a narrow, cambered ski sinks in soft snow and feels demanding in bumps.", "pos1": 15, "set1": "Narrow", "why1": "A narrow waist rolls onto its edge quickly, from one turn into the next.", "pos2": 15, "set2": "Mostly camber", "why2": "Camber presses the full length of the edge into the snow for grip on ice.", "pos3": 30, "set3": "Shorter", "why3": "A tighter sidecut pulls the ski into a clean, carved arc.", "pos4": 75, "set4": "Stiffer", "why4": "Stiffness and torsional strength keep the edge biting at speed and on ice.", "pos5": 50, "set5": "Matched to you", "why5": "Set to your height and speed: shorter turns quicker, longer holds more speed." } },
+        "c3": { "type": "_custom-condition", "settings": { "label": "Chop and crud", "goal": "In cut-up snow, the goal is calm: a ski that stays on line.", "trade": "more weight and more effort in tight terrain.", "pos1": 60, "set1": "Medium-wide", "why1": "Enough float for soft piles without feeling slow on the firm patches between.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "The rockered tip deflects less in chop; camber underfoot keeps your grip.", "pos3": 60, "set3": "Medium-long", "why3": "Steady through uneven snow, without wanting to hook into a turn.", "pos4": 75, "set4": "Stiffer, damp", "why4": "A stiff, damp build stops the ski getting knocked around by the snow.", "pos5": 65, "set5": "Longer", "why5": "More length is more stable when the snow under you keeps changing." } },
+        "c4": { "type": "_custom-condition", "settings": { "label": "Trees and bumps", "goal": "In tight terrain, the goal is quickness: a ski that turns the moment you ask.", "trade": "less stability at high speed in open terrain.", "pos1": 45, "set1": "Medium", "why1": "Narrow enough to turn quickly, wide enough for the soft snow between the trees.", "pos2": 65, "set2": "Rocker tip and tail", "why2": "Easy to pivot and release, so the ski goes where you look.", "pos3": 25, "set3": "Shorter", "why3": "Quick, short turns where there is no room for long ones.", "pos4": 35, "set4": "Softer", "why4": "A softer flex absorbs bumps and forgives a late turn.", "pos5": 35, "set5": "Shorter", "why5": "Less ski to swing around in tight spaces." } },
+        "c5": { "type": "_custom-condition", "settings": { "label": "Backcountry", "goal": "Out of bounds, the goal is range: light on the climb, trusted on the way down.", "trade": "a lighter ski is less damp in crud and at speed.", "pos1": 55, "set1": "Medium-wide", "why1": "Wide enough for untracked snow, narrow enough to carry up the climb.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "Float on the way down, grip on icy traverses and skin tracks.", "pos3": 50, "set3": "Medium", "why3": "Versatile for whatever snow the day brings.", "pos4": 50, "set4": "Medium, light build", "why4": "Light to carry, supportive enough to trust on the descent.", "pos5": 50, "set5": "Matched to you", "why5": "Long enough to float, short enough for kick turns on the climb." } },
+        "t1": { "type": "_custom-terrain", "settings": { "label": "Groomers", "waist": 88, "radius": "15.5", "line": "Narrow and quick edge to edge, made to carve hard snow." } },
+        "t2": { "type": "_custom-terrain", "settings": { "label": "The whole mountain", "waist": 112, "radius": "20.4", "line": "Floats in soft snow and still holds an edge on groomers." } },
+        "t3": { "type": "_custom-terrain", "settings": { "label": "Bowls and off-piste", "waist": 118, "radius": "22.0", "line": "More float and calm in deep, broken snow." } },
+        "t4": { "type": "_custom-terrain", "settings": { "label": "Backcountry and heli", "waist": 106, "radius": "21.0", "line": "Light for the climb, wide enough for the run down." } },
+        "f1": { "type": "_custom-feel", "settings": { "label": "Quick", "dl": -4, "dr": "-2.0", "line": "Shorter turns, easy to throw around." } },
+        "f2": { "type": "_custom-feel", "settings": { "label": "Balanced", "dl": 0, "dr": "0", "line": "A wide range of turn shapes." } },
+        "f3": { "type": "_custom-feel", "settings": { "label": "Stable", "dl": 4, "dr": "2.5", "line": "Longer turns, calm at speed." } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "t1", "t2", "t3", "t4", "f1", "f2", "f3"]
     },
     "built_in_telluride": {
       "type": "custom-feature-banner",
@@ -50,7 +74,7 @@
         "grayscale": true,
         "eyebrow": "Wagner Custom Skis · 37.93° N 107.87° W",
         "headline": "Built in Telluride",
-        "subline": "Finishing by hand · at the base of the lifts",
+        "subline": "[BUILDER NAME] · FINISHING NO. 0417 BY HAND · AT THE BASE OF THE LIFTS",
         "color_scheme": "scheme-2",
         "padding-block-start": 0,
         "padding-block-end": 0
@@ -61,7 +85,7 @@
       "settings": {
         "eyebrow": "How it works",
         "heading": "The build, <em>in four turns</em>",
-        "intro": "Your ski designer sets the build date with you when you order.",
+        "intro": "Your ski designer sets the build date with you when you order. [LEAD TIME]",
         "show_grind_band": false,
         "button_label": "",
         "button_url": "",
@@ -129,25 +153,17 @@
       "block_order": ["b1", "b2", "b3", "b4"]
     },
     "owner_stories": {
-      "type": "custom-testimonials-carousel",
+      "type": "custom-owner-stories",
       "settings": {
         "eyebrow": "Owner stories",
-        "heading": "<p>Skiers like you, on skis made for them.</p>",
-        "columns": 3,
-        "columns_gap": 16,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
+        "heading": "Skiers like you, on skis made for them.",
+        "link_label": "All owner stories",
+        "link_url": "#",
+        "limit": 3,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "product-image": { "type": "testimonial-prod-image" },
-        "quote": { "type": "testimonial-quote" },
-        "attribution": { "type": "testimonial-attribution" }
-      },
-      "block_order": ["product-image", "quote", "attribution"]
+      }
     },
     "field_logs": {
       "type": "custom-field-logs",
@@ -190,7 +206,8 @@
     "closing": {
       "type": "custom-closing-cta",
       "settings": {
-        "stamp": "NO. 0417 · 185/112/20.4 · Uniquely yours.",
+        "stamp": "NO. 0417 · 185/112/20.4 ·",
+        "stamp_accent": "Uniquely yours.",
         "heading": "Your next pair starts with a conversation.",
         "button_1_label": "Get Fitted",
         "button_1_url": "/pages/skierdna",
