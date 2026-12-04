@@ -239,40 +239,46 @@ h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
 }
 
 /* ---------- Grind texture ----------
-   Fine technical hatch, currentColor-weighted so it reads on paper or night.
-   Drop in brand grind SVGs later by overriding background-image. */
+   Real brand artwork: a 32px band of chevron grind marks (plus a 14px fine-line
+   variant) and a static orange "glint" chevron. Bands wipe in left-to-right as
+   they scroll into view where supported, and are fully drawn otherwise.
+   SVGs load by RELATIVE url: this is a static asset so `asset_url` does not run
+   here, and 'wagner-grind.svg' resolves to the same /assets/ folder the
+   stylesheet is served from. Do not swap these for CSS gradients. */
 .wagner-grind {
-  --wagner-grind-color: rgba(11, 17, 24, 0.06);
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--wagner-grind-color) 0 1px,
-    transparent 1px 7px
-  );
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 100%;
+  background-image: url('wagner-grind.svg');
 }
-.wagner-grind--night { --wagner-grind-color: rgba(236, 238, 234, 0.08); }
+.wagner-grind--night { background-image: url('wagner-grind-night.svg'); }
 
-.wagner-grind-glint { position: relative; overflow: hidden; }
-.wagner-grind-glint::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 42%,
-    rgba(232, 121, 74, 0.16) 50%,
-    transparent 58%
-  );
-  transform: translateX(-120%);
+.wagner-grind-line {
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 100%;
+  background-image: url('wagner-grind-line.svg');
 }
+.wagner-grind-line--night { background-image: url('wagner-grind-line-night.svg'); }
+
+/* Static orange chevron. Used on a small (≈12px wide) sibling positioned over a
+   band, not on the band itself. */
+.wagner-grind-glint {
+  background: url('wagner-grind-glint.svg') center / 100% 100% no-repeat;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .wagner-grind-glint::after {
-      animation: wagner-glint linear both;
+    .wagner-grind,
+    .wagner-grind-line {
+      animation: wagner-grind-in linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 45%;
+      animation-range: entry 0% cover 30%;
     }
-    @keyframes wagner-glint { to { transform: translateX(120%); } }
+    @keyframes wagner-grind-in {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
   }
 }
 

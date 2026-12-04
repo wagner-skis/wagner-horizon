@@ -1,0 +1,45 @@
+{%- comment -%}
+  Wagner grind band (brand texture) + optional orange glint chevron.
+  Renders an aria-hidden band to drop inside a position:relative parent.
+  Real artwork + wipe-in motion come from `.wagner-grind*` in wagner-brand.css.
+
+  @param {boolean} [night]          - light marks, for dark backgrounds and photos
+  @param {boolean} [line]           - fine-line variant (14px) instead of chevron (32px)
+  @param {string}  [height]         - band height, e.g. '32px' (default '32px')
+  @param {number}  [opacity]        - band opacity 0..1 (default 1)
+  @param {string}  [position]       - 'static' (flows in place, default), 'bottom' or 'top' (absolute, full width)
+  @param {string}  [margin]         - CSS margin for a static band, e.g. 'clamp(22px, 3.89vw, 56px) 0 0'
+  @param {boolean} [glint]          - show the orange glint chevron sibling
+  @param {number}  [glint_position] - glint left offset in % (0..100, default 62)
+{%- endcomment -%}
+{%- liquid
+  assign g_h = height | default: '32px'
+  assign g_pos = position | default: 'static'
+  assign g_glint_pos = glint_position | default: 62
+  assign base = 'wagner-grind'
+  if line
+    assign base = 'wagner-grind-line'
+  endif
+  assign cls = base
+  if night
+    assign cls = cls | append: ' ' | append: base | append: '--night'
+  endif
+
+  capture band_style
+    echo 'height:' | append: g_h | append: ';'
+    if opacity != blank
+      echo 'opacity:' | append: opacity | append: ';'
+    endif
+    if g_pos == 'bottom'
+      echo 'position:absolute;left:0;right:0;bottom:0;z-index:1;'
+    elsif g_pos == 'top'
+      echo 'position:absolute;left:0;right:0;top:0;z-index:1;'
+    elsif margin != blank
+      echo 'margin:' | append: margin | append: ';'
+    endif
+  endcapture
+-%}
+<div aria-hidden="true" class="{{ cls }}" style="{{ band_style }}"></div>
+{%- if glint -%}
+  <div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;{% if g_pos == 'top' %}top:0{% else %}bottom:0{% endif %};left:{{ g_glint_pos }}%;width:12px;height:{{ g_h }};z-index:2"></div>
+{%- endif -%}

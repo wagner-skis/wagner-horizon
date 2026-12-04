@@ -143,11 +143,13 @@
     <section class="sg-block wagner-rise">
       <span class="wagner-eyebrow">Grind texture &amp; motion</span>
       <div class="wa-g2 sg-demo-grid">
-        <div class="sg-grind-demo wagner-grind wagner-grind-glint">
+        <div class="sg-grind-demo">
           <span class="wagner-eyebrow">Grind · paper</span>
+          {% render 'wagner-grind', position: 'bottom', glint: true, glint_position: 62 %}
         </div>
-        <div class="sg-grind-demo sg-grind-demo--night color-scheme-2 wagner-grind wagner-grind--night wagner-grind-glint">
+        <div class="sg-grind-demo sg-grind-demo--night color-scheme-2">
           <span class="wagner-eyebrow">Grind · night</span>
+          {% render 'wagner-grind', night: true, position: 'bottom', glint: true, glint_position: 62 %}
         </div>
       </div>
     </section>
@@ -257,6 +259,8 @@
 
   /* grind demos */
   .sg-grind-demo {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: flex-end;
     min-height: 180px;
