@@ -31,3 +31,36 @@ Board markup identical to GraphicDetail; it is one component that shows a grid (
 - Board is fully readable from files (markup + `D` data parsed); no screenshot needed for the gallery itself.
 - The theme's current `graphic_viewer` (viewer-first split layout with MSRP price and Customize/Technical-Specs CTAs, blue `#0066cc` accent, `100vh`) is a different concept from the board and should be reworked to the grid-first gallery + detail-overlay design. Confirm with Brian whether to rebuild `graphic-viewer.js`/`.css` or replace with a purpose-built Wagner section.
 - `[CONFIRM]` placeholders on `PRICE`/`CHANGES` are board copy to keep verbatim until Brian confirms.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Replaced the Horizon `graphic_viewer` with a purpose-built Wagner gallery (precedent:
+Factory Skis / builder). New `sections/custom-graphics-gallery.liquid` +
+`assets/wagner-graphics-gallery.js` (`<graphics-gallery>`); import-map entry added;
+`templates/collection.graphics.json` now renders `custom-graphics-gallery`. Theme
+Check 0 errors; JS `node --check` passes.
+
+**Now Match (built):** dark hero band (eyebrow / `Your topsheet, your story.` / blurb /
+footnote) with grind + grind-glint; sticky filter toolbar with series chips + live
+counts + `Name or artist` search; series heading band (name/blurb/available-on updating
+with the active chip, board-verbatim defaults); 4-col card grid (image + title + series·
+colorway-count meta + up to 6 colorway swatches); empty state + Talk to a Ski Designer;
+`SHOWING X OF Y` + `Show more graphics` (+24); detail overlay with breadcrumb
+(GRAPHICS / SERIES / TITLE), prev/next + counter within series, stage image, colorway
+swatches, series eyebrow+byline, H1, colorway name, description, facts (`AVAILABLE ON` /
+`PRICE Included in your build [CONFIRM]` / `CHANGES … [CONFIRM]`), inspo vs non-inspo
+CTAs with Factory gating, footnote, and a "More from {series}" rail; `?graphic=` +
+`&colorway=` deep links; grid-first with card→detail (board model, not the old inverted
+viewer↔grid toggle).
+
+**Still Partial / Missing (reasons):**
+- **Only 3 of 5 series wired** — `house-graphics`, `artist-series`, `james-niehues-collection` exist (used by the builder); **Wood Veneers** and **Custom Graphics** collections are unset (blank) until those collections exist in the store, so their chips/items don't render. Hero keeps board-verbatim `5 SERIES`. **Partial (store data).**
+- **Topsheet imagery** uses product featured/variant images, not the board's atlas sprites of graphics-on-ski. **Partial** (true renders → IMAGE-NEEDS).
+- **Artist / description** — artist uses `product.vendor` (may be blank); description uses `product.description`. A dedicated artist metafield is unseeded. **Partial.**
+- **Available-on / inspo** come from section settings (board-verbatim defaults), not the `wagner.available_on` metafield. Factory CTA gates on the available-on string containing "Factory"; series 5 is inspo. **Partial (settings stand in for metafields).**
+- `[CONFIRM]` on PRICE / CHANGES kept verbatim.
+
+Not previewed against the store this pass; confirm the three series collections resolve
+and add the Wood Veneers / Custom Graphics collections before launch. Never pushed to live.

@@ -1,0 +1,237 @@
+{%- comment -%}
+  Wagner graphics gallery (board: GraphicsGallery.dc.html). Serves data + no-JS
+  fallback to <graphics-gallery> (assets/wagner-graphics-gallery.js), which renders
+  the grid + detail overlay. Graphics are products from up to five series
+  collections; a product's variants are its colorways. Series name / available-on /
+  blurb default to board-verbatim copy. No price shown — "Included in your build
+  [CONFIRM]". Replaces hero + section + main-collection on collection.graphics.json.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+{%- capture gg_json -%}
+{
+"links": {
+"factory": {{ s.factory_url | default: '/collections/factory-skis' | json }},
+"designer": {{ s.designer_url | default: '/pages/ski-designers' | json }},
+"skierdna": {{ s.skierdna_url | default: '/pages/skierdna' | json }}
+},
+"series": [
+{%- assign ser_first = true -%}
+{%- for i in (1..5) -%}
+  {%- assign ckey = 'series_collection_' | append: i -%}
+  {%- assign handle = s[ckey] -%}
+  {%- assign col = collections[handle] -%}
+  {%- if handle != blank and col != empty -%}
+    {%- assign tkey = 'series_title_' | append: i -%}
+    {%- assign akey = 'series_available_' | append: i -%}
+    {%- assign bkey = 'series_blurb_' | append: i -%}
+    {%- assign ikey = 'series_inspo_' | append: i -%}
+    {%- assign avail = s[akey] -%}
+    {%- assign factory_ok = false -%}
+    {%- if avail contains 'Factory' -%}{%- assign factory_ok = true -%}{%- endif -%}
+    {%- unless ser_first %},{% endunless -%}{%- assign ser_first = false -%}
+    {"title": {{ s[tkey] | default: col.title | json }}, "availableOn": {{ avail | json }}, "blurb": {{ s[bkey] | json }}, "inspo": {{ s[ikey] | json }}, "factoryOk": {{ factory_ok | json }}, "items": [
+    {%- assign item_first = true -%}
+    {%- for p in col.products -%}
+      {%- if p.available -%}
+        {%- unless item_first %},{% endunless -%}{%- assign item_first = false -%}
+        {%- assign pdesc = p.description | strip_html | strip | truncate: 320 -%}
+        {"handle": {{ p.handle | json }}, "title": {{ p.title | json }}, "artist": {{ p.vendor | json }}, "desc": {{ pdesc | json }}, "image": {{ p.featured_image | image_url: width: 900 | json }}, "variants": [
+        {%- if p.variants.size > 1 -%}
+          {%- for v in p.variants -%}
+            {%- assign vimg = v.image | default: p.featured_image -%}
+            {"title": {{ v.title | json }}, "image": {{ vimg | image_url: width: 900 | json }}}{%- unless forloop.last %},{% endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+        ]}
+      {%- endif -%}
+    {%- endfor -%}
+    ]}
+  {%- endif -%}
+{%- endfor -%}
+]
+}
+{%- endcapture -%}
+
+<script type="module">
+  import '@theme/wagner-graphics-gallery';
+</script>
+
+<div class="color-{{ s.color_scheme }} gg-section">
+  <graphics-gallery class="gg">
+    <div class="gg__boot" data-gg-boot>
+      <section class="gg-hero">
+        <div class="gg-hero-inner">
+          <div class="gg-hero-lead">
+            <p class="mono gg-hero-eyebrow">GRAPHICS · 5 SERIES</p>
+            <h1 class="gg-hero-h1">Your topsheet, <em>your story.</em></h1>
+          </div>
+          <div class="gg-hero-aside">
+            <p class="gg-hero-blurb">Browse by series and open any graphic to see every colorway. You choose yours when we build your skis, Custom or Factory.</p>
+            <p class="mono gg-hero-note">NOT SOLD SEPARATELY · APPLIED WHEN WE BUILD YOUR SKIS</p>
+          </div>
+        </div>
+      </section>
+      <noscript><p class="gg__fallback">Browse the full graphics collection with JavaScript enabled, or <a href="{{ s.designer_url | default: '/pages/ski-designers' }}">talk to a ski designer</a>.</p></noscript>
+    </div>
+    <script type="application/json" data-gg-data>{{ gg_json }}</script>
+  </graphics-gallery>
+</div>
+
+{% stylesheet %}
+  .gg-section { background: var(--wagner-paper, #f3f4f2); color: var(--wagner-ink, #0b1118); }
+  .gg { display: block; font-family: var(--font-body--family); }
+  .gg .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gg a { color: var(--wagner-ink, #0b1118); }
+  .gg a:hover { color: var(--wagner-navy, #1a3a5c); }
+  .gg .card .gg-tile, .gg .tile { transition: transform 650ms var(--wagner-ease, cubic-bezier(0.2,0.7,0.2,1)); }
+  .gg .card:hover .gg-tile { transform: scale(1.03); }
+  .gg__fallback { padding: 2rem clamp(19px, 3.33vw, 48px); }
+
+  /* hero */
+  .gg-hero { position: relative; background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .gg-hero-inner { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: clamp(38px, 6.67vw, 96px) clamp(19px, 3.33vw, 48px) clamp(35px, 6.11vw, 88px); display: flex; flex-wrap: wrap; gap: 32px clamp(26px, 4.44vw, 64px); align-items: flex-end; justify-content: space-between; }
+  .gg-hero-lead { max-width: 760px; }
+  .gg-hero-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.2em; color: rgba(236,238,234,0.82); }
+  .gg-hero-h1 { margin: 18px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 7vw, 96px); line-height: 0.94; letter-spacing: -0.02em; }
+  .gg-hero-h1 em { font-style: italic; }
+  .gg-hero-aside { max-width: 440px; }
+  .gg-hero-blurb { margin: 0; font-size: 17px; line-height: 28px; font-weight: 300; }
+  .gg-hero-note { margin: 16px 0 0; font-size: 12px; color: rgba(236,238,234,0.58); }
+  .gg-grind { height: 32px; }
+  .gg-glint { position: absolute; left: 62%; bottom: 0; width: 12px; height: 32px; }
+
+  /* toolbar */
+  .gg-toolbar { position: sticky; top: 0; z-index: 2; background: rgba(243,244,242,0.96); border-bottom: 1px solid var(--wagner-line, #d5d9db); backdrop-filter: saturate(1.2) blur(2px); }
+  .gg-toolbar-inner { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: 14px clamp(19px, 3.33vw, 48px); display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .gg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gg-chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--wagner-ink, #0b1118); font: inherit; font-size: 14px; cursor: pointer; }
+  .gg-chip-count { font-size: 11px; letter-spacing: 0.08em; opacity: 0.7; }
+  .gg-search { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--wagner-slate, #59616a); }
+  .gg-search input { min-height: 44px; width: 220px; max-width: 100%; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--wagner-slate, #858e96); background: #fff; font: 15px var(--font-body--family); letter-spacing: 0; color: var(--wagner-ink, #0b1118); }
+
+  /* series band */
+  .gg-seriesband { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: clamp(19px, 3.33vw, 48px) clamp(19px, 3.33vw, 48px) 0; display: flex; flex-wrap: wrap; gap: 16px clamp(19px, 3.33vw, 48px); align-items: baseline; justify-content: space-between; }
+  .gg-series-h2 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.51vw, 44px); line-height: 1; }
+  .gg-series-blurb { margin: 0; max-width: 560px; font-size: 15px; line-height: 24px; color: var(--wagner-slate, #59616a); }
+  .gg-series-applies { display: block; margin-top: 6px; font-size: 11px; color: var(--wagner-ink, #0b1118); }
+
+  /* grid */
+  .gg-gridwrap { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: 32px clamp(19px, 3.33vw, 48px) 0; }
+  .gg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+  .gg-grid--related { margin-top: 28px; gap: 24px; }
+  .gg-card { padding: 0; text-align: left; background: transparent; border: 0; font: inherit; color: var(--wagner-ink, #0b1118); cursor: pointer; }
+  .gg-card-img { display: block; overflow: hidden; background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); }
+  .gg-tile { display: block; width: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .gg-card-t { display: block; margin-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2.08vw, 26px); line-height: 1.1; }
+  .gg-card-meta { display: block; margin-top: 6px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.14em; color: var(--wagner-slate, #59616a); }
+  .gg-sw-row { display: flex; gap: 4px; margin-top: 10px; }
+  .gg-sw { display: block; width: 22px; height: 22px; border: 1px solid var(--wagner-line, #d5d9db); background-size: cover; background-position: center; }
+  .gg-empty { margin: clamp(16px, 2.78vw, 40px) 0 0; font-size: 16px; }
+  .gg-more { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: clamp(22px, 3.89vw, 56px) 0 clamp(48px, 8.33vw, 120px); }
+  .gg-count { margin: 0; font-size: 11px; color: var(--wagner-slate, #59616a); }
+  .gg-more-btn { min-height: 52px; padding: 0 32px; background: transparent; border: 1px solid var(--wagner-ink, #0b1118); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+
+  /* detail */
+  .gg-crumbwrap { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: 28px clamp(19px, 3.33vw, 48px) 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .gg-crumb { display: flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: 0.14em; }
+  .gg-crumb button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--wagner-slate, #59616a); cursor: pointer; min-height: 44px; }
+  .gg-slash { color: var(--wagner-slate, #858e96); }
+  .gg-pager { display: flex; align-items: center; gap: 18px; font-size: 12px; letter-spacing: 0.14em; }
+  .gg-pager button { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; letter-spacing: inherit; cursor: pointer; }
+  .gg-counter { color: var(--wagner-slate, #59616a); }
+  .gg-detail { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: 24px clamp(19px, 3.33vw, 48px) clamp(38px, 6.67vw, 96px); display: flex; flex-wrap: wrap; gap: clamp(22px, 3.89vw, 56px); align-items: flex-start; }
+  .gg-detail-media { flex: 1 1 560px; min-width: 0; }
+  .gg-stage { background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); }
+  .gg-stage-img { display: block; width: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .gg-cw-count { margin: 20px 0 10px; font-size: 11px; color: var(--wagner-slate, #59616a); }
+  .gg-cw-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+  .gg-cw { width: 96px; padding: 4px 4px 8px; background: var(--wagner-card, #fafaf8); font: inherit; color: var(--wagner-ink, #0b1118); cursor: pointer; text-align: left; }
+  .gg-cw-img { display: block; width: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; }
+  .gg-cw-name { display: block; margin-top: 6px; font-size: 12px; line-height: 15px; }
+  .gg-detail-info { flex: 1 1 420px; min-width: 0; position: sticky; top: 24px; }
+  .gg-series-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.2em; color: var(--wagner-slate, #59616a); }
+  .gg-detail-h1 { margin: 14px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 5.75vw, 72px); line-height: 0.96; letter-spacing: -0.02em; }
+  .gg-detail-vname { margin: 12px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.24vw, 28px); color: var(--wagner-navy, #1a3a5c); }
+  .gg-detail-desc { margin: 22px 0 0; font-size: 16px; line-height: 26px; font-weight: 300; }
+  .gg-facts { margin: 24px 0 0; border-top: 1px solid var(--wagner-ink, #0b1118); font-size: 14px; line-height: 21px; }
+  .gg-fact { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); }
+  .gg-fact dt { font-size: 11px; letter-spacing: 0.16em; color: var(--wagner-slate, #59616a); }
+  .gg-fact dd { margin: 0; text-align: right; }
+  .gg-inspo { margin: 24px 0 0; font-size: 15px; line-height: 24px; }
+  .gg-cta { display: flex; align-items: center; justify-content: center; margin-top: 18px; min-height: 56px; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .gg-cta--dark { background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); margin-top: 28px; }
+  .gg-cta--outline { border: 1px solid var(--wagner-ink, #0b1118); margin-top: 10px; }
+  .gg-notsure { margin: 18px 0 0; font-size: 14px; }
+  .gg-detail-note { margin: 22px 0 0; font-size: 11px; color: var(--wagner-slate, #59616a); }
+  .gg-related { background: var(--wagner-card, #fafaf8); border-top: 1px solid var(--wagner-line, #d5d9db); }
+  .gg-related > .gg-related-h2 { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: clamp(29px, 5vw, 72px) clamp(19px, 3.33vw, 48px) 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.19vw, 40px); }
+  .gg-related-h2 em { font-style: italic; }
+  .gg-related .gg-grid--related { max-width: var(--wagner-page-width, 1360px); margin: 28px auto 0; padding: 0 clamp(19px, 3.33vw, 48px) clamp(48px, 8.33vw, 120px); }
+
+  .gg__boot { padding: 0; }
+
+  @media (max-width: 989px) {
+    .gg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gg-detail-info { position: relative; top: 0; }
+  }
+  @media (max-width: 559px) {
+    .gg-search { width: 100%; }
+    .gg-search input { flex: 1; width: auto; }
+    .gg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gg .card .gg-tile, .gg .tile { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner graphics gallery",
+  "tag": "section",
+  "class": "custom-graphics-gallery-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "Links" },
+    { "type": "url", "id": "factory_url", "label": "Factory Skis link", "default": "/collections/factory-skis" },
+    { "type": "url", "id": "designer_url", "label": "Ski designers link", "default": "/pages/ski-designers" },
+    { "type": "url", "id": "skierdna_url", "label": "Skier DNA link", "default": "/pages/skierdna" },
+    { "type": "header", "content": "Series 1" },
+    { "type": "collection", "id": "series_collection_1", "label": "Collection" },
+    { "type": "text", "id": "series_title_1", "label": "Title", "default": "House Graphics" },
+    { "type": "text", "id": "series_available_1", "label": "Available on", "default": "Custom and Factory Skis" },
+    { "type": "textarea", "id": "series_blurb_1", "label": "Blurb", "default": "Drawn in-house by Wagner's own designers, many in several colorways." },
+    { "type": "checkbox", "id": "series_inspo_1", "label": "Inspiration only", "default": false },
+    { "type": "header", "content": "Series 2" },
+    { "type": "collection", "id": "series_collection_2", "label": "Collection" },
+    { "type": "text", "id": "series_title_2", "label": "Title", "default": "Artist Series" },
+    { "type": "text", "id": "series_available_2", "label": "Available on", "default": "Custom and Factory Skis" },
+    { "type": "textarea", "id": "series_blurb_2", "label": "Blurb", "default": "Topsheets by guest artists: painters, illustrators and photographers who ski." },
+    { "type": "checkbox", "id": "series_inspo_2", "label": "Inspiration only", "default": false },
+    { "type": "header", "content": "Series 3" },
+    { "type": "collection", "id": "series_collection_3", "label": "Collection" },
+    { "type": "text", "id": "series_title_3", "label": "Title", "default": "James Niehues Collection" },
+    { "type": "text", "id": "series_available_3", "label": "Available on", "default": "Custom and Factory Skis" },
+    { "type": "textarea", "id": "series_blurb_3", "label": "Blurb", "default": "Trail maps and landscape sketches by the man behind the maps." },
+    { "type": "checkbox", "id": "series_inspo_3", "label": "Inspiration only", "default": false },
+    { "type": "header", "content": "Series 4" },
+    { "type": "collection", "id": "series_collection_4", "label": "Collection" },
+    { "type": "text", "id": "series_title_4", "label": "Title", "default": "Wood Veneers" },
+    { "type": "text", "id": "series_available_4", "label": "Available on", "default": "Custom Skis only" },
+    { "type": "textarea", "id": "series_blurb_4", "label": "Blurb", "default": "Real wood topsheets, some cut from barns and trees with a story." },
+    { "type": "checkbox", "id": "series_inspo_4", "label": "Inspiration only", "default": false },
+    { "type": "header", "content": "Series 5" },
+    { "type": "collection", "id": "series_collection_5", "label": "Collection" },
+    { "type": "text", "id": "series_title_5", "label": "Title", "default": "Custom Graphics" },
+    { "type": "text", "id": "series_available_5", "label": "Available on", "default": "Custom Skis only" },
+    { "type": "textarea", "id": "series_blurb_5", "label": "Blurb", "default": "Graphics made for other skiers. For inspiration: your ski designer can make yours." },
+    { "type": "checkbox", "id": "series_inspo_5", "label": "Inspiration only", "default": true },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "Wagner graphics gallery", "category": "Wagner" } ]
+}
+{% endschema %}
