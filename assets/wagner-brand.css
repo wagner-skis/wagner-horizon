@@ -11,6 +11,8 @@
   --wagner-slate: #59616a; /* secondary / meta text */
   --wagner-navy: #1a3a5c; /* focus, links */
   --wagner-alpen: #e8794a; /* single live mark: cart badge, waist marks, progress */
+  --wagner-step-accent: #e58a5e; /* final process step accent (board) */
+  --wagner-pale-blue: #c9d6df; /* pale-blue band backgrounds (why custom) */
 
   --wagner-eyebrow-tracking: 0.18em;
   --wagner-link-underline-duration: 240ms;

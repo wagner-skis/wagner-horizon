@@ -1,0 +1,78 @@
+{%- comment -%}
+  Wagner full-bleed captioned banner — the "Built in Telluride" figure from
+  Main.dc.html. A full-width image (grayscale by default) on ink, with a bottom
+  gradient and a figcaption: a mono eyebrow, one oversized headline word set, and
+  a mono subline. Safe with no image (renders the caption over the ink field).
+
+  Reused anywhere a landscape photo wants an oversized caption — e.g. the factory
+  band on the home page.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign ratio = '2139 / 942'
+  if s.image != blank
+    assign ratio = s.image.aspect_ratio | default: 2.27
+  endif
+-%}
+
+<figure class="color-{{ s.color_scheme }} fban spacing-style" style="{% render 'spacing-style', settings: s %}">
+  {%- if s.image != blank -%}
+    <img
+      class="fban__img{% if s.grayscale %} fban__img--bw{% endif %}"
+      src="{{ s.image | image_url: width: 2400 }}"
+      srcset="{{ s.image | image_url: width: 1200 }} 1200w, {{ s.image | image_url: width: 2400 }} 2400w, {{ s.image | image_url: width: 3200 }} 3200w"
+      sizes="100vw"
+      width="{{ s.image.width }}"
+      height="{{ s.image.height }}"
+      loading="lazy"
+      alt="{{ s.image.alt | escape }}"
+      style="aspect-ratio: {{ ratio }};"
+    >
+  {%- endif -%}
+  <div class="fban__scrim" aria-hidden="true"></div>
+  <figcaption class="fban__cap">
+    {%- if s.eyebrow != blank -%}<p class="fban__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.headline != blank -%}<p class="fban__headline wc-drift">{{ s.headline }}</p>{%- endif -%}
+    {%- if s.subline != blank -%}<p class="fban__subline">{{ s.subline }}</p>{%- endif -%}
+  </figcaption>
+</figure>
+
+{% stylesheet %}
+  .fban { margin: 0; position: relative; overflow: hidden; background-color: var(--color-background, #0b1118); color: var(--color-foreground, #eceeea); }
+  .fban:not(:has(.fban__img)) { min-height: clamp(20rem, 44vw, 40rem); }
+  .fban__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fban__img--bw { filter: grayscale(1) contrast(1.08) brightness(0.92); }
+  .fban__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,17,24,0) 35%, rgba(11,17,24,0.7) 100%); }
+  .fban__cap { position: absolute; left: 0; right: 0; bottom: clamp(1.25rem, 2.6vw, 1.75rem); color: var(--wagner-mist, #eceeea); }
+  .fban__eyebrow { margin: 0 0 0.375rem clamp(1.1875rem, 3.33vw, 3rem); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(236, 238, 234, 0.82); }
+  .fban__headline { margin: 0 clamp(1rem, 2.78vw, 2.5rem); font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; font-weight: 200; font-size: clamp(3.5rem, 9.4vw, 11rem); line-height: 0.86; letter-spacing: -0.03em; text-transform: uppercase; }
+  .fban__subline { margin: 0.625rem 0 0 clamp(1.1875rem, 3.33vw, 3rem); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(236, 238, 234, 0.58); }
+  @supports (animation-timeline: view()) {
+    .fban__headline.wc-drift { animation: fban-drift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes fban-drift { from { transform: translateX(14%); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .fban__headline.wc-drift { animation: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner feature banner",
+  "tag": "section",
+  "class": "custom-fban-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (landscape)" },
+    { "type": "checkbox", "id": "grayscale", "label": "Grayscale image", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wagner Custom Skis · 37.93° N 107.87° W" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Built in Telluride" },
+    { "type": "text", "id": "subline", "label": "Subline", "default": "Finishing by hand · at the base of the lifts" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner feature banner", "category": "Wagner" } ]
+}
+{% endschema %}

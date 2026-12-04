@@ -44,23 +44,36 @@
         "padding-block-end": 0
       }
     },
+    "built_in_telluride": {
+      "type": "custom-feature-banner",
+      "settings": {
+        "grayscale": true,
+        "eyebrow": "Wagner Custom Skis · 37.93° N 107.87° W",
+        "headline": "Built in Telluride",
+        "subline": "Finishing by hand · at the base of the lifts",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "build_turns": {
       "type": "custom-build-turns",
       "settings": {
         "eyebrow": "How it works",
-        "heading": "The build, in four turns",
-        "show_grind_band": true,
-        "button_label": "Start with Get Fitted",
-        "button_url": "/pages/skierdna",
+        "heading": "The build, <em>in four turns</em>",
+        "intro": "Your ski designer sets the build date with you when you order.",
+        "show_grind_band": false,
+        "button_label": "",
+        "button_url": "",
         "color_scheme": "scheme-2",
         "padding-block-start": 0,
         "padding-block-end": 0
       },
       "blocks": {
-        "t1": { "type": "turn", "settings": { "number": "01", "title": "Get Fitted", "body": "<p>Tell us where and how you ski. A few minutes online, or a call with a ski designer.</p>" } },
-        "t2": { "type": "turn", "settings": { "number": "02", "title": "Your spec", "body": "<p>We translate your skiing into a shape, flex and profile, and show you the plan.</p>" } },
-        "t3": { "type": "turn", "settings": { "number": "03", "title": "We build", "body": "<p>Your pair is built by hand in Telluride, Colorado, to the numbers on your spec.</p>" } },
-        "t4": { "type": "turn", "settings": { "number": "04", "title": "You ski", "body": "<p>They arrive ready to ride. If they're not right, we make it right.</p>" } }
+        "t1": { "type": "turn", "settings": { "number": "I", "title": "Get fitted", "body": "<p>Skier DNA online, then a call with the ski designer who designs your skis.</p>" } },
+        "t2": { "type": "turn", "settings": { "number": "II", "title": "Approve", "body": "<p>Your proposal: every dimension, the profile, the build and how they will ride.</p>" } },
+        "t3": { "type": "turn", "settings": { "number": "III", "title": "Build", "body": "<p>Built by hand in our Telluride factory. You get a photo the day yours leave the press.</p>" } },
+        "t4": { "type": "turn", "settings": { "number": "IV", "title": "Ski Wagners", "body": "<p>Delivered with the birth photo, ready for first chair.</p>", "accent": true } }
       },
       "block_order": ["t1", "t2", "t3", "t4"]
     },
@@ -165,6 +178,7 @@
     "hero",
     "quote",
     "what_we_control",
+    "built_in_telluride",
     "build_turns",
     "features",
     "why_custom",
