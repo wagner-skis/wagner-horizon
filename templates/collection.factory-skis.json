@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "fskis": {
@@ -5,27 +14,102 @@
       "settings": {
         "build_url": "#",
         "designer_url": "/pages/ski-designers",
-        "terrain_link_url": "/pages/ski-designers",
         "start_index": 1,
-        "color_scheme": "scheme-1"
+        "hero_eyebrow": "Factory Skis · 5 models · Handbuilt in Telluride",
+        "hero_title": "Wagner, without the wait.",
+        "hero_intro": "Five proven Summit shapes, pressed by the same hands and from the same materials as our custom skis. Choose the model, length, flex and graphic. We build them and ship in days, not weeks [CONFIRM].",
+        "hero_cta1_label": "Build your Factory skis",
+        "hero_cta2_label": "Compare the five",
+        "hero_price": "From $1,550 · Graphic from +$100 · Bindings optional",
+        "hero_draw_note": "Longest length of each model, top view to scale · orange marks the waist",
+        "show_eyebrow": "01 · The lineup",
+        "show_heading": "Pick your shape.",
+        "terrain_eyebrow": "02 · Where each one lives",
+        "terrain_heading": "Start with where you ski.",
+        "terrain_intro": "Firm or soft. Lift or skin track. Tap a model to see its shape above. If you sit between two, a ski designer can tell you which in five minutes.",
+        "terrain_link_label": "Book a 15-minute call",
+        "terrain_link_url": "/pages/ski-designers",
+        "axis_firm": "Firm snow",
+        "axis_soft": "Soft snow",
+        "axis_touring": "Touring",
+        "axis_lift": "Lift-served",
+        "compare_eyebrow": "03 · Side by side",
+        "compare_heading": "Compare the five.",
+        "show_grind": true,
+        "grind_glint": true,
+        "glint_position": 38,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "factory_vs_custom": {
       "type": "custom-factory-vs-custom",
       "settings": {
+        "image": "shopify://shop_images/Pressing_skis.jpg",
+        "image_alt": "A Wagner builder holding a finished pair in the Telluride factory",
+        "eyebrow": "04 · Factory or Custom",
+        "heading": "Same hands. Same materials. Different starting point.",
+        "blurb": "What other brands call custom, we call Factory. Every Factory ski is pressed in the same Telluride shop, from the same cores, Titanal and carbon as our custom skis.",
+        "factory_title": "Factory",
+        "factory_bullets": "One of five proven shapes\nYou choose length, flex, graphic\nShips in days [CONFIRM]\nFrom $1,550",
+        "factory_cta_label": "Build Factory skis",
         "factory_cta_url": "#",
+        "custom_title": "Custom",
+        "custom_bullets": "Shape designed for you from your Skier DNA\nA ski designer works with you start to finish\nYour own graphic or wood veneer\nLead time and price [CONFIRM]",
+        "custom_cta_label": "Start your Skier DNA",
         "custom_cta_url": "/pages/skierdna",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "standard": {
       "type": "custom-factory-skis-standard",
-      "settings": { "color_scheme": "scheme-1" }
+      "settings": {
+        "eyebrow": "05 · In every pair",
+        "heading": "Built the custom way, as standard.",
+        "col_name_1": "Bases",
+        "col_body_1": "Extra-thick, so they take many more grinds before they are done.",
+        "col_name_2": "Edges",
+        "col_body_2": "Oversized hardened steel that survives rocks and tunes.",
+        "col_name_3": "Fiberglass",
+        "col_body_3": "Layers above and below the core for a damp, even flex.",
+        "col_name_4": "Sidewalls",
+        "col_body_4": "P-tex sidewalls along the full length.",
+        "flow_kicker": "Upgrade · +$350",
+        "flow_heading": "The FLOW Bundle",
+        "flow_body": "World Cup Base (P-tex 4000 Electra, high-carbon) for glide in every condition, plus Aramid Impact Resistance in the sidewalls, edges and base. Faster and tougher.",
+        "graphic_kicker": "Your topsheet · 97 graphics",
+        "graphic_heading": "Choose your graphic",
+        "graphic_body": "House Graphics +$100. James Niehues Collection and Artist Series +$300. Wood veneers and one-off graphics are for Custom skis.",
+        "graphic_link_label": "Browse the graphics",
+        "graphic_link_url": "",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     },
     "close": {
       "type": "custom-factory-skis-close",
-      "settings": { "build_url": "#", "color_scheme": "scheme-1" }
+      "settings": {
+        "heading": "Five shapes. One factory. Your graphic.",
+        "model_numbers": "91\n97\n105\n106\n107",
+        "build_url": "#",
+        "gift_line": "Giving skis? Factory skis make a gift they will ski for years ·",
+        "gift_label": "Gift Factory skis",
+        "gift_url": "",
+        "show_grind": true,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
-  "order": ["fskis", "factory_vs_custom", "standard", "close"]
+  "order": [
+    "fskis",
+    "factory_vs_custom",
+    "standard",
+    "close"
+  ]
 }
