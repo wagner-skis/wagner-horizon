@@ -1,0 +1,328 @@
+{%- comment -%}
+  Wagner — The Factory story body (board Atelier.dc.html, bands S2–S6).
+  Purpose-built for page.factory; every band matches the board 1:1.
+
+  S2  Image pair        — two full-bleed b/w photos (4/3)
+  S3  Provenance        — mono rail + serif H2 + three bordered columns
+  S4  Every stage       — dark; eyebrow + H2 + four numbered figures (I–IV)
+  S4b Team strip        — full-bleed captioned team photo with grind + glint
+  S5  What goes inside  — cream; six curated material cards (hatched)
+  S6  The San Juans     — split image + text + address + designer link
+
+  All copy is board-verbatim in settings; [BRACKET] placeholders are kept
+  visible on purpose. Images fall back to labelled slots until supplied.
+  Serif = var(--font-heading--family) (Instrument Serif). Mono = Fragment Mono.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div class="color-{{ s.color_scheme }} factory-story" style="{% render 'spacing-style', settings: s %}">
+
+  {%- comment -%} S2 — image pair {%- endcomment -%}
+  <section class="factory-pair">
+    {%- for i in (1..2) -%}
+      {%- assign img_key = 'pair_image_' | append: i -%}
+      {%- assign alt_key = 'pair_alt_' | append: i -%}
+      {%- assign img = s[img_key] -%}
+      {%- assign alt = s[alt_key] -%}
+      {%- if img != blank -%}
+        {{ img | image_url: width: 1440 | image_tag: loading: 'lazy', sizes: '(min-width: 420px) 50vw, 100vw', widths: '420, 760, 1200, 1440', class: 'factory-pair__img wagner-bw', alt: alt | escape }}
+      {%- else -%}
+        <div class="factory-pair__img factory-slot" role="img" aria-label="{{ alt | escape }}"><span>{{ alt }}</span></div>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+
+  {%- comment -%} S3 — provenance {%- endcomment -%}
+  <section class="factory-prov wagner-rise page-width">
+    {%- if s.prov_label != blank -%}<p class="factory-prov__label">{{ s.prov_label }}</p>{%- endif -%}
+    <div class="factory-prov__main">
+      {%- if s.prov_heading != blank -%}<h2 class="factory-prov__heading">{{ s.prov_heading }}</h2>{%- endif -%}
+      <div class="factory-prov__cols">
+        {%- for i in (1..3) -%}
+          {%- assign t_key = 'prov_title_' | append: i -%}
+          {%- assign b_key = 'prov_body_' | append: i -%}
+          {%- if s[t_key] != blank or s[b_key] != blank -%}
+            <div class="factory-prov__col">
+              {%- if s[t_key] != blank -%}<h3 class="factory-prov__col-title">{{ s[t_key] }}</h3>{%- endif -%}
+              {%- if s[b_key] != blank -%}<p class="factory-prov__col-body">{{ s[b_key] }}</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} S4 — every stage (dark) {%- endcomment -%}
+  <section class="factory-stages">
+    <div class="factory-stages__inner page-width">
+      {%- if s.stages_eyebrow != blank -%}<p class="factory-stages__eyebrow">{{ s.stages_eyebrow }}</p>{%- endif -%}
+      {%- if s.stages_heading != blank -%}<h2 class="factory-stages__heading">{{ s.stages_heading }}</h2>{%- endif -%}
+      <div class="factory-stages__grid">
+        {%- for i in (1..4) -%}
+          {%- assign k_key = 'stage_kicker_' | append: i -%}
+          {%- assign n_key = 'stage_name_' | append: i -%}
+          {%- assign b_key = 'stage_body_' | append: i -%}
+          {%- assign img_key = 'stage_image_' | append: i -%}
+          {%- assign a_key = 'stage_alt_' | append: i -%}
+          {%- assign img = s[img_key] -%}
+          <figure class="factory-stage">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 760 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, (min-width: 560px) 50vw, 100vw', widths: '300, 480, 760', class: 'factory-stage__img wagner-bw', alt: s[a_key] | escape }}
+            {%- else -%}
+              <div class="factory-stage__img factory-slot factory-slot--portrait" role="img" aria-label="{{ s[a_key] | escape }}"><span>{{ s[a_key] }}</span></div>
+            {%- endif -%}
+            <figcaption class="factory-stage__cap">
+              {%- if s[k_key] != blank -%}<span class="factory-stage__kicker">{{ s[k_key] }}</span>{%- endif -%}
+              {%- if s[n_key] != blank -%}<span class="factory-stage__name">{{ s[n_key] }}</span>{%- endif -%}
+              {%- if s[b_key] != blank -%}<span class="factory-stage__body">{{ s[b_key] }}</span>{%- endif -%}
+            </figcaption>
+          </figure>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} S4b — team strip {%- endcomment -%}
+  <figure class="factory-team">
+    <div class="factory-team__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
+    <div class="factory-team__glint" aria-hidden="true"></div>
+    {%- if s.team_image != blank -%}
+      {{ s.team_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '960, 1440, 2000, 2400', class: 'factory-team__img wagner-bw', alt: s.team_alt | escape }}
+    {%- else -%}
+      <div class="factory-team__img factory-slot" role="img" aria-label="{{ s.team_alt | escape }}"><span>{{ s.team_alt }}</span></div>
+    {%- endif -%}
+    <div class="factory-team__scrim" aria-hidden="true"></div>
+    <figcaption class="factory-team__cap">
+      {%- if s.team_kicker != blank -%}<span class="factory-team__kicker">{{ s.team_kicker }}</span>{%- endif -%}
+      {%- if s.team_caption != blank -%}<span class="factory-team__caption">{{ s.team_caption }}</span>{%- endif -%}
+    </figcaption>
+  </figure>
+
+  {%- comment -%} S5 — what goes inside (cream) {%- endcomment -%}
+  <section class="factory-mats">
+    <div class="factory-mats__inner page-width">
+      <div class="factory-mats__head">
+        {%- if s.mats_heading != blank -%}<h2 class="factory-mats__heading">{{ s.mats_heading }}</h2>{%- endif -%}
+        {%- if s.mats_intro != blank -%}<p class="factory-mats__intro">{{ s.mats_intro }}</p>{%- endif -%}
+      </div>
+      <div class="factory-mats__grid wa-g3">
+        {%- for i in (1..6) -%}
+          {%- assign n_key = 'mat_name_' | append: i -%}
+          {%- assign r_key = 'mat_role_' | append: i -%}
+          {%- assign img_key = 'mat_image_' | append: i -%}
+          {%- assign img = s[img_key] -%}
+          {%- if s[n_key] != blank -%}
+            {%- assign num = i | prepend: '0' -%}
+            <div class="factory-mat{% if img != blank %} factory-mat--photo{% endif %}">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 760 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 33vw, 100vw', widths: '300, 480, 760', class: 'factory-mat__img', alt: s[n_key] | escape }}
+              {%- endif -%}
+              <span class="factory-mat__num">{{ num }} · [MACRO PHOTO]</span>
+              <div class="factory-mat__foot">
+                <span class="factory-mat__name">{{ s[n_key] }}</span>
+                {%- if s[r_key] != blank -%}<span class="factory-mat__role">{{ s[r_key] }}</span>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} S6 — the San Juans {%- endcomment -%}
+  <section class="factory-lab wagner-rise page-width">
+    {%- if s.lab_image != blank -%}
+      {{ s.lab_image | image_url: width: 1240 | image_tag: loading: 'lazy', sizes: '(min-width: 520px) 50vw, 100vw', widths: '520, 800, 1240', class: 'factory-lab__img wagner-bw', alt: s.lab_alt | escape }}
+    {%- else -%}
+      <div class="factory-lab__img factory-slot factory-slot--portrait" role="img" aria-label="{{ s.lab_alt | escape }}"><span>{{ s.lab_alt }}</span></div>
+    {%- endif -%}
+    <div class="factory-lab__text">
+      {%- if s.lab_eyebrow != blank -%}<p class="factory-lab__eyebrow">{{ s.lab_eyebrow }}</p>{%- endif -%}
+      {%- if s.lab_heading != blank -%}<h2 class="factory-lab__heading">{{ s.lab_heading }}</h2>{%- endif -%}
+      {%- if s.lab_body != blank -%}<p class="factory-lab__body">{{ s.lab_body }}</p>{%- endif -%}
+      {%- if s.lab_link_label != blank -%}<a class="factory-lab__link" href="{{ s.lab_link_url | default: '#' }}">{{ s.lab_link_label }}</a>{%- endif -%}
+      {%- if s.lab_address != blank -%}<p class="factory-lab__address">{{ s.lab_address }}</p>{%- endif -%}
+    </div>
+  </section>
+
+</div>
+
+{% stylesheet %}
+  .factory-story { background-color: var(--color-background); color: var(--color-foreground); }
+  .factory-story .factory-slot {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: #1c2b38; color: var(--wagner-dark-muted, #9aa3ac);
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; padding: 1rem;
+  }
+
+  /* S2 image pair */
+  .factory-pair { max-width: 1440px; margin-inline: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .factory-pair__img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .factory-pair__img:first-child { object-position: 70% 50%; }
+
+  /* S3 provenance */
+  .factory-prov { display: flex; flex-wrap: wrap; gap: clamp(1.625rem, 4.44vw, 4rem); padding-block: clamp(4rem, 11.11vw, 10rem); }
+  .factory-prov__label { flex: 0 0 200px; margin: 0.5rem 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .factory-prov__main { flex: 1 1 640px; min-width: 0; }
+  .factory-prov__heading { margin: 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1.04; }
+  .factory-prov__heading em { font-style: italic; }
+  .factory-prov__cols { margin-top: clamp(1.625rem, 4.44vw, 4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(1.1875rem, 3.33vw, 3rem); }
+  .factory-prov__col { border-top: 1px solid var(--wagner-ink, #0b1118); padding-top: 20px; }
+  .factory-prov__col-title { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .factory-prov__col-body { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--wagner-slate, #59616a); }
+
+  /* S4 stages (dark) */
+  .factory-stages { background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .factory-stages__inner { padding-block: clamp(3rem, 8.33vw, 7.5rem); }
+  .factory-stages__eyebrow { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-dark-muted, #9aa3ac); }
+  .factory-stages__heading { margin: 16px 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .factory-stages__heading em { font-style: italic; }
+  .factory-stages__grid { margin-top: clamp(1.375rem, 3.89vw, 3.5rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+  .factory-stage { margin: 0; }
+  .factory-stage__img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .factory-stage__cap { margin-top: 16px; display: block; }
+  .factory-stage__kicker { display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-step-accent, #e58a5e); }
+  .factory-stage__name { display: block; margin-top: 8px; font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.24vw, 1.75rem); line-height: 1.1; }
+  .factory-stage__body { display: block; margin-top: 8px; font-size: 0.875rem; line-height: 1.57; color: var(--wagner-dark-muted, #9aa3ac); }
+
+  /* S4b team strip */
+  .factory-team { margin: 0; position: relative; overflow: hidden; }
+  .factory-team__grind { position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 1; }
+  .factory-team__glint { position: absolute; left: 70%; top: 0; width: 12px; height: 32px; z-index: 2; background: linear-gradient(90deg, transparent, rgba(236, 238, 234, 0.85), transparent); }
+  .factory-team__img { display: block; width: 100%; aspect-ratio: 2400 / 1058; object-fit: cover; }
+  .factory-team .factory-slot { aspect-ratio: 2400 / 1058; }
+  .factory-team__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 17, 24, 0) 50%, rgba(11, 17, 24, 0.75) 100%); }
+  .factory-team__cap { position: absolute; left: clamp(1.25rem, 3.33vw, 3rem); right: clamp(1.25rem, 3.33vw, 3rem); bottom: 40px; color: var(--wagner-mist, #eceeea); }
+  .factory-team__kicker { display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .factory-team__caption { display: block; margin-top: 12px; font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3.83vw, 3rem); line-height: 1.05; }
+  .factory-team__caption em { font-style: italic; }
+
+  /* S5 materials (cream) */
+  .factory-mats { background: var(--wagner-cream, #e3d8c2); color: var(--wagner-ink, #0b1118); }
+  .factory-mats__inner { padding-block: clamp(3rem, 8.33vw, 7.5rem); }
+  .factory-mats__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .factory-mats__heading { margin: 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .factory-mats__heading em { font-style: italic; }
+  .factory-mats__intro { margin: 0; max-width: 420px; font-size: 0.9375rem; line-height: 1.6; }
+  .factory-mats__grid { margin-top: clamp(1.625rem, 4.44vw, 4rem); gap: 4px; }
+  .factory-mat { position: relative; aspect-ratio: 3 / 4; overflow: hidden; color: var(--wagner-mist, #eceeea); background: repeating-linear-gradient(120deg, #1c2b38 0 2px, #121820 2px 9px); }
+  .factory-mat__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .factory-mat--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 17, 24, 0.1) 40%, rgba(11, 17, 24, 0.7) 100%); }
+  .factory-mat__num { position: absolute; left: 20px; top: 18px; z-index: 1; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.16em; color: rgba(236, 238, 234, 0.58); }
+  .factory-mat__foot { position: absolute; left: 20px; right: 20px; bottom: 24px; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .factory-mat__name { font-family: var(--font-heading--family); font-size: clamp(1.3125rem, 2.4vw, 1.875rem); line-height: 1.05; }
+  .factory-mat__role { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem; line-height: 1.45; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; max-width: 50%; }
+
+  /* S6 the San Juans */
+  .factory-lab { display: flex; flex-wrap: wrap; gap: clamp(2rem, 5.56vw, 5rem); align-items: center; padding-block: clamp(4rem, 11.11vw, 10rem); }
+  .factory-lab__img { flex: 1 1 520px; min-width: 0; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 60%; display: block; }
+  .factory-lab__text { flex: 1 1 380px; min-width: 0; }
+  .factory-lab__eyebrow { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .factory-lab__heading { margin: 16px 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 5.11vw, 4rem); line-height: 0.98; }
+  .factory-lab__heading em { font-style: italic; }
+  .factory-lab__body { margin: 24px 0 0; max-width: 440px; font-size: 1.0625rem; line-height: 1.65; font-weight: 300; }
+  .factory-lab__link { display: inline-flex; align-items: center; margin-top: clamp(1rem, 2.78vw, 2.5rem); min-height: 56px; padding: 0 clamp(1rem, 2.78vw, 2.5rem); background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .factory-lab__address { margin: 20px 0 0; font-size: 0.875rem; line-height: 1.57; color: var(--wagner-slate, #59616a); }
+
+  @media (max-width: 767px) {
+    .factory-mats__grid { gap: 2px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner factory story",
+  "tag": "section",
+  "class": "custom-factory-story-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "S2 — Image pair" },
+    { "type": "image_picker", "id": "pair_image_1", "label": "Image 1" },
+    { "type": "text", "id": "pair_alt_1", "label": "Image 1 alt", "default": "Hand-finishing a ski at the bench" },
+    { "type": "image_picker", "id": "pair_image_2", "label": "Image 2" },
+    { "type": "text", "id": "pair_alt_2", "label": "Image 2 alt", "default": "A builder at work in the Wagner factory" },
+
+    { "type": "header", "content": "S3 — Provenance" },
+    { "type": "text", "id": "prov_label", "label": "Rail label", "default": "Provenance" },
+    { "type": "text", "id": "prov_heading", "label": "Heading (supports <em>)", "default": "Every pair carries a name, a number and <em>a file we keep.</em>" },
+    { "type": "text", "id": "prov_title_1", "label": "Column 1 title", "default": "Your ski designer" },
+    { "type": "textarea", "id": "prov_body_1", "label": "Column 1 body", "default": "One person designs your skis and talks you through the proposal. You talk to them, not a queue." },
+    { "type": "text", "id": "prov_title_2", "label": "Column 2 title", "default": "The number" },
+    { "type": "textarea", "id": "prov_body_2", "label": "Column 2 body", "default": "Each commission is numbered and recorded with its full specification." },
+    { "type": "text", "id": "prov_title_3", "label": "Column 3 title", "default": "The file" },
+    { "type": "textarea", "id": "prov_body_3", "label": "Column 3 body", "default": "Your next pair starts from this one. Tell us what changed in your skiing; we redraw from there." },
+
+    { "type": "header", "content": "S4 — Every stage (dark)" },
+    { "type": "text", "id": "stages_eyebrow", "label": "Eyebrow", "default": "From your fitting to your door" },
+    { "type": "text", "id": "stages_heading", "label": "Heading (supports <em>)", "default": "Every stage <em>has a name on it.</em>" },
+    { "type": "text", "id": "stage_kicker_1", "label": "Stage I kicker", "default": "I · Designed" },
+    { "type": "text", "id": "stage_name_1", "label": "Stage I name", "default": "Your ski designer" },
+    { "type": "textarea", "id": "stage_body_1", "label": "Stage I body", "default": "[NAME] works from your Skier DNA and your call, then sends your proposal." },
+    { "type": "image_picker", "id": "stage_image_1", "label": "Stage I image" },
+    { "type": "text", "id": "stage_alt_1", "label": "Stage I image alt", "default": "[SKI DESIGNER PORTRAIT]" },
+    { "type": "text", "id": "stage_kicker_2", "label": "Stage II kicker", "default": "II · Laid up and pressed" },
+    { "type": "text", "id": "stage_name_2", "label": "Stage II name", "default": "[NAME]" },
+    { "type": "textarea", "id": "stage_body_2", "label": "Stage II body", "default": "Core, laminates and base, laid up and pressed in the factory. [CONFIRM STAGE]" },
+    { "type": "image_picker", "id": "stage_image_2", "label": "Stage II image" },
+    { "type": "text", "id": "stage_alt_2", "label": "Stage II image alt", "default": "A builder at work in the Wagner factory" },
+    { "type": "text", "id": "stage_kicker_3", "label": "Stage III kicker", "default": "III · Finished by hand" },
+    { "type": "text", "id": "stage_name_3", "label": "Stage III name", "default": "[NAME]" },
+    { "type": "textarea", "id": "stage_body_3", "label": "Stage III body", "default": "Edges, base and finish, by hand at the bench. [CONFIRM STAGE]" },
+    { "type": "image_picker", "id": "stage_image_3", "label": "Stage III image" },
+    { "type": "text", "id": "stage_alt_3", "label": "Stage III image alt", "default": "Hand-finishing a ski at the bench" },
+    { "type": "text", "id": "stage_kicker_4", "label": "Stage IV kicker", "default": "IV · Photographed and sent" },
+    { "type": "text", "id": "stage_name_4", "label": "Stage IV name", "default": "[NAME]" },
+    { "type": "textarea", "id": "stage_body_4", "label": "Stage IV body", "default": "Your pair is photographed the day it is finished, then shipped or collected at the factory." },
+    { "type": "image_picker", "id": "stage_image_4", "label": "Stage IV image" },
+    { "type": "text", "id": "stage_alt_4", "label": "Stage IV image alt", "default": "A Wagner builder holding a finished pair in the factory" },
+
+    { "type": "header", "content": "S4b — Team strip" },
+    { "type": "image_picker", "id": "team_image", "label": "Team photo (wide, 2400×1058)" },
+    { "type": "text", "id": "team_alt", "label": "Team photo alt", "default": "The Wagner team outside a cabin in the snow with their skis and boards" },
+    { "type": "text", "id": "team_kicker", "label": "Caption kicker", "default": "The team" },
+    { "type": "text", "id": "team_caption", "label": "Caption (supports <em>)", "default": "A handful of skiers and snowboarders, <em>building skis.</em>" },
+
+    { "type": "header", "content": "S5 — What goes inside (cream)" },
+    { "type": "text", "id": "mats_heading", "label": "Heading (supports <em>)", "default": "What goes <em>inside</em>" },
+    { "type": "textarea", "id": "mats_intro", "label": "Intro", "default": "Named as they appear on every Wagner proposal. The exact stack for each pair comes from the design app." },
+    { "type": "text", "id": "mat_name_1", "label": "Card 1 name", "default": "Sugar Maple and Aspen" },
+    { "type": "text", "id": "mat_role_1", "label": "Card 1 role", "default": "The core of every ski" },
+    { "type": "image_picker", "id": "mat_image_1", "label": "Card 1 macro photo" },
+    { "type": "text", "id": "mat_name_2", "label": "Card 2 name", "default": "Fiberglass" },
+    { "type": "text", "id": "mat_role_2", "label": "Card 2 role", "default": "Structural layers above and below" },
+    { "type": "image_picker", "id": "mat_image_2", "label": "Card 2 macro photo" },
+    { "type": "text", "id": "mat_name_3", "label": "Card 3 name", "default": "Carbon Fiber Torsion Box" },
+    { "type": "text", "id": "mat_role_3", "label": "Card 3 role", "default": "Smooth, stable, light" },
+    { "type": "image_picker", "id": "mat_image_3", "label": "Card 3 macro photo" },
+    { "type": "text", "id": "mat_name_4", "label": "Card 4 name", "default": "CarbonWrap" },
+    { "type": "text", "id": "mat_role_4", "label": "Card 4 role", "default": "Power and quick response · Silver" },
+    { "type": "image_picker", "id": "mat_image_4", "label": "Card 4 macro photo" },
+    { "type": "text", "id": "mat_name_5", "label": "Card 5 name", "default": "Aramid" },
+    { "type": "text", "id": "mat_role_5", "label": "Card 5 role", "default": "[ROLE: CONFIRM]" },
+    { "type": "image_picker", "id": "mat_image_5", "label": "Card 5 macro photo" },
+    { "type": "text", "id": "mat_name_6", "label": "Card 6 name", "default": "Super Durable Base" },
+    { "type": "text", "id": "mat_role_6", "label": "Card 6 role", "default": "Toughness and glide · Silver" },
+    { "type": "image_picker", "id": "mat_image_6", "label": "Card 6 macro photo" },
+
+    { "type": "header", "content": "S6 — The San Juans" },
+    { "type": "image_picker", "id": "lab_image", "label": "Image" },
+    { "type": "text", "id": "lab_alt", "label": "Image alt", "default": "A skier in deep powder in the San Juan Mountains" },
+    { "type": "text", "id": "lab_eyebrow", "label": "Eyebrow", "default": "Tested out the door" },
+    { "type": "text", "id": "lab_heading", "label": "Heading (supports <em>)", "default": "The San Juans <em>are the lab.</em>" },
+    { "type": "textarea", "id": "lab_body", "label": "Body", "default": "Our factory sits at the base of the lifts at Telluride Ski Resort. The people who build your skis ski this mountain." },
+    { "type": "text", "id": "lab_link_label", "label": "Link label", "default": "Talk to a Ski Designer" },
+    { "type": "url", "id": "lab_link_url", "label": "Link" },
+    { "type": "text", "id": "lab_address", "label": "Address line", "default": "620 Mountain Village Blvd, Unit 1B, Mountain Village, CO 81435 · Monday to Friday, 9 AM to 5 PM" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner factory story", "category": "Wagner" } ]
+}
+{% endschema %}

@@ -13,6 +13,7 @@
   --wagner-alpen: #e8794a; /* single live mark: cart badge, waist marks, progress */
   --wagner-step-accent: #e58a5e; /* final process step accent (board) */
   --wagner-pale-blue: #c9d6df; /* pale-blue band backgrounds (why custom) */
+  --wagner-cream: #e3d8c2; /* warm sand band (materials / what goes inside) */
   --wagner-rust: #a9481f; /* rust accent: comparison table custom column, kickers */
   --wagner-dark-muted: #9aa3ac; /* muted text on ink/dark surfaces */
 
@@ -275,8 +276,24 @@ h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
   }
 }
 
+/* ---------- Scroll-in rise (board `.rise`) ---------- */
+.wagner-rise { }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wagner-rise {
+      animation: wagner-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    @keyframes wagner-rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+
 /* ---------- Monochrome photography (mood photos; skis/graphics stay color) ---------- */
-.wagner-bw { filter: grayscale(1) contrast(1.05); }
+.wagner-bw { filter: grayscale(1) contrast(1.08) brightness(0.92); }
 
 /* ---------- Alpenglow accent (the single live mark) ---------- */
 .wagner-accent { color: var(--wagner-alpen); }

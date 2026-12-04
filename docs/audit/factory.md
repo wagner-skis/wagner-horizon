@@ -22,3 +22,23 @@ Page is a new page at handle `the-factory`. Board has 6 bands + footer, all in a
 Notes:
 - The current `page.factory.json` composition (chapters/statement/team/quote/closing) does not correspond to the board bands. S2, S3, S4a, S4b, S5, S6 have no matching purpose-built section; `statement`×2 and `closing` carry **invented copy** that is not on the board (rule violation). The `chapters` section is configured with **no blocks**, rendering a heading with nothing under it (rule violation).
 - `custom-team-grid` (factory_builder) is in the template but does not correspond to any board band on The Factory; the board's "people" content is the 4 numbered process stages (S4a) and the team photo strip (S4b), not a 4-up headshot grid.
+
+---
+
+## Stage 2 result
+
+Rebuilt to the board. `page.factory.json` is now **hero + factory story** only; the generic placeholder sections (`chapters`, `statement`×2, `team`, `closing`) and all their invented copy were removed.
+
+| Board band | Theme | Status | Note |
+| --- | --- | --- | --- |
+| S1 Hero (dark) | `custom-page-hero` | **Match** | Eyebrow/title/intro now board-verbatim; button removed; `title_size: display`; grind band upgraded to the 32px `.wagner-grind--night` texture. |
+| S2 Image pair | `custom-factory-story` (pair) | **Match** (needs images) | 2-up `auto-fit minmax(420px,1fr)`, 4/3, `.wagner-bw`; labelled slots until photos supplied. |
+| S3 Provenance | `custom-factory-story` (prov) | **Match** | Mono rail + serif H2 + three bordered columns, board copy verbatim; `.wagner-rise`. |
+| S4a Every stage (dark) | `custom-factory-story` (stages) | **Match** (needs images) | Eyebrow + H2 + four figures; ember (`--wagner-step-accent`) roman kickers; `[NAME]`/`[CONFIRM STAGE]`/`[SKI DESIGNER PORTRAIT]` kept. |
+| S4b Team strip | `custom-factory-story` (team) | **Match** (needs image) | Full-bleed captioned figure, grind + glint top, bottom scrim, two-line serif caption. |
+| S5 What goes inside (cream) | `custom-factory-story` (mats) | **Partial** | Six curated cards render from settings with board-verbatim names/roles + `01–06 · [MACRO PHOTO]`; hatched background per board. **Not** wired to `material_library` — the board is a curated 6, not a dump of all 23 entries; `material_library` can back the macro photos later. |
+| S6 The San Juans | `custom-factory-story` (lab) | **Match** (needs image) | Split image+text, solid ink button → `/pages/ski-designers`, address verbatim; `.wagner-rise`. |
+| Header dark | header group | **Partial (verify)** | Confirm header renders dark on `page.factory` + active = The Factory when the header is rebuilt to SiteNav (Header commit). |
+| `.wagner-rise` / `.wagner-grind` / `.wagner-bw` | `wagner-brand.css` | **Match** | Added `.wagner-rise`; reused existing `.wagner-grind(--night)` and `.wagner-bw`; added `--wagner-cream` token. All motion reduced-motion guarded. |
+
+**Still Partial after this commit:** S5 (curated blocks, not `material_library`, by design); header dark/active state (deferred to the Header commit). Theme Check: 0 errors (one new `ExcessiveSettingsCount` warning — inherent to the single bespoke section).

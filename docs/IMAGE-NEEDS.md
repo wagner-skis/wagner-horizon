@@ -13,3 +13,12 @@ them in the theme editor. Per page, in Stage 2 order.
 | Home | Your topsheet (`custom-topsheet-list`) | A fence of Wagner topsheet graphics against black | wide banner |
 | Home | Made for one skier (`custom-feature-banner` spread) | A single skier in deep powder in the San Juan Mountains | full-bleed, focal 30% 35% |
 | Home | Owner stories (`custom-owner-stories` → `testimonials`) | 3 owner photos, with permission | 4:5 |
+| The Factory | Image pair (`custom-factory-story`) | Hand-finishing a ski at the bench | 4:3, b/w |
+| The Factory | Image pair (`custom-factory-story`) | A builder at work in the Wagner factory | 4:3, b/w |
+| The Factory | Every stage I (`custom-factory-story`) | Ski designer portrait | 4:5, b/w |
+| The Factory | Every stage II (`custom-factory-story`) | A builder at work in the Wagner factory | 4:5, b/w |
+| The Factory | Every stage III (`custom-factory-story`) | Hand-finishing a ski at the bench | 4:5, b/w |
+| The Factory | Every stage IV (`custom-factory-story`) | A Wagner builder holding a finished pair | 4:5 |
+| The Factory | Team strip (`custom-factory-story`) | The Wagner team outside a cabin in the snow with their skis and boards | 2400×1058, b/w |
+| The Factory | Materials grid 01–06 (`custom-factory-story`) | Macro photos of each named layer (optional; hatched placeholder otherwise) | 3:4 |
+| The Factory | The San Juans (`custom-factory-story`) | A skier in deep powder in the San Juan Mountains | 4:5, b/w, focal 30% 60% |
