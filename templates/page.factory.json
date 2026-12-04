@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-page-hero",
+      "settings": {
+        "eyebrow": "The Factory",
+        "title_line_1": "Built in Telluride,",
+        "title_line_2": "one pair at a time",
+        "button_1_label": "Meet the team",
+        "button_1_url": "/pages/ski-designers",
+        "night": true,
+        "color_scheme": "scheme-6"
+      }
+    },
+    "chapters": {
+      "type": "custom-chapters",
+      "settings": { "eyebrow": "Inside the shop", "heading": "How a Wagner ski is made", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "statement": {
+      "type": "custom-statement-band",
+      "settings": { "text": "No two pairs are the same.", "size": "lg", "color_scheme": "scheme-3", "padding-block-start": 0, "padding-block-end": 0 }
+    },
+    "team": {
+      "type": "custom-team-grid",
+      "settings": { "eyebrow": "The people", "heading": "Built by hand, by these hands", "source": "factory_builder", "show_bio": false, "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "quote": {
+      "type": "custom-statement-band",
+      "settings": { "text": "We build the ski you'll want to ski for ten years.", "size": "md", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "closing": {
+      "type": "custom-closing-cta",
+      "settings": { "stamp": "Telluride, Colorado", "heading": "Come build yours.", "button_1_label": "Get Fitted", "button_1_url": "/pages/skierdna", "button_2_label": "Shop Factory Skis", "button_2_url": "/collections/factory-skis", "color_scheme": "scheme-3" }
+    }
+  },
+  "order": ["hero", "chapters", "statement", "team", "quote", "closing"]
+}

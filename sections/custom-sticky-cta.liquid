@@ -1,0 +1,122 @@
+{%- comment -%}
+  Wagner shared sticky CTA bar. Sits right after a page hero and slides in only
+  once the hero has scrolled off the top (a sentinel at the top of this section
+  drives an IntersectionObserver). Shows a price line, phone, Get Fitted and
+  Schedule a Call; collapses to the two buttons on phones. All section settings.
+  Disabled in the theme editor's scroll so block selection is not obscured.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<custom-sticky-cta class="sticky-cta-host" data-offset="{{ s.reveal_offset | default: 120 }}">
+  <span class="sticky-cta__sentinel" aria-hidden="true"></span>
+  <div class="color-{{ s.color_scheme }} sticky-cta" role="region" aria-label="{{ s.aria_label | default: 'Quick actions' }}" data-sticky-bar hidden>
+    <div class="sticky-cta__inner page-width">
+      <div class="sticky-cta__info">
+        {%- if s.price_line != blank -%}<span class="sticky-cta__price">{{ s.price_line }}</span>{%- endif -%}
+        {%- if s.phone != blank -%}<a class="sticky-cta__phone" href="tel:{{ s.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' }}">{{ s.phone }}</a>{%- endif -%}
+      </div>
+      <div class="sticky-cta__actions">
+        {%- if s.secondary_label != blank -%}
+          <a class="button button-secondary sticky-cta__btn" href="{{ s.secondary_url | default: '#' }}">{{ s.secondary_label }}</a>
+        {%- endif -%}
+        {%- if s.primary_label != blank -%}
+          <a class="button sticky-cta__btn" href="{{ s.primary_url | default: '#' }}">{{ s.primary_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</custom-sticky-cta>
+
+<script type="module">
+  import { Component } from '@theme/component';
+
+  if (!customElements.get('custom-sticky-cta')) {
+    class CustomStickyCta extends Component {
+      #observer = null;
+
+      connectedCallback() {
+        super.connectedCallback();
+        const bar = this.querySelector('[data-sticky-bar]');
+        const sentinel = this.querySelector('.sticky-cta__sentinel');
+        if (!bar || !sentinel) return;
+
+        // Never auto-reveal inside the theme editor — it would cover block selection.
+        if (window.Shopify && window.Shopify.designMode) return;
+
+        const offset = parseInt(this.dataset.offset, 10) || 120;
+        this.#observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+              bar.hidden = !show;
+              bar.classList.toggle('is-visible', show);
+            }
+          },
+          { rootMargin: `-${offset}px 0px 0px 0px`, threshold: 0 }
+        );
+        this.#observer.observe(sentinel);
+      }
+
+      disconnectedCallback() {
+        this.#observer?.disconnect();
+        super.disconnectedCallback?.();
+      }
+    }
+    customElements.define('custom-sticky-cta', CustomStickyCta);
+  }
+</script>
+
+{% stylesheet %}
+  .sticky-cta__sentinel { display: block; height: 1px; }
+  .sticky-cta {
+    position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--layer-sticky, 20);
+    background-color: var(--color-background); color: var(--color-foreground);
+    border-block-start: var(--style-border-width, 1px) solid var(--color-border);
+    transform: translateY(100%); transition: transform var(--animation-speed, 240ms) var(--animation-easing, ease);
+    box-shadow: 0 -6px 24px rgb(10 10 10 / 0.08);
+  }
+  .sticky-cta.is-visible { transform: translateY(0); }
+  .sticky-cta__inner {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md, 1rem);
+    padding-block: var(--padding-xs, 0.6rem);
+  }
+  .sticky-cta__info { display: flex; flex-direction: column; line-height: 1.2; }
+  .sticky-cta__price { font-weight: 500; }
+  .sticky-cta__phone { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.78rem; color: inherit; text-decoration: none; opacity: 0.8; }
+  .sticky-cta__actions { display: flex; gap: var(--gap-2xs, 0.5rem); flex: none; }
+  .sticky-cta__btn { white-space: nowrap; }
+  @media (max-width: 749px) {
+    .sticky-cta__info { display: none; }
+    .sticky-cta__actions { flex: 1; }
+    .sticky-cta__btn { flex: 1; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-cta { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner sticky CTA",
+  "tag": "section",
+  "class": "custom-sticky-cta-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Slides in once the hero scrolls off the top. Place it right after a hero. Hidden in the theme editor." },
+    { "type": "text", "id": "price_line", "label": "Price line", "default": "Custom skis from $1,750" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "970-315-2175" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Get Fitted" },
+    { "type": "url", "id": "primary_url", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Schedule a Call" },
+    { "type": "url", "id": "secondary_url", "label": "Secondary button link" },
+    { "type": "range", "id": "reveal_offset", "label": "Reveal offset", "min": 0, "max": 400, "step": 20, "unit": "px", "default": 120 },
+    { "type": "text", "id": "aria_label", "label": "Region label", "default": "Quick actions" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+  ],
+  "presets": [ { "name": "Wagner sticky CTA", "category": "Wagner" } ]
+}
+{% endschema %}

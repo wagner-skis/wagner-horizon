@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-page-hero",
+      "settings": {
+        "eyebrow": "Ski Designers",
+        "title_line_1": "The people who",
+        "title_line_2": "shape your skis",
+        "button_1_label": "Get Fitted",
+        "button_1_url": "/pages/skierdna",
+        "color_scheme": "scheme-6"
+      }
+    },
+    "profiles": {
+      "type": "custom-designer-profiles",
+      "settings": { "eyebrow": "Your ski designer", "heading": "Meet the team", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "team": {
+      "type": "custom-team-grid",
+      "settings": { "eyebrow": "More of the crew", "heading": "The whole team", "source": "ski_designer", "show_bio": false, "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "contact": {
+      "type": "custom-contact-cards",
+      "settings": { "eyebrow": "Talk to us", "heading": "Three ways to start", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    }
+  },
+  "order": ["hero", "profiles", "team", "contact"]
+}

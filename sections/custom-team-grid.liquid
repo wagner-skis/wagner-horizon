@@ -1,0 +1,86 @@
+{%- comment -%}
+  Wagner team grid. People cards from either the `factory_builder` or the
+  `ski_designer` metaobjects (chosen in settings). Each card shows the photo,
+  name, role and bio. Renders nothing until entries exist.
+
+  @data factory_builder / ski_designer metaobjects
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  if s.source == 'ski_designer'
+    assign people = shop.metaobjects.ski_designer.values
+  else
+    assign people = shop.metaobjects.factory_builder.values
+  endif
+-%}
+
+{%- if people.size > 0 -%}
+  <div
+    class="color-{{ s.color_scheme }} team-grid spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="team-grid__inner page-width">
+      {%- if s.eyebrow != blank or s.heading != blank -%}
+        <div class="team-grid__head">
+          {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="team-grid__heading">{{ s.heading }}</h2>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <ul class="team-grid__list" role="list">
+        {%- for p in people -%}
+          {%- assign portrait = p.portrait.value | default: p.photo.value -%}
+          <li class="team-grid__card">
+            <div class="team-grid__media wagner-img-hover">
+              {%- if portrait != blank -%}
+                {{ portrait | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 24vw, 45vw', widths: '300, 450, 600', alt: p.name.value }}
+              {%- else -%}
+                <span class="team-grid__placeholder" aria-hidden="true"></span>
+              {%- endif -%}
+            </div>
+            <p class="team-grid__name">{{ p.name.value }}</p>
+            {%- if p.role.value != blank -%}<p class="team-grid__role">{{ p.role.value }}</p>{%- endif -%}
+            {%- if s.show_bio and p.bio.value != blank -%}<p class="team-grid__bio">{{ p.bio.value | newline_to_br }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .team-grid { background-color: var(--color-background); color: var(--color-foreground); }
+  .team-grid__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .team-grid__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
+  .team-grid__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 750px) { .team-grid__list { grid-template-columns: repeat(4, 1fr); } }
+  .team-grid__media { aspect-ratio: 4 / 5; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.04); }
+  .team-grid__media img, .team-grid__placeholder { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .team-grid__name { font-weight: 500; margin: 0.6rem 0 0; }
+  .team-grid__role { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin: 0.15rem 0 0; }
+  .team-grid__bio { margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.9; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner team grid",
+  "tag": "section",
+  "class": "custom-team-grid-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The people" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built by hand, by these hands" },
+    { "type": "select", "id": "source", "label": "People from", "options": [
+      { "value": "factory_builder", "label": "Factory builders" },
+      { "value": "ski_designer", "label": "Ski designers" } ], "default": "factory_builder" },
+    { "type": "checkbox", "id": "show_bio", "label": "Show bio", "default": false },
+    { "type": "paragraph", "content": "Reads the chosen metaobjects. Nothing renders until entries exist." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner team grid", "category": "Wagner" } ]
+}
+{% endschema %}

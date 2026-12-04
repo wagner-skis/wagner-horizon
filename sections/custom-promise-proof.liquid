@@ -1,0 +1,106 @@
+{%- comment -%}
+  Wagner promise + proof. A big promise ("More fun. Guaranteed.") with press
+  cards from the `press_mention` metaobjects and owner quote cards added as
+  blocks. The promise always shows; press cards and quotes appear when present.
+
+  @data press_mention metaobjects (shop.metaobjects.press_mention)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign press = shop.metaobjects.press_mention.values
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} promise spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  <div class="promise__inner page-width">
+    <div class="promise__head">
+      {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="promise__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.body != blank -%}<div class="promise__body">{{ s.body }}</div>{%- endif -%}
+    </div>
+
+    {%- if press.size > 0 -%}
+      <ul class="promise__press" role="list">
+        {%- for m in press -%}
+          <li class="promise__press-card">
+            <a class="promise__press-link" href="{{ m.url.value | default: '#' }}">
+              {%- if m.logo.value != blank -%}
+                {{ m.logo.value | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '120px', widths: '120, 240', alt: m.outlet.value, class: 'promise__logo' }}
+              {%- elsif m.outlet.value != blank -%}
+                <span class="promise__outlet">{{ m.outlet.value }}</span>
+              {%- endif -%}
+              {%- if m.headline.value != blank -%}<span class="promise__headline">&ldquo;{{ m.headline.value }}&rdquo;</span>{%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="promise__quotes" role="list">
+        {%- for block in section.blocks -%}
+          <li class="promise__quote" {{ block.shopify_attributes }}>
+            {%- if block.settings.quote != blank -%}<blockquote class="promise__quote-text">{{ block.settings.quote }}</blockquote>{%- endif -%}
+            <p class="promise__quote-by">
+              {%- if block.settings.name != blank -%}<span class="promise__quote-name">{{ block.settings.name }}</span>{%- endif -%}
+              {%- if block.settings.detail != blank -%}<span class="promise__quote-detail">{{ block.settings.detail }}</span>{%- endif -%}
+            </p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .promise { background-color: var(--color-background); color: var(--color-foreground); }
+  .promise__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .promise__heading { font-family: var(--font-heading--family); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; margin: 0.25rem 0 0; max-width: 20ch; }
+  .promise__body { line-height: 1.6; max-width: 48rem; }
+
+  .promise__press, .promise__quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-md, 1rem); }
+  .promise__press { grid-template-columns: 1fr; }
+  @media (min-width: 750px) { .promise__press { grid-template-columns: repeat(3, 1fr); } }
+  .promise__press-link { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; padding: var(--padding-md, 1rem); border: var(--style-border-width, 1px) solid var(--color-border); height: 100%; }
+  .promise__logo { height: 28px; width: auto; object-fit: contain; object-position: left; }
+  .promise__outlet { font-family: var(--font-heading--family); font-size: 1.1rem; }
+  .promise__headline { line-height: 1.4; font-size: 0.95rem; }
+
+  @media (min-width: 750px) { .promise__quotes { grid-template-columns: repeat(2, 1fr); } }
+  .promise__quote { padding: var(--padding-lg, 1.5rem); border: var(--style-border-width, 1px) solid var(--color-border); background: rgb(var(--color-foreground-rgb) / 0.02); }
+  .promise__quote-text { font-family: var(--font-subheading--family, inherit); font-size: var(--font-size--lg, 1.25rem); line-height: 1.4; margin: 0 0 0.75rem; }
+  .promise__quote-by { margin: 0; display: flex; flex-direction: column; }
+  .promise__quote-name { font-weight: 500; }
+  .promise__quote-detail { font-size: 0.8rem; opacity: 0.7; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner promise & proof",
+  "tag": "section",
+  "class": "custom-promise-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The promise" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "More fun. Guaranteed." },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "paragraph", "content": "Press cards read the press_mention metaobjects. Owner quotes are blocks." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "quote", "name": "Owner quote", "settings": [
+      { "type": "textarea", "id": "quote", "label": "Quote" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "detail", "label": "Detail (ski, mountain)" }
+    ] }
+  ],
+  "presets": [ { "name": "Wagner promise & proof", "category": "Wagner" } ]
+}
+{% endschema %}

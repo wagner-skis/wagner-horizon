@@ -1,0 +1,64 @@
+{%- comment -%}
+  Wagner statement band. A single large line of type (a quote or a statement
+  such as "Built in Telluride" or "Made for one skier"), with optional
+  attribution and an optional background image. All section settings.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} statement{% if s.image != blank %} statement--media{% endif %} spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  {%- if s.image != blank -%}
+    <div class="statement__media" aria-hidden="true">
+      {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '800, 1200, 1600, 2000, 2400', class: 'statement__img' }}
+      <div class="statement__overlay"></div>
+    </div>
+  {%- endif -%}
+  <div class="statement__inner page-width">
+    {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow statement__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.text != blank -%}<p class="statement__text statement__text--{{ s.size }}">{{ s.text }}</p>{%- endif -%}
+    {%- if s.attribution != blank -%}<p class="statement__attr">{{ s.attribution }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .statement { position: relative; isolation: isolate; overflow: hidden; background-color: var(--color-background); color: var(--color-foreground); }
+  .statement__media { position: absolute; inset: 0; z-index: -1; }
+  .statement__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .statement__overlay { position: absolute; inset: 0; background: rgb(10 10 10 / 0.5); }
+  .statement--media .statement__inner { color: #fff; }
+  .statement__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--gap-sm, 0.75rem); padding-block: var(--padding-3xl, 4rem); }
+  .statement__eyebrow { margin: 0; }
+  .statement__text { font-family: var(--font-heading--family); line-height: 1.08; margin: 0; max-width: 24ch; }
+  .statement__text--md { font-size: clamp(1.6rem, 3.5vw, 2.6rem); }
+  .statement__text--lg { font-size: clamp(2rem, 5vw, 3.75rem); }
+  .statement__text--xl { font-size: clamp(2.5rem, 7vw, 5.5rem); }
+  .statement__attr { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; margin: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner statement band",
+  "tag": "section",
+  "class": "custom-statement-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "text", "label": "Statement", "default": "Made for one skier." },
+    { "type": "text", "id": "attribution", "label": "Attribution" },
+    { "type": "select", "id": "size", "label": "Size", "options": [
+      { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }, { "value": "xl", "label": "Extra large" } ], "default": "lg" },
+    { "type": "image_picker", "id": "image", "label": "Background image (optional)" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner statement band", "category": "Wagner" } ]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-page-hero",
+      "settings": {
+        "eyebrow": "Custom Skis",
+        "title_line_1": "Your skis,",
+        "title_line_2": "built around you",
+        "price_line": "From $1,750",
+        "button_1_label": "Get Fitted",
+        "button_1_url": "/pages/skierdna",
+        "button_2_label": "Talk to a Ski Designer",
+        "button_2_url": "/pages/ski-talk",
+        "show_grind_band": true,
+        "color_scheme": "scheme-6"
+      }
+    },
+    "sticky": {
+      "type": "custom-sticky-cta",
+      "settings": {
+        "price_line": "Custom skis from $1,750",
+        "primary_label": "Get Fitted",
+        "primary_url": "/pages/skierdna",
+        "secondary_label": "Schedule a Call",
+        "secondary_url": "/pages/ski-talk",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "audience": {
+      "type": "custom-feature-grid",
+      "settings": { "eyebrow": "Who it's for", "heading": "Built for how you ski", "columns": "3", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "compare": {
+      "type": "custom-factory-vs-custom",
+      "settings": { "eyebrow": "Factory or custom", "heading": "Which path is yours?", "custom_cta_label": "Get Fitted", "custom_cta_url": "/pages/skierdna", "factory_cta_label": "Shop Factory Skis", "factory_cta_url": "/collections/factory-skis", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "process": {
+      "type": "custom-process-walkthrough",
+      "settings": { "eyebrow": "How it works", "heading": "From first call to first run", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "layers": {
+      "type": "custom-layer-explainer",
+      "settings": { "eyebrow": "Construction", "heading": "What's inside", "variant": "all", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
+    },
+    "packages": {
+      "type": "custom-feature-grid",
+      "settings": { "eyebrow": "Packages", "heading": "Ways to build", "columns": "3", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "promise": {
+      "type": "custom-promise-proof",
+      "settings": { "eyebrow": "The promise", "heading": "More fun. Guaranteed.", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "quote": {
+      "type": "custom-statement-band",
+      "settings": { "text": "A ski built for one skier skis like nothing else.", "size": "lg", "color_scheme": "scheme-3", "padding-block-start": 0, "padding-block-end": 0 }
+    },
+    "tiers": {
+      "type": "custom-feature-grid",
+      "settings": { "eyebrow": "Topsheets", "heading": "Finish it your way", "columns": "3", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "faq": {
+      "type": "custom-faq",
+      "settings": { "heading": "Custom ski questions", "topic": "custom", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "contact": {
+      "type": "custom-contact-cards",
+      "settings": { "eyebrow": "Talk to us", "heading": "Three ways to start", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    }
+  },
+  "order": ["hero", "sticky", "audience", "compare", "process", "layers", "packages", "promise", "quote", "tiers", "faq", "contact"]
+}
