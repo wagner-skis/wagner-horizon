@@ -88,6 +88,7 @@ hides until its data exists. Seed through admin or the Admin API.
 | Article `journal.*` metafields (dek, series, series_part, podcast_episode, audio_url) | journal series/podcast/dek | Brian (decisions #14, #21) |
 | Series collection `series_blurb` | graphic series | Brian |
 | Hero/section imagery (home hero, chapters, made-for-one, day-type/terrain cards) | home, custom pages | Brian |
+| "Built in Telluride" factory banner photo + builder name / ski no. for its subline | home `custom-feature-banner` | Brian |
 | Package tier contents/prices, guarantee terms, deposit terms, lead times, binding specs, mounting rules | custom pages, shop | Pete (decisions #3–#12) |
 
 ---
