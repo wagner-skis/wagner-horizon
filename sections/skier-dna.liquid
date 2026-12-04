@@ -2,10 +2,10 @@
   ============================================================================
   Skier DNA — theme section mount point
   ============================================================================
-  The five acts are client-side state inside <skier-dna-island> (skier-dna.js).
-  The blocks below are merchant-editable content collections (regions, day
-  types, terrain cards, package tiers, graphic categories) configurable in the
-  theme editor.
+  The flow (arrival → 7 fitting steps → results) is client-side state inside
+  <skier-dna-island> (skier-dna.js). The blocks below are merchant-editable
+  content collections (regions, terrain cards, package tiers, graphic
+  categories) configurable in the theme editor.
 
   Integrations configured via section settings:
     • personalities_api_url — Cloudflare Worker → Claude Haiku narrative names
@@ -88,39 +88,44 @@
           {%- assign sep = ',' -%}
         {%- endif -%}{%- endfor -%}
       ],
-      "graphicCategories": [
-        {%- assign sep = '' -%}
-        {%- for block in section.blocks -%}{%- if block.type == 'graphic_category' -%}
-          {{ sep }}{ "name": {{ block.settings.name | json }}, "collection": {{ block.settings.collection | json }} }
-          {%- assign sep = ',' -%}
-        {%- endif -%}{%- endfor -%}
-      ],
-      "featuredGraphics": [
-        {%- assign sep = '' -%}
-        {%- assign sd_fg_count = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'graphic_category' and block.settings.collection != blank -%}
-            {%- assign sd_fg_col = collections[block.settings.collection] -%}
-            {%- if sd_fg_col != blank -%}
-              {%- for product in sd_fg_col.products -%}
-                {%- if sd_fg_count < 5 and product.featured_image != blank -%}
-                  {{ sep }}{ "image": {{ product.featured_image | image_url: width: 300 | json }}, "title": {{ product.title | json }} }
-                  {%- assign sep = ',' -%}
-                  {%- assign sd_fg_count = sd_fg_count | plus: 1 -%}
+      {%- comment -%} graphicsLibrary: one entry per graphic_category block, each with its
+          collection's products (handle/title/image/variantId). Read by the results
+          Graphics tab, which clips the chosen product image onto the pair. {%- endcomment -%}
+      "graphicsLibrary": [
+        {%- assign sd_gl_sep = '' -%}
+        {%- for block in section.blocks -%}{%- if block.type == 'graphic_category' and block.settings.collection != blank -%}
+          {%- assign sd_gl_col = collections[block.settings.collection] -%}
+          {%- if sd_gl_col != blank -%}
+            {{ sd_gl_sep }}{ "name": {{ block.settings.name | json }}, "collection": {{ block.settings.collection | json }}, "products": [
+              {%- assign sd_p_sep = '' -%}
+              {%- assign sd_p_count = 0 -%}
+              {%- for product in sd_gl_col.products -%}
+                {%- if sd_p_count < 24 and product.featured_image != blank -%}
+                  {{ sd_p_sep }}{ "handle": {{ product.handle | json }}, "title": {{ product.title | json }}, "image": {{ product.featured_image | image_url: width: 400 | json }}, "variantId": {{ product.selected_or_first_available_variant.id | default: product.variants.first.id | json }} }
+                  {%- assign sd_p_sep = ',' -%}
+                  {%- assign sd_p_count = sd_p_count | plus: 1 -%}
                 {%- endif -%}
               {%- endfor -%}
-            {%- endif -%}
+            ] }
+            {%- assign sd_gl_sep = ',' -%}
           {%- endif -%}
-        {%- endfor -%}
-        {%- if sd_fg_count == 0 and section.settings.graphics_collection != blank -%}
-          {%- assign sd_fg_col = collections[section.settings.graphics_collection] -%}
-          {%- for product in sd_fg_col.products -%}
-            {%- if sd_fg_count < 5 and product.featured_image != blank -%}
-              {{ sep }}{ "image": {{ product.featured_image | image_url: width: 300 | json }}, "title": {{ product.title | json }} }
-              {%- assign sep = ',' -%}
-              {%- assign sd_fg_count = sd_fg_count | plus: 1 -%}
-            {%- endif -%}
-          {%- endfor -%}
+        {%- endif -%}{%- endfor -%}
+        {%- comment -%} Fallback to the single graphics_collection setting when no category blocks exist {%- endcomment -%}
+        {%- if sd_gl_sep == '' and section.settings.graphics_collection != blank -%}
+          {%- assign sd_gl_col = collections[section.settings.graphics_collection] -%}
+          {%- if sd_gl_col != blank -%}
+            { "name": {{ sd_gl_col.title | json }}, "collection": {{ section.settings.graphics_collection | json }}, "products": [
+              {%- assign sd_p_sep = '' -%}
+              {%- assign sd_p_count = 0 -%}
+              {%- for product in sd_gl_col.products -%}
+                {%- if sd_p_count < 24 and product.featured_image != blank -%}
+                  {{ sd_p_sep }}{ "handle": {{ product.handle | json }}, "title": {{ product.title | json }}, "image": {{ product.featured_image | image_url: width: 400 | json }}, "variantId": {{ product.selected_or_first_available_variant.id | default: product.variants.first.id | json }} }
+                  {%- assign sd_p_sep = ',' -%}
+                  {%- assign sd_p_count = sd_p_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            ] }
+          {%- endif -%}
         {%- endif -%}
       ],
       "savedDesigns": [
@@ -171,8 +176,6 @@
     <p>{{ section.settings.subhead }}</p>
   </noscript>
 </skier-dna-island>
-
-{% render 'skier-dna-gv-overlay', section: section %}
 
 {% render 'skier-dna-book-dialog', section: section %}
 
@@ -299,14 +302,13 @@
         { "type": "region", "settings": { "label": "Western NA", "value": "western_na" } },
         { "type": "region", "settings": { "label": "Eastern NA", "value": "eastern_na" } },
         { "type": "region", "settings": { "label": "Europe", "value": "europe" } },
-        { "type": "day_type", "settings": { "label": "Everyday", "value": "everyday" } },
-        { "type": "day_type", "settings": { "label": "Powder Days", "value": "powder" } },
-        { "type": "day_type", "settings": { "label": "Hard / Firm On-Piste", "value": "hard_firm" } },
-        { "type": "day_type", "settings": { "label": "Ski Touring", "value": "touring" } },
-        { "type": "terrain", "settings": { "label": "Groomed", "value": "groomed" } },
-        { "type": "terrain", "settings": { "label": "Moguls", "value": "moguls" } },
-        { "type": "terrain", "settings": { "label": "Resort Powder Bowls", "value": "bowls" } },
-        { "type": "terrain", "settings": { "label": "Tree Runs", "value": "trees" } },
+        { "type": "region", "settings": { "label": "Asia", "value": "asia" } },
+        { "type": "region", "settings": { "label": "South America", "value": "sa" } },
+        { "type": "region", "settings": { "label": "Australia / NZ", "value": "anz" } },
+        { "type": "terrain", "settings": { "label": "Groomers", "value": "groomed" } },
+        { "type": "terrain", "settings": { "label": "The whole mountain", "value": "whole_mountain" } },
+        { "type": "terrain", "settings": { "label": "Bowls and off-piste", "value": "bowls_offpiste" } },
+        { "type": "terrain", "settings": { "label": "Backcountry, cat and heli", "value": "backcountry" } },
         { "type": "package_tier", "settings": { "name": "Essential" } },
         { "type": "package_tier", "settings": { "name": "Silver" } },
         { "type": "package_tier", "settings": { "name": "Ultra" } }

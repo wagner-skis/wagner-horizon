@@ -64,6 +64,15 @@ Ratios/treatments: `.bw` = black-and-white; portraits 4:5 unless noted.
 | story-travel | Skiers on a chairlift above the mountains | seeded, image blank |
 | story-tune | A Wagner builder hand-finishing a ski | seeded, image blank |
 
+## Skier DNA (SkierDNA board) — Mountain step terrain cards
+Four terrain cards on the Mountain step (step 3). Unselected render greyscale at 0.72 opacity; selected full color with a 2px #1a3a5c border. Map 1:1 to the `terrain` section blocks in order. Until supplied, each card shows a neutral placeholder.
+| Card (order) | Alt | Size / ratio |
+| --- | --- | --- |
+| 1 Groomers | A skier carving a groomed run | card, ~4:5 |
+| 2 The whole mountain | A skier on mixed all-mountain terrain | card, ~4:5 |
+| 3 Bowls and off-piste | A skier in an open off-piste bowl | card, ~4:5 |
+| 4 Backcountry, cat and heli | A skier in remote backcountry / heli terrain | card, ~4:5 |
+
 ## Pending (fragments not yet processed)
 - Journal (JournalHome/JournalDesk/JournalArticle): Danielle Adams cover + article images, desk imagery.
 - Graphics (GraphicsGallery/GraphicDetail): 204 topsheet renders + colorway swatches.

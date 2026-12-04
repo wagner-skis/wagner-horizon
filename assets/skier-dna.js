@@ -877,7 +877,9 @@ function stepHistory(state) {
 
 // Step 3 · Mountain — regions (decision 2, above) + terrain cards (greyscale unselected)
 function stepMountain(state, config) {
-  const regionDefs = (config.regions && config.regions.length) ? config.regions : [
+  // Board's canonical six (decision 2). A merchant list overrides only when it
+  // supplies the full set; a partial legacy list falls back to the board's six.
+  const regionDefs = (config.regions && config.regions.length >= 4) ? config.regions : [
     { label: 'Western NA', value: 'western_na' }, { label: 'Eastern NA', value: 'eastern_na' },
     { label: 'Europe', value: 'europe' }, { label: 'Asia', value: 'asia' },
     { label: 'South America', value: 'sa' }, { label: 'Australia / NZ', value: 'anz' }];
