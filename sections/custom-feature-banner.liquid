@@ -49,7 +49,7 @@
       </div>
     {%- else -%}
       {%- if s.eyebrow != blank -%}<p class="fban__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-      {%- if s.headline != blank -%}<p class="fban__headline wc-drift">{{ s.headline }}</p>{%- endif -%}
+      {%- if s.headline != blank -%}<p class="fban__headline">{{ s.headline }}</p>{%- endif -%}
       {%- if s.subline != blank -%}<p class="fban__subline">{{ s.subline }}</p>{%- endif -%}
     {%- endif -%}
   </figcaption>
@@ -70,7 +70,10 @@
   /* Corner layout */
   .fban--corner .fban__cap { position: absolute; left: 0; right: 0; bottom: clamp(1.25rem, 2.6vw, 1.75rem); color: var(--wagner-mist, #eceeea); }
   .fban__eyebrow { margin: 0 0 0.375rem clamp(1.1875rem, 3.33vw, 3rem); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(236, 238, 234, 0.82); }
-  .fban__headline { margin: 0 clamp(1rem, 2.78vw, 2.5rem) 0 clamp(1.1875rem, 3.33vw, 3rem); font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; font-weight: 200; font-size: clamp(3.5rem, 9.4vw, 11rem); line-height: 0.86; letter-spacing: -0.03em; text-transform: uppercase; }
+  /* Left margin is pulled ~8px tighter than the eyebrow/subline to optically
+     offset the large display cap's left side-bearing, so the ink of "B" lines
+     up with the mono labels above and below. */
+  .fban__headline { margin: 0 clamp(1rem, 2.78vw, 2.5rem); font-family: 'DIN Next LT Pro', Barlow, Arial, sans-serif; font-weight: 200; font-size: clamp(3.5rem, 9.4vw, 11rem); line-height: 0.86; letter-spacing: -0.03em; text-transform: uppercase; }
   .fban__subline { margin: 0.625rem 0 0 clamp(1.1875rem, 3.33vw, 3rem); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(236, 238, 234, 0.58); }
 
   /* Spread layout */
@@ -84,11 +87,6 @@
   .fban__quote em { font-style: italic; }
   .fban__quote-by { margin: 1.25rem 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(236, 238, 234, 0.82); }
 
-  @supports (animation-timeline: view()) {
-    .fban__headline.wc-drift { animation: fban-drift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    @keyframes fban-drift { from { transform: translateX(14%); } to { transform: none; } }
-  }
-  @media (prefers-reduced-motion: reduce) { .fban__headline.wc-drift { animation: none; } }
 {% endstylesheet %}
 
 {% schema %}
