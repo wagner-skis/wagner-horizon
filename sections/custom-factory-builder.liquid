@@ -1,0 +1,300 @@
+{%- comment -%}
+  Wagner Factory ski builder (board: FactoryBuilder.dc.html). A full-page stage +
+  7-step stepper rendered by <factory-builder> (assets/wagner-factory-builder.js).
+
+  This section only SERVES DATA and a no-JS fallback. All interactivity and the
+  cart add live in the component, which preserves ski-configurator.js's cart
+  contract byte-for-byte (main ski line properties Binding / Upgrades / Graphic /
+  _Graphic / Travelling / Flex / _Price; add-ons as child lines with _ski). The
+  only added property is "Boot sole length".
+
+  Prices are emitted in cents (Shopify variant prices); the component formats them.
+  Lengths = product variants. Graphics = the three graphic collections (a product's
+  variants become its colorways). Model geometry is baked in the component by
+  model_key. Replaces product-information on templates/product.factory-ski.json.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign product = closest.product
+  assign cv = product.selected_or_first_available_variant
+-%}
+
+{%- capture fb_json -%}
+{
+"modelKey": {{ s.model_key | json }},
+"defaultVariantId": {{ cv.id | json }},
+"defaultVariantPrice": {{ cv.price | json }},
+"ships": {{ s.ships | json }},
+"variants": [
+{%- for v in product.variants -%}
+{"id": {{ v.id | json }}, "price": {{ v.price | json }}, "title": {{ v.title | json }}}{%- unless forloop.last %},{% endunless -%}
+{%- endfor -%}
+],
+"series": [
+{%- assign ser_first = true -%}
+{%- for i in (1..3) -%}
+  {%- assign key = 'graphic_collection_' | append: i -%}
+  {%- assign handle = s[key] -%}
+  {%- assign col = collections[handle] -%}
+  {%- if handle != blank and col.products.size > 0 -%}
+    {%- unless ser_first %},{% endunless -%}{%- assign ser_first = false -%}
+    {"title": {{ col.title | json }}, "price": {{ col.products.first.price | json }}, "items": [
+    {%- assign prod_first = true -%}
+    {%- for p in col.products -%}
+      {%- if p.available -%}
+        {%- unless prod_first %},{% endunless -%}{%- assign prod_first = false -%}
+        {"handle": {{ p.handle | json }}, "title": {{ p.title | json }}, "image": {{ p.featured_image | image_url: width: 500 | json }}, "variantId": {{ p.selected_or_first_available_variant.id | json }}, "price": {{ p.price | json }}, "variants": [
+        {%- for v in p.variants -%}
+          {%- assign vimg = v.image | default: p.featured_image -%}
+          {"id": {{ v.id | json }}, "title": {{ v.title | json }}, "price": {{ v.price | json }}, "image": {{ vimg | image_url: width: 500 | json }}}{%- unless forloop.last %},{% endunless -%}
+        {%- endfor -%}
+        ]}
+      {%- endif -%}
+    {%- endfor -%}
+    ]}
+  {%- endif -%}
+{%- endfor -%}
+],
+"flow":
+{%- if s.flow_bundle != blank -%}
+  {%- assign flow_p = all_products[s.flow_bundle] -%}
+  {%- assign flow_v = flow_p.selected_or_first_available_variant -%}
+  {"variantId": {{ flow_v.id | json }}, "price": {{ flow_v.price | json }}, "title": {{ flow_p.title | json }}}
+{%- else -%}null{%- endif -%},
+"bindings": [
+{%- if s.enable_bindings -%}
+  {%- assign bind_handle = s.bindings_collection | default: 'bindings' -%}
+  {%- assign binds = collections[bind_handle].products | where: 'available' -%}
+  {%- for b in binds -%}
+    {"id": {{ b.selected_or_first_available_variant.id | json }}, "title": {{ b.title | json }}, "price": {{ b.price | json }}, "image": {{ b.featured_image | image_url: width: 200 | json }}}{%- unless forloop.last %},{% endunless -%}
+  {%- endfor -%}
+{%- endif -%}
+],
+"links": {
+"factory": {{ s.factory_url | default: '/collections/factory-skis' | json }},
+"designer": {{ s.designer_url | default: '/pages/ski-designers' | json }},
+"gallery": {{ s.gallery_url | default: '/collections/graphics' | json }},
+"skierdna": {{ s.skierdna_url | default: '/pages/skierdna' | json }},
+"skifile": {{ s.skifile_url | json }},
+"models": [
+{%- assign mkeys = '91,97,105,106,107' | split: ',' -%}
+{%- for k in mkeys -%}
+  {%- assign pkey = 'model_product_' | append: k -%}
+  {%- assign ph = s[pkey] -%}
+  {%- if ph != blank -%}
+    {"key": {{ k | json }}, "url": {{ all_products[ph].url | json }}}
+  {%- else -%}
+    {"key": {{ k | json }}, "url": "#"}
+  {%- endif -%}
+  {%- unless forloop.last %},{% endunless -%}
+{%- endfor -%}
+]
+}
+}
+{%- endcapture -%}
+
+<script type="module">
+  import '@theme/wagner-factory-builder';
+</script>
+
+<div class="color-{{ s.color_scheme }} fbuild-section">
+  <factory-builder class="fbuild" data-model-key="{{ s.model_key }}">
+    <noscript>
+      <div class="fbuild__fallback">
+        <h1>{{ product.title }}</h1>
+        <p>The interactive Factory ski builder needs JavaScript. Please enable it, or {% if s.designer_url != blank %}<a href="{{ s.designer_url }}">talk to a ski designer</a>{% else %}contact us{% endif %} to build your skis.</p>
+      </div>
+    </noscript>
+    <div class="fbuild__boot" data-fb-boot>
+      <p class="mono">Wagner Factory</p>
+      <h1>Build your {{ product.title }}</h1>
+      <p>Loading the builder…</p>
+    </div>
+    <script type="application/json" data-fb-data>{{ fb_json }}</script>
+  </factory-builder>
+</div>
+
+{% stylesheet %}
+  .fbuild-section { background: var(--wagner-paper, #f3f4f2); color: var(--wagner-ink, #0b1118); }
+  .fbuild { display: block; }
+  .fbuild .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .fbuild__boot { padding: clamp(2rem, 6vw, 5rem) 32px; min-height: 50vh; }
+  .fbuild__boot .mono { font-size: 11px; color: var(--wagner-slate, #59616a); }
+  .fbuild__boot h1 { margin: 10px 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(2rem, 5vw, 4rem); line-height: 0.95; }
+  .fbuild__boot p:last-child { margin-top: 10px; color: var(--wagner-slate, #59616a); }
+  .fbuild__fallback { padding: clamp(2rem, 6vw, 5rem) 32px; }
+
+  /* ---- Builder shell (rendered by the component) ---- */
+  .fb-root { font-family: var(--font-body--family); color: var(--wagner-ink, #0b1118); background: var(--wagner-paper, #f3f4f2); }
+  .fb-root button { font-family: inherit; color: inherit; }
+  .fb-root a, .fb-root button { transition: background-color 180ms var(--wagner-ease, cubic-bezier(0.2,0.7,0.2,1)), color 180ms, border-color 180ms, opacity 180ms; }
+  .fb-root .ski { transition: d 650ms var(--wagner-ease, cubic-bezier(0.2,0.7,0.2,1)); }
+  .fb-root .fade { animation: fb-fade 650ms var(--wagner-ease, cubic-bezier(0.2,0.7,0.2,1)); }
+  @keyframes fb-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .fb-root .opt:hover { border-color: var(--wagner-ink, #0b1118) !important; }
+
+  .fb-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px; padding: 0 32px; border-bottom: 1px solid var(--wagner-line, #d5d9db); background: var(--wagner-card, #fafaf8); }
+  .fb-head-left { display: flex; align-items: center; gap: 16px; }
+  .fb-crumb { font-size: 11px; color: var(--wagner-slate, #59616a); text-decoration: none; }
+  .fb-steps { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .fb-stepbtn { min-height: 40px; padding: 0 10px; border: 0; background: transparent; font-size: 10.5px; cursor: pointer; }
+  .fb-head-right { display: flex; align-items: center; gap: 18px; }
+  .fb-save { min-height: 40px; padding: 0 4px; border: 0; background: none; font-size: 11px; cursor: pointer; }
+  .fb-talk { font-size: 11px; color: var(--wagner-ink, #0b1118); text-decoration: none; border-bottom: 1px solid var(--wagner-ink, #0b1118); padding-bottom: 2px; }
+
+  .fb-main { display: grid; grid-template-columns: 1fr 470px; align-items: start; }
+  .fb-stage { position: sticky; top: 60px; min-height: calc(100vh - 60px); max-height: calc(100vh - 60px); display: flex; flex-direction: column; overflow: hidden; transition: background-color 650ms var(--wagner-ease, cubic-bezier(0.2,0.7,0.2,1)), color 650ms; }
+  .fb-toprow { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 28px 36px 0; }
+  .fb-title { margin: 8px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 5vw, 60px); line-height: 0.95; letter-spacing: -0.02em; }
+  .fb-line { margin: 8px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 22px; opacity: 0.8; }
+  .fb-views { display: flex; flex: none; }
+  .fb-viewbtn { min-height: 40px; padding: 0 14px; border: 0; font-size: 10.5px; cursor: pointer; }
+  .fb-view { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 36px; }
+  .fb-topwrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .fb-tile { display: block; width: min(520px, 70vh, 100%); height: min(520px, 70vh); object-fit: cover; }
+  .fb-tile--empty { display: flex; align-items: center; justify-content: center; border: 1px solid rgba(236,238,234,0.3); color: rgba(236,238,234,0.58); font-family: 'Fragment Mono', monospace; font-size: 11px; letter-spacing: 0.2em; }
+  .fb-caption { margin: 0; font-size: 11px; color: var(--wagner-slate, #59616a); }
+  .fb-note { margin: 18px 0 0; font-size: 10.5px; color: rgba(236,238,234,0.58); text-align: center; }
+  .fb-shape { margin: 28px auto 0; max-width: 520px; text-align: center; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; }
+  .fb-build { width: 100%; max-width: 760px; }
+  .fb-layer { display: grid; grid-template-columns: 1fr 260px; align-items: center; gap: 24px; margin-top: 6px; }
+  .fb-layer-label { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+
+  .fb-readouts { flex: none; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fb-readout { padding: 18px 20px 22px; }
+
+  .fb-panel { display: flex; flex-direction: column; background: var(--wagner-card, #fafaf8); border-left: 1px solid var(--wagner-line, #d5d9db); min-width: 0; }
+  .fb-scroll { padding: 8px 32px 0; }
+  .fb-row { border-bottom: 1px solid var(--wagner-line, #d5d9db); }
+  .fb-row-head { width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 18px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .fb-row-num { font-size: 11px; color: var(--wagner-slate, #59616a); width: 22px; }
+  .fb-row-title { flex: 1; line-height: 1.1; }
+  .fb-row-sum { font-size: 13px; color: var(--wagner-slate, #59616a); text-align: right; max-width: 210px; }
+  .fb-step { padding: 0 0 24px; }
+  .fb-help { margin: 16px 0 0; font-size: 13px; color: var(--wagner-slate, #59616a); }
+  .fb-help2 { margin: 0 0 6px; font-size: 14px; line-height: 22px; }
+
+  .fb-model { display: block; margin-top: 10px; padding: 14px 16px 12px; background: #ffffff; text-align: left; cursor: pointer; text-decoration: none; color: inherit; }
+  .fb-model--current { cursor: default; }
+  .fb-model-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .fb-model-name { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(20px, 2vw, 26px); }
+  .fb-model-bot { display: flex; justify-content: space-between; font-size: 13px; color: var(--wagner-slate, #59616a); }
+
+  .fb-len-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .fb-len { padding: 14px 16px; background: #ffffff; text-align: left; cursor: pointer; }
+  .fb-len-num { display: block; font-weight: 200; font-size: clamp(28px, 2.7vw, 34px); line-height: 1; }
+  .fb-len-dims { display: block; margin-top: 8px; font-size: 10px; color: var(--wagner-slate, #59616a); }
+
+  .fb-ser-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fb-ser { min-height: 40px; padding: 0 12px; border: 1px solid var(--wagner-ink, #0b1118); font-size: 13px; cursor: pointer; }
+  .fb-g-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .fb-g { padding: 3px; background: #ffffff; cursor: pointer; }
+  .fb-g-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .fb-g-img--empty { background: var(--wagner-pale-blue, #c9d6df); }
+  .fb-g-t { display: block; margin-top: 4px; font-size: 11px; line-height: 13px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fb-cw-label { margin: 18px 0 8px; font-size: 10px; color: var(--wagner-slate, #59616a); }
+  .fb-cw-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fb-cw { min-height: 36px; padding: 0 12px; background: #ffffff; font-size: 13px; cursor: pointer; }
+
+  .fb-flex { width: 100%; display: block; margin-top: 10px; padding: 16px; background: #ffffff; text-align: left; cursor: pointer; }
+  .fb-flex-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .fb-flex-bars { display: flex; gap: 3px; margin: 12px 0 10px; }
+  .fb-flex-desc { display: block; font-size: 13px; line-height: 20px; color: var(--wagner-slate, #59616a); }
+
+  .fb-flow-list { margin: 0 0 8px; padding: 0 0 0 18px; font-size: 14px; line-height: 22px; color: var(--wagner-slate, #59616a); }
+  .fb-flow-list strong { color: var(--wagner-ink, #0b1118); font-weight: 500; }
+  .fb-flow { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 16px; background: #ffffff; text-align: left; font-size: 15px; cursor: pointer; }
+
+  .fb-bind-group { margin: 18px 0 2px; font-size: 10px; color: var(--wagner-slate, #59616a); }
+  .fb-bind { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 13px 16px; background: #ffffff; text-align: left; font-size: 14px; cursor: pointer; }
+  .fb-bsl { display: block; margin-top: 20px; font-size: 14px; font-weight: 500; }
+  .fb-bsl input, .fb-trip input { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 48px; padding: 0 14px; border: 1px solid var(--wagner-slate, #858e96); background: #ffffff; font: 15px var(--font-body--family); }
+
+  .fb-rev { margin: 0; border-top: 1px solid var(--wagner-ink, #0b1118); font-size: 14px; }
+  .fb-rev-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); }
+  .fb-rev-row dt { color: var(--wagner-slate, #59616a); }
+  .fb-rev-row dd { margin: 0; text-align: right; }
+  .fb-trip { display: block; margin-top: 20px; font-size: 14px; font-weight: 500; }
+  .fb-custom { margin-top: 22px; padding: 16px; background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+
+  .fb-foot { position: sticky; bottom: 0; flex: none; padding: 18px 32px 22px; border-top: 1px solid var(--wagner-ink, #0b1118); background: var(--wagner-card, #fafaf8); }
+  .fb-added { margin: 0 0 12px; padding: 12px 14px; background: #e8efe9; font-size: 14px; line-height: 20px; }
+  .fb-errors { margin: 0 0 12px; padding: 0 0 0 18px; color: var(--wagner-rust, #a9481f); font-size: 14px; }
+  .fb-foot-row { display: flex; justify-content: space-between; align-items: flex-end; }
+  .fb-total { margin: 6px 0 0; font-weight: 200; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -0.01em; }
+  .fb-ships { margin: 0; font-size: 10px; color: var(--wagner-slate, #59616a); text-align: right; line-height: 16px; }
+  .fb-primary { width: 100%; margin-top: 14px; min-height: 56px; border: 0; background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .fb-primary[disabled] { opacity: 0.55; cursor: default; }
+
+  @media (max-width: 989px) {
+    .fb-steps { display: none; }
+    .fb-main { grid-template-columns: 1fr; }
+    .fb-stage { position: relative; top: 0; min-height: 58vh; max-height: none; }
+    .fb-readouts { grid-template-columns: repeat(3, 1fr); }
+    .fb-panel { border-left: 0; border-top: 1px solid var(--wagner-line, #d5d9db); }
+    .fb-layer { grid-template-columns: 1fr 160px; }
+  }
+  @media (max-width: 749px) {
+    .fb-head { flex-wrap: wrap; gap: 10px; padding: 10px 20px; }
+    .fb-view { padding: 0 20px; }
+    .fb-toprow { padding: 20px 20px 0; }
+    .fb-scroll { padding: 8px 20px 0; }
+    .fb-foot { padding: 16px 20px 20px; }
+    .fb-g-grid { grid-template-columns: repeat(3, 1fr); }
+    .fb-readouts { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fb-root .fade { animation: none; }
+    .fb-root .ski { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner factory builder",
+  "tag": "section",
+  "class": "custom-factory-builder-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "select",
+      "id": "model_key",
+      "label": "Model geometry",
+      "info": "Picks which Summit shape drives the planform, profile and readouts.",
+      "options": [
+        { "value": "91", "label": "Summit 91" },
+        { "value": "97", "label": "Summit 97" },
+        { "value": "105", "label": "Summit 105" },
+        { "value": "106", "label": "Summit 106" },
+        { "value": "107", "label": "Summit 107" }
+      ],
+      "default": "97"
+    },
+    { "type": "text", "id": "ships", "label": "Ships in (business days)", "default": "[CONFIRM]" },
+    { "type": "header", "content": "Graphic collections" },
+    { "type": "collection", "id": "graphic_collection_1", "label": "Series 1 (House Graphics)" },
+    { "type": "collection", "id": "graphic_collection_2", "label": "Series 2 (James Niehues)" },
+    { "type": "collection", "id": "graphic_collection_3", "label": "Series 3 (Artist Series)" },
+    { "type": "header", "content": "Add-ons" },
+    { "type": "product", "id": "flow_bundle", "label": "FLOW Bundle product" },
+    { "type": "checkbox", "id": "enable_bindings", "label": "Enable bindings", "default": true },
+    { "type": "text", "id": "bindings_collection", "label": "Bindings collection handle", "default": "bindings" },
+    { "type": "header", "content": "Model links (Step 1)" },
+    { "type": "product", "id": "model_product_91", "label": "Summit 91 product" },
+    { "type": "product", "id": "model_product_97", "label": "Summit 97 product" },
+    { "type": "product", "id": "model_product_105", "label": "Summit 105 product" },
+    { "type": "product", "id": "model_product_106", "label": "Summit 106 product" },
+    { "type": "product", "id": "model_product_107", "label": "Summit 107 product" },
+    { "type": "header", "content": "Links" },
+    { "type": "url", "id": "factory_url", "label": "Factory Skis link", "default": "/collections/factory-skis" },
+    { "type": "url", "id": "designer_url", "label": "Ski designers link", "default": "/pages/ski-designers" },
+    { "type": "url", "id": "gallery_url", "label": "Graphics gallery link", "default": "/collections/graphics" },
+    { "type": "url", "id": "skierdna_url", "label": "Skier DNA link", "default": "/pages/skierdna" },
+    { "type": "url", "id": "skifile_url", "label": "Ski File link", "info": "Leave blank until the Ski File is built." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "Wagner factory builder", "category": "Wagner" } ]
+}
+{% endschema %}

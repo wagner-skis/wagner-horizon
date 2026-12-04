@@ -9,208 +9,25 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "product-information",
-      "blocks": {
-        "media-gallery": {
-          "type": "_product-media-gallery",
-          "static": true,
-          "settings": {
-            "media_presentation": "carousel",
-            "media_columns": "two",
-            "image_gap": 4,
-            "large_first_image": false,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
-            "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "thumbnail_radius": 0,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 0,
-            "extend_media": false,
-            "zoom": true,
-            "video_loop": false,
-            "hide_variants": true,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "product-details": {
-          "type": "_product-details",
-          "static": true,
-          "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "details_position": "flex-start",
-            "gap": 28,
-            "sticky_details_desktop": true,
-            "inherit_color_scheme": true,
-            "color_scheme": "scheme-1",
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 24,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "title": {
-              "type": "text",
-              "name": "Title",
-              "settings": {
-                "text": "<h1>{{ closest.product.title }}</h1>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h3",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "color": "var(--color-foreground)",
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "variant-picker": {
-              "type": "variant-picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": false,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "ski-configurator": {
-              "type": "ski-configurator",
-              "settings": {
-                "customize_heading": "Customize your skis",
-                "customize_heading_preset": "h6",
-                "default_open_panel": "graphics",
-                "accordion_gap": 8,
-                "border": "solid",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "accordion_padding_block_start": 0,
-                "accordion_padding_block_end": 0,
-                "accordion_padding_inline_start": 0,
-                "accordion_padding_inline_end": 0,
-                "flow_bundle": "would-you-like-to-upgrade-your-skis-with-the-flow-bundle",
-                "flow_bundle_desc": "<p>Make your Factory skis faster and tougher with the FLOW Bundle. World Cup Base makes your skis glide better in all conditions, and Aramid Impact Resistance makes them tougher.</p>",
-                "enable_trip": true,
-                "enable_bindings": true,
-                "enable_quantity_picker": false,
-                "graphic_collection_1": "house-graphics",
-                "graphic_collection_2": "james-niehues-collection",
-                "graphic_collection_3": "artist-series",
-                "graphic_collection_4": "",
-                "flex_option_1": "Standard Flex",
-                "flex_option_2": "More Forgiving (Softer)",
-                "flex_option_3": "More Aggressive (Stiffer)",
-                "flex_option_4": ""
-              },
-              "blocks": {}
-            },
-            "description": {
-              "type": "text",
-              "name": "Product description",
-              "disabled": true,
-              "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "title",
-            "price",
-            "variant-picker",
-            "ski-configurator",
-            "description"
-          ]
-        }
-      },
+    "builder": {
+      "type": "custom-factory-builder",
       "settings": {
-        "content_width": "content-center-aligned",
-        "desktop_media_position": "left",
-        "equal_columns": false,
-        "limit_details_width": false,
-        "gap": 48,
-        "enable_sticky_add_to_cart": true,
-        "color_scheme": "",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "model_key": "97",
+        "ships": "[CONFIRM]",
+        "graphic_collection_1": "house-graphics",
+        "graphic_collection_2": "james-niehues-collection",
+        "graphic_collection_3": "artist-series",
+        "flow_bundle": "would-you-like-to-upgrade-your-skis-with-the-flow-bundle",
+        "enable_bindings": true,
+        "bindings_collection": "bindings",
+        "factory_url": "/collections/factory-skis",
+        "designer_url": "/pages/ski-designers",
+        "gallery_url": "/collections/graphics",
+        "skierdna_url": "/pages/skierdna",
+        "skifile_url": "",
+        "color_scheme": "scheme-1"
       }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["builder"]
 }

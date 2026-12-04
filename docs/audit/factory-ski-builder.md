@@ -44,3 +44,48 @@ Board: `docs/design-concepts/boards/FactoryBuilder.dc.html` · Content: `docs/de
 
 ## Board details that could not be read from the files (need Brian screenshot?)
 None — the board markup and its full data script (`G` graphic atlas, `MODELS`, `SERIES`, `FLEX`, `BIND`, `BASE`/`FLOW`, `STEPS`) are complete and readable (board L274–325). Open items are the board's own `[CONFIRM]` placeholders: FLOW price `$350` (vs BUILD-PLAN decision #3), `Ships in [CONFIRM] business days`, `[CONFIRM mounting is included]`, Summit 107 shape `[CONFIRM]`, profile "illustrative until Wagner supplies rocker data [CONFIRM]". The builder also depends on the **Ski File** page/backend (Save build, added→Ski File), which is phase 10.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Rebuilt the Factory ski builder as the board's full-page **stage + 7-step stepper**.
+New files: `sections/custom-factory-builder.liquid` (serves live data + no-JS fallback)
+and `assets/wagner-factory-builder.js` (the `<factory-builder>` engine); styles in the
+section's `{% stylesheet %}`; import-map entry `@theme/wagner-factory-builder` added to
+`snippets/scripts.liquid`; `templates/product.factory-ski.json` now renders
+`custom-factory-builder` in place of `product-information`.
+
+**Cart contract preserved byte-for-byte.** `#buildPayload` / `#calculatePrice` / the
+submit-to-`cart/add.js` flow are copied verbatim from `ski-configurator.js`: the main
+ski line carries `Binding, Upgrades, Graphic, _Graphic, Travelling, Flex, _Price` and
+each add-on (binding / flow / graphic) is a child line with `{ _ski: skiVariantId }`.
+Prices stay in **cents** so `_Price` and the payload are identical. The **only** added
+property is `Boot sole length` (set inside the `if (binding)` block when a value is
+entered) — no existing property renamed. Verified: JS `node --check` passes; ported
+geometry (`hw`/`planPath`/`profilePath`) is NaN-free for all 5 models; `money()`
+formats cents correctly ($1,550.00 / $350.00 / $679.95). Theme Check: 0 errors.
+
+### Now Match (built this pass)
+- **Stage views** top / planform / profile / construction, dark stage except Topsheet, auto-switch per step, view toggle row — code-drawn SVGs from baked model geometry + captions board-verbatim (incl. the `[CONFIRM]` rocker note).
+- **Readouts bar** 6 live cells (Length, Tip·Waist·Tail, Radius, Core, Structure, Flex).
+- **7-step stepper** (`Model, Length, Graphic, Flex, FLOW Bundle, Bindings, Review`), step rows with summaries, header step-nav, stepwise primary label (`Continue to {next}` → `Add to cart · {total}` → `Go to checkout`), running total, ships stamp (`[CONFIRM]` kept), cross-sell card, `#preselectFromUrl` (`?graphic=`/`?colorway=`).
+- **Length starts at the middle variant**; **flex** matches board order/wording/meter/descriptions (Standard = middle default).
+- **Colorway** folded into the `Graphic` value as `{title}, {colorway}` (a product's variants = its colorways) with no property rename.
+- **Boot sole length** field (after a binding is chosen) → new `Boot sole length` property.
+- **Added** inline state + Ski File reference, replacing the hard redirect; the real `cart/add.js` call is unchanged.
+
+### Still Partial / Missing (with reasons)
+- **Model step = links, not in-builder switch** — model = the Shopify product, so the 5 model cards link to each product's builder page (`model_product_*` settings, unset → `#`). Board switches `m` in place. **Partial** until the 5 Summit products' handles are wired (store data).
+- **Length ↔ variant order** — length options come from baked geometry but the cart variant is `variants[li]` by index, assuming the product's variants are ordered shortest→longest like the board `L` array. **Partial / store-dependent**; guarded (clamps, falls back to the default variant).
+- **Graphics / topsheet** — Topsheet view shows the selected graphic's **product image**, not a render of that graphic on the model; series prices/counts use the collections' real products. **Partial** (true topsheet renders are an image-production task → IMAGE-NEEDS).
+- **Binding grouping** — bindings render as one flat "Bindings" group from `collections['bindings']`; the board's Resort / Touring split needs binding metadata not in the store. **Partial.**
+- **Save build** and **added → Ski File link** — stubbed: Save toggles its label only; the Ski File link is blank (`skifile_url` empty) until the Ski File backend/page (phase 10) exists. **Missing (by dependency).**
+- **Fixed-canvas → scrolling page** — the board is a 1000px fixed-height app; in the storefront the stage is `position: sticky` and the panel scrolls with the page under the global header/footer (which the board does not have). The builder's own top bar drops the duplicate logo. **Partial (intentional adaptation).**
+- **Open `[CONFIRM]`s** unchanged: FLOW `$350` (vs BUILD-PLAN decision #3), `Ships in [CONFIRM]`, `[CONFIRM mounting is included]`, Summit 107 shape, rocker-data note.
+
+### Needs live QA before activation (highest-risk page — the purchase flow)
+Not previewed against the store this pass. Before activating: confirm the three graphic
+collections, the FLOW product and the `bindings` collection resolve; confirm product
+variants are ordered shortest→longest; place a test add-to-cart and confirm the cart line
+properties match the current live configurator exactly. Never pushed to live.
