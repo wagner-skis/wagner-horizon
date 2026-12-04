@@ -77,31 +77,56 @@
       },
       "block_order": ["t1", "t2", "t3", "t4"]
     },
-    "features": {
-      "type": "custom-chapters",
+    "without_the_wait": {
+      "type": "custom-media-text",
       "settings": {
-        "eyebrow": "Two ways to ride",
-        "heading": "",
+        "badge": "Wagner Factory Skis / Ready to ski",
+        "media_position": "left",
+        "eyebrow": "Wagner Factory Skis",
+        "heading": "Without <em>the wait.</em>",
+        "body": "Skis personalized to you, ordered entirely online and ready to ski now. For when the season will not wait.",
+        "meta": "From [YOUR PRICE]",
+        "link_label": "Shop Wagner Factory Skis",
+        "link_url": "/collections/factory-skis",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "topsheet_story": {
+      "type": "custom-topsheet-list",
+      "settings": {
+        "heading": "Your topsheet, <em>your story</em>",
+        "link_label": "All graphics",
+        "link_url": "/collections/graphics",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
       },
       "blocks": {
-        "factory": { "type": "chapter", "settings": { "eyebrow": "Factory Skis", "title": "Without the wait.", "body": "<p>Our proven models, built and ready to ship. Pick your model, length and topsheet.</p>" } },
-        "topsheet": { "type": "chapter", "settings": { "eyebrow": "Topsheets", "title": "Your topsheet, your story.", "body": "<p>House graphics, artist series, or your own one-off. Every ski looks like yours.</p>" } }
+        "r1": { "type": "route", "settings": { "title": "House graphics", "description": "Wagner's own graphics, refreshed every season.", "link_url": "/collections/graphics" } },
+        "r2": { "type": "route", "settings": { "title": "Artist Series", "description": "Topsheets by guest artists.", "link_url": "/collections/graphics" } },
+        "r3": { "type": "route", "settings": { "title": "James Niehues Collection", "description": "The trail-map painter, on your topsheet.", "link_url": "/collections/graphics" } },
+        "r4": { "type": "route", "settings": { "title": "Wagner Woodies", "description": "Natural wood veneer topsheets.", "link_url": "/collections/graphics" } }
       },
-      "block_order": ["factory", "topsheet"]
+      "block_order": ["r1", "r2", "r3", "r4"]
     },
     "why_custom": {
-      "type": "custom-statement-band",
+      "type": "custom-benefits-band",
       "settings": {
         "eyebrow": "Why custom",
-        "text": "Worth every turn.",
-        "size": "xl",
-        "color_scheme": "scheme-4",
+        "heading": "Worth <em>every turn.</em>",
+        "tone": "pale-blue",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "blocks": {
+        "b1": { "type": "benefit", "settings": { "title": "More fun, more often", "body": "Skis built for your body mean less strain on knees, ankles and hips. Longer days, more of them." } },
+        "b2": { "type": "benefit", "settings": { "title": "No more demo days", "body": "Your skis are designed for you from the start, and we ship anywhere in the world." } },
+        "b3": { "type": "benefit", "settings": { "title": "Built to last", "body": "Made to outlast the replace-every-few-seasons cycle." } },
+        "b4": { "type": "benefit", "settings": { "title": "Get better, faster", "body": "Skis matched to how you ski build confidence on groomers, powder, ice and everything between." } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
     },
     "owner_stories": {
       "type": "custom-testimonials-carousel",
@@ -180,7 +205,8 @@
     "what_we_control",
     "built_in_telluride",
     "build_turns",
-    "features",
+    "without_the_wait",
+    "topsheet_story",
     "why_custom",
     "owner_stories",
     "field_logs",

@@ -1,0 +1,77 @@
+{%- comment -%}
+  Wagner "Worth every turn" benefits band from Main.dc.html. A coloured band
+  (pale blue by default) split into an intro column (eyebrow + serif heading)
+  and a grid of benefit items added as blocks (title + body), each with a top
+  rule. Safe with no blocks (the intro runs on its own).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  case s.tone
+    when 'ink'
+      assign bg = 'var(--wagner-ink, #0b1118)'
+      assign fg = 'var(--wagner-mist, #eceeea)'
+    when 'paper'
+      assign bg = 'var(--wagner-paper, #f3f4f2)'
+      assign fg = 'var(--wagner-ink, #0b1118)'
+    else
+      assign bg = 'var(--wagner-pale-blue, #c9d6df)'
+      assign fg = 'var(--wagner-ink, #0b1118)'
+  endcase
+-%}
+
+<div class="benefits spacing-style" style="background: {{ bg }}; color: {{ fg }}; {% render 'spacing-style', settings: s %}">
+  <div class="benefits__inner page-width">
+    <div class="benefits__intro">
+      {%- if s.eyebrow != blank -%}<p class="benefits__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="benefits__heading">{{ s.heading }}</h2>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="benefits__grid" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <li class="benefits__item" {{ block.shopify_attributes }}>
+            {%- if b.title != blank -%}<h3 class="benefits__item-title">{{ b.title }}</h3>{%- endif -%}
+            {%- if b.body != blank -%}<p class="benefits__item-body">{{ b.body }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .benefits__inner { padding-block: clamp(3rem, 8.33vw, 7.5rem); display: flex; flex-wrap: wrap; gap: clamp(1.625rem, 4.44vw, 4rem); }
+  .benefits__intro { flex: 1 1 360px; min-width: 0; }
+  .benefits__eyebrow { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .benefits__heading { margin: 1rem 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 5.11vw, 4rem); line-height: 0.98; }
+  .benefits__heading em { font-style: italic; }
+  .benefits__grid { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 clamp(1.1875rem, 3.33vw, 3rem); }
+  .benefits__item { border-top: 1px solid currentColor; padding: 20px 0 28px; }
+  .benefits__item-title { margin: 0; font-size: 1rem; font-weight: 500; }
+  .benefits__item-body { margin: 0.375rem 0 0; font-size: 0.9375rem; line-height: 1.6; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner benefits band",
+  "tag": "section",
+  "class": "custom-benefits-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why custom" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Worth <em>every turn.</em>" },
+    { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "pale-blue", "label": "Pale blue" }, { "value": "paper", "label": "Paper" }, { "value": "ink", "label": "Ink" } ], "default": "pale-blue" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "benefit", "name": "Benefit", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ] }
+  ],
+  "presets": [ { "name": "Wagner benefits band", "category": "Wagner", "blocks": [ { "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" } ] } ]
+}
+{% endschema %}

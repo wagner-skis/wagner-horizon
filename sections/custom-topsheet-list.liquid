@@ -1,0 +1,91 @@
+{%- comment -%}
+  Wagner "Your topsheet, your story" — the topsheet band from Main.dc.html.
+  A head (serif heading + a corner link), a wide banner image, then a numbered
+  list of topsheet routes added as blocks (title + description + link), each
+  numbered 01, 02, … in order. Safe with no image and no blocks.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div class="color-{{ s.color_scheme }} tslist spacing-style" style="{% render 'spacing-style', settings: s %}">
+  <div class="tslist__inner page-width">
+    {%- if s.heading != blank or s.link_label != blank -%}
+      <div class="tslist__head">
+        {%- if s.heading != blank -%}<h2 class="tslist__heading">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="tslist__all" href="{{ s.link_url | default: '/collections/graphics' }}">{{ s.link_label }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.image != blank -%}
+      <div class="tslist__banner wagner-img-hover">
+        {{ s.image | image_url: width: 1520 | image_tag: loading: 'lazy', sizes: '100vw', widths: '760, 1180, 1520', class: 'tslist__banner-img', alt: s.image.alt | escape }}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="tslist__rows">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- liquid
+            assign tag = 'div'
+            if b.link_url != blank
+              assign tag = 'a'
+            endif
+          -%}
+          <{{ tag }} class="tslist__row"{% if tag == 'a' %} href="{{ b.link_url }}"{% endif %} {{ block.shopify_attributes }}>
+            <span class="tslist__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {%- if b.title != blank -%}<span class="tslist__title">{{ b.title }}</span>{%- endif -%}
+            {%- if b.description != blank -%}<span class="tslist__desc">{{ b.description }}</span>{%- endif -%}
+          </{{ tag }}>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .tslist { background-color: var(--color-background); color: var(--color-foreground); }
+  .tslist__inner { padding-block: clamp(3rem, 8.33vw, 10rem); }
+  .tslist__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: clamp(1rem, 2.78vw, 2.5rem); }
+  .tslist__heading { margin: 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .tslist__heading em { font-style: italic; }
+  .tslist__all { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; white-space: nowrap; }
+  .tslist__banner { display: block; overflow: hidden; margin-bottom: clamp(1.1875rem, 3.33vw, 3rem); }
+  .tslist__banner-img { display: block; width: 100%; aspect-ratio: 1518 / 634; object-fit: cover; }
+  .tslist__rows { border-top: 1px solid var(--color-foreground); }
+  .tslist__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px clamp(1rem, 2.78vw, 2.5rem); padding: 28px 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); text-decoration: none; color: inherit; }
+  .tslist__num { width: 56px; font-family: var(--font-heading--family); font-size: 1.375rem; color: var(--wagner-slate, #59616a); }
+  .tslist__title { flex: 1 1 320px; font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3.19vw, 2.5rem); line-height: 1.1; }
+  a.tslist__row:hover .tslist__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .tslist__desc { flex: 1 1 320px; font-size: 0.9375rem; line-height: 1.6; color: var(--wagner-slate, #59616a); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner topsheet list",
+  "tag": "section",
+  "class": "custom-tslist-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your topsheet, <em>your story</em>" },
+    { "type": "text", "id": "link_label", "label": "Corner link label", "default": "All graphics" },
+    { "type": "url", "id": "link_url", "label": "Corner link" },
+    { "type": "image_picker", "id": "image", "label": "Banner image (wide)" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "route", "name": "Topsheet route", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "description", "label": "Description" },
+      { "type": "url", "id": "link_url", "label": "Link" }
+    ] }
+  ],
+  "presets": [ { "name": "Wagner topsheet list", "category": "Wagner", "blocks": [ { "type": "route" }, { "type": "route" }, { "type": "route" }, { "type": "route" } ] } ]
+}
+{% endschema %}
