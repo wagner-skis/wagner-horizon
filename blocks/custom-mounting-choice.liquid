@@ -1,0 +1,119 @@
+{%- doc -%}
+  Wagner mounting choice (binding products). Three radio options that write the
+  "Mounting" line item property so it travels to the cart and fulfillment:
+  mount on new Wagner skis, mount on skis the customer owns, or ship unmounted.
+  The inputs associate with the product's buy form by `form` id (the Horizon
+  product-custom-property pattern), so they submit without being nested in it.
+  Mounting is free with new Wagner skis; the cart already shows that note
+  (custom-mounting-note from the cart work).
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign p = closest.product
+  assign is_binding = false
+  if p.metafields.wagner.binding_type.value != blank
+    assign is_binding = true
+  elsif p.type contains 'Binding'
+    assign is_binding = true
+  endif
+  assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign base = 'MountingChoice-' | append: section.id | append: '-' | append: block.id
+  assign key = 'properties[Mounting]'
+  assign boot_id = base | append: '-boot'
+-%}
+
+{%- if is_binding -%}
+<fieldset
+  class="custom-mount border-style spacing-style"
+  style="{% render 'spacing-style', settings: bs %}"
+  {{ block.shopify_attributes }}
+>
+  {%- if bs.heading != blank -%}<legend class="custom-mount__legend">{{ bs.heading }}</legend>{%- endif -%}
+  {%- if bs.note != blank -%}<p class="custom-mount__note">{{ bs.note }}</p>{%- endif -%}
+
+  {%- assign options = bs.options | newline_to_br | split: '<br />' -%}
+  <div class="custom-mount__options">
+    {%- for opt in options -%}
+      {%- assign label = opt | strip -%}
+      {%- if label != blank -%}
+        {%- assign oid = base | append: '-' | append: forloop.index -%}
+        <label class="custom-mount__opt" for="{{ oid }}">
+          <input
+            type="radio"
+            id="{{ oid }}"
+            name="{{ key }}"
+            value="{{ label | escape }}"
+            form="{{ product_form_id }}"
+            {% if forloop.first %}checked{% endif %}
+          >
+          <span class="custom-mount__opt-label">{{ label }}</span>
+        </label>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if bs.show_boot_sole -%}
+    <div class="custom-mount__boot">
+      <label class="custom-mount__boot-label" for="{{ boot_id }}">{{ bs.boot_label | default: 'Boot sole length (mm)' }}</label>
+      <input
+        type="text"
+        inputmode="numeric"
+        id="{{ boot_id }}"
+        name="properties[Boot sole length (mm)]"
+        class="custom-mount__boot-input"
+        form="{{ product_form_id }}"
+        placeholder="{{ bs.boot_placeholder | default: 'e.g. 305' | escape }}"
+      >
+      {%- if bs.boot_hint != blank -%}<p class="custom-mount__boot-hint">{{ bs.boot_hint }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
+</fieldset>
+{%- endif -%}
+
+{% stylesheet %}
+  .custom-mount { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  .custom-mount__boot { margin-block-start: var(--padding-md, 1rem); display: flex; flex-direction: column; gap: 0.35rem; }
+  .custom-mount__boot-label { font-weight: 500; }
+  .custom-mount__boot-input {
+    width: 100%; max-width: 12rem; min-height: var(--minimum-touch-target, 44px);
+    padding: 0 var(--padding-sm, 0.75rem); border: var(--style-border-width, 1px) solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs, 4px); background: var(--color-background); color: var(--color-foreground);
+  }
+  .custom-mount__boot-hint { font-size: 0.8rem; color: rgb(var(--color-foreground-rgb) / 0.7); margin: 0; }
+  .custom-mount__legend { font-weight: 500; padding: 0; margin-block-end: var(--padding-2xs, 0.5rem); }
+  .custom-mount__note { font-size: 0.85rem; color: rgb(var(--color-foreground-rgb) / 0.7); margin: 0 0 var(--padding-sm, 0.75rem); }
+  .custom-mount__options { display: flex; flex-direction: column; gap: var(--gap-2xs, 0.5rem); }
+  .custom-mount__opt {
+    display: flex; align-items: center; gap: 0.6rem; cursor: pointer;
+    border: var(--style-border-width, 1px) solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs, 4px);
+    padding: var(--padding-sm, 0.75rem); min-height: var(--minimum-touch-target, 44px);
+    transition: border-color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+  .custom-mount__opt:has(input:checked) { border-color: var(--color-foreground); }
+  .custom-mount__opt:has(input:focus-visible) { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+  .custom-mount__opt input { accent-color: var(--color-foreground); width: 1.1rem; height: 1.1rem; flex: none; }
+  @media (prefers-reduced-motion: reduce) { .custom-mount__opt { transition: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner mounting choice",
+  "tag": "custom-mounting-choice",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Mounting" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Free when you buy new Wagner skis. We mount them in Telluride." },
+    { "type": "textarea", "id": "options", "label": "Options (one per line)", "default": "Mount on my new Wagner skis\nMount on skis I own\nShip unmounted", "info": "The chosen line becomes the Mounting cart property." },
+    { "type": "header", "content": "Boot sole length" },
+    { "type": "checkbox", "id": "show_boot_sole", "label": "Show boot sole length field", "default": true },
+    { "type": "text", "id": "boot_label", "label": "Boot sole length label", "default": "Boot sole length (mm)" },
+    { "type": "text", "id": "boot_placeholder", "label": "Boot sole length placeholder", "default": "e.g. 305" },
+    { "type": "text", "id": "boot_hint", "label": "Boot sole length hint", "default": "Not sure? Leave it blank and your ski designer will ask before mounting." },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner mounting choice", "category": "t:categories.product" } ]
+}
+{% endschema %}

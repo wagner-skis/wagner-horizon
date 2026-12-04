@@ -247,13 +247,33 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "custom_badges": {
+              "type": "custom-badges",
+              "settings": {}
+            },
+            "custom_option_guard": {
+              "type": "custom-option-guard",
+              "settings": {}
+            },
+            "custom_mounting_choice": {
+              "type": "custom-mounting-choice",
+              "settings": {}
+            },
+            "custom_stock_line": {
+              "type": "custom-stock-line",
+              "settings": {}
             }
           },
           "block_order": [
+            "custom_badges",
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "custom_option_guard",
+            "custom_mounting_choice",
             "buy_buttons_eYQEYi",
+            "custom_stock_line",
             "text_aEtTtq"
           ]
         }
@@ -410,10 +430,19 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "product_story": {
+      "type": "custom-product-story",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
     }
   },
   "order": [
     "main",
+    "product_story",
     "product_recommendations_qggXJq"
   ]
 }

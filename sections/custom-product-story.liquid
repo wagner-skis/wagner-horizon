@@ -1,0 +1,70 @@
+{%- comment -%}
+  Wagner product story band. Reads the product's `wagner.story` metafield (a
+  `product_story` metaobject) and renders an eyebrow, title, body, image and an
+  optional link. Placed under the buy area on product pages. Renders nothing
+  when the product has no story, so it is safe on every product template.
+
+  @data product_story via product.metafields.wagner.story
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign story = product.metafields.wagner.story.value
+  if story == blank
+    assign story = closest.product.metafields.wagner.story.value
+  endif
+-%}
+
+{%- if story != blank -%}
+  <div
+    class="color-{{ s.color_scheme }} custom-story spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="custom-story__inner page-width{% if story.image.value != blank %} custom-story--has-media{% endif %}">
+      {%- if story.image.value != blank -%}
+        <div class="custom-story__media">
+          {{ story.image.value | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '500, 750, 1000, 1200', class: 'custom-story__img' }}
+        </div>
+      {%- endif -%}
+      <div class="custom-story__body">
+        {%- if story.eyebrow.value != blank -%}<p class="wagner-eyebrow">{{ story.eyebrow.value }}</p>{%- endif -%}
+        {%- if story.title.value != blank -%}<h2 class="custom-story__title">{{ story.title.value }}</h2>{%- endif -%}
+        {%- if story.body.value != blank -%}<div class="custom-story__text">{{ story.body.value | newline_to_br }}</div>{%- endif -%}
+        {%- if story.link_label.value != blank -%}
+          <a class="wagner-arrow-link custom-story__link" href="{{ story.link_url.value | default: '#' }}">{{ story.link_label.value }} <span aria-hidden="true">&rarr;</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .custom-story { background-color: var(--color-background); color: var(--color-foreground); }
+  .custom-story__inner { padding-block: var(--padding-2xl, 3rem); display: grid; gap: var(--gap-lg, 1.5rem); }
+  @media (min-width: 990px) {
+    .custom-story--has-media { grid-template-columns: 2fr 3fr; align-items: center; gap: var(--gap-xl, 2.5rem); }
+  }
+  .custom-story__img { width: 100%; height: auto; display: block; }
+  .custom-story__body { display: flex; flex-direction: column; gap: var(--gap-sm, 0.75rem); max-width: 48rem; }
+  .custom-story__title { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0; }
+  .custom-story__text { line-height: 1.6; }
+  .custom-story__link { align-self: flex-start; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner product story",
+  "tag": "section",
+  "class": "custom-story-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Shows the product's wagner.story (a Product Story entry). Nothing renders until a product has one assigned." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner product story", "category": "Wagner" } ]
+}
+{% endschema %}

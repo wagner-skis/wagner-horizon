@@ -1,0 +1,207 @@
+{%- comment -%}
+  Wagner shared page hero. Photo or night background, eyebrow, a two-line title
+  (second line set in the serif italic), intro, up to two buttons, an optional
+  price line, and an optional grind band rule. Used on Shop, Custom Skis, The
+  Factory, Ski Designers and Factory Skis. Everything is section settings so the
+  same section serves every page.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign has_buttons = false
+  if s.button_1_label != blank or s.button_2_label != blank
+    assign has_buttons = true
+  endif
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} custom-hero custom-hero--{{ s.height }}{% if s.night %} custom-hero--night{% endif %}{% if s.image == blank %} custom-hero--plain{% endif %} spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  {%- if s.image != blank -%}
+    <div class="custom-hero__media" aria-hidden="true">
+      {{
+        s.image
+        | image_url: width: 2400
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '750, 1100, 1500, 2000, 2400',
+          class: 'custom-hero__img custom-hero__img--desktop'
+      }}
+      {%- if s.image_mobile != blank -%}
+        {{
+          s.image_mobile
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'eager',
+            sizes: '100vw',
+            widths: '500, 750, 1000, 1200',
+            class: 'custom-hero__img custom-hero__img--mobile'
+        }}
+      {%- endif -%}
+      {%- if s.overlay -%}<div class="custom-hero__overlay" style="--overlay-opacity: {{ s.overlay_opacity | divided_by: 100.0 }};"></div>{%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="custom-hero__inner page-width">
+    {%- if s.eyebrow != blank -%}
+      <p class="wagner-eyebrow custom-hero__eyebrow">{{ s.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if s.title_line_1 != blank or s.title_line_2 != blank -%}
+      <h1 class="custom-hero__title">
+        {%- if s.title_line_1 != blank -%}<span class="custom-hero__title-1">{{ s.title_line_1 }}</span>{%- endif -%}
+        {%- if s.title_line_2 != blank -%}<span class="custom-hero__title-2">{{ s.title_line_2 }}</span>{%- endif -%}
+      </h1>
+    {%- endif -%}
+
+    {%- if s.intro != blank -%}
+      <div class="custom-hero__intro">{{ s.intro }}</div>
+    {%- endif -%}
+
+    {%- if s.price_line != blank -%}
+      <p class="custom-hero__price">{{ s.price_line }}</p>
+    {%- endif -%}
+
+    {%- if has_buttons -%}
+      <div class="custom-hero__actions">
+        {%- if s.button_1_label != blank -%}
+          <a class="button custom-hero__btn" href="{{ s.button_1_url | default: '#' }}">{{ s.button_1_label }}</a>
+        {%- endif -%}
+        {%- if s.button_2_label != blank -%}
+          <a class="button button-secondary custom-hero__btn" href="{{ s.button_2_url | default: '#' }}">{{ s.button_2_label }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_grind_band -%}
+      <div class="custom-hero__grind" aria-hidden="true"></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .custom-hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    isolation: isolate;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    overflow: hidden;
+  }
+  .custom-hero--short { min-height: 42vh; }
+  .custom-hero--medium { min-height: 60vh; }
+  .custom-hero--large { min-height: 78vh; }
+  .custom-hero--plain { min-height: 0; }
+  .custom-hero--night { background-color: var(--wagner-ink, #0a0a0a); color: #fff; }
+
+  .custom-hero__media { position: absolute; inset: 0; z-index: -1; }
+  .custom-hero__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .custom-hero__img--mobile { display: none; }
+  .custom-hero__overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgb(10 10 10 / var(--overlay-opacity, 0.45)), rgb(10 10 10 / calc(var(--overlay-opacity, 0.45) * 0.3)));
+  }
+  .custom-hero--plain .custom-hero__media,
+  .custom-hero:not(.custom-hero--plain) { }
+
+  .custom-hero__inner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm, 0.75rem);
+    padding-block: var(--padding-2xl, 3rem);
+    max-width: 48rem;
+  }
+  .custom-hero__media ~ .custom-hero__inner,
+  .custom-hero--night .custom-hero__inner { color: #fff; }
+
+  .custom-hero__eyebrow { margin: 0; }
+  .custom-hero__title {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading--family);
+    line-height: 1.02;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+  .custom-hero__title-2 {
+    font-family: var(--font-accent--family, var(--font-heading--family));
+    font-style: italic;
+  }
+  .custom-hero__intro {
+    font-size: var(--font-size--lg, 1.15rem);
+    line-height: 1.5;
+    max-width: 40rem;
+  }
+  .custom-hero__intro > :first-child { margin-top: 0; }
+  .custom-hero__intro > :last-child { margin-bottom: 0; }
+  .custom-hero__price {
+    font-family: 'Fragment Mono', ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0;
+    opacity: 0.85;
+  }
+  .custom-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-sm, 0.75rem);
+    margin-block-start: var(--margin-xs, 0.5rem);
+  }
+  .custom-hero__grind {
+    height: 2px;
+    width: 100%;
+    margin-block-start: var(--margin-sm, 1rem);
+    background-image: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 22px);
+    opacity: 0.4;
+  }
+
+  @media (max-width: 749px) {
+    .custom-hero__img--mobile { display: block; }
+    .custom-hero__img--desktop:has(~ .custom-hero__img--mobile) { display: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner page hero",
+  "tag": "section",
+  "class": "custom-hero-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "Background" },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile background image" },
+    { "type": "checkbox", "id": "night", "label": "Night (dark) background when no image", "default": false },
+    { "type": "checkbox", "id": "overlay", "label": "Darken image for legible text", "default": true },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay darkness", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
+    { "type": "select", "id": "height", "label": "Height", "options": [
+      { "value": "short", "label": "Short" },
+      { "value": "medium", "label": "Medium" },
+      { "value": "large", "label": "Large" } ], "default": "medium" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title_line_1", "label": "Title line 1" },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2 (serif italic)" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "price_line", "label": "Price line", "info": "e.g. From $1,750" },
+    { "type": "checkbox", "id": "show_grind_band", "label": "Show grind band rule", "default": false },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1_label", "label": "Button 1 label" },
+    { "type": "url", "id": "button_1_url", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
+    { "type": "url", "id": "button_2_url", "label": "Button 2 link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner page hero", "category": "Wagner" } ]
+}
+{% endschema %}

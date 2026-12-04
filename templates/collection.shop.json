@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-page-hero",
+      "settings": {
+        "night": true,
+        "overlay": true,
+        "overlay_opacity": 45,
+        "height": "short",
+        "eyebrow": "The Shop",
+        "title_line_1": "Gear and goods,",
+        "title_line_2": "chosen by the factory.",
+        "intro": "<p>Bindings we mount in Telluride, the Spa Tune, and goods for the house after the mountain.</p>",
+        "show_grind_band": true,
+        "color_scheme": "scheme-6",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "groups": {
+      "type": "custom-shop-groups",
+      "settings": {
+        "eyebrow": "Browse",
+        "heading": "Everything for the day and after",
+        "products_per_category": 4,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "faq": {
+      "type": "custom-faq",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Good to know",
+        "topic": "shop",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "closing": {
+      "type": "custom-closing-cta",
+      "settings": {
+        "stamp": "Built in Telluride, Colorado",
+        "heading": "Still want skis built around you?",
+        "button_1_label": "Get Fitted",
+        "button_1_url": "/pages/skierdna",
+        "button_2_label": "Talk to a Ski Designer",
+        "button_2_url": "/pages/ski-talk",
+        "color_scheme": "scheme-6",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": ["hero", "groups", "faq", "closing"]
+}

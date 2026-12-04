@@ -1,0 +1,121 @@
+{%- comment -%}
+  Wagner FAQ accordion. Pulls `faq` metaobjects whose Topics list contains this
+  section's topic, and renders them as a native <details> accordion so it needs
+  no extra script. Shared across Custom Skis, Factory Skis, Shop and the ski
+  file. Renders nothing until matching FAQ entries exist, so it is safe to place
+  before any content is seeded.
+
+  @data faq metaobjects (shop.metaobjects.faq)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign topic = s.topic
+  assign matches = ''
+  for entry in shop.metaobjects.faq.values
+    assign topics = entry.topics.value
+    if topics contains topic
+      assign matches = matches | append: entry.system.id | append: ','
+    endif
+  endfor
+-%}
+
+{%- if matches != blank -%}
+  <div
+    class="color-{{ s.color_scheme }} custom-faq spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="custom-faq__inner page-width">
+      <div class="custom-faq__head">
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="custom-faq__heading">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      <div class="custom-faq__list">
+        {%- for entry in shop.metaobjects.faq.values -%}
+          {%- assign topics = entry.topics.value -%}
+          {%- if topics contains topic -%}
+            <details class="custom-faq__item">
+              <summary class="custom-faq__q">
+                <span>{{ entry.question.value }}</span>
+                <span class="custom-faq__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="custom-faq__a rte">{{ entry.answer.value }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .custom-faq { background-color: var(--color-background); color: var(--color-foreground); }
+  .custom-faq__inner {
+    display: grid;
+    gap: var(--gap-lg, 1.5rem);
+    padding-block: var(--padding-2xl, 3rem);
+  }
+  @media (min-width: 990px) {
+    .custom-faq__inner { grid-template-columns: 1fr 2fr; align-items: start; }
+  }
+  .custom-faq__heading {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.05;
+    margin: 0.25rem 0 0;
+  }
+  .custom-faq__list { display: flex; flex-direction: column; }
+  .custom-faq__item { border-block-start: var(--style-border-width, 1px) solid var(--color-border); }
+  .custom-faq__item:last-child { border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
+  .custom-faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    padding-block: var(--padding-md, 1rem);
+    font-size: var(--font-size--lg, 1.1rem);
+    font-weight: 500;
+  }
+  .custom-faq__q::-webkit-details-marker { display: none; }
+  .custom-faq__icon { position: relative; width: 14px; height: 14px; flex: none; }
+  .custom-faq__icon::before,
+  .custom-faq__icon::after {
+    content: ''; position: absolute; background: currentColor;
+    transition: transform var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+  .custom-faq__icon::before { inset-block-start: 6px; inset-inline: 0; height: 2px; }
+  .custom-faq__icon::after { inset-inline-start: 6px; inset-block: 0; width: 2px; }
+  .custom-faq__item[open] .custom-faq__icon::after { transform: scaleY(0); }
+  .custom-faq__a { padding-block-end: var(--padding-md, 1rem); max-width: 60ch; }
+  .custom-faq__a > :first-child { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .custom-faq__icon::before, .custom-faq__icon::after { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner FAQ",
+  "tag": "section",
+  "class": "custom-faq-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good to know" },
+    { "type": "select", "id": "topic", "label": "Show FAQs with topic", "options": [
+      { "value": "custom", "label": "Custom" },
+      { "value": "factory", "label": "Factory" },
+      { "value": "shop", "label": "Shop" },
+      { "value": "shipping", "label": "Shipping" },
+      { "value": "ski file", "label": "Ski file" } ], "default": "shop" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner FAQ", "category": "Wagner" } ]
+}
+{% endschema %}

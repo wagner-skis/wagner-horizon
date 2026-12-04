@@ -1,0 +1,79 @@
+{%- doc -%}
+  Wagner option guard. A small live hint under the variant picker that reports
+  when the chosen option combination is unavailable ("That combination isn't
+  available — try another size"). It listens for the theme's variant:update
+  event on the closest section and only ever updates its own message element, so
+  it never interferes with Horizon's add-to-cart button. Sold-out and stock
+  messaging live in the badges and stock-line blocks. The dynamic, option-aware
+  add button wording is part of the Phase 6 configurator/variant-JS work.
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign gid = 'OptionGuard-' | append: section.id | append: '-' | append: block.id
+-%}
+
+<custom-option-guard
+  class="custom-guardline spacing-style"
+  style="{% render 'spacing-style', settings: bs %}"
+  data-unavailable-message="{{ bs.message | default: 'That combination isn’t available — try another size.' | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <p id="{{ gid }}" class="custom-guardline__msg" role="status" aria-live="polite" hidden></p>
+</custom-option-guard>
+
+<script type="module">
+  import { Component } from '@theme/component';
+  import { ThemeEvents } from '@theme/events';
+
+  if (!customElements.get('custom-option-guard')) {
+    class CustomOptionGuard extends Component {
+      #section = null;
+      #onUpdate = (event) => {
+        const msg = this.querySelector('.custom-guardline__msg');
+        if (!msg) return;
+        const variant = event?.detail?.variant;
+        if (variant === null || variant === undefined) {
+          msg.textContent = this.dataset.unavailableMessage || '';
+          msg.hidden = false;
+        } else {
+          msg.textContent = '';
+          msg.hidden = true;
+        }
+      };
+      connectedCallback() {
+        super.connectedCallback();
+        this.#section = this.closest('.shopify-section') || document;
+        this.#section.addEventListener(ThemeEvents.variantUpdate, this.#onUpdate);
+      }
+      disconnectedCallback() {
+        super.disconnectedCallback?.();
+        this.#section?.removeEventListener(ThemeEvents.variantUpdate, this.#onUpdate);
+      }
+    }
+    customElements.define('custom-option-guard', CustomOptionGuard);
+  }
+</script>
+
+{% stylesheet %}
+  .custom-guardline { display: block; }
+  .custom-guardline__msg {
+    margin: 0; font-size: 0.85rem; color: var(--wagner-alpen, #e8794a);
+    font-weight: 500;
+  }
+  .custom-guardline__msg[hidden] { display: none; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner option guard",
+  "tag": "custom-option-guard-block",
+  "settings": [
+    { "type": "text", "id": "message", "label": "Unavailable-combination message", "default": "That combination isn’t available — try another size." },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner option guard", "category": "t:categories.product" } ]
+}
+{% endschema %}

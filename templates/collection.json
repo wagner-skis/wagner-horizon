@@ -283,11 +283,21 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "category_guide": {
+      "type": "custom-category-guide",
+      "settings": {
+        "eyebrow": "Buying guide",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
     }
   },
   "order": [
     "hero_NEfQXe",
     "section",
-    "main"
+    "main",
+    "category_guide"
   ]
 }
