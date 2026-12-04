@@ -35,21 +35,14 @@
       "type": "custom-what-we-control",
       "settings": {
         "eyebrow": "What we control",
-        "heading": "Every ski is a set of choices. We make them for your snow.",
-        "button_label": "See how a ski is built",
-        "button_url": "/collections/factory-skis",
+        "heading": "Every ski is a set of choices. <em>We make them for your snow.</em>",
+        "body": "Width, profile, turn radius, flex and length each change how a ski behaves. Pick the snow you ski and see what each one does for you, and what it costs. Your Skier DNA tells your ski designer which ones matter most for you.",
+        "cta_label": "Get Fitted",
+        "cta_url": "/pages/skierdna",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "l1": { "type": "lever", "settings": { "name": "Waist width", "low_label": "Narrow", "high_label": "Wide", "position": 55 } },
-        "l2": { "type": "lever", "settings": { "name": "Profile", "low_label": "Camber", "high_label": "Rocker", "position": 45 } },
-        "l3": { "type": "lever", "settings": { "name": "Turn radius", "low_label": "Short", "high_label": "Long", "position": 50 } },
-        "l4": { "type": "lever", "settings": { "name": "Flex", "low_label": "Soft", "high_label": "Stiff", "position": 60 } },
-        "l5": { "type": "lever", "settings": { "name": "Length", "low_label": "Shorter", "high_label": "Longer", "position": 50 } }
-      },
-      "block_order": ["l1", "l2", "l3", "l4", "l5"]
+      }
     },
     "build_turns": {
       "type": "custom-build-turns",

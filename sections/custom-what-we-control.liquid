@@ -1,71 +1,222 @@
 {%- comment -%}
-  Wagner "What we control" — the educational band on the home page. A heading and
-  intro, then a row of "lever" cards. Each lever names one thing Wagner tunes
-  (waist, profile, radius, flex, length), with a low/high label pair, a position
-  marker on a track, and a short line on what the choice does. Content comes from
-  blocks so staff edit it in the editor. Safe with zero levers.
+  Wagner home "What we control" — the interactive education panel from Main.dc.html.
+  Left: a sticky intro column. Right: a bordered panel where the visitor picks the
+  snow they ski (5 conditions) and sees the five levers we tune — waist, profile,
+  turn radius, flex, length — each with its setting, a track marker and a "why"
+  sentence, plus the trade-off. Below, a live spec preview (length / waist /
+  radius) that responds to "where you ski" and "how it should feel".
+
+  Self-contained: server-rendered in its default state (deep powder / whole
+  mountain / balanced) so it reads with JavaScript off, then hydrated by the
+  inline <wagner-levers> element for the chip interactions.
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
--%}
+%}
 
-<div
-  class="color-{{ s.color_scheme }} wwc spacing-style"
-  style="{% render 'spacing-style', settings: s %}"
->
-  <div class="wwc__inner page-width">
-    <div class="wwc__head">
-      {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+<div class="color-{{ s.color_scheme }} wwc spacing-style" style="{% render 'spacing-style', settings: s %}">
+  <wagner-levers class="wwc__inner page-width">
+    <div class="wwc__intro">
+      {%- if s.eyebrow != blank -%}<p class="wwc__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="wwc__heading">{{ s.heading }}</h2>{%- endif -%}
-      {%- if s.intro != blank -%}<div class="wwc__intro">{{ s.intro }}</div>{%- endif -%}
+      {%- if s.body != blank -%}<p class="wwc__body">{{ s.body }}</p>{%- endif -%}
+      {%- if s.cta_label != blank -%}<a class="wwc__cta" href="{{ s.cta_url | default: '/pages/skierdna' }}">{{ s.cta_label }}</a>{%- endif -%}
     </div>
 
-    {%- if section.blocks.size > 0 -%}
-      <ul class="wwc__levers" role="list">
-        {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
-          <li class="wwc__lever" {{ block.shopify_attributes }}>
-            <p class="wwc__lever-name">{{ b.name }}</p>
-            {%- if b.body != blank -%}<div class="wwc__lever-body">{{ b.body }}</div>{%- endif -%}
-            {%- if b.low_label != blank or b.high_label != blank -%}
-              <div class="wwc__track" aria-hidden="true">
-                <span class="wwc__track-line"></span>
-                <span class="wwc__track-dot" style="left: {{ b.position | default: 50 }}%;"></span>
-              </div>
-              <div class="wwc__track-labels">
-                <span>{{ b.low_label }}</span>
-                <span>{{ b.high_label }}</span>
-              </div>
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
+    <div class="wwc__panel">
+      <p class="wwc__kicker">{{ s.panel_kicker | default: 'The five things we tune · and why' }}</p>
 
-    {%- if s.button_label != blank and s.button_url != blank -%}
-      <a class="wagner-arrow-link wwc__cta" href="{{ s.button_url }}">{{ s.button_label }} <span aria-hidden="true">&rarr;</span></a>
-    {%- endif -%}
-  </div>
+      <fieldset class="wwc__field">
+        <legend class="wwc__legend">The snow you ski</legend>
+        <div class="wwc__chips" role="group">
+          <button type="button" class="wwc__chip is-on" data-wl-cond="0" aria-pressed="true">Deep powder</button>
+          <button type="button" class="wwc__chip" data-wl-cond="1" aria-pressed="false">Hard groomers</button>
+          <button type="button" class="wwc__chip" data-wl-cond="2" aria-pressed="false">Chop and crud</button>
+          <button type="button" class="wwc__chip" data-wl-cond="3" aria-pressed="false">Trees and bumps</button>
+          <button type="button" class="wwc__chip" data-wl-cond="4" aria-pressed="false">Backcountry</button>
+        </div>
+      </fieldset>
+
+      <p class="wwc__goal" data-wl-goal aria-live="polite">In deep snow, the goal is float: staying on top with less effort.</p>
+
+      <dl class="wwc__levers">
+        {%- assign names = 'Waist width,Profile,Turn radius,Flex,Length' | split: ',' -%}
+        {%- assign los = 'Narrow,Camber,Short,Soft,Shorter' | split: ',' -%}
+        {%- assign his = 'Wide,Rocker,Long,Stiff,Longer' | split: ',' -%}
+        {%- assign dset = 'Wide,Rocker tip and tail,Longer,Softer tip solid middle,Longer' | split: ',' -%}
+        {%- assign dpos = '85,80,70,40,65' | split: ',' -%}
+        {%- assign dwhy = 'More surface under your foot lifts you up, so you ski on the snow instead of through it.|The tip rises over deep snow and the ski pivots easily, so turns take less work.|Long, open turns that stay calm and quiet at speed in soft snow.|A softer tip bends up and planes; a supportive middle keeps you stable.|More length means more float and more stability when the snow is deep.' | split: '|' -%}
+        {%- for name in names -%}
+          {%- assign idx = forloop.index0 -%}
+          <div class="wwc__lever" data-wl-lever="{{ idx }}">
+            <dt class="wwc__lever-dt">
+              <span class="wwc__lever-name">{{ name }}</span>
+              <span class="wwc__lever-setting" data-wl-setting>{{ dset[idx] }}</span>
+              <span class="wwc__track" aria-hidden="true"><span class="wwc__track-rail"></span><span class="wwc__track-marker" data-wl-marker style="left: {{ dpos[idx] }}%;"></span></span>
+              <span class="wwc__lever-ends" aria-hidden="true"><span>{{ los[idx] }}</span><span>{{ his[idx] }}</span></span>
+            </dt>
+            <dd class="wwc__lever-why" data-wl-why>{{ dwhy[idx] }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+
+      <p class="wwc__trade"><strong>The trade-off:</strong> <span data-wl-trade>wide, rockered skis are slower edge to edge and hold less on ice.</span></p>
+
+      <div class="wwc__spec">
+        <div class="wwc__ski" aria-hidden="true"><span class="wwc__ski-shape"></span><span class="wwc__ski-shape"></span></div>
+        <div class="wwc__spec-body">
+          <div class="wwc__readout">
+            <div class="wwc__metric"><span class="wwc__metric-k">Length</span><span class="wwc__metric-v"><span data-wl-r1>185</span> <span class="wwc__metric-u">CM</span></span></div>
+            <div class="wwc__metric"><span class="wwc__metric-k">Waist</span><span class="wwc__metric-v"><span data-wl-r2>112</span> <span class="wwc__metric-u">MM</span></span></div>
+            <div class="wwc__metric"><span class="wwc__metric-k">Radius</span><span class="wwc__metric-v"><span data-wl-r3>20.4</span> <span class="wwc__metric-u">M</span></span></div>
+          </div>
+          <p class="wwc__onsnow" data-wl-onsnow aria-live="polite">Floats in soft snow and still holds an edge on groomers. A wide range of turn shapes.</p>
+
+          <fieldset class="wwc__field">
+            <legend class="wwc__legend">Where you ski</legend>
+            <div class="wwc__chips" role="group">
+              <button type="button" class="wwc__chip" data-wl-terrain="0" aria-pressed="false">Groomers</button>
+              <button type="button" class="wwc__chip is-on" data-wl-terrain="1" aria-pressed="true">The whole mountain</button>
+              <button type="button" class="wwc__chip" data-wl-terrain="2" aria-pressed="false">Bowls and off-piste</button>
+              <button type="button" class="wwc__chip" data-wl-terrain="3" aria-pressed="false">Backcountry and heli</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="wwc__field">
+            <legend class="wwc__legend">How it should feel</legend>
+            <div class="wwc__chips" role="group">
+              <button type="button" class="wwc__chip" data-wl-feel="0" aria-pressed="false">Quick</button>
+              <button type="button" class="wwc__chip is-on" data-wl-feel="1" aria-pressed="true">Balanced</button>
+              <button type="button" class="wwc__chip" data-wl-feel="2" aria-pressed="false">Stable</button>
+            </div>
+          </fieldset>
+
+          <p class="wwc__note">Topsheet graphics are fully customizable. <a href="{{ s.graphics_url | default: '/collections/graphics' }}">See the graphics</a></p>
+        </div>
+      </div>
+
+      <p class="wwc__guidance">General guidance · Your ski designer balances all five for the snow you ski most</p>
+    </div>
+
+    <script type="application/json" data-wl-data>
+{
+  "C": [
+    { "goal": "In deep snow, the goal is float: staying on top with less effort.", "trade": "wide, rockered skis are slower edge to edge and hold less on ice.", "set": [[85,"Wide","More surface under your foot lifts you up, so you ski on the snow instead of through it."],[80,"Rocker tip and tail","The tip rises over deep snow and the ski pivots easily, so turns take less work."],[70,"Longer","Long, open turns that stay calm and quiet at speed in soft snow."],[40,"Softer tip, solid middle","A softer tip bends up and planes; a supportive middle keeps you stable."],[65,"Longer","More length means more float and more stability when the snow is deep."]] },
+    { "goal": "On firm snow, the goal is grip: an edge that holds from tip to tail.", "trade": "a narrow, cambered ski sinks in soft snow and feels demanding in bumps.", "set": [[15,"Narrow","A narrow waist rolls onto its edge quickly, from one turn into the next."],[15,"Mostly camber","Camber presses the full length of the edge into the snow for grip on ice."],[30,"Shorter","A tighter sidecut pulls the ski into a clean, carved arc."],[75,"Stiffer","Stiffness and torsional strength keep the edge biting at speed and on ice."],[50,"Matched to you","Set to your height and speed: shorter turns quicker, longer holds more speed."]] },
+    { "goal": "In cut-up snow, the goal is calm: a ski that stays on line.", "trade": "more weight and more effort in tight terrain.", "set": [[60,"Medium-wide","Enough float for soft piles without feeling slow on the firm patches between."],[50,"Tip rocker, camber underfoot","The rockered tip deflects less in chop; camber underfoot keeps your grip."],[60,"Medium-long","Steady through uneven snow, without wanting to hook into a turn."],[75,"Stiffer, damp","A stiff, damp build stops the ski getting knocked around by the snow."],[65,"Longer","More length is more stable when the snow under you keeps changing."]] },
+    { "goal": "In tight terrain, the goal is quickness: a ski that turns the moment you ask.", "trade": "less stability at high speed in open terrain.", "set": [[45,"Medium","Narrow enough to turn quickly, wide enough for the soft snow between the trees."],[65,"Rocker tip and tail","Easy to pivot and release, so the ski goes where you look."],[25,"Shorter","Quick, short turns where there is no room for long ones."],[35,"Softer","A softer flex absorbs bumps and forgives a late turn."],[35,"Shorter","Less ski to swing around in tight spaces."]] },
+    { "goal": "Out of bounds, the goal is range: light on the climb, trusted on the way down.", "trade": "a lighter ski is less damp in crud and at speed.", "set": [[55,"Medium-wide","Wide enough for untracked snow, narrow enough to carry up the climb."],[50,"Tip rocker, camber underfoot","Float on the way down, grip on icy traverses and skin tracks."],[50,"Medium","Versatile for whatever snow the day brings."],[50,"Medium, light build","Light to carry, supportive enough to trust on the descent."],[50,"Matched to you","Long enough to float, short enough for kick turns on the climb."]] }
+  ],
+  "T": [
+    { "w": 88, "r": 15.5, "line": "Narrow and quick edge to edge, made to carve hard snow." },
+    { "w": 112, "r": 20.4, "line": "Floats in soft snow and still holds an edge on groomers." },
+    { "w": 118, "r": 22.0, "line": "More float and calm in deep, broken snow." },
+    { "w": 106, "r": 21.0, "line": "Light for the climb, wide enough for the run down." }
+  ],
+  "F": [
+    { "dl": -4, "dr": -2.0, "line": "Shorter turns, easy to throw around." },
+    { "dl": 0, "dr": 0, "line": "A wide range of turn shapes." },
+    { "dl": 4, "dr": 2.5, "line": "Longer turns, calm at speed." }
+  ]
+}
+    </script>
+  </wagner-levers>
 </div>
+
+<script type="module">
+  class WagnerLevers extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = '1';
+      const data = this.querySelector('[data-wl-data]');
+      if (!data) return;
+      try { this.D = JSON.parse(data.textContent); } catch (e) { return; }
+      this.state = { cond: 0, terrain: 1, feel: 1 };
+      this.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-wl-cond], button[data-wl-terrain], button[data-wl-feel]');
+        if (!b) return;
+        if (b.dataset.wlCond !== undefined) { this.state.cond = +b.dataset.wlCond; this.renderCond(); }
+        else if (b.dataset.wlTerrain !== undefined) { this.state.terrain = +b.dataset.wlTerrain; this.renderSpec(); }
+        else if (b.dataset.wlFeel !== undefined) { this.state.feel = +b.dataset.wlFeel; this.renderSpec(); }
+      });
+    }
+    setPressed(attr, idx) {
+      this.querySelectorAll('button[data-wl-' + attr + ']').forEach((b) => {
+        const on = +b.dataset['wl' + attr.charAt(0).toUpperCase() + attr.slice(1)] === idx;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    renderCond() {
+      const c = this.D.C[this.state.cond];
+      this.setPressed('cond', this.state.cond);
+      this.querySelector('[data-wl-goal]').textContent = c.goal;
+      this.querySelector('[data-wl-trade]').textContent = c.trade;
+      this.querySelectorAll('[data-wl-lever]').forEach((row, i) => {
+        const l = c.set[i];
+        row.querySelector('[data-wl-setting]').textContent = l[1];
+        row.querySelector('[data-wl-marker]').style.left = l[0] + '%';
+        row.querySelector('[data-wl-why]').textContent = l[2];
+      });
+    }
+    renderSpec() {
+      this.setPressed('terrain', this.state.terrain);
+      this.setPressed('feel', this.state.feel);
+      const T = this.D.T[this.state.terrain], F = this.D.F[this.state.feel];
+      this.querySelector('[data-wl-r1]').textContent = 185 + F.dl;
+      this.querySelector('[data-wl-r2]').textContent = T.w;
+      this.querySelector('[data-wl-r3]').textContent = (Math.round((T.r + F.dr) * 10) / 10).toFixed(1);
+      this.querySelector('[data-wl-onsnow]').textContent = T.line + ' ' + F.line;
+    }
+  }
+  if (!customElements.get('wagner-levers')) customElements.define('wagner-levers', WagnerLevers);
+</script>
 
 {% stylesheet %}
   .wwc { background-color: var(--color-background); color: var(--color-foreground); }
-  .wwc__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
-  .wwc__heading { font-family: var(--font-heading--family); font-size: clamp(1.8rem, 4.4vw, 3.5rem); line-height: 1.02; margin: 0.4rem 0 0; max-width: 24ch; }
-  .wwc__intro { max-width: 48rem; line-height: 1.6; }
-  .wwc__levers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; }
-  @media (min-width: 750px) { .wwc__levers { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 990px) { .wwc__levers { grid-template-columns: repeat(5, 1fr); gap: var(--gap-md, 1rem); } }
-  .wwc__lever { display: flex; flex-direction: column; gap: 0.6rem; padding-block-start: var(--padding-md, 1rem); border-block-start: var(--style-border-width, 1px) solid var(--color-border); }
-  .wwc__lever-name { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0; }
-  .wwc__lever-body { font-size: 0.9rem; line-height: 1.5; opacity: 0.85; }
-  .wwc__lever-body p { margin: 0; }
-  .wwc__track { position: relative; height: 2px; margin-block-start: auto; }
-  .wwc__track-line { position: absolute; inset: 0; background: rgb(var(--color-foreground-rgb) / 0.2); }
-  .wwc__track-dot { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--color-foreground); transform: translate(-50%, -50%); }
-  .wwc__track-labels { display: flex; justify-content: space-between; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
-  .wwc__cta { align-self: flex-start; }
+  .wwc__inner { display: flex; flex-wrap: wrap; gap: clamp(1.75rem, 4.44vw, 4rem); align-items: center; padding-block: clamp(3rem, 6vw, 6.5rem); }
+  .wwc__intro { flex: 1 1 420px; min-width: 0; }
+  @media (min-width: 1200px) { .wwc__intro { position: sticky; top: 48px; } }
+  .wwc__eyebrow { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .wwc__heading { margin: 1rem 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .wwc__heading em { font-style: italic; }
+  .wwc__body { margin: 1.5rem 0 0; max-width: 520px; font-size: 1.0625rem; line-height: 1.65; font-weight: 300; }
+  .wwc__cta { display: inline-flex; align-items: center; margin-top: clamp(1rem, 2.78vw, 2.5rem); min-height: 56px; padding: 0 clamp(1rem, 2.78vw, 2.5rem); background: var(--color-foreground); color: var(--color-background); text-decoration: none; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .wwc__panel { flex: 1 1 560px; min-width: 0; background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); padding: clamp(1rem, 2.78vw, 2.5rem); color: var(--wagner-ink, #0b1118); }
+  .wwc__kicker { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #a9481f; }
+  .wwc__field { margin: 1.25rem 0 0; padding: 0; border: 0; }
+  .wwc__legend { padding: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .wwc__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .wwc__chip { min-height: 44px; padding: 0 14px; background: transparent; color: var(--wagner-ink, #0b1118); border: 1px solid #858e96; font-family: inherit; font-size: 0.875rem; cursor: pointer; transition: background-color 180ms, color 180ms, border-color 180ms; }
+  .wwc__chip.is-on { background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); border-color: var(--wagner-ink, #0b1118); }
+  .wwc__goal { margin: 1.75rem 0 0; font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.08vw, 1.625rem); line-height: 1.2; color: var(--wagner-navy, #1a3a5c); }
+  .wwc__levers { margin: 1.5rem 0 0; border-top: 1px solid var(--wagner-ink, #0b1118); }
+  .wwc__lever { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 18px 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); }
+  .wwc__lever-dt { flex: 0 1 190px; min-width: 0; }
+  .wwc__lever-name { display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .wwc__lever-setting { display: block; margin-top: 6px; font-size: 1.25rem; font-weight: 300; line-height: 1.3; }
+  .wwc__track { display: block; position: relative; height: 16px; margin-top: 8px; }
+  .wwc__track-rail { position: absolute; left: 0; right: 0; top: 8px; height: 1px; background: var(--wagner-line, #d5d9db); }
+  .wwc__track-marker { position: absolute; top: 2px; width: 2px; height: 13px; margin-left: -1px; background: var(--wagner-ink, #0b1118); transition: left 650ms var(--wagner-ease, cubic-bezier(0.2,0.7,0.2,1)); }
+  .wwc__lever-ends { display: flex; justify-content: space-between; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .wwc__lever-why { flex: 1 1 220px; min-width: 0; margin: 0; font-size: 0.9375rem; line-height: 1.6; }
+  .wwc__trade { margin: 1.25rem 0 0; font-size: 0.9375rem; line-height: 1.6; }
+  .wwc__trade strong { font-weight: 500; }
+  .wwc__spec { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .wwc__ski { flex: 0 0 120px; height: clamp(18rem, 26vw, 23rem); box-sizing: border-box; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding-bottom: 20px; background: var(--wagner-paper, #f3f4f2); border: 1px solid var(--wagner-line, #d5d9db); }
+  .wwc__ski-shape { width: 26px; height: 78%; border-radius: 13px 13px 7px 7px; background: linear-gradient(180deg, var(--wagner-navy, #1a3a5c), #0b1118); }
+  .wwc__ski-shape:nth-child(2) { height: 80%; }
+  .wwc__spec-body { flex: 1 1 300px; min-width: 0; }
+  .wwc__readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--wagner-ink, #0b1118); padding-top: 16px; }
+  .wwc__metric-k { display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--wagner-slate, #59616a); }
+  .wwc__metric-v { display: block; margin-top: 8px; white-space: nowrap; font-size: clamp(1.75rem, 3.51vw, 2.75rem); font-weight: 200; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .wwc__metric-u { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; color: var(--wagner-slate, #59616a); }
+  .wwc__onsnow { margin: 1rem 0 0; min-height: 56px; font-family: var(--font-heading--family); font-size: 1.375rem; line-height: 1.25; color: var(--wagner-navy, #1a3a5c); }
+  .wwc__note { margin: 1.25rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--wagner-slate, #59616a); }
+  .wwc__note a { color: var(--wagner-ink, #0b1118); }
+  .wwc__guidance { margin: 1.75rem 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  @media (prefers-reduced-motion: reduce) { .wwc__track-marker { transition: none; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -76,42 +227,18 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What we control" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Every ski is a set of choices. We make them for your snow." },
-    { "type": "richtext", "id": "intro", "label": "Intro" },
-    { "type": "header", "content": "Call to action" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "See how a ski is built" },
-    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every ski is a set of choices. <em>We make them for your snow.</em>" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Width, profile, turn radius, flex and length each change how a ski behaves. Pick the snow you ski and see what each one does for you, and what it costs. Your Skier DNA tells your ski designer which ones matter most for you." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get Fitted" },
+    { "type": "url", "id": "cta_url", "label": "Button link" },
+    { "type": "text", "id": "panel_kicker", "label": "Panel kicker", "default": "The five things we tune · and why" },
+    { "type": "url", "id": "graphics_url", "label": "Graphics link" },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
-  "blocks": [
-    {
-      "type": "lever",
-      "name": "Lever",
-      "settings": [
-        { "type": "text", "id": "name", "label": "Name", "default": "Waist width" },
-        { "type": "richtext", "id": "body", "label": "What it does" },
-        { "type": "text", "id": "low_label", "label": "Low label", "default": "Narrow" },
-        { "type": "text", "id": "high_label", "label": "High label", "default": "Wide" },
-        { "type": "range", "id": "position", "label": "Marker position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Wagner what we control",
-      "category": "Wagner",
-      "blocks": [
-        { "type": "lever", "settings": { "name": "Waist width", "low_label": "Narrow", "high_label": "Wide" } },
-        { "type": "lever", "settings": { "name": "Profile", "low_label": "Camber", "high_label": "Rocker" } },
-        { "type": "lever", "settings": { "name": "Turn radius", "low_label": "Short", "high_label": "Long" } },
-        { "type": "lever", "settings": { "name": "Flex", "low_label": "Soft", "high_label": "Stiff" } },
-        { "type": "lever", "settings": { "name": "Length", "low_label": "Shorter", "high_label": "Longer" } }
-      ]
-    }
-  ]
+  "presets": [ { "name": "Wagner what we control", "category": "Wagner" } ]
 }
 {% endschema %}
