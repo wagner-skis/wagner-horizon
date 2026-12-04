@@ -92,7 +92,10 @@
           <p class="gd-mono graphic-detail__hero-note">NOT SOLD SEPARATELY · APPLIED WHEN WE BUILD YOUR SKIS</p>
         </div>
       </div>
-      <div aria-hidden="true" class="graphic-detail__grind wagner-grind wagner-grind--night"></div>
+      {%- if s.show_grind -%}
+        <div aria-hidden="true" class="graphic-detail__grind wagner-grind wagner-grind--night"></div>
+        {%- if s.grind_glint -%}<div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;left:{{ s.glint_position | default: 62 }}%;bottom:0;width:12px;height:32px;z-index:2"></div>{%- endif -%}
+      {%- endif -%}
     </section>
   {%- endif -%}
 
@@ -329,6 +332,10 @@
     { "type": "url", "id": "designer_url", "label": "Ski designers page" },
     { "type": "text", "id": "custom_cta_label", "label": "Custom CTA label", "default": "Use on my Custom Skis" },
     { "type": "text", "id": "factory_cta_label", "label": "Factory CTA label", "default": "Use on Wagner Factory Skis" },
+    { "type": "header", "content": "Grind band" },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
+    { "type": "checkbox", "id": "grind_glint", "label": "Show orange glint", "default": true },
+    { "type": "range", "id": "glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 62 },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

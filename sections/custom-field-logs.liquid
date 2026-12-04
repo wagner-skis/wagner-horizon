@@ -20,7 +20,7 @@
     class="color-{{ s.color_scheme }} flogs spacing-style"
     style="{% render 'spacing-style', settings: s %}"
   >
-    {%- if s.show_grind_band -%}<div class="flogs__grind" aria-hidden="true"></div>{%- endif -%}
+    {%- if s.show_grind_band -%}<div class="flogs__grind wagner-grind-line" aria-hidden="true"></div>{%- endif -%}
     <div class="flogs__inner page-width">
       <div class="flogs__main">
         <div class="flogs__bar">
@@ -90,7 +90,7 @@
 
 {% stylesheet %}
   .flogs { background-color: var(--color-background); color: var(--color-foreground); }
-  .flogs__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
+  .flogs__grind { height: 24px; opacity: 0.7; }
   .flogs__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: grid; gap: var(--gap-xl, 2.5rem); grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 990px) { .flogs__inner { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } }
   .flogs__bar { display: flex; justify-content: space-between; align-items: baseline; margin-block-end: 1rem; gap: 1rem; }

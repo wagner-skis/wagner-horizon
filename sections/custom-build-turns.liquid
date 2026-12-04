@@ -12,7 +12,7 @@
   class="color-{{ s.color_scheme }} bturns spacing-style"
   style="{% render 'spacing-style', settings: s %}"
 >
-  {%- if s.show_grind_band -%}<div class="bturns__grind" aria-hidden="true"></div>{%- endif -%}
+  {%- if s.show_grind_band -%}<div class="bturns__grind wagner-grind-line" aria-hidden="true"></div>{%- endif -%}
   <div class="bturns__inner page-width">
     <div class="bturns__head">
       <div>
@@ -43,7 +43,7 @@
 
 {% stylesheet %}
   .bturns { background-color: var(--color-background); color: var(--color-foreground); }
-  .bturns__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
+  .bturns__grind { height: 24px; opacity: 0.7; }
   .bturns__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
   .bturns__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
   .bturns__heading { font-family: var(--font-heading--family); font-size: clamp(1.8rem, 4.4vw, 3.5rem); line-height: 1.02; margin: 0.4rem 0 0; }

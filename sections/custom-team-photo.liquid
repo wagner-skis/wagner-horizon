@@ -10,8 +10,10 @@
 -%}
 
 <figure class="teamphoto color-{{ s.color_scheme }} spacing-style" style="{% render 'spacing-style', settings: s %}">
-  <div class="teamphoto__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
-  <div class="teamphoto__glint" aria-hidden="true" style="left: {{ s.glint_position | default: 66 }}%;"></div>
+  {%- if s.show_grind -%}
+    <div class="teamphoto__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
+    {%- if s.grind_glint -%}<div class="teamphoto__glint wagner-grind-glint" aria-hidden="true" style="left: {{ s.glint_position | default: 66 }}%;"></div>{%- endif -%}
+  {%- endif -%}
   {%- if s.image != blank -%}
     {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '960, 1440, 2000, 2400', class: 'teamphoto__img wagner-bw', alt: s.alt | escape }}
   {%- else -%}
@@ -29,7 +31,7 @@
 {% stylesheet %}
   .teamphoto { margin: 0; position: relative; overflow: hidden; }
   .teamphoto__grind { position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 1; }
-  .teamphoto__glint { position: absolute; top: 0; width: 12px; height: 32px; z-index: 2; background: linear-gradient(90deg, transparent, rgba(236, 238, 234, 0.85), transparent); }
+  .teamphoto__glint { position: absolute; top: 0; width: 12px; height: 32px; z-index: 2; }
   .teamphoto__img { display: block; width: 100%; aspect-ratio: 2400 / 1058; object-fit: cover; }
   .teamphoto__slot { display: flex; align-items: center; justify-content: center; text-align: center; background: #1c2b38; color: var(--wagner-dark-muted, #9aa3ac); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; padding: 1rem; }
   .teamphoto__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 17, 24, 0) 50%, rgba(11, 17, 24, 0.75) 100%); }
@@ -50,6 +52,8 @@
     { "type": "text", "id": "alt", "label": "Photo alt", "default": "The Wagner team outside a cabin in the snow with their skis and boards" },
     { "type": "text", "id": "kicker", "label": "Caption kicker (mono)", "default": "The Wagner team · Telluride" },
     { "type": "text", "id": "caption", "label": "Caption line (serif, supports <em>)" },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
+    { "type": "checkbox", "id": "grind_glint", "label": "Show orange glint", "default": true },
     { "type": "range", "id": "glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 66 },
     { "type": "checkbox", "id": "scrim", "label": "Bottom scrim", "default": false },
     { "type": "header", "content": "Colors" },

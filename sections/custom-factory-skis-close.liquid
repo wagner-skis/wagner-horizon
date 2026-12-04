@@ -11,7 +11,7 @@
 -%}
 
 <div class="color-{{ s.color_scheme }} fclose spacing-style" style="{% render 'spacing-style', settings: s %}">
-  <div aria-hidden="true" class="fclose__grind wagner-grind wagner-grind--night"></div>
+  {%- if s.show_grind -%}<div aria-hidden="true" class="fclose__grind wagner-grind wagner-grind--night"></div>{%- endif -%}
   <div class="fclose__inner page-width">
     {%- if s.heading != blank -%}<h2 class="serif fclose__heading">{{ s.heading }}</h2>{%- endif -%}
     <div class="fclose__buttons">
@@ -58,6 +58,8 @@
     { "type": "text", "id": "gift_line", "label": "Gift line", "default": "Giving skis? Factory skis make a gift they will ski for years ·" },
     { "type": "text", "id": "gift_label", "label": "Gift link label", "default": "Gift Factory skis" },
     { "type": "url", "id": "gift_url", "label": "Gift link" },
+    { "type": "header", "content": "Grind band" },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

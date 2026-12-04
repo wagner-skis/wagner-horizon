@@ -35,7 +35,10 @@
         {%- if s.hero_draw_note != blank -%}<p class="fskis-hero__note mono">{{ s.hero_draw_note }}</p>{%- endif -%}
       </div>
     </div>
-    <div aria-hidden="true" class="fskis-hero__grind wagner-grind wagner-grind--night"></div>
+    {%- if s.show_grind -%}
+      <div aria-hidden="true" class="fskis-hero__grind wagner-grind wagner-grind--night"></div>
+      {%- if s.grind_glint -%}<div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;left:{{ s.glint_position | default: 38 }}%;bottom:0;width:12px;height:32px;z-index:2"></div>{%- endif -%}
+    {%- endif -%}
   </section>
 
   {%- comment -%} S2 — model showcase {%- endcomment -%}
@@ -208,6 +211,10 @@
     { "type": "header", "content": "S4 — Compare" },
     { "type": "text", "id": "compare_eyebrow", "label": "Eyebrow", "default": "03 · Side by side" },
     { "type": "text", "id": "compare_heading", "label": "Heading", "default": "Compare the five." },
+    { "type": "header", "content": "Grind band" },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
+    { "type": "checkbox", "id": "grind_glint", "label": "Show orange glint", "default": true },
+    { "type": "range", "id": "glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 38 },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

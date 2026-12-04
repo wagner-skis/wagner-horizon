@@ -87,8 +87,10 @@
 
   {%- comment -%} S4b — team strip {%- endcomment -%}
   <figure class="factory-team">
-    <div class="factory-team__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
-    <div class="factory-team__glint" aria-hidden="true"></div>
+    {%- if s.team_grind -%}
+      <div class="factory-team__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
+      {%- if s.team_glint -%}<div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;left:{{ s.team_glint_position | default: 70 }}%;top:0;width:12px;height:32px;z-index:2"></div>{%- endif -%}
+    {%- endif -%}
     {%- if s.team_image != blank -%}
       {{ s.team_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '960, 1440, 2000, 2400', class: 'factory-team__img wagner-bw', alt: s.team_alt | escape }}
     {%- else -%}
@@ -191,7 +193,6 @@
   /* S4b team strip */
   .factory-team { margin: 0; position: relative; overflow: hidden; }
   .factory-team__grind { position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 1; }
-  .factory-team__glint { position: absolute; left: 70%; top: 0; width: 12px; height: 32px; z-index: 2; background: linear-gradient(90deg, transparent, rgba(236, 238, 234, 0.85), transparent); }
   .factory-team__img { display: block; width: 100%; aspect-ratio: 2400 / 1058; object-fit: cover; }
   .factory-team .factory-slot { aspect-ratio: 2400 / 1058; }
   .factory-team__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 17, 24, 0) 50%, rgba(11, 17, 24, 0.75) 100%); }
@@ -284,6 +285,9 @@
     { "type": "text", "id": "team_alt", "label": "Team photo alt", "default": "The Wagner team outside a cabin in the snow with their skis and boards" },
     { "type": "text", "id": "team_kicker", "label": "Caption kicker", "default": "The team" },
     { "type": "text", "id": "team_caption", "label": "Caption (supports <em>)", "default": "A handful of skiers and snowboarders, <em>building skis.</em>" },
+    { "type": "checkbox", "id": "team_grind", "label": "Show grind band", "default": true },
+    { "type": "checkbox", "id": "team_glint", "label": "Show orange glint", "default": true },
+    { "type": "range", "id": "team_glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 70 },
 
     { "type": "header", "content": "S5 — What goes inside (cream)" },
     { "type": "text", "id": "mats_heading", "label": "Heading (supports <em>)", "default": "What goes <em>inside</em>" },

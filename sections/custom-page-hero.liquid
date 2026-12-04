@@ -119,6 +119,11 @@
       </ul>
     {%- endif -%}
   </div>
+
+  {%- if s.grind_bottom -%}
+    <div aria-hidden="true" class="wagner-grind{% if s.night or s.image != blank %} wagner-grind--night{% endif %}" style="position:absolute;left:0;right:0;bottom:0;height:32px;z-index:1"></div>
+    {%- if s.grind_glint -%}<div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;left:{{ s.glint_position | default: 62 }}%;bottom:0;width:12px;height:32px;z-index:2"></div>{%- endif -%}
+  {%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -276,7 +281,10 @@
       { "value": "normal", "label": "Normal" },
       { "value": "large", "label": "Large" },
       { "value": "display", "label": "Display (home)" } ], "default": "normal" },
-    { "type": "checkbox", "id": "show_grind_band", "label": "Show grind band rule", "default": false },
+    { "type": "checkbox", "id": "show_grind_band", "label": "Show grind band rule", "info": "Static grind rule below the text.", "default": false },
+    { "type": "checkbox", "id": "grind_bottom", "label": "Grind band pinned to bottom", "info": "Full-width band across the bottom edge of the hero.", "default": false },
+    { "type": "checkbox", "id": "grind_glint", "label": "Show orange glint (bottom band)", "default": true },
+    { "type": "range", "id": "glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 62 },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "button_1_label", "label": "Button 1 label" },
     { "type": "url", "id": "button_1_url", "label": "Button 1 link" },

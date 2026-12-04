@@ -107,7 +107,10 @@
         {%- endif -%}
       </ol>
     </div>
-    <div class="jguide__grind" aria-hidden="true"></div>
+    {%- if s.show_grind -%}
+      <div class="jguide__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
+      {%- if s.grind_glint -%}<div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;left:{{ s.glint_position | default: 71 }}%;bottom:0;width:12px;height:32px;z-index:2"></div>{%- endif -%}
+    {%- endif -%}
   </div>
 {%- endif -%}
 
@@ -133,7 +136,7 @@
   .jguide__part-no { font-weight: 200; font-size: clamp(1.8rem, 3.5vw, 2.75rem); line-height: 1; margin-top: 0.8rem; }
   .jguide__part-title { font-family: var(--font-heading--family); font-size: 1.35rem; line-height: 1.1; margin-top: 0.3rem; }
   .jguide__part-min { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; margin-top: 0.4rem; }
-  .jguide__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
+  .jguide__grind { height: 32px; }
 {% endstylesheet %}
 
 {% schema %}
@@ -151,6 +154,10 @@
     { "type": "textarea", "id": "skip_text", "label": "Text", "default": "Skier DNA turns how you ski into a starting spec in about four minutes. A ski designer takes it from there." },
     { "type": "text", "id": "skip_cta_label", "label": "Button label", "default": "Start your Skier DNA" },
     { "type": "url", "id": "fallback_cta_url", "label": "Button link (if the guide has none)" },
+    { "type": "header", "content": "Grind band" },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
+    { "type": "checkbox", "id": "grind_glint", "label": "Show orange glint", "default": true },
+    { "type": "range", "id": "glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 71 },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
