@@ -3,26 +3,72 @@
     "hero": {
       "type": "custom-page-hero",
       "settings": {
-        "eyebrow": "Ski Designers",
+        "eyebrow": "Ski Designers · The Factory, Telluride",
         "title_line_1": "The people who",
-        "title_line_2": "shape your skis",
-        "button_1_label": "Get Fitted",
-        "button_1_url": "/pages/skierdna",
-        "color_scheme": "scheme-6"
+        "title_line_2": "design your skis.",
+        "intro": "<p>Every pair of Wagner Custom Skis is designed by one person. They read your Skier DNA, call you, and sign your proposal. You talk to them, not a queue.</p>",
+        "intro_position": "right",
+        "title_size": "large",
+        "night": false,
+        "color_scheme": "scheme-1"
       }
     },
-    "profiles": {
+    "designers": {
       "type": "custom-designer-profiles",
-      "settings": { "eyebrow": "Your ski designer", "heading": "Meet the team", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "blocks": {
+        "d1": {
+          "type": "card",
+          "settings": {
+            "name": "Anna",
+            "role_line": "Ski designer · [YEARS] years at Wagner",
+            "how_label": "HOW SHE SKIS",
+            "how_value": "[In her words.]",
+            "loves_value": "[The skier or ski she most likes to design.]",
+            "own_label": "HER OWN SKIS",
+            "own_value": "[LENGTH] cm · [WAIST] mm · [RADIUS] m",
+            "button_label": "Schedule a Call with Anna",
+            "button_url": "/pages/ski-designers",
+            "button_style": "solid"
+          }
+        },
+        "d2": {
+          "type": "card",
+          "settings": {
+            "name": "[Ski designer 2]",
+            "role_line": "Ski designer · [YEARS] years at Wagner",
+            "button_url": "/pages/ski-designers",
+            "button_style": "outline"
+          }
+        },
+        "d3": {
+          "type": "card",
+          "settings": {
+            "name": "[Ski designer 3]",
+            "role_line": "Ski designer · [YEARS] years at Wagner",
+            "button_url": "/pages/ski-designers",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": ["d1", "d2", "d3"],
+      "settings": { "color_scheme": "scheme-1" }
+    },
+    "yourcall": {
+      "type": "custom-your-call",
+      "settings": {
+        "btn1_url": "/pages/skierdna",
+        "btn2_url": "/pages/ski-designers",
+        "color_scheme": "scheme-1"
+      }
     },
     "team": {
-      "type": "custom-team-grid",
-      "settings": { "eyebrow": "More of the crew", "heading": "The whole team", "source": "ski_designer", "show_bio": false, "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
-    },
-    "contact": {
-      "type": "custom-contact-cards",
-      "settings": { "eyebrow": "Talk to us", "heading": "Three ways to start", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-team-photo",
+      "settings": {
+        "kicker": "The Wagner team · Telluride",
+        "glint_position": 66,
+        "color_scheme": "scheme-1"
+      }
     }
   },
-  "order": ["hero", "profiles", "team", "contact"]
+  "order": ["hero", "designers", "yourcall", "team"]
 }

@@ -1,0 +1,63 @@
+{%- comment -%}
+  Wagner team photo strip (board SkiDesigners.dc.html S4 / Atelier S4b). A
+  full-bleed grayscale photo (2400×1058) with a grind band + glint across the
+  top, an optional bottom scrim, and a caption: a mono kicker and an optional
+  serif line. Until a photo is supplied, a labelled slot holds the space.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<figure class="teamphoto color-{{ s.color_scheme }} spacing-style" style="{% render 'spacing-style', settings: s %}">
+  <div class="teamphoto__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
+  <div class="teamphoto__glint" aria-hidden="true" style="left: {{ s.glint_position | default: 66 }}%;"></div>
+  {%- if s.image != blank -%}
+    {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '960, 1440, 2000, 2400', class: 'teamphoto__img wagner-bw', alt: s.alt | escape }}
+  {%- else -%}
+    <div class="teamphoto__img teamphoto__slot" role="img" aria-label="{{ s.alt | escape }}"><span>{{ s.alt }}</span></div>
+  {%- endif -%}
+  {%- if s.scrim -%}<div class="teamphoto__scrim" aria-hidden="true"></div>{%- endif -%}
+  {%- if s.kicker != blank or s.caption != blank -%}
+    <figcaption class="teamphoto__cap">
+      {%- if s.kicker != blank -%}<span class="teamphoto__kicker">{{ s.kicker }}</span>{%- endif -%}
+      {%- if s.caption != blank -%}<span class="teamphoto__caption">{{ s.caption }}</span>{%- endif -%}
+    </figcaption>
+  {%- endif -%}
+</figure>
+
+{% stylesheet %}
+  .teamphoto { margin: 0; position: relative; overflow: hidden; }
+  .teamphoto__grind { position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 1; }
+  .teamphoto__glint { position: absolute; top: 0; width: 12px; height: 32px; z-index: 2; background: linear-gradient(90deg, transparent, rgba(236, 238, 234, 0.85), transparent); }
+  .teamphoto__img { display: block; width: 100%; aspect-ratio: 2400 / 1058; object-fit: cover; }
+  .teamphoto__slot { display: flex; align-items: center; justify-content: center; text-align: center; background: #1c2b38; color: var(--wagner-dark-muted, #9aa3ac); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; padding: 1rem; }
+  .teamphoto__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 17, 24, 0) 50%, rgba(11, 17, 24, 0.75) 100%); }
+  .teamphoto__cap { position: absolute; left: clamp(1.25rem, 3.33vw, 3rem); right: clamp(1.25rem, 3.33vw, 3rem); bottom: 32px; color: var(--wagner-mist, #eceeea); z-index: 3; }
+  .teamphoto__kicker { display: block; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .teamphoto__caption { display: block; margin-top: 12px; font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3.83vw, 3rem); line-height: 1.05; }
+  .teamphoto__caption em { font-style: italic; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner team photo",
+  "tag": "section",
+  "class": "custom-team-photo-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (wide, 2400×1058)" },
+    { "type": "text", "id": "alt", "label": "Photo alt", "default": "The Wagner team outside a cabin in the snow with their skis and boards" },
+    { "type": "text", "id": "kicker", "label": "Caption kicker (mono)", "default": "The Wagner team · Telluride" },
+    { "type": "text", "id": "caption", "label": "Caption line (serif, supports <em>)" },
+    { "type": "range", "id": "glint_position", "label": "Glint position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 66 },
+    { "type": "checkbox", "id": "scrim", "label": "Bottom scrim", "default": false },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner team photo", "category": "Wagner" } ]
+}
+{% endschema %}

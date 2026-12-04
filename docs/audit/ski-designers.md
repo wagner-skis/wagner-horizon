@@ -21,3 +21,19 @@ Notes:
 - `custom-designer-profiles` and `custom-team-grid` render nothing until `ski_designer` metaobject entries exist, so the page is effectively empty today (see SEED-factory-people.md).
 - The board's `Schedule a Call` / `Schedule a Call with Anna` buttons and the hero translate per README: `SkiDesigners` links and `Talk to a Ski Designer` → `/pages/ski-designers` (or per-designer Calendly, BUILD-PLAN item 4); `SkierDNA` → `/pages/skierdna`; `#` stays `#` where undecided.
 - Copy to preserve verbatim incl. brackets: `[YEARS]`, `[In her words.]`, `[The skier or ski she most likes to design.]`, `[LENGTH] cm · [WAIST] mm · [RADIUS] m`, `[PORTRAIT IN THE FACTORY]`, `[Ski designer 2]`, `[Ski designer 3]`, `[LENGTH] minutes`.
+
+---
+
+## Stage 2 result
+
+Rebuilt to the board. `page.ski-designers.json` is now **hero → designer cards → Your call → team photo**. The off-board second `team` grid and the misplaced `contact` cards were removed.
+
+| Board band | Theme | Status | Note |
+| --- | --- | --- | --- |
+| S1 Hero (light, split) | `custom-page-hero` | **Match** | Eyebrow/title/intro board-verbatim, button removed, plain light (scheme-1, night off). Added `intro_position: right` (split: H1 left ≤820, intro right ≤420, align-end) and `title_size: large` (clamp 2.25rem→6rem/0.94) to the shared hero. `.wagner-rise`. |
+| S2 Designer cards | `custom-designer-profiles` (reworked) | **Partial** | Reworked to the board's 3-up card: 4/5 portrait (`[PORTRAIT IN THE FACTORY]` pale-blue slot), serif name, mono role line, 3-row `<dl>`, Schedule-a-Call button (solid card 1 / outline rest). Cards are **block-based** with board-verbatim defaults (Anna + two placeholders) and brackets kept — not wired to the `ski_designer` metaobject (which still backs field logs / team grid); can be re-pointed later. Buttons → `/pages/ski-designers`. |
+| S3 Your call (dark) | `custom-your-call` (new) | **Match** | Dark band, mono eyebrow + serif H2 + three numbered steps (I/II/III, III in `--wagner-step-accent`), two buttons (`Get Fitted first`→`/pages/skierdna`, `Schedule a Call`→`/pages/ski-designers`) + note. `[LENGTH] minutes` kept. |
+| S4 Team photo | `custom-team-photo` (new, reusable) | **Match** (needs image) | Full-bleed grayscale strip, grind + glint (66%), mono caption `The Wagner team · Telluride`; labelled slot until the photo is supplied. |
+| Header light / active designers | header group | **Partial (verify)** | Confirm light header + active = designers (Header commit). |
+
+**Still Partial after this commit:** S2 (block-based cards by design, not the `ski_designer` metaobject); header light/active (deferred to the Header commit). Images for S4 outstanding. Theme Check: 0 errors.

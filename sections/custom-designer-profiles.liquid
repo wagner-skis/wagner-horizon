@@ -1,101 +1,124 @@
 {%- comment -%}
-  Wagner ski designer profiles. One rich profile per `ski_designer`: portrait,
-  name, role, home mountain, specialties, bio, and a book-a-call button to the
-  designer's booking_url (plus an email link). Renders nothing until entries
-  exist.
+  Wagner ski designer cards (board SkiDesigners.dc.html, S2). A 3-up grid of
+  designer cards: a 4/5 portrait (or the board's [PORTRAIT IN THE FACTORY]
+  placeholder on pale blue), serif name, a mono role line, a three-row
+  definition list (how they ski / loves designing / their own skis) and a
+  "Schedule a Call" button (solid on the first card, outlined on the rest).
 
-  @data ski_designer metaobjects (shop.metaobjects.ski_designer)
+  Card content comes from repeatable blocks so the board's curated set (Anna +
+  two placeholders) renders verbatim and stays editable; [BRACKET] placeholders
+  are kept visible on purpose. (The `ski_designer` metaobject still backs the
+  field logs / team grid elsewhere; these cards can be re-pointed to it later.)
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
-  assign designers = shop.metaobjects.ski_designer.values
 -%}
 
-{%- if designers.size > 0 -%}
-  <div
-    class="color-{{ s.color_scheme }} designers spacing-style"
-    style="{% render 'spacing-style', settings: s %}"
-  >
-    <div class="designers__inner page-width">
-      {%- if s.eyebrow != blank or s.heading != blank -%}
-        <div class="designers__head">
-          {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-          {%- if s.heading != blank -%}<h2 class="designers__heading">{{ s.heading }}</h2>{%- endif -%}
-        </div>
-      {%- endif -%}
-
-      {%- for d in designers -%}
-        <article class="designers__profile">
-          <div class="designers__media">
-            {%- if d.portrait.value != blank -%}
-              {{ d.portrait.value | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 34vw, 100vw', widths: '400, 600, 800', alt: d.name.value, class: 'designers__img' }}
+{%- if section.blocks.size > 0 -%}
+  <div class="color-{{ s.color_scheme }} designers spacing-style" style="{% render 'spacing-style', settings: s %}">
+    <div class="designers__inner page-width wagner-rise">
+      <div class="designers__grid">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <article class="designers__card" {{ block.shopify_attributes }}>
+            {%- if b.portrait != blank -%}
+              {{ b.portrait | image_url: width: 760 | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 33vw, 100vw', widths: '320, 480, 760', class: 'designers__img', alt: b.name | escape }}
             {%- else -%}
-              <span class="designers__placeholder" aria-hidden="true"></span>
+              <div class="designers__img designers__slot" role="img" aria-label="{{ b.portrait_label | escape }}"><span>{{ b.portrait_label }}</span></div>
             {%- endif -%}
-          </div>
-          <div class="designers__body">
-            <h3 class="designers__name">{{ d.name.value }}</h3>
-            {%- if d.role.value != blank -%}<p class="designers__role">{{ d.role.value }}</p>{%- endif -%}
-            {%- if d.home_mountain.value != blank -%}<p class="designers__home"><span class="designers__label">Home mountain</span>{{ d.home_mountain.value }}</p>{%- endif -%}
-            {%- assign specialties = d.specialties.value -%}
-            {%- if specialties != blank -%}
-              <ul class="designers__specialties" role="list">
-                {%- for sp in specialties -%}<li class="designers__spec">{{ sp }}</li>{%- endfor -%}
-              </ul>
+
+            {%- if b.name != blank -%}<h2 class="designers__name">{{ b.name }}</h2>{%- endif -%}
+            {%- if b.role_line != blank -%}<p class="designers__role">{{ b.role_line }}</p>{%- endif -%}
+
+            <dl class="designers__dl">
+              {%- if b.how_label != blank or b.how_value != blank -%}
+                <div class="designers__row"><dt>{{ b.how_label }}</dt><dd>{{ b.how_value }}</dd></div>
+              {%- endif -%}
+              {%- if b.loves_value != blank -%}
+                <div class="designers__row"><dt>{{ b.loves_label | default: 'LOVES DESIGNING' }}</dt><dd>{{ b.loves_value }}</dd></div>
+              {%- endif -%}
+              {%- if b.own_label != blank or b.own_value != blank -%}
+                <div class="designers__row designers__row--last"><dt>{{ b.own_label }}</dt><dd>{{ b.own_value }}</dd></div>
+              {%- endif -%}
+            </dl>
+
+            {%- if b.button_label != blank -%}
+              <a class="designers__btn designers__btn--{{ b.button_style }}" href="{{ b.button_url | default: '/pages/ski-designers' }}">{{ b.button_label }}</a>
             {%- endif -%}
-            {%- if d.bio.value != blank -%}<div class="designers__bio">{{ d.bio.value | newline_to_br }}</div>{%- endif -%}
-            <div class="designers__actions">
-              {%- if d.booking_url.value != blank -%}
-                <a class="button designers__book" href="{{ d.booking_url.value }}">{{ s.book_label | default: 'Book a call' }}</a>
-              {%- endif -%}
-              {%- if d.email.value != blank -%}
-                <a class="wagner-arrow-link" href="mailto:{{ d.email.value }}">Email {{ d.name.value | split: ' ' | first }} <span aria-hidden="true">&rarr;</span></a>
-              {%- endif -%}
-            </div>
-          </div>
-        </article>
-      {%- endfor -%}
+          </article>
+        {%- endfor -%}
+      </div>
     </div>
   </div>
 {%- endif -%}
 
 {% stylesheet %}
   .designers { background-color: var(--color-background); color: var(--color-foreground); }
-  .designers__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
-  .designers__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
-  .designers__profile { display: grid; gap: var(--gap-lg, 1.5rem); padding-block-end: var(--padding-xl, 2.5rem); border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
-  @media (min-width: 990px) { .designers__profile { grid-template-columns: 1fr 1.6fr; gap: var(--gap-2xl, 3rem); align-items: start; } }
-  .designers__media { aspect-ratio: 4 / 5; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.04); }
-  .designers__img, .designers__placeholder { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .designers__body { display: flex; flex-direction: column; gap: var(--gap-sm, 0.75rem); }
-  .designers__name { font-family: var(--font-heading--family); font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0; }
-  .designers__role { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin: 0; }
-  .designers__label { display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.5; }
-  .designers__home { margin: 0; }
-  .designers__specialties { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
-  .designers__spec { font-size: 0.72rem; padding: 0.25rem 0.6rem; border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px); }
-  .designers__bio { line-height: 1.6; max-width: 54ch; }
-  .designers__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-md, 1rem); margin-top: 0.25rem; }
+  .designers__inner { padding-block: 0 clamp(3.5rem, 9.72vw, 8.75rem); }
+  .designers__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(1rem, 2.78vw, 2.5rem); }
+  .designers__card { display: flex; flex-direction: column; }
+  .designers__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .designers__slot { display: flex; align-items: center; justify-content: center; text-align: center; background: var(--wagner-pale-blue, #c9d6df); color: var(--wagner-slate, #59616a); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; padding: 1rem; }
+  .designers__name { margin: 24px 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 3.19vw, 2.5rem); line-height: 1; }
+  .designers__role { margin: 6px 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .designers__dl { margin: 20px 0 0; font-size: 0.9375rem; line-height: 1.53; }
+  .designers__row { border-top: 1px solid var(--wagner-line, #d5d9db); padding: 12px 0; }
+  .designers__row--last { border-bottom: 1px solid var(--wagner-line, #d5d9db); }
+  .designers__dl dt { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--wagner-slate, #59616a); }
+  .designers__dl dd { margin: 4px 0 0; }
+  .designers__btn { display: inline-flex; align-items: center; align-self: flex-start; margin-top: 24px; min-height: 52px; padding: 0 28px; text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .designers__btn--solid { background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); }
+  .designers__btn--outline { border: 1px solid var(--wagner-ink, #0b1118); color: var(--wagner-ink, #0b1118); }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Wagner designer profiles",
+  "name": "Wagner designer cards",
   "tag": "section",
   "class": "custom-designers-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Your ski designer" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "The people who shape your skis" },
-    { "type": "text", "id": "book_label", "label": "Book button label", "default": "Book a call" },
-    { "type": "paragraph", "content": "Reads the ski_designer metaobjects. Nothing renders until entries exist." },
+    { "type": "paragraph", "content": "Add one card block per ski designer. Keep [BRACKET] placeholders until real details are supplied." },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
-  "presets": [ { "name": "Wagner designer profiles", "category": "Wagner" } ]
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Designer card",
+      "settings": [
+        { "type": "image_picker", "id": "portrait", "label": "Portrait (4:5)" },
+        { "type": "text", "id": "portrait_label", "label": "Portrait placeholder", "default": "[PORTRAIT IN THE FACTORY]" },
+        { "type": "text", "id": "name", "label": "Name", "default": "[Ski designer]" },
+        { "type": "text", "id": "role_line", "label": "Role line", "default": "Ski designer · [YEARS] years at Wagner" },
+        { "type": "text", "id": "how_label", "label": "Row 1 label", "default": "HOW THEY SKI" },
+        { "type": "text", "id": "how_value", "label": "Row 1 value", "default": "[In their words.]" },
+        { "type": "text", "id": "loves_label", "label": "Row 2 label", "default": "LOVES DESIGNING" },
+        { "type": "text", "id": "loves_value", "label": "Row 2 value", "default": "[The skier or ski they most like to design.]" },
+        { "type": "text", "id": "own_label", "label": "Row 3 label", "default": "THEIR OWN SKIS" },
+        { "type": "text", "id": "own_value", "label": "Row 3 value", "default": "[LENGTH] cm · [WAIST] mm · [RADIUS] m" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Schedule a Call" },
+        { "type": "url", "id": "button_url", "label": "Button link" },
+        { "type": "select", "id": "button_style", "label": "Button style", "options": [
+          { "value": "solid", "label": "Solid" },
+          { "value": "outline", "label": "Outline" } ], "default": "outline" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wagner designer cards",
+      "category": "Wagner",
+      "blocks": [
+        { "type": "card", "settings": { "name": "Anna", "how_label": "HOW SHE SKIS", "how_value": "[In her words.]", "loves_value": "[The skier or ski she most likes to design.]", "own_label": "HER OWN SKIS", "button_label": "Schedule a Call with Anna", "button_style": "solid" } },
+        { "type": "card", "settings": { "name": "[Ski designer 2]" } },
+        { "type": "card", "settings": { "name": "[Ski designer 3]" } }
+      ]
+    }
+  ]
 }
 {% endschema %}

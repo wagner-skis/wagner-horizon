@@ -22,3 +22,5 @@ them in the theme editor. Per page, in Stage 2 order.
 | The Factory | Team strip (`custom-factory-story`) | The Wagner team outside a cabin in the snow with their skis and boards | 2400×1058, b/w |
 | The Factory | Materials grid 01–06 (`custom-factory-story`) | Macro photos of each named layer (optional; hatched placeholder otherwise) | 3:4 |
 | The Factory | The San Juans (`custom-factory-story`) | A skier in deep powder in the San Juan Mountains | 4:5, b/w, focal 30% 60% |
+| Ski Designers | Designer cards (`custom-designer-profiles`) | 3× ski designer portraits in the factory | 4:5 |
+| Ski Designers | Team photo (`custom-team-photo`) | The Wagner team outside a cabin in the snow with their skis and boards | 2400×1058, b/w |
