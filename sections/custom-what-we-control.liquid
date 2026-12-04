@@ -51,7 +51,7 @@
 
 {% stylesheet %}
   .wwc { background-color: var(--color-background); color: var(--color-foreground); }
-  .wwc__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .wwc__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
   .wwc__heading { font-family: var(--font-heading--family); font-size: clamp(1.8rem, 4.4vw, 3.5rem); line-height: 1.02; margin: 0.4rem 0 0; max-width: 24ch; }
   .wwc__intro { max-width: 48rem; line-height: 1.6; }
   .wwc__levers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; }

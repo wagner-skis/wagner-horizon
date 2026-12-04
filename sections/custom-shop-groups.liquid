@@ -106,7 +106,7 @@
 
 {% stylesheet %}
   .custom-shop { background-color: var(--color-background); color: var(--color-foreground); }
-  .custom-shop__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .custom-shop__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
   .custom-shop__heading { font-family: var(--font-heading--family); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; margin: 0.25rem 0 0; }
   .custom-shop__intro { max-width: 46rem; line-height: 1.5; margin-block-start: var(--margin-xs, 0.5rem); }
 

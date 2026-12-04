@@ -27,8 +27,8 @@
         "text": "We're not trying to fit people into the exact right model. We're making the model exactly right for them.",
         "size": "xl",
         "color_scheme": "scheme-1",
-        "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "what_we_control": {
@@ -40,7 +40,7 @@
         "button_url": "/collections/factory-skis",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
-        "padding-block-end": 96
+        "padding-block-end": 0
       },
       "blocks": {
         "l1": { "type": "lever", "settings": { "name": "Waist width", "low_label": "Narrow", "high_label": "Wide", "position": 55 } },
@@ -77,8 +77,8 @@
         "eyebrow": "Two ways to ride",
         "heading": "",
         "color_scheme": "scheme-1",
-        "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-start": 0,
+        "padding-block-end": 0
       },
       "blocks": {
         "factory": { "type": "chapter", "settings": { "eyebrow": "Factory Skis", "title": "Without the wait.", "body": "<p>Our proven models, built and ready to ship. Pick your model, length and topsheet.</p>" } },
@@ -93,8 +93,8 @@
         "text": "Worth every turn.",
         "size": "xl",
         "color_scheme": "scheme-4",
-        "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "owner_stories": {
@@ -108,8 +108,8 @@
         "icons_shape": "circle",
         "section_width": "page-width",
         "color_scheme": "scheme-1",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 0,
+        "padding-block-end": 0
       },
       "blocks": {
         "product-image": { "type": "testimonial-prod-image" },
@@ -139,8 +139,8 @@
         "text": "Made for one skier.",
         "size": "xl",
         "color_scheme": "scheme-2",
-        "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "press": {
@@ -149,8 +149,8 @@
         "eyebrow": "As covered by",
         "show_logos": false,
         "color_scheme": "scheme-1",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "closing": {

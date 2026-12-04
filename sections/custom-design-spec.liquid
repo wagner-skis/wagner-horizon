@@ -27,7 +27,7 @@
         {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
         <h1 class="dspec__title">{{ s.gate_heading | default: 'Your design spec' }}</h1>
         <p class="dspec__gate-text">{{ s.gate_text | default: 'Sign in to see your design and proposal.' }}</p>
-        <a class="button" href="/account/login">{{ s.login_label | default: 'Sign in' }}</a>
+        <a class="button" href="{{ routes.account_login_url }}">{{ s.login_label | default: 'Sign in' }}</a>
       </div>
     {%- else -%}
       {%- assign my_count = 0 -%}
@@ -168,7 +168,7 @@
 
 {% stylesheet %}
   .dspec { background-color: var(--color-background); color: var(--color-foreground); }
-  .dspec__inner { padding-block: var(--padding-xl, 2.5rem); }
+  .dspec__inner { padding-block: clamp(3rem, 6vw, 6.5rem); }
   .dspec__app { display: block; }
   .dspec__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.98; margin: 0.3rem 0 0; }
   .dspec__gate, .dspec__empty { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; max-width: 44rem; }

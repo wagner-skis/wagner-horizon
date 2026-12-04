@@ -41,7 +41,7 @@
 {% stylesheet %}
   .bturns { background-color: var(--color-background); color: var(--color-foreground); }
   .bturns__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
-  .bturns__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .bturns__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
   .bturns__heading { font-family: var(--font-heading--family); font-size: clamp(1.8rem, 4.4vw, 3.5rem); line-height: 1.02; margin: 0.4rem 0 0; }
   .bturns__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; counter-reset: turn; }
   @media (min-width: 750px) { .bturns__list { grid-template-columns: repeat(2, 1fr); } }

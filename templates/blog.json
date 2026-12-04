@@ -2,32 +2,36 @@
   "sections": {
     "masthead": {
       "type": "custom-journal-masthead",
-      "settings": { "season": "Winter 2026 / 27", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 0 }
+      "settings": { "season": "Winter 2026 / 27", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "desk_header": {
       "type": "custom-journal-desk-header",
-      "settings": { "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 0 }
+      "settings": { "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "cover": {
       "type": "custom-journal-cover",
-      "settings": { "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+    },
+    "guide": {
+      "type": "custom-journal-guide",
+      "settings": { "eyebrow": "From the Workshop · A course in six parts", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "series": {
       "type": "custom-journal-series",
-      "settings": { "eyebrow": "A series", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "eyebrow": "A series", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "podcast": {
       "type": "custom-journal-podcast",
-      "settings": { "eyebrow": "Listen", "heading": "Next Level Skiing podcast", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "eyebrow": "Listen", "heading": "Next Level Skiing podcast", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "archive": {
       "type": "custom-journal-archive",
-      "settings": { "eyebrow": "The archive", "heading": "Every story", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "eyebrow": "The archive", "heading": "The archive.", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "newsletter": {
       "type": "custom-newsletter",
-      "settings": { "eyebrow": "The Dispatch", "color_scheme": "scheme-3", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "eyebrow": "The Dispatch", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
     }
   },
-  "order": ["masthead", "desk_header", "cover", "series", "podcast", "archive", "newsletter"]
+  "order": ["masthead", "desk_header", "cover", "guide", "series", "podcast", "archive", "newsletter"]
 }

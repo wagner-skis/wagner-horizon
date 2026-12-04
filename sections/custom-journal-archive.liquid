@@ -151,7 +151,7 @@
 
 {% stylesheet %}
   .jarch { display: block; background-color: var(--color-background); color: var(--color-foreground); }
-  .jarch__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .jarch__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
   .jarch__heading { font-family: var(--font-heading--family); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.06; margin: 0.25rem 0 0; }
   .jarch__controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gap-sm, 0.75rem); align-items: center; }
   .jarch__chips { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }

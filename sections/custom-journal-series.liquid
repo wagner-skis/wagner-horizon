@@ -64,7 +64,7 @@
 
 {% stylesheet %}
   .jseries { background-color: var(--color-background); color: var(--color-foreground); }
-  .jseries__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .jseries__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
   .jseries__heading { font-family: var(--font-heading--family); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.06; margin: 0.25rem 0 0; }
   .jseries__intro { max-width: 46rem; line-height: 1.6; }
   .jseries__list { list-style: none; margin: 0; padding: 0; counter-reset: ser; display: grid; gap: var(--gap-md, 1rem); grid-template-columns: 1fr; }

@@ -1,0 +1,108 @@
+{%- comment -%}
+  Wagner Journal "Ski Buyer's Guide" feature (journal home only). A dark band: a
+  serif pitch and a "skip to the answer" Skier DNA card, then a grid of the
+  guide's parts. Reads the buying_guide metaobject (title, intro, items
+  [metaobject references], cta_label, cta_url). Each item renders its number,
+  title and image when present. Renders nothing when there is no buying_guide
+  entry. Journal home only.
+
+  @data buying_guide metaobjects (shop.metaobjects.buying_guide)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign guide = shop.metaobjects.buying_guide.values.first
+-%}
+
+{%- if guide != blank and current_tags == blank -%}
+  {%- assign items = guide.items.value -%}
+  <div
+    class="color-{{ s.color_scheme }} jguide spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="jguide__inner page-width">
+      <div class="jguide__top">
+        <div class="jguide__pitch">
+          {%- if s.eyebrow != blank -%}<p class="jguide__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if guide.title.value != blank -%}<h2 class="jguide__title">{{ guide.title.value }}</h2>{%- endif -%}
+          {%- if guide.intro.value != blank -%}<p class="jguide__intro">{{ guide.intro.value }}</p>{%- endif -%}
+        </div>
+
+        {%- if s.skip_heading != blank or guide.cta_label.value != blank -%}
+          <aside class="jguide__skip">
+            {%- if s.skip_heading != blank -%}<p class="jguide__skip-heading">{{ s.skip_heading }}</p>{%- endif -%}
+            {%- if s.skip_text != blank -%}<p class="jguide__skip-text">{{ s.skip_text }}</p>{%- endif -%}
+            {%- if guide.cta_label.value != blank -%}
+              <a class="button jguide__skip-cta" href="{{ guide.cta_url.value | default: s.fallback_cta_url | default: '/pages/skierdna' }}">{{ guide.cta_label.value }}</a>
+            {%- endif -%}
+          </aside>
+        {%- endif -%}
+      </div>
+
+      {%- if items != blank and items.size > 0 -%}
+        <ol class="jguide__parts" role="list">
+          {%- for item in items -%}
+            <li class="jguide__part">
+              <a class="jguide__part-link" href="{{ item.system.url | default: item.url | default: '#' }}">
+                <span class="jguide__part-media">
+                  {%- if item.image.value != blank -%}
+                    {{ item.image.value | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 500', class: 'jguide__part-img', alt: '' }}
+                  {%- endif -%}
+                </span>
+                <span class="jguide__part-no">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                {%- if item.title.value != blank -%}<span class="jguide__part-title">{{ item.title.value }}</span>{%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+    <div class="jguide__grind" aria-hidden="true"></div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .jguide { position: relative; background-color: var(--color-background); color: var(--color-foreground); }
+  .jguide__inner { padding-block: clamp(3rem, 6vw, 6rem); display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vw, 3.5rem); }
+  .jguide__top { display: grid; gap: var(--gap-lg, 1.5rem); align-items: end; grid-template-columns: 1fr; }
+  @media (min-width: 990px) { .jguide__top { grid-template-columns: 1fr 380px; } }
+  .jguide__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.82; margin: 0; }
+  .jguide__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 6vw, 5rem); line-height: 0.95; margin: 1rem 0 0; }
+  .jguide__intro { margin: 1rem 0 0; max-width: 52ch; line-height: 1.55; opacity: 0.85; }
+  .jguide__skip { padding: var(--padding-lg, 1.5rem); border: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / 0.3); }
+  .jguide__skip-heading { font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.15; margin: 0; }
+  .jguide__skip-text { font-size: 0.9rem; line-height: 1.45; margin: 0.6rem 0 0; opacity: 0.85; }
+  .jguide__skip-cta { display: flex; justify-content: center; margin-top: 1rem; }
+  .jguide__parts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-md, 1rem); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 750px) { .jguide__parts { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 990px) { .jguide__parts { grid-template-columns: repeat(6, 1fr); } }
+  .jguide__part-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .jguide__part-media { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.08); }
+  .jguide__part-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+  .jguide__part-no { font-weight: 200; font-size: clamp(1.8rem, 3.5vw, 2.75rem); line-height: 1; margin-top: 0.8rem; }
+  .jguide__part-title { font-family: var(--font-heading--family); font-size: 1.1rem; line-height: 1.1; margin-top: 0.3rem; }
+  .jguide__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner journal guide",
+  "tag": "section",
+  "class": "custom-jguide-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Reads a buying_guide metaobject. Hidden when none exists or on tag views." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From the Workshop · A course in six parts" },
+    { "type": "header", "content": "Skip-to-answer card" },
+    { "type": "text", "id": "skip_heading", "label": "Heading", "default": "Or skip to the answer." },
+    { "type": "textarea", "id": "skip_text", "label": "Text", "default": "Skier DNA turns how you ski into a starting spec in about four minutes. A ski designer takes it from there." },
+    { "type": "url", "id": "fallback_cta_url", "label": "Fallback CTA link (if the guide has none)" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner journal guide", "category": "Wagner" } ]
+}
+{% endschema %}
