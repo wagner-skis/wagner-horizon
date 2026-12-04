@@ -18,11 +18,7 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
-    },
-    "recommendations": {
-      "type": "product-recommendations",
-      "settings": {}
     }
   },
-  "order": ["main", "faq", "recommendations"]
+  "order": ["main", "faq"]
 }

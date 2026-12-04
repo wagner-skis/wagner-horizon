@@ -1,11 +1,11 @@
 {%- comment -%}
-  Wagner graphic detail. The main content for the `product.graphic` template.
-  Graphics are never sold on their own, so this section renders NO buy button
-  and NO price-to-cart — it presents the artwork, its series and colorways, then
-  routes the skier to put it on a pair of skis via the configurator deep links
-  (?graphic=<handle>&colorway=<variant>). Reads the product directly (product
-  template context) plus the series collection's wagner.available_on /
-  factory_upcharge / series_blurb. Safe when metafields are empty.
+  Wagner graphic detail — main content for the `product.graphic` template
+  (board: GraphicDetail.dc.html, which is the GraphicsGallery detail overlay).
+  Graphics are never sold on their own: NO buy button, NO price-to-cart. It shows
+  the dark hero, a breadcrumb + prev/next within the series, the two-column detail
+  (stage + colorway image swatches that switch the stage, series·artist eyebrow,
+  colorway name, description, facts, CTAs, footnote) and a "More from {series}"
+  rail. Routes to the configurator via ?graphic=<handle>&colorway=<variant>.
 
   @data wagner.available_on / factory_upcharge / series_blurb on the series collection
 {%- endcomment -%}
@@ -14,7 +14,6 @@
   assign s = section.settings
   assign p = product
 
-  # Find the "series" collection this graphic belongs to (the one carrying Wagner series metafields)
   assign series = nil
   for c in p.collections
     if c.metafields.wagner.available_on.value != blank or c.metafields.wagner.series_blurb.value != blank or c.metafields.wagner.factory_upcharge.value != blank
@@ -28,20 +27,12 @@
 
   assign available_on = series.metafields.wagner.available_on.value
   assign on_factory = true
-  if available_on == 'custom_only'
+  if available_on == 'custom_only' or s.inspiration
     assign on_factory = false
   endif
-  assign upcharge = series.metafields.wagner.factory_upcharge.value
 
-  # Resolve the configurator deep-link destinations
-  assign custom_url = s.custom_skis_url
-  if custom_url == blank
-    assign custom_url = '/pages/wagner-custom-skis'
-  endif
-  assign factory_url = s.factory_skis_url
-  if factory_url == blank
-    assign factory_url = '/collections/factory-skis'
-  endif
+  assign custom_url = s.custom_skis_url | default: '/pages/skierdna'
+  assign factory_url = s.factory_skis_url | default: '/collections/factory-skis'
   assign custom_link = custom_url | append: '?graphic=' | append: p.handle
   assign factory_link = factory_url | append: '?graphic=' | append: p.handle
 
@@ -50,190 +41,274 @@
     assign has_colorways = true
   endif
 
-  # Prev / next within the series collection
+  assign series_count = 0
+  assign series_index = 0
   assign prev_product = nil
   assign next_product = nil
   if series != nil
+    assign series_count = series.products.size
     assign found = false
+    assign idx = 0
     for cp in series.products
+      assign idx = idx | plus: 1
       if found and next_product == nil
         assign next_product = cp
       endif
       if cp.id == p.id
         assign found = true
+        assign series_index = idx
       endif
       unless found
         assign prev_product = cp
       endunless
     endfor
+    if prev_product == nil and series_count > 1
+      assign prev_product = series.products.last
+    endif
+    if next_product == nil and series_count > 1
+      assign next_product = series.products.first
+    endif
+  endif
+
+  assign series_upper = series.title | upcase
+  assign artist = p.vendor
+  assign has_artist = false
+  if artist != blank and artist != shop.name
+    assign has_artist = true
   endif
 -%}
 
-<div
-  class="color-{{ s.color_scheme }} graphic-detail spacing-style"
-  style="{% render 'spacing-style', settings: s %}"
->
-  <div class="graphic-detail__inner page-width">
-    <div class="graphic-detail__media">
-      {%- if p.featured_media -%}
-        {{ p.featured_media | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 55vw, 100vw', widths: '500, 750, 1000, 1200, 1400', class: 'graphic-detail__img' }}
-      {%- else -%}
-        <div class="graphic-detail__img graphic-detail__img--placeholder" aria-hidden="true"></div>
-      {%- endif -%}
+<div class="color-{{ s.color_scheme }} graphic-detail spacing-style" style="{% render 'spacing-style', settings: s %}">
 
-      {%- if p.media.size > 1 -%}
-        <ul class="graphic-detail__thumbs" role="list">
-          {%- for media in p.media limit: 6 -%}
-            <li class="graphic-detail__thumb">
-              {{ media | image_url: width: 220 | image_tag: loading: 'lazy', sizes: '110px', widths: '110, 220', alt: media.alt }}
-            </li>
+  {%- if s.show_hero -%}
+    <section class="graphic-detail__hero">
+      <div class="graphic-detail__hero-inner">
+        <div class="graphic-detail__hero-lead">
+          <p class="gd-mono graphic-detail__hero-eyebrow">GRAPHICS · {{ s.hero_count | default: '5 SERIES' }}</p>
+          <h1 class="graphic-detail__hero-h1">Your topsheet, <em>your story.</em></h1>
+        </div>
+        <div class="graphic-detail__hero-aside">
+          <p class="graphic-detail__hero-blurb">Browse by series and open any graphic to see every colorway. You choose yours when we build your skis, Custom or Factory.</p>
+          <p class="gd-mono graphic-detail__hero-note">NOT SOLD SEPARATELY · APPLIED WHEN WE BUILD YOUR SKIS</p>
+        </div>
+      </div>
+      <div aria-hidden="true" class="graphic-detail__grind wagner-grind wagner-grind--night"></div>
+    </section>
+  {%- endif -%}
+
+  <div class="graphic-detail__crumbwrap page-width">
+    <nav class="gd-mono graphic-detail__crumb" aria-label="Breadcrumb">
+      <a href="{{ s.gallery_url | default: '/collections/graphics' }}">GRAPHICS</a>
+      <span aria-hidden="true" class="graphic-detail__slash">/</span>
+      {%- if series != nil -%}<a href="{{ series.url }}">{{ series_upper }}</a><span aria-hidden="true" class="graphic-detail__slash">/</span>{%- endif -%}
+      <span>{{ p.title | upcase }}</span>
+    </nav>
+    {%- if series_count > 1 -%}
+      <div class="gd-mono graphic-detail__pager-top">
+        {%- if prev_product != nil -%}<a href="{{ prev_product.url }}" rel="prev" aria-label="Previous graphic">&lt; {{ prev_product.title }}</a>{%- endif -%}
+        <span class="graphic-detail__counter">{{ series_index | prepend: '0' | slice: -2, 2 }} / {{ series_count | prepend: '0' | slice: -2, 2 }}</span>
+        {%- if next_product != nil -%}<a href="{{ next_product.url }}" rel="next" aria-label="Next graphic">{{ next_product.title }} &gt;</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="graphic-detail__inner page-width" data-graphic-detail>
+    <div class="graphic-detail__media">
+      <div class="graphic-detail__stage">
+        {%- if p.featured_media -%}
+          <img class="graphic-detail__img" data-gd-stage src="{{ p.featured_media | image_url: width: 1200 }}" alt="{{ p.title }} topsheet on a pair of Wagner skis" loading="eager" fetchpriority="high" width="1200" height="1200">
+        {%- else -%}
+          <div class="graphic-detail__img graphic-detail__img--placeholder" aria-hidden="true"></div>
+        {%- endif -%}
+      </div>
+
+      {%- if has_colorways -%}
+        <p class="gd-mono graphic-detail__colorways-label">{{ p.variants.size }} COLORWAYS</p>
+        <div class="graphic-detail__colorway-list" role="group" aria-label="Colorways">
+          {%- for v in p.variants -%}
+            {%- assign vimg = v.image | default: p.featured_media -%}
+            <button
+              type="button"
+              class="graphic-detail__swatch{% if forloop.first %} is-active{% endif %}"
+              data-gd-swatch
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-img="{{ vimg | image_url: width: 1200 }}"
+              data-name="{{ v.title | escape }}"
+            >
+              <span class="graphic-detail__swatch-img" style="background-image:url({{ vimg | image_url: width: 300 }})"></span>
+              <span class="graphic-detail__swatch-name">{{ v.title }}</span>
+            </button>
           {%- endfor -%}
-        </ul>
+        </div>
       {%- endif -%}
     </div>
 
     <div class="graphic-detail__body">
-      {%- if series != nil and series.title != blank -%}
-        <p class="wagner-eyebrow graphic-detail__series">
-          <a class="wagner-link" href="{{ series.url }}">{{ series.title }}</a>
-        </p>
-      {%- endif -%}
+      <p class="gd-mono graphic-detail__series">
+        {%- if series != nil -%}{{ series_upper }}{%- endif -%}
+        {%- if has_artist -%} · {% if series.handle contains 'house' %}DESIGNED BY{% else %}BY{% endif %} {{ artist | upcase }}{%- endif -%}
+      </p>
 
       <h1 class="graphic-detail__title">{{ p.title }}</h1>
 
-      {%- if p.vendor != blank and p.vendor != shop.name -%}
-        <p class="graphic-detail__artist">by {{ p.vendor }}</p>
+      {%- if has_colorways -%}
+        <p class="graphic-detail__vname" data-gd-vname>{{ p.variants.first.title }}</p>
       {%- endif -%}
 
       {%- assign short_desc = p.metafields.custom.short_description.value -%}
       {%- if short_desc != blank -%}
         <div class="graphic-detail__desc rte">{{ short_desc }}</div>
-      {%- elsif series.metafields.wagner.series_blurb.value != blank -%}
-        <div class="graphic-detail__desc">{{ series.metafields.wagner.series_blurb.value | newline_to_br }}</div>
       {%- elsif p.description != blank -%}
         <div class="graphic-detail__desc rte">{{ p.description }}</div>
+      {%- elsif series.metafields.wagner.series_blurb.value != blank -%}
+        <div class="graphic-detail__desc">{{ series.metafields.wagner.series_blurb.value | newline_to_br }}</div>
       {%- endif -%}
 
-      {%- if has_colorways -%}
-        <div class="graphic-detail__colorways">
-          <p class="graphic-detail__colorways-label">{{ s.colorways_label | default: 'Colorways' }}</p>
-          <ul class="graphic-detail__colorway-list" role="list">
-            {%- for v in p.variants -%}
-              {%- assign cw_enc = v.title | url_encode -%}
-              <li class="graphic-detail__colorway">
-                <a
-                  class="graphic-detail__colorway-link"
-                  href="{{ custom_url }}?graphic={{ p.handle }}&colorway={{ cw_enc }}"
-                >{{ v.title }}</a>
-              </li>
-            {%- endfor -%}
-          </ul>
+      <dl class="graphic-detail__facts">
+        <div class="graphic-detail__fact">
+          <dt class="gd-mono">AVAILABLE ON</dt>
+          <dd>{% if on_factory %}Custom and Factory Skis{% else %}Custom Skis only{% endif %}</dd>
+        </div>
+        <div class="graphic-detail__fact">
+          <dt class="gd-mono">PRICE</dt>
+          <dd>Included in your build [CONFIRM]</dd>
+        </div>
+        <div class="graphic-detail__fact">
+          <dt class="gd-mono">CHANGES</dt>
+          <dd>Colors can be adjusted with your ski designer [CONFIRM]</dd>
+        </div>
+      </dl>
+
+      {%- if s.inspiration -%}
+        <p class="graphic-detail__inspo">Made for another skier, shown for inspiration. Your ski designer can make something of your own.</p>
+        <a class="graphic-detail__cta graphic-detail__cta--dark" href="{{ s.designer_url | default: '/pages/ski-designers' }}">Start your own graphic</a>
+      {%- else -%}
+        <div class="graphic-detail__actions">
+          <a class="graphic-detail__cta graphic-detail__cta--dark" href="{{ custom_link }}">{{ s.custom_cta_label | default: 'Use on my Custom Skis' }}</a>
+          {%- if on_factory -%}
+            <a class="graphic-detail__cta graphic-detail__cta--outline" href="{{ factory_link }}">{{ s.factory_cta_label | default: 'Use on Wagner Factory Skis' }}</a>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
-      {%- if available_on != blank or upcharge != blank -%}
-        <dl class="graphic-detail__facts">
-          {%- if on_factory -%}
-            <div class="graphic-detail__fact">
-              <dt>Available on</dt>
-              <dd>Custom &amp; Factory skis</dd>
-            </div>
-          {%- else -%}
-            <div class="graphic-detail__fact">
-              <dt>Available on</dt>
-              <dd>Custom skis only</dd>
-            </div>
-          {%- endif -%}
-          {%- if on_factory and upcharge != blank and upcharge > 0 -%}
-            <div class="graphic-detail__fact">
-              <dt>On Factory skis</dt>
-              <dd>+{{ upcharge | money_without_trailing_zeros }}</dd>
-            </div>
-          {%- endif -%}
-        </dl>
-      {%- endif -%}
-
-      <div class="graphic-detail__actions">
-        <a class="button graphic-detail__cta" href="{{ custom_link }}">{{ s.custom_cta_label | default: 'Use on my Custom Skis' }}</a>
-        {%- if on_factory -%}
-          <a class="button button-secondary graphic-detail__cta" href="{{ factory_link }}">{{ s.factory_cta_label | default: 'Use on Factory Skis' }}</a>
-        {%- endif -%}
-      </div>
-
-      {%- if s.note != blank -%}
-        <p class="graphic-detail__note">{{ s.note }}</p>
-      {%- endif -%}
-
-      {%- if prev_product != nil or next_product != nil -%}
-        <nav class="graphic-detail__pager" aria-label="More in this series">
-          {%- if prev_product != nil -%}
-            <a class="graphic-detail__pager-link graphic-detail__pager-link--prev" href="{{ prev_product.url }}" rel="prev">
-              <span aria-hidden="true">&larr;</span> {{ prev_product.title }}
-            </a>
-          {%- else -%}
-            <span></span>
-          {%- endif -%}
-          {%- if next_product != nil -%}
-            <a class="graphic-detail__pager-link graphic-detail__pager-link--next" href="{{ next_product.url }}" rel="next">
-              {{ next_product.title }} <span aria-hidden="true">&rarr;</span>
-            </a>
-          {%- endif -%}
-        </nav>
-      {%- endif -%}
+      <p class="graphic-detail__notsure">Not sure? <a href="{{ s.designer_url | default: '/pages/ski-designers' }}">Talk to a Ski Designer</a></p>
+      <p class="gd-mono graphic-detail__footnote">NOT SOLD SEPARATELY · APPLIED WHEN WE BUILD YOUR SKIS</p>
     </div>
   </div>
+
+  {%- if series != nil and series_count > 1 -%}
+    <section class="graphic-detail__related">
+      <div class="graphic-detail__related-inner page-width">
+        <h2 class="graphic-detail__related-h2">More from <em>{{ series.title }}</em></h2>
+        <div class="graphic-detail__related-grid">
+          {%- assign shown = 0 -%}
+          {%- for cp in series.products -%}
+            {%- if cp.id != p.id and shown < 4 -%}
+              {%- assign shown = shown | plus: 1 -%}
+              <a class="graphic-detail__related-card" href="{{ cp.url }}">
+                <span class="graphic-detail__related-img">{% if cp.featured_media %}<img src="{{ cp.featured_media | image_url: width: 500 }}" alt="{{ cp.title }}" loading="lazy" width="500" height="500">{% endif %}</span>
+                <span class="graphic-detail__related-t">{{ cp.title }}</span>
+                <span class="gd-mono graphic-detail__related-meta">{{ series_upper }}{% if cp.variants.size > 1 %} · {{ cp.variants.size }} COLORWAYS{% endif %}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
 </div>
+
+{%- if has_colorways -%}
+  <script type="module">
+    (() => {
+      const root = document.querySelector('[data-graphic-detail]');
+      if (!root) return;
+      const stage = root.querySelector('[data-gd-stage]');
+      const vname = root.querySelector('[data-gd-vname]');
+      root.querySelectorAll('[data-gd-swatch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          root.querySelectorAll('[data-gd-swatch]').forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('is-active'); btn.setAttribute('aria-pressed', 'true');
+          if (stage && btn.dataset.img) { stage.src = btn.dataset.img; stage.alt = btn.dataset.name + ' topsheet on a pair of Wagner skis'; }
+          if (vname && btn.dataset.name) vname.textContent = btn.dataset.name;
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% stylesheet %}
   .graphic-detail { background-color: var(--color-background); color: var(--color-foreground); }
-  .graphic-detail__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: grid; gap: var(--gap-lg, 1.5rem); }
-  @media (min-width: 990px) {
-    .graphic-detail__inner { grid-template-columns: 1.2fr 1fr; gap: var(--gap-2xl, 3rem); align-items: start; }
-  }
+  .graphic-detail .gd-mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
 
-  .graphic-detail__img { width: 100%; height: auto; display: block; background: rgb(var(--color-foreground-rgb) / 0.04); }
-  .graphic-detail__img--placeholder { aspect-ratio: 4 / 5; }
-  .graphic-detail__thumbs { list-style: none; margin: var(--margin-sm, 1rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
-  .graphic-detail__thumb img { width: 72px; height: 72px; object-fit: cover; display: block; }
+  /* hero */
+  .graphic-detail__hero { position: relative; background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .graphic-detail__hero-inner { max-width: var(--wagner-page-width, 1360px); margin: 0 auto; padding: clamp(38px, 6.67vw, 96px) clamp(19px, 3.33vw, 48px) clamp(35px, 6.11vw, 88px); display: flex; flex-wrap: wrap; gap: 32px clamp(26px, 4.44vw, 64px); align-items: flex-end; justify-content: space-between; }
+  .graphic-detail__hero-lead { max-width: 760px; }
+  .graphic-detail__hero-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.2em; color: rgba(236,238,234,0.82); }
+  .graphic-detail__hero-h1 { margin: 18px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 7vw, 96px); line-height: 0.94; letter-spacing: -0.02em; }
+  .graphic-detail__hero-h1 em { font-style: italic; }
+  .graphic-detail__hero-aside { max-width: 440px; }
+  .graphic-detail__hero-blurb { margin: 0; font-size: 17px; line-height: 28px; font-weight: 300; }
+  .graphic-detail__hero-note { margin: 16px 0 0; font-size: 12px; color: rgba(236,238,234,0.58); }
+  .graphic-detail__grind { height: 32px; }
 
-  .graphic-detail__body { display: flex; flex-direction: column; gap: var(--gap-sm, 0.75rem); max-width: 42rem; }
-  .graphic-detail__series { margin: 0; }
-  .graphic-detail__series a { color: inherit; }
-  .graphic-detail__title { font-family: var(--font-heading--family); font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.04; margin: 0; }
-  .graphic-detail__artist { font-family: var(--font-subheading--family, inherit); font-style: italic; opacity: 0.8; margin: 0; }
-  .graphic-detail__desc { line-height: 1.6; margin-block: var(--margin-xs, 0.5rem); }
+  /* breadcrumb + pager */
+  .graphic-detail__crumbwrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 28px 0; }
+  .graphic-detail__crumb { display: flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: 0.14em; }
+  .graphic-detail__crumb a { color: var(--wagner-slate, #59616a); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .graphic-detail__slash { color: var(--wagner-slate, #858e96); }
+  .graphic-detail__pager-top { display: flex; align-items: center; gap: 18px; font-size: 12px; letter-spacing: 0.14em; }
+  .graphic-detail__pager-top a { color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .graphic-detail__counter { color: var(--wagner-slate, #59616a); }
+
+  /* detail */
+  .graphic-detail__inner { padding-block: 24px clamp(2.375rem, 6.67vw, 6rem); display: grid; gap: var(--gap-lg, 1.5rem); }
+  @media (min-width: 990px) { .graphic-detail__inner { grid-template-columns: 1.2fr 1fr; gap: clamp(1.375rem, 3.89vw, 3.5rem); align-items: start; } }
+  .graphic-detail__media { min-width: 0; }
+  .graphic-detail__stage { background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); }
+  .graphic-detail__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .graphic-detail__img--placeholder { background: rgb(var(--color-foreground-rgb) / 0.04); }
+  .graphic-detail__colorways-label { margin: 20px 0 10px; font-size: 0.6875rem; color: var(--wagner-slate, #59616a); }
+  .graphic-detail__colorway-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .graphic-detail__swatch { width: 96px; padding: 4px 4px 8px; background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); font: inherit; color: inherit; cursor: pointer; text-align: left; transition: border-color var(--wagner-fast, 180ms) var(--wagner-ease, ease); }
+  .graphic-detail__swatch.is-active { border: 2px solid var(--wagner-navy, #1a3a5c); }
+  .graphic-detail__swatch-img { display: block; width: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; }
+  .graphic-detail__swatch-name { display: block; margin-top: 6px; font-size: 12px; line-height: 15px; }
+
+  .graphic-detail__body { display: flex; flex-direction: column; max-width: 42rem; }
+  .graphic-detail__series { margin: 0; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--wagner-slate, #59616a); }
+  .graphic-detail__title { font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(2rem, 5.75vw, 4.5rem); line-height: 0.96; letter-spacing: -0.02em; margin: 14px 0 0; }
+  .graphic-detail__vname { margin: 12px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.25rem, 2.24vw, 1.75rem); color: var(--wagner-navy, #1a3a5c); }
+  .graphic-detail__desc { margin: 22px 0 0; line-height: 1.625; font-weight: 300; }
   .graphic-detail__desc > :first-child { margin-top: 0; }
+  .graphic-detail__facts { margin: 24px 0 0; border-top: 1px solid var(--wagner-ink, #0b1118); }
+  .graphic-detail__fact { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); font-size: 0.875rem; line-height: 1.5; }
+  .graphic-detail__fact dt { font-size: 0.6875rem; letter-spacing: 0.16em; color: var(--wagner-slate, #59616a); }
+  .graphic-detail__fact dd { margin: 0; text-align: right; }
+  .graphic-detail__actions { display: flex; flex-direction: column; }
+  .graphic-detail__inspo { margin: 24px 0 0; font-size: 0.9375rem; line-height: 1.6; }
+  .graphic-detail__cta { display: flex; align-items: center; justify-content: center; min-height: 56px; text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .graphic-detail__cta--dark { background: var(--wagner-ink, #0b1118); color: var(--wagner-paper, #f3f4f2); margin-top: 28px; }
+  .graphic-detail__cta--outline { border: 1px solid var(--wagner-ink, #0b1118); margin-top: 10px; }
+  .graphic-detail__notsure { margin: 18px 0 0; font-size: 0.875rem; }
+  .graphic-detail__footnote { margin: 22px 0 0; font-size: 0.6875rem; color: var(--wagner-slate, #59616a); }
 
-  .graphic-detail__colorways-label,
-  .graphic-detail__facts dt {
-    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem;
-    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin: 0 0 0.4rem;
+  /* related */
+  .graphic-detail__related { background: var(--wagner-card, #fafaf8); border-top: 1px solid var(--wagner-line, #d5d9db); }
+  .graphic-detail__related-inner { padding-block: clamp(1.8125rem, 5vw, 4.5rem) clamp(3rem, 8.33vw, 7.5rem); }
+  .graphic-detail__related-h2 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 3.19vw, 2.5rem); }
+  .graphic-detail__related-h2 em { font-style: italic; }
+  .graphic-detail__related-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .graphic-detail__related-card { text-decoration: none; color: inherit; }
+  .graphic-detail__related-img { display: block; overflow: hidden; background: #fff; border: 1px solid var(--wagner-line, #d5d9db); aspect-ratio: 1 / 1; }
+  .graphic-detail__related-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .graphic-detail__related-t { display: block; margin-top: 12px; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.375rem; }
+  .graphic-detail__related-meta { display: block; margin-top: 4px; font-size: 0.6875rem; color: var(--wagner-slate, #59616a); }
+
+  @media (max-width: 749px) {
+    .graphic-detail__related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .graphic-detail__colorway-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
-  .graphic-detail__colorway-link {
-    display: inline-flex; padding: 0.35rem 0.75rem; text-decoration: none; color: inherit;
-    border: var(--style-border-width, 1px) solid var(--color-border);
-    border-radius: var(--style-border-radius-buttons, 999px); font-size: 0.85rem;
-    transition: background-color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
-  }
-  .graphic-detail__colorway-link:hover { background-color: rgb(var(--color-foreground-rgb) / 0.06); }
-
-  .graphic-detail__facts { display: flex; flex-wrap: wrap; gap: var(--gap-lg, 1.5rem); margin: var(--margin-xs, 0.5rem) 0 0; }
-  .graphic-detail__fact dd { margin: 0; font-size: 1rem; }
-
-  .graphic-detail__actions { display: flex; flex-wrap: wrap; gap: var(--gap-sm, 0.75rem); margin-block-start: var(--margin-sm, 1rem); }
-  .graphic-detail__cta { flex: 1 1 auto; text-align: center; }
-  .graphic-detail__note { font-size: 0.85rem; opacity: 0.7; margin: 0; }
-
-  .graphic-detail__pager {
-    display: flex; justify-content: space-between; gap: 1rem;
-    margin-block-start: var(--margin-md, 1.5rem);
-    padding-block-start: var(--padding-md, 1rem);
-    border-block-start: var(--style-border-width, 1px) solid var(--color-border);
-  }
-  .graphic-detail__pager-link { text-decoration: none; color: inherit; font-size: 0.85rem; max-width: 48%; }
-  .graphic-detail__pager-link--next { text-align: end; margin-inline-start: auto; }
-  .graphic-detail__pager-link:hover { text-decoration: underline; }
 {% endstylesheet %}
 
 {% schema %}
@@ -244,18 +319,21 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "paragraph", "content": "Main content for the graphic product template. Graphics are not sold directly — the buttons send the skier to the configurator with this graphic preselected. No buy button is rendered." },
-    { "type": "text", "id": "colorways_label", "label": "Colorways label", "default": "Colorways" },
+    { "type": "checkbox", "id": "show_hero", "label": "Show dark hero band", "default": true },
+    { "type": "text", "id": "hero_count", "label": "Hero count line", "default": "5 SERIES" },
+    { "type": "checkbox", "id": "inspiration", "label": "Inspiration-only graphic", "info": "Shows the inspiration note + \"Start your own graphic\" instead of the use-on CTAs.", "default": false },
     { "type": "header", "content": "Configurator links" },
-    { "type": "url", "id": "custom_skis_url", "label": "Custom skis page", "info": "Where \"Use on my Custom Skis\" goes. ?graphic= is added automatically. Defaults to /pages/wagner-custom-skis." },
-    { "type": "url", "id": "factory_skis_url", "label": "Factory skis page", "info": "Where \"Use on Factory Skis\" goes. Defaults to /collections/factory-skis." },
+    { "type": "url", "id": "gallery_url", "label": "Graphics gallery page", "default": "/collections/graphics" },
+    { "type": "url", "id": "custom_skis_url", "label": "Custom skis page", "info": "\"Use on my Custom Skis\". ?graphic= is added automatically. Defaults to /pages/skierdna." },
+    { "type": "url", "id": "factory_skis_url", "label": "Factory skis page", "info": "\"Use on Wagner Factory Skis\". Defaults to /collections/factory-skis." },
+    { "type": "url", "id": "designer_url", "label": "Ski designers page", "default": "/pages/ski-designers" },
     { "type": "text", "id": "custom_cta_label", "label": "Custom CTA label", "default": "Use on my Custom Skis" },
-    { "type": "text", "id": "factory_cta_label", "label": "Factory CTA label", "default": "Use on Factory Skis" },
-    { "type": "text", "id": "note", "label": "Small note under the buttons" },
+    { "type": "text", "id": "factory_cta_label", "label": "Factory CTA label", "default": "Use on Wagner Factory Skis" },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 }
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
   "presets": [ { "name": "Wagner graphic detail", "category": "Wagner" } ]
 }

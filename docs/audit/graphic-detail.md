@@ -31,3 +31,35 @@ Board = the GraphicsGallery component opened on `genus`, `openVariant:3` (colorw
 - Board fully readable from files; no screenshot needed. The detail design is also identical in markup to the gallery detail overlay.
 - `custom-graphic-details.liquid` is a solid, correctly-scoped base (no buy button, routes to configurator) — the fixes are additive: dark hero, breadcrumb+counter, colorway image swatches that switch the stage, the two missing fact rows (`PRICE … [CONFIRM]`, `CHANGES … [CONFIRM]`), the inspiration-series branch, the `Not sure?` line, the footnote, and swapping generic recommendations for a same-series rail.
 - Open decisions affecting copy: board #4 (house graphics included or +$100, series upcharge) and #5 (one-off custom graphic +$500) — keep `[CONFIRM]` verbatim until Pete Wagner confirms.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Reworked `sections/custom-graphic-details.liquid` to the board detail layout (additive
+on the existing no-buy-button base). `product.graphic.json` drops generic
+`product-recommendations` (the same-series rail is now in the section); `custom-faq`
+kept. Theme Check 0 errors.
+
+**Now Match / built:** dark hero band (grind) with board eyebrow/H1/blurb/footnote
+(toggle `show_hero`); breadcrumb `GRAPHICS / SERIES / TITLE` + prev/next with `NN / NN`
+counter, wrapping within the series; 1:1 stage image with **colorway image swatches that
+switch the stage** (tiny inline module; `N COLORWAYS` label; first colorway active);
+series eyebrow `SERIES · DESIGNED BY/BY ARTIST` (house → "DESIGNED BY", else "BY",
+artist = `product.vendor`); colorway name in italic navy; description prefers the
+graphic's own `custom.short_description`/`description` over the series blurb; facts incl.
+verbatim `PRICE Included in your build [CONFIRM]` and `CHANGES … [CONFIRM]`; inspiration
+branch (`inspiration` setting) → note + `Start your own graphic`; non-inspo CTAs
+`Use on my Custom Skis` (→ /pages/skierdna?graphic=) + `Use on Wagner Factory Skis`
+(→ /collections/factory-skis?graphic=, Factory-gated); `Not sure? Talk to a Ski
+Designer`; footnote; "More from {series}" 4-col rail of same-series siblings.
+
+**Still Partial (reasons):**
+- **Colorway/stage imagery** uses product variant/featured images, not board atlas sprites of graphics-on-ski. **Partial** (renders → IMAGE-NEEDS).
+- **Inspiration** is a per-product section setting (`inspiration`) rather than the `wagner.available_on = custom_inspiration` metafield (unseeded). **Partial.**
+- **Factory CTA target** is `/collections/factory-skis?graphic=` (the builder product handle isn't known here). **Partial** — point at the Factory builder product when handles are wired.
+- **Related rail** takes the first 4 other same-series products (not the board's neighbor window). Minor.
+- Upcharge row from decision #4 omitted in favor of board-verbatim `PRICE Included in your build [CONFIRM]`; revisit when Pete confirms pricing.
+- `[CONFIRM]` on PRICE/CHANGES kept verbatim.
+
+Not previewed against the store this pass. Never pushed to live.
