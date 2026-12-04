@@ -23,13 +23,17 @@ function btnCls(style) {
 // ── session persistence ────────────────────────────────────────────────────────
 const STORAGE_KEY = 'sd_dna_v1';
 const PERSIST_KEYS = [
-  'act', 'name', 'email', 'klaviyoOptIn', 'regions', 'dayTypes', 'terrain', 'stability',
+  'act', 'step', 'name', 'email', 'klaviyoOptIn', 'regions', 'dayTypes', 'terrain', 'stability',
   'currentSki', 'currentSkiLikes', 'currentSkiImprovements',
   'bindings', 'heightVal', 'heightUnit', 'heightIn', 'weightVal', 'weightUnit',
   'age', 'bsl', 'ability', 'personalNotes',
   'personality', 'selectedLength', 'selectedWaist', 'selectedCamber',
   'designId', '_specInited', 'personalityNarratives',
   '_recLength', '_recWaist', '_recCamber',
+  // Board (SkierDNA.dc.html) answers mapped into state (section 3 of the synthesis).
+  'ageRange', 'joints', 'years', 'terrainCard', 'turnShape', 'snow', 'feel', 'goal',
+  'questions', 'draftQ', 'selectedRadius', 'selectedStiffness', 'pkgChoice', 'graphic', 'tab',
+  '_recRadius', '_recStiffness',
 ];
 
 function saveSession(state) {
@@ -60,26 +64,47 @@ function clearSession() {
 
 // ── initial state ──────────────────────────────────────────────────────────────
 function makeState() {
+  // Board (SkierDNA.dc.html) answer defaults, mapped into the existing engine
+  // fields (section 3). Every board step pre-selects a default, so the sketch is
+  // coherent from step 1. US units first (decision 1): 6 ft 0 in / 180 lb.
   return {
     act: 1,
+    step: 0,                       // board driver: 0 arrival · 1–7 fitting · 8 reveal
     name: '',
-    regions: [],
-    dayTypes: [],
-    terrain: [],
-    stability: 0.5,
+    regions: [],                   // Mountain step, multi-select chips (decision 2)
+    // Board defaults: terrain 1 "The whole mountain", snow 1 "Whatever falls",
+    // feel 1 "Calm and quiet", years 2 "More than 15".
+    dayTypes: ['everyday'],
+    terrain: ['groomed', 'moguls', 'trees', 'bowls'],
+    stability: 0.35,
     currentSki: { brand: '', model: '', year: '', length: '' },
     currentSkiLikes: '',
     currentSkiImprovements: '',
     bindings: '',
-    heightVal: '', heightUnit: 'ft', heightIn: '',
-    weightVal: '', weightUnit: 'lb',
-    age: '', bsl: '', ability: '', personalNotes: '',
+    heightVal: '6', heightUnit: 'ft', heightIn: '0',
+    weightVal: '180', weightUnit: 'lb',
+    age: '', bsl: '', ability: 'Level III', personalNotes: '',
+    // Board answers kept verbatim alongside the mapped fields:
+    ageRange: '30 to 49',
+    joints: [],                    // array of labels
+    years: 'More than 15',
+    terrainCard: 1,                // board TERR index
+    turnShape: 1,                  // board TURNS index → radius
+    snow: 1,                       // board SNOW index
+    feel: 1,                       // board FEEL index → stability
+    goal: 'Longer days, less fatigue',
+    questions: [],
+    draftQ: '',
     loading: false,
     loadingExtended: false,
     personalityNarratives: null,
     personalityNarrativesLoading: false,
     personality: 0,
+    tab: 0,                        // results tab: 0 Specs · 1 Materials · 2 Graphics
     selectedLength: 179, selectedWaist: 101, selectedCamber: 'medium',
+    selectedRadius: 19.0, selectedStiffness: 1,
+    pkgChoice: '',                 // results package name (decision 6)
+    graphic: null,                 // { handle, variantId, title, image }
     email: '', klaviyoOptIn: false,
     emailSuggestion: null,
     saveState: 'idle',
@@ -153,6 +178,7 @@ function renderSkiSVG(opts) {
   const flex    = opts.flex    || 0;
   const profile = opts.profile !== false;
   const uid     = opts.uid     || 'ski';
+  const svgId   = opts.svgId   || 'sd-design-svg';
   const topW    = 130;
   const viewW   = body ? 230 : topW;
   const bx      = body ? 70 : 0;
@@ -225,7 +251,7 @@ function renderSkiSVG(opts) {
     ? `<text x="${cx}" y="300" text-anchor="middle" font-family="monospace" font-size="8.5" fill="var(--sd-accent,#3270a8)" transform="rotate(90 ${cx} 300)">[ TOPSHEET GRAPHIC ]</text>` : '';
 
   const topSvg = `
-    <svg id="sd-design-svg" viewBox="0 0 ${viewW} 560" class="sd-ski-topview" aria-hidden="true">
+    <svg id="${svgId}" viewBox="0 0 ${viewW} 560" class="sd-ski-topview" aria-hidden="true">
       <defs><clipPath id="sk-${uid}"><path d="${outline}" transform="translate(${bx},0)"/></clipPath></defs>
       ${bodyFig}
       <g transform="translate(${bx},0)">
@@ -257,174 +283,168 @@ function renderSkiSVG(opts) {
   return `<div class="sd-ski-panel-inner">${topSvg}${profileSvg}</div>`;
 }
 
-// ── fitting-aside: readout + Anna's running notes ────────────────────────────────
-// Board SkierDNA.dc.html: the dark aside carries a spec readout that fills in as
-// answers land, plus a "Just changed" line and "Anna's notes". All values are
-// derived from computeSpec()/state (never invented); the prose is provisional
-// house microcopy. Each readout item dims until its answer exists.
-function asideReadout(state, spec, act) {
-  const waistKnown = state.dayTypes.length > 0;
-  const sideKnown  = act >= 3;
-  const lenKnown   = !!state.heightVal || !!state.weightVal;
-  const sidecut    = String(spec.sidecut).replace(/\s*m\s*$/, '');
-  const item = (label, value, unit, known) =>
-    `<div class="sd-read__item${known ? '' : ' is-pending'}">
-       <div class="sd-read__label">${esc(label)}</div>
-       <div class="sd-read__val"><span class="sd-read__num">${known ? esc(value) : '—'}</span>${known && unit ? ` <span class="sd-read__unit">${esc(unit)}</span>` : ''}</div>
-     </div>`;
-  return `<div class="sd-read">
-    ${item('Waist',   spec.waistMid,  'mm', waistKnown)}
-    ${item('Sidecut', sidecut,        'm',  sideKnown)}
-    ${item('Length',  spec.lengthMid, 'cm', lenKnown)}
-  </div>`;
-}
+// ── board view-model ─────────────────────────────────────────────────────────────
+// Ports the board's renderVals() derived values, reading from the existing state
+// fields + the board answer fields, and taking every number from refineSpec()
+// (section 4). Drives the route bar, the fitting aside and the results copy so the
+// presentation matches SkierDNA.dc.html word for word.
+function computeBoard(state) {
+  const st   = state.step;
+  const spec = computeSpec(state);
+  const r    = refineSpec(state, spec);
+  const nm   = (state.name || '').trim();
+  const displayName = nm || 'you';
+  const Name = nm || 'You';
+  const H = heightLabel(state), W = weightLabel(state);
+  const len = spec.lengthMid, waist = spec.waistMid;
+  const radius = r.radius, tip = r.tip, tail = r.tail, stiffness = r.stiffness, flex = r.flex;
+  const profile = `${spec.tipDesign.toLowerCase()}, ${spec.camber.toLowerCase()} camber`;
 
-function annaChanged(state, spec, act) {
-  const hasPowder = state.dayTypes.indexOf('powder') >= 0 || state.dayTypes.indexOf('touring') >= 0;
-  const hasHard   = state.dayTypes.indexOf('hard_firm') >= 0;
-  if (act === 2) {
-    if (state.dayTypes.length === 0) return '';
-    if (hasPowder && !hasHard) return 'Soft-snow days — I widened the waist for float.';
-    if (hasHard && !hasPowder) return 'Hard, firm days — I brought the waist in for edge grip.';
-    return 'All-mountain days — a balanced waist that does a bit of everything.';
-  }
-  if (act === 3) {
-    if (state.stability < 0.33) return 'You want it planted — more Titanal and a damper ride.';
-    if (state.stability > 0.66) return 'You want it light — carbon stringers and a livelier flex.';
-    return 'Balanced — one Titanal sheet, versatile underfoot.';
-  }
-  if (act === 4 && state.heightVal) {
-    return `Scaled to about ${spec.lengthMid} cm for your height and ability.`;
-  }
-  return '';
-}
+  const jointNames = (state.joints || []).filter(j => j !== 'Nothing to report').map(j => j.toLowerCase());
+  const jointText  = jointNames.length ? jointNames.join(' and ') : '';
+  const age   = (state.ageRange || '').toLowerCase();
+  const years = (state.years || '').toLowerCase();
+  const terrLabel = BOARD_TERR[state.terrainCard].label.toLowerCase();
+  const turnLabel = BOARD_TURNS[state.turnShape].label.toLowerCase();
+  const snowLabel = BOARD_SNOW[state.snow].label.toLowerCase();
+  const feelLabel = BOARD_FEEL[state.feel].label.toLowerCase();
+  const goalLabel = (state.goal || '').toLowerCase();
 
-function annaNotes(state) {
-  const notes = [];
-  const hasPowder = state.dayTypes.indexOf('powder') >= 0 || state.dayTypes.indexOf('touring') >= 0;
-  const hasHard   = state.dayTypes.indexOf('hard_firm') >= 0;
-  if (state.dayTypes.length) {
-    if (hasPowder && !hasHard)      notes.push('Float matters to you, so I keep the ski calm in soft snow.');
-    else if (hasHard && !hasPowder) notes.push('Edge grip first — this ski should trust its edges at speed.');
-    else                            notes.push('One ski for most of the mountain, so I keep it versatile.');
-  }
-  if (state.terrain.length) {
-    const deep = state.terrain.some(t => ['bowls', 'trees', 'backcountry'].indexOf(t) >= 0);
-    notes.push(deep ? 'Off-piste in the mix — a touch more rocker up front.'
-                    : 'Mostly in-bounds — a tighter, more precise shape.');
-  }
-  if (state.act >= 3 && typeof state.stability === 'number') {
-    notes.push(state.stability < 0.5 ? 'You lean stable, so I favour damping over swing weight.'
-                                     : 'You lean light, so I trim weight where I can.');
-  }
-  if (state.bindings && state.bindings !== "I don't know") {
-    notes.push(`${state.bindings} bindings — I'll plan the mount around them.`);
-  }
-  return notes.slice(0, 4);
-}
+  const known = from => st > from;
+  const readout = [
+    { label: 'LENGTH',    value: known(1) ? len : '·',            unit: 'CM' },
+    { label: 'WAIST',     value: known(3) ? waist : '·',          unit: 'MM' },
+    { label: 'RADIUS',    value: known(4) ? radius.toFixed(1) : '·', unit: 'M' },
+    { label: 'TIP',       value: known(5) ? tip : '·',            unit: 'MM' },
+    { label: 'TAIL',      value: known(5) ? tail : '·',           unit: 'MM' },
+    { label: 'STIFFNESS', value: known(6) ? stiffness : '·',      unit: '' },
+  ].map(x => Object.assign(x, { op: x.value === '·' ? '0.35' : '1' }));
 
-// ── fitting-aside panel (Acts 2–4) ──────────────────────────────────────────────
-// Dark "first sketch" aside (board SkierDNA.dc.html): a night grind band, the
-// "First sketch · for {name}" label, a spec readout, the evolving ski on a light
-// paper card, then "Just changed" and "Anna's notes". The ski face stays light so
-// it reads as a crisp sketch; the surrounding label/readout/notes are light on
-// the dark ground.
-function skiAside(state, opts) {
-  const o       = opts || {};
-  const name    = (state.name || '').trim();
-  const who     = name ? ` · for ${esc(name)}` : '';
-  const heading = o.heading || 'First sketch';
-  const sticky  = o.sticky ? ' sd-ski-col--sticky' : '';
-  const act     = o.act !== undefined ? o.act : state.act;
-  const params  = o.act !== undefined ? skiParams(state, o.act) : skiParams(state);
-  const spec    = computeSpec(state);
-  const changed = annaChanged(state, spec, act);
-  const notes   = annaNotes(state);
-  const changedHtml = changed
-    ? `<p class="sd-aside-label sd-aside-label--changed">Just changed</p>
-       <p class="sd-changed">${esc(changed)}</p>` : '';
-  const notesHtml = notes.length
-    ? `<p class="sd-aside-label">Anna's notes</p>
-       <ol class="sd-notes">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '';
-  return `
-        <div class="sd-ski-col sd-ski-col--sketch${sticky}">
-          <div class="sd-ski-panel sd-ski-panel--sketch">
-            <div aria-hidden="true" class="wagner-grind wagner-grind--night sd-sketch-grind"></div>
-            <div class="sd-ski-panel-heading sd-ski-panel-heading--sketch">${heading}${who}</div>
-            ${asideReadout(state, spec, act)}
-            <div class="sd-sketch-card">${renderSkiSVG(params)}</div>
-            ${changedHtml}
-            ${notesHtml}
-          </div>
-        </div>`;
-}
+  const notesAll = [
+    { at: 1, text: nm ? `${nm}. ${H}, ${W}, ${age}.` : `${H}, ${W}, ${age}.` },
+    { at: 2, text: (jointText ? `Look after the ${jointText}. ` : 'Nothing to design around. ') + `Skiing ${years}.` },
+    { at: 3, text: `Lives on ${terrLabel}.` },
+    { at: 4, text: `Turns ${turnLabel}.` },
+    { at: 5, text: `Chases ${snowLabel}.` },
+    { at: 6, text: `Wants it ${feelLabel}.` },
+    { at: 7, text: `Goal: ${goalLabel}.` },
+  ];
+  const notes = notesAll.filter(n => st > n.at).reverse();
 
-// ── derive ski visual params from state ────────────────────────────────────────
-function skiParams(state, overrideAct) {
-  const act       = overrideAct !== undefined ? overrideAct : state.act;
-  const hasPowder = state.dayTypes.indexOf('powder') >= 0 || state.dayTypes.indexOf('touring') >= 0;
-  const hasHard   = state.dayTypes.indexOf('hard_firm') >= 0;
-  const hasDeep   = state.terrain.some(t => ['bowls', 'trees', 'backcountry'].indexOf(t) >= 0);
+  const changedBy = ['',
+    `Starting length ${len} cm, set from your height.`,
+    jointText ? `Softer tip and easier release, to go easy on your ${jointText}.` : 'Full stiffness range open. Nothing to design around.',
+    `Waist ${waist} mm and a ${profile} for ${terrLabel}.`,
+    `Sidecut radius ${radius.toFixed(1)} m for ${turnLabel} turns.`,
+    `Tip ${tip} mm and tail ${tail} mm, tuned for ${snowLabel}.`,
+    `Flex ${flex.toLowerCase()}, stiffness ${stiffness}.`,
+    'Your goal goes on the call sheet for our conversation.'];
+  const changed = changedBy[st - 1] || 'Your answers will start shaping the ski here.';
 
-  let wa = 24;
-  if (state.dayTypes.length > 0) {
-    wa = hasPowder && !hasHard ? 33 : hasHard && !hasPowder ? 20 : 28;
-  }
-  let rockerTip = 0, rockerTail = 0;
-  if (state.terrain.length > 0) {
-    rockerTip  = hasDeep ? 16 : 8;
-    rockerTail = hasDeep ? 11 : 5;
-  }
-  let camber = rockerTip > 0 ? 7 : 9;
-  let layers = null;
-  let flex   = 0;
-  if (act >= 3) {
-    flex   = Math.round(state.stability * 8);
-    layers = state.stability < 0.33 ? 'metal' : state.stability > 0.66 ? 'carbon' : 'both';
-  }
-  if (act === 5) {
-    if (state.selectedWaist) {
-      wa = Math.round(20 + (state.selectedWaist - 84) * 13 / 28);
-      wa = Math.max(18, Math.min(36, wa));
-    }
-    camber = state.selectedCamber === 'low' ? 4 : state.selectedCamber === 'high' ? 14 : 9;
-  }
+  const acks = ['',
+    nm ? `Good to meet you, ${nm}. Let's start with you.` : "Good to meet you. Let's start with you.",
+    `Thanks. At ${H} I'd start you around ${len} cm.`,
+    jointText ? `Noted. I'll keep things easy on your ${jointText}.` : 'Good, nothing to work around. That gives me room.',
+    ["Groomers. You'll want edge grip you can trust at speed.", "The whole mountain. That's most of our skiers here in Telluride.", "Bowls and off-piste. Float matters, so does a calm ski in chop.", "Backcountry. I'll keep weight in mind on the way up."][state.terrainCard],
+    [`Short, quick turns. I'll tighten the sidecut.`, `Round, even turns. I'll put you near ${radius.toFixed(0)} metres.`, 'Long, fast arcs. You want room to run.', 'A bit of everything. I will keep the sidecut versatile.'][state.turnShape],
+    ['Hard snow. Edge grip comes first.', 'Whatever falls. A ski for the day you get.', 'Storm days. More float up front.', 'Spring corn. Smooth and easy.'][state.snow],
+    ['Lively. I will keep it snappy.', 'Calm and quiet. I like that one.', 'Locked in. I will stiffen the tail a touch.', 'Light and easy. Less work, longer days.'][state.feel]];
+  const ack = acks[st] || '';
+
+  const progress = Math.max(0, Math.min(1, (st - 1) / 7));
+  const dnaSentence = `${Name === 'You' ? 'You are' : Name + ', you are'} ${H} and ${W}, skiing ${years}${jointText ? `, and you want your ${jointText} looked after` : ''}. You live on ${terrLabel}, turn ${turnLabel}, chase ${snowLabel}, and want a ski that feels ${feelLabel}.`;
+  const closing = `This sketch is where I would start, not where we finish. On our call we go through your questions and your goal, ${goalLabel}, and I design the final pair from there.`;
+
+  const route = BOARD_ROUTE.map((label, i) => ({
+    label,
+    color: i + 1 < st ? '#0b1118' : i + 1 === st ? '#a9481f' : '#d5d9db',
+    text:  i + 1 <= st ? '#0b1118' : '#59616a',
+  }));
 
   return {
-    sh: 30, waist: wa, ta: 27, cx: 65,
-    base:      state.regions.length > 0 ? 'snow' : 'wood',
-    graphic:   act === 5,
-    layers, binding: !!state.bindings,
-    ghost:     act >= 3 && !!state.currentSki.brand,
-    body:      act === 4 && !!state.heightVal,
-    rockerTip, rockerTail, camber, flex,
-    profile:   act !== 4,
-    uid:       `a${act}`,
+    st, spec, r, nm, displayName, Name, H, W, len, waist, radius, tip, tail, stiffness, flex, profile,
+    jointText, readout, notes, changed, ack, route, progress, dnaSentence, closing,
+    chapter: BOARD_CH[st] || '', question: BOARD_Q[st] || '', why: BOARD_WHY[st] || '',
   };
 }
 
-// ── field info + delta copy ────────────────────────────────────────────────────
-const SD_FIELD_INFO = {
-  length: {
-    info: 'Ski length affects agility, float in powder, and stability at speed. Longer skis are more stable and float better; shorter skis initiate turns faster.',
-    shorter: d => `${Math.abs(d)} cm shorter than recommended — quicker turn initiation and a more playful feel, with less stability at high speed.`,
-    longer:  d => `${Math.abs(d)} cm longer than recommended — more stability at speed and better float in powder, but turns take more effort to start.`,
-  },
-  waist: {
-    info: 'Waist width is measured underfoot at the narrowest point. Wider floats better in soft snow; narrower is more responsive edge-to-edge on hardpack.',
-    narrower: d => `${Math.abs(d)} mm narrower than recommended — crisper edge-to-edge transitions on hardpack, less float in powder.`,
-    wider:    d => `${Math.abs(d)} mm wider than recommended — more float in soft snow and powder, mellower feel on groomers.`,
-  },
-  camber: {
-    info: 'Camber is the arc built into the ski underfoot. More camber = more edge contact and power return. Less camber = easier initiation and more forgiveness.',
-    low:    'Lower camber than recommended — more forgiving and easier to initiate turns, best for varied and soft snow conditions.',
-    medium: '',
-    high:   'Higher camber than recommended — maximum edge grip and energy return for aggressive carving. Most effective on hardpack and groomed runs.',
-  },
-  graphic: {
-    info: 'Your topsheet graphic is the visual design on the top surface of the ski. It has no effect on performance — purely personal style.',
-  },
-};
+// ── ski geometry from spec (aside + pair) ───────────────────────────────────────
+// Reuse the existing renderSkiSVG planform/profile geometry (section 5), with the
+// waist half-width derived from the recommended / chosen waist and rocker from the
+// terrain card.
+function waistHalfWidth(waistMm) {
+  const wa = Math.round(18 + (waistMm - 84) * (36 - 18) / (112 - 84));
+  return Math.max(16, Math.min(38, wa));
+}
+function skiGeom(state, spec, opts) {
+  const o    = opts || {};
+  const deep = state.terrainCard >= 2; // bowls/off-piste or backcountry
+  return {
+    sh: 30, waist: waistHalfWidth(o.waist || spec.waistMid), ta: 27, cx: 65,
+    base: 'wood',
+    rockerTip:  deep ? 16 : 8,
+    rockerTail: deep ? 11 : 5,
+    camber: deep ? 6 : 9,
+    flex: 0, profile: true, binding: false, graphic: false,
+    uid: o.uid || 'aside', svgId: o.svgId || 'sd-aside-svg',
+  };
+}
+
+// ── route bar (board nav "Your fitting") ────────────────────────────────────────
+function renderRouteBar(v) {
+  const stops = v.route.map(s =>
+    `<li class="sd-route__stop" style="border-top-color:${s.color};color:${s.text}">${esc(s.label)}</li>`).join('');
+  return `<nav class="sd-route" aria-label="Your fitting"><ol class="sd-route__list">${stops}</ol></nav>`;
+}
+
+// ── fitting aside "Your skis so far" (board) ────────────────────────────────────
+function renderAsideSketch(state, v) {
+  const readoutHtml = v.readout.map(rr => `
+    <div class="sd-read__item">
+      <div class="sd-read__label">${esc(rr.label)}</div>
+      <div class="sd-read__val" style="opacity:${rr.op}"><span class="sd-read__num">${esc(rr.value)}</span>${rr.unit ? ` <span class="sd-read__unit">${esc(rr.unit)}</span>` : ''}</div>
+    </div>`).join('');
+  const geom = skiGeom(state, v.spec, { uid: 'aside', svgId: 'sd-aside-svg' });
+  const blur = ((1 - v.progress) * 6).toFixed(1);
+  const op   = (0.4 + 0.6 * v.progress).toFixed(2);
+  const notesHtml = v.notes.map(n => `<li class="sd-note">${esc(n.text)}</li>`).join('');
+  return `
+    <aside class="sd-aside sd-aside--sketch" aria-label="Your skis so far">
+      <div class="wagner-grind wagner-grind--night sd-aside__grind" aria-hidden="true"></div>
+      <p class="sd-aside__eyebrow">First sketch${v.nm ? ' · for ' + esc(v.nm) : ''}</p>
+      <div class="sd-read">${readoutHtml}</div>
+      <div class="sd-sketch-card" style="filter:blur(${blur}px);opacity:${op}">${renderSkiSVG(geom)}</div>
+      ${v.changed ? `<p class="sd-aside__label sd-aside__label--changed">Just changed</p><p class="sd-aside__changed">${esc(v.changed)}</p>` : ''}
+      ${v.notes.length ? `<p class="sd-aside__label">Anna's notes</p><ol class="sd-notes">${notesHtml}</ol>` : ''}
+    </aside>`;
+}
+
+// ── the pair, drawn to scale, with the graphic clipped onto both skis (section 5) ─
+function oneSkiGroup(uid, cx, state, spec) {
+  const wa      = waistHalfWidth(state.selectedWaist || spec.waistMid);
+  const outline = skiOutlinePath(30, wa, 27, cx);
+  const g       = state.graphic;
+  let fill;
+  if (g && g.image) {
+    fill = `
+      <clipPath id="sd-clip-${uid}"><path d="${outline}"/></clipPath>
+      <image href="${esc(g.image)}" x="${cx - 65}" y="0" width="130" height="560" preserveAspectRatio="xMidYMid slice" clip-path="url(#sd-clip-${uid})"/>`;
+  } else {
+    fill = `
+      <clipPath id="sd-clip-${uid}"><path d="${outline}"/></clipPath>
+      <g clip-path="url(#sd-clip-${uid})">
+        <rect x="${cx - 65}" y="0" width="130" height="560" fill="#fafaf8"/>
+        <line x1="${cx}" y1="24" x2="${cx}" y2="548" stroke="#d5d9db" stroke-width="0.8" stroke-dasharray="4 5"/>
+      </g>`;
+  }
+  return `<g>${fill}<path d="${outline}" fill="none" stroke="#0b1118" stroke-width="1.6"/></g>`;
+}
+function renderPair(state, spec) {
+  return `<svg id="sd-design-svg" viewBox="0 0 300 560" class="sd-pair-svg" role="img" aria-label="Your pair, drawn to scale">
+      ${oneSkiGroup('l', 95, state, spec)}
+      ${oneSkiGroup('r', 205, state, spec)}
+    </svg>`;
+}
 
 // ── recommendation logic ───────────────────────────────────────────────────────
 function computeSpec(state) {
@@ -476,6 +496,128 @@ function computeSpec(state) {
     waistRange:  [wMin, wMax], waistMid:  Math.round((wMin + wMax) / 2),
     sidecut, tipDesign, tailDesign, construction, camber: camberLabel, pkg,
   };
+}
+
+// ── board data (SkierDNA.dc.html, verbatim) ──────────────────────────────────────
+// The board owns every word and option list. These are copied exactly from the
+// board script so the presentation matches it 1:1.
+const BOARD_AGES  = ['Under 30', '30 to 49', '50 to 64', '65 and up'];
+const BOARD_JOINTS = ['Knees', 'Hips', 'Lower back', 'Ankles', 'Nothing to report'];
+const BOARD_YEARS = ['A few seasons', '5 to 15 years', 'More than 15', 'Since I could walk'];
+const BOARD_TERR = [
+  { label: 'Groomers', note: 'First chair, fresh corduroy, carving at speed', value: 'groomers' },
+  { label: 'The whole mountain', note: 'Bumps, trees, whatever is good that day', value: 'whole_mountain' },
+  { label: 'Bowls and off-piste', note: 'Open faces, storm days, the long hike', value: 'bowls_offpiste' },
+  { label: 'Backcountry, cat and heli', note: 'Earning or flying to the way down', value: 'backcountry' }];
+const BOARD_TURNS = [
+  { label: 'Short and quick', note: 'Tight turns down the fall line', path: 'M60 8 C96 22 96 34 60 48 C24 62 24 74 60 88 C96 102 96 114 60 128 C24 142 24 154 60 168 C96 182 96 194 60 212' },
+  { label: 'Round and medium', note: 'Even, rhythmic arcs', path: 'M60 8 C112 30 112 62 60 84 C8 106 8 138 60 160 C112 182 112 200 70 212' },
+  { label: 'Long and fast', note: 'Big arcs, room to run', path: 'M40 8 C118 40 118 110 60 130 C6 150 4 196 30 212' },
+  { label: 'All of the above', note: 'Depends on the day and the snow', path: 'M60 8 C92 20 92 32 60 44 C28 56 28 68 60 80 C116 104 116 150 60 172 C20 188 26 204 50 212' }];
+const BOARD_SNOW = [
+  { label: 'Hard pack and chalk', note: 'Firm mornings, wind-buffed faces' },
+  { label: 'Whatever falls', note: 'You ski what the day gives you' },
+  { label: 'Deep storm days', note: 'You set an alarm for the snow report' },
+  { label: 'Spring corn', note: 'Late starts, long sunny laps' }];
+const BOARD_FEEL = [
+  { label: 'Quick and lively', note: 'Snappy edge to edge, eager to turn' },
+  { label: 'Calm and quiet', note: 'Smooth through chop and crud' },
+  { label: 'Locked in at speed', note: 'Stable, no flutter, holds the line' },
+  { label: 'Light and easy', note: 'Less effort, longer days' }];
+const BOARD_GOALS = [
+  { label: 'Longer days, less fatigue', note: 'Easier on the body, more runs' },
+  { label: 'Confidence in steeps and trees', note: 'Tighter terrain without the worry' },
+  { label: 'One ski for everything', note: 'Every day, every condition' },
+  { label: 'A dream trip', note: 'Heli, cat or a big-mountain week' }];
+const BOARD_CH = ['', 'Chapter 1 · You', 'Chapter 2 · Your history', 'Chapter 3 · Your mountain', 'Chapter 4 · Your turn', 'Chapter 5 · Your snow', 'Chapter 6 · How it should feel', 'Chapter 7 · Your season'];
+const BOARD_Q = ['', 'How tall are you, and what do you weigh?', 'Anything your skis should look after?', 'Picture a perfect day. Where are you?', 'Now your favorite run. What do your turns look like?', 'What snow gets you out of bed early?', 'When it is going well, how does the ski feel under you?', 'What would make this your best season?'];
+const BOARD_WHY = ['', 'Length starts with height and stiffness starts with weight. Only your ski designer sees these numbers.',
+  'A softer tip and an easier release take strain off knees, hips and ankles. It is one of the reasons people come to us.',
+  'Terrain sets the waist width and the profile more than any other answer.',
+  'This is your sidecut radius. Short turns want a tighter arc; long ones want room.',
+  'Float and edge grip trade against each other. Your snow tells me where to set the balance.',
+  'This sets the flex pattern and how the tail finishes a turn.',
+  'This is what we will talk about first on our call.'];
+const BOARD_ROUTE = ['You', 'History', 'Mountain', 'Turn', 'Snow', 'Feel', 'Season', 'Your skis'];
+const BOARD_RADII = [15.0, 19.0, 24.5, 20.4];
+
+// Answer mapping (section 3): board index/label → existing engine fields.
+const YEARS_TO_ABILITY = { 'A few seasons': 'Level I', '5 to 15 years': 'Level II', 'More than 15': 'Level III', 'Since I could walk': 'III+' };
+const TERRAINCARD_TO_TERRAIN = [['groomed'], ['groomed', 'moguls', 'trees', 'bowls'], ['bowls', 'trees'], ['backcountry']];
+const SNOW_TO_DAYTYPES = ['hard_firm', 'everyday', 'powder', 'everyday'];
+const FEEL_TO_STABILITY = [0.70, 0.35, 0.15, 0.85];
+
+// Rewrite the derived engine fields from the current board answers. Called after
+// any board answer changes and before computeSpec is read, so the engine math and
+// the saved `state` stay consistent with the board selections.
+function mapBoardToEngine(state) {
+  state.ability = YEARS_TO_ABILITY[state.years] || 'Level II';
+  state.terrain = (TERRAINCARD_TO_TERRAIN[state.terrainCard] || ['groomed']).slice();
+  const day = [SNOW_TO_DAYTYPES[state.snow] || 'everyday'];
+  if (state.terrainCard === 3 && day.indexOf('touring') < 0) day.push('touring');
+  state.dayTypes = day;
+  state.stability = FEEL_TO_STABILITY[state.feel] != null ? FEEL_TO_STABILITY[state.feel] : 0.35;
+  state.personalNotes = composePersonalNotes(state);
+  return state;
+}
+
+function composePersonalNotes(state) {
+  const parts = [];
+  const jn = (state.joints || []).filter(j => j !== 'Nothing to report').map(j => j.toLowerCase());
+  if (jn.length) parts.push(`Look after: ${jn.join(' and ')}.`);
+  if (state.goal) parts.push(`Goal: ${state.goal}.`);
+  if (state.questions && state.questions.length) parts.push(`Questions for the call: ${state.questions.join(' | ')}`);
+  return parts.join(' ');
+}
+
+// ── unit helpers ─────────────────────────────────────────────────────────────────
+function heightCm(state) {
+  if (state.heightUnit === 'ft') {
+    const ft = parseFloat(state.heightVal) || 0, inc = parseFloat(state.heightIn) || 0;
+    return (ft > 0 || inc > 0) ? Math.round(ft * 30.48 + inc * 2.54) : 183;
+  }
+  const n = parseFloat(state.heightVal) || 0;
+  return n > 0 ? Math.round(n) : 183;
+}
+function weightKg(state) {
+  const n = parseFloat(state.weightVal) || 0;
+  if (n <= 0) return 82;
+  return state.weightUnit === 'kg' ? Math.round(n) : Math.round(n / 2.20462);
+}
+function heightLabel(state) {
+  if (state.heightUnit === 'ft') {
+    const ft = parseInt(state.heightVal, 10) || 0, inc = parseInt(state.heightIn, 10) || 0;
+    return `${ft} ft ${inc} in`;
+  }
+  return `${parseInt(state.heightVal, 10) || 0} cm`;
+}
+function weightLabel(state) {
+  return `${parseInt(state.weightVal, 10) || 0} ${state.weightUnit}`;
+}
+
+// ── refineSpec (section 4): one spec, two sources ────────────────────────────────
+// Length and waist come from computeSpec() (existing math). Radius, tip, tail and
+// stiffness/flex come from the board's own formulas. Every readout and the saved
+// design read from this, so board copy that names a number never re-derives it.
+function refineSpec(state, spec) {
+  const waist  = spec.waistMid;
+  const radius = BOARD_RADII[state.turnShape] != null ? BOARD_RADII[state.turnShape] : 19.0;
+  const wKg    = weightKg(state);
+  const base   = wKg < 65 ? 0 : wKg < 85 ? 1 : wKg < 100 ? 2 : 3;
+  const feelAdj = state.feel === 2 ? 1 : state.feel === 3 ? -1 : 0;
+  const nothing = (state.joints || []).indexOf('Nothing to report') >= 0;
+  const jointAdj = ((state.joints || []).length && !nothing) ? -1 : 0;
+  const lvl    = Math.max(0, Math.min(3, base + feelAdj + jointAdj));
+  const STIFF  = ['Medium-', 'Medium', 'Medium+', 'Stiff'];
+  const FLEX   = ['Even tip to tail', 'Balanced, tail slightly stiffer than tip', 'Stiffer through the tail', 'Soft and even'];
+  return Object.assign({}, spec, {
+    radius: Math.round(radius * 10) / 10,
+    tip: waist + 33,
+    tail: waist + 19,
+    stiffLvl: lvl,
+    stiffness: STIFF[lvl],
+    flex: FLEX[Math.max(0, Math.min(3, state.feel))],
+  });
 }
 
 function selectMaterialsForPole(materials, target) {
@@ -624,394 +766,191 @@ function renderDesignPicker(state, config) {
     </div>`;
 }
 
-// ── sub-header ─────────────────────────────────────────────────────────────────
-const ACT_LABELS = ['Hello', 'Where & when', 'Feel', 'You', 'Your design'];
-
-function renderSubHeader(state, copy) {
-  const breadcrumb = ACT_LABELS.map((label, i) => {
-    const n   = i + 1;
-    const cls = `sd-bread-step${n < state.act ? ' is-done' : ''}${n === state.act ? ' is-cur' : ''}`;
-    const sep = i < ACT_LABELS.length - 1 ? '<span class="sd-bread-lead" aria-hidden="true"></span>' : '';
-    return `<span class="${cls}">
-        <span class="sd-bread-dot" aria-hidden="true"></span>
-        <span class="sd-bread-label">${esc(label)}</span>
-      </span>${sep}`;
-  }).join('');
-
-  const microCta = state.act >= 3
-    ? `<button class="sd-micro-cta" data-sd-action="open-book">${esc(copy.microCtaLabel || 'Prefer to talk it through? Book a 20-min call.')}</button>`
-    : '<span style="flex-shrink:0;width:1px"></span>';
-
-  return `
-    <div class="sd-subheader" role="navigation" aria-label="Experience progress">
-      <nav class="sd-breadcrumb">${breadcrumb}</nav>
-      ${microCta}
-    </div>`;
-}
-
-// ── Act 1 ──────────────────────────────────────────────────────────────────────
-function renderAct1(state, config) {
-  const copy     = config.copy || {};
-  const hero     = config.hero || {};
-  const hasName  = state.name.trim().length > 0;
-  const hasEmail = state.email.trim().length > 0;
-  const canContinue = hasName && hasEmail;
-  const nameErrHtml  = state.errors.name
-    ? `<div class="sd-alert" role="alert">${esc(state.errors.name)}</div>` : '';
-  const emailErrHtml = state.errors.email
-    ? `<div class="sd-alert" role="alert">${esc(state.errors.email)}</div>` : '';
-  const savedDesignHint = (state.savedDesigns && state.savedDesigns.length > 0)
-    ? '<p class="sd-hint" style="margin-top:6px">Use the same email address as your saved designs to keep them connected.</p>'
-    : '';
-  const bylineHtml = (hero.designerName || hero.designerAvatar)
-    ? `<div class="sd-hero__byline">
-         <div class="sd-hero__avatar">${hero.designerAvatar ? `<img src="${esc(hero.designerAvatar)}" alt="" loading="lazy"/>` : '[PHOTO]'}</div>
-         ${hero.designerName ? `<div class="sd-hero__who">
-           <div class="sd-hero__name">${esc(hero.designerName)}</div>
-           ${hero.designerRole ? `<div class="sd-hero__role">${esc(hero.designerRole)}</div>` : ''}
-         </div>` : ''}
-       </div>`
-    : '';
+// ── arrival (board step 0) ──────────────────────────────────────────────────────
+// Dark full-bleed hero: Anna byline, "Pull up a stool. Let's design your skis.",
+// the intro paragraph, first-name field and "Let's begin". Board owns the copy;
+// the hero photo, avatar, name and role are merchant content (section settings).
+function renderArrival(state, config) {
+  const hero = config.hero || {};
+  const designerName = hero.designerName || 'Anna';
+  const designerRole = hero.designerRole || 'Ski designer, Wagner Custom Skis · Telluride';
+  const avatarHtml = hero.designerAvatar
+    ? `<img src="${esc(hero.designerAvatar)}" alt="" loading="lazy"/>` : '[PHOTO]';
   const heroImgHtml = hero.image
     ? `<img class="sd-hero__img bw" src="${esc(hero.image)}" alt="" aria-hidden="true"/>` : '';
-  const footHtml = hero.footnote
-    ? `<p class="sd-hero__foot">${esc(hero.footnote)}</p>` : '';
 
   return `
-    <div class="sd-act sd-act--1 sd-act--hero">
+    <div class="sd-act sd-act--arrive">
       <section class="sd-hero">
         ${heroImgHtml}
         <div class="sd-hero__scrim" aria-hidden="true"></div>
-        <div class="wagner-grind wagner-grind--night sd-act1-grind" aria-hidden="true"></div>
-        <div class="wagner-grind-glint sd-act1-glint" aria-hidden="true"></div>
+        <div class="wagner-grind wagner-grind--night sd-hero__grind" aria-hidden="true"></div>
+        <div class="wagner-grind-glint sd-hero__glint" aria-hidden="true"></div>
         <div class="sd-hero__inner">
-          ${bylineHtml}
-          <div class="sd-eyebrow sd-hero__eyebrow">${esc(copy.heading || "Let's find your ski.")}</div>
-          <h1 class="sd-h1 sd-hero__title">${esc(copy.namePrompt || 'First, what should we call you?')}</h1>
-          <p class="sd-sub sd-hero__sub">${esc(copy.subhead || "Answer a few questions and watch the ski we'd build for you come to life.")}</p>
-          ${copy.pageIntro ? `<div class="sd-page-intro sd-hero__intro">${copy.pageIntro}</div>` : ''}
-          <div class="sd-field sd-hero__field">
-            <label class="sd-label sd-hero__label" for="sd-name">Your first name</label>
-            <input id="sd-name" class="sd-input sd-input--invert${state.errors.name ? ' is-error' : ''}"
-              type="text" autocomplete="given-name" placeholder="Type your name…"
-              value="${esc(state.name)}" data-sd-action="name" autofocus/>
-            ${nameErrHtml}
+          <div class="sd-hero__byline">
+            <div class="sd-hero__avatar">${avatarHtml}</div>
+            <div class="sd-hero__who">
+              <div class="sd-hero__name">${esc(designerName)}</div>
+              <div class="sd-hero__role">${esc(designerRole)}</div>
+            </div>
           </div>
-          <div class="sd-field sd-hero__field" style="margin-top:16px">
-            <label class="sd-label sd-hero__label" for="sd-email-act1">Email address</label>
-            ${savedDesignHint}
-            <input id="sd-email-act1" class="sd-input sd-input--invert${state.errors.email ? ' is-error' : ''}"
-              type="email" autocomplete="email" placeholder="you@email.com"
-              value="${esc(state.email)}" data-sd-action="email"/>
-            ${emailErrHtml}
+          <h1 class="sd-hero__title">Pull up a stool. <em>Let's design your skis.</em></h1>
+          <p class="sd-hero__sub">I'll ask what I would ask if you were standing at my bench in the factory: about you, your mountain and the way you turn. As you answer, a first sketch of your skis takes shape beside us. It is a starting point, not the final design: you can change it, and we finish it together on a call. About six minutes.</p>
+          <label class="sd-hero__label" for="sd-name">First, what should I call you?</label>
+          <div class="sd-hero__field">
+            <input id="sd-name" class="sd-input sd-input--invert" type="text" autocomplete="given-name"
+              placeholder="Your first name" value="${esc(state.name)}" data-sd-action="name"/>
+            <button class="sd-btn sd-btn--begin" data-sd-action="begin">Let's begin</button>
           </div>
-          <div class="sd-btn-row" style="margin-top:28px">
-            <button class="sd-btn sd-btn--hero" data-sd-action="act1-continue"
-              ${!canContinue ? 'disabled aria-disabled="true"' : ''}>Continue →</button>
-          </div>
-          ${footHtml}
+          <p class="sd-hero__foot">Questions written by our ski designers. Your answers go to Anna, who calls you before anything is built.</p>
         </div>
       </section>
     </div>`;
 }
 
-// ── Anna framing (fitting screens) ──────────────────────────────────────────────
-// Board SkierDNA.dc.html: each fitting step opens with Anna's "A" monogram, the
-// chapter label, an italic acknowledgement in her voice, and a "Why I ask"
-// rationale. Copy is provisional house microcopy (edit to taste).
-function annaIntro(chapter, ack, why) {
+// ── Anna framing (fitting steps) ────────────────────────────────────────────────
+// Board: Anna's "A" monogram, the chapter label, her italic acknowledgement of the
+// previous answer, the question and "Why I ask".
+function renderAnnaHead(v) {
   return `
-          <div class="sd-anna">
-            <div class="sd-anna__avatar" aria-hidden="true">A</div>
-            <div class="sd-anna__body">
-              <p class="sd-anna__chapter">${esc(chapter)}</p>
-              ${ack ? `<p class="sd-anna__ack">${esc(ack)}</p>` : ''}
-              ${why ? `<p class="sd-anna__why"><span>Why I ask:</span> ${esc(why)}</p>` : ''}
-            </div>
-          </div>`;
+    <div class="sd-anna">
+      <div class="sd-anna__avatar" aria-hidden="true">A</div>
+      <div class="sd-anna__body">
+        <p class="sd-anna__chapter">${esc(v.chapter)}</p>
+        ${v.ack ? `<p class="sd-anna__ack">${esc(v.ack)}</p>` : ''}
+      </div>
+    </div>
+    <h1 class="sd-step__q">${esc(v.question)}</h1>
+    <p class="sd-step__why"><strong>Why I ask:</strong> ${esc(v.why)}</p>`;
 }
 
-// ── Act 2 ──────────────────────────────────────────────────────────────────────
-function renderAct2(state, config) {
-  const regionDefs = config.regions?.length ? config.regions : [
-    { label: 'Western NA',     value: 'western_na' },
-    { label: 'Eastern NA',    value: 'eastern_na'  },
-    { label: 'Europe',         value: 'europe'      },
-    { label: 'Asia',           value: 'asia'        },
-    { label: 'South America',  value: 'sa'          },
-    { label: 'Australia / NZ', value: 'anz'         },
-  ];
-  const dayDefs = config.dayTypes?.length ? config.dayTypes : [
-    { label: 'Everyday',            value: 'everyday',  image: null },
-    { label: 'Powder Days',          value: 'powder',    image: null },
-    { label: 'Hard / Firm On-Piste', value: 'hard_firm', image: null },
-    { label: 'Ski Touring',          value: 'touring',   image: null },
-  ];
-  const terrainDefs = config.terrain?.length ? config.terrain : [
-    { label: 'Groomed',             value: 'groomed'     },
-    { label: 'Moguls',              value: 'moguls'      },
-    { label: 'Resort Powder Bowls', value: 'bowls'       },
-    { label: 'Hard Snow / Ice',     value: 'ice'         },
-    { label: 'Backcountry Powder',  value: 'backcountry' },
-    { label: 'Tree Runs',           value: 'trees'       },
-    { label: 'Terrain Park',        value: 'park'        },
-    { label: 'Race Course',         value: 'race'        },
-  ];
+// ── fitting steps 1–7 (board) ────────────────────────────────────────────────────
+function sdChip(label, on, action, idx, cls) {
+  return `<button class="sd-chip${cls ? ' ' + cls : ''}${on ? ' is-on' : ''}" data-sd-action="${action}" data-index="${idx}" aria-pressed="${on}">${esc(label)}</button>`;
+}
 
+// Step 1 · You — height + weight steppers (US units default, decision 1) + age chips
+function stepYou(state) {
+  const unit = state.heightUnit; // 'ft' | 'cm'; weight unit mirrors (ft→lb, cm→kg)
+  const heightBig = unit === 'ft'
+    ? `<span class="sd-stepper__num">${parseInt(state.heightVal, 10) || 0}</span><span class="sd-stepper__u">ft</span> <span class="sd-stepper__num">${parseInt(state.heightIn, 10) || 0}</span><span class="sd-stepper__u">in</span>`
+    : `<span class="sd-stepper__num">${parseInt(state.heightVal, 10) || 0}</span><span class="sd-stepper__u">cm</span>`;
+  const weightBig = `<span class="sd-stepper__num">${parseInt(state.weightVal, 10) || 0}</span><span class="sd-stepper__u">${esc(state.weightUnit)}</span>`;
+  const ageChips  = BOARD_AGES.map((l, i) => sdChip(l, state.ageRange === l, 'age-pick', i)).join('');
+  return `
+    <div class="sd-you-units" role="group" aria-label="Units">
+      <button class="sd-unit-toggle${unit === 'ft' ? ' is-on' : ''}" data-sd-action="units-toggle" data-value="ft" aria-pressed="${unit === 'ft'}">ft · lb</button>
+      <button class="sd-unit-toggle${unit === 'cm' ? ' is-on' : ''}" data-sd-action="units-toggle" data-value="cm" aria-pressed="${unit === 'cm'}">cm · kg</button>
+    </div>
+    <div class="sd-you-grid">
+      <div class="sd-stepper">
+        <div class="sd-stepper__label">HEIGHT</div>
+        <div class="sd-stepper__row">
+          <button class="sd-stepper__btn" data-sd-action="height-step" data-dir="down" aria-label="Less height">−</button>
+          <span class="sd-stepper__val">${heightBig}</span>
+          <button class="sd-stepper__btn" data-sd-action="height-step" data-dir="up" aria-label="More height">+</button>
+        </div>
+      </div>
+      <div class="sd-stepper">
+        <div class="sd-stepper__label">WEIGHT</div>
+        <div class="sd-stepper__row">
+          <button class="sd-stepper__btn" data-sd-action="weight-step" data-dir="down" aria-label="Less weight">−</button>
+          <span class="sd-stepper__val">${weightBig}</span>
+          <button class="sd-stepper__btn" data-sd-action="weight-step" data-dir="up" aria-label="More weight">+</button>
+        </div>
+      </div>
+    </div>
+    <p class="sd-step__sub">Your age</p>
+    <div class="sd-chips">${ageChips}</div>`;
+}
+
+// Step 2 · History — joints (multi, "Nothing to report" exclusive) + years skiing
+function stepHistory(state) {
+  const joints = BOARD_JOINTS.map((l, i) => sdChip(l, state.joints.indexOf(l) >= 0, 'joint-toggle', i)).join('');
+  const years  = BOARD_YEARS.map((l, i) => sdChip(l, state.years === l, 'years-pick', i)).join('');
+  return `
+    <p class="sd-step__sub">Anything to look after? Choose any</p>
+    <div class="sd-chips">${joints}</div>
+    <p class="sd-step__sub">How long have you been skiing?</p>
+    <div class="sd-chips">${years}</div>`;
+}
+
+// Step 3 · Mountain — regions (decision 2, above) + terrain cards (greyscale unselected)
+function stepMountain(state, config) {
+  const regionDefs = (config.regions && config.regions.length) ? config.regions : [
+    { label: 'Western NA', value: 'western_na' }, { label: 'Eastern NA', value: 'eastern_na' },
+    { label: 'Europe', value: 'europe' }, { label: 'Asia', value: 'asia' },
+    { label: 'South America', value: 'sa' }, { label: 'Australia / NZ', value: 'anz' }];
   const rCount = state.regions.length;
-  const tCount = state.terrain.length;
-
-  const regionHtml = regionDefs.map(r => {
-    const on       = state.regions.indexOf(r.value) >= 0;
+  const regions = regionDefs.map(rg => {
+    const on = state.regions.indexOf(rg.value) >= 0;
     const disabled = !on && rCount >= 3;
-    return `<button class="sd-chip${on?' is-on':''}${disabled?' is-disabled':''}"
-        data-sd-action="toggle-region" data-value="${esc(r.value)}"
-        aria-pressed="${on}"${disabled?' disabled':''}>
-        <span class="sd-chip-dot${on?' is-on':''}" aria-hidden="true"></span>
-        ${esc(r.label)}
+    return `<button class="sd-chip sd-chip--region${on ? ' is-on' : ''}${disabled ? ' is-disabled' : ''}" data-sd-action="toggle-region" data-value="${esc(rg.value)}" aria-pressed="${on}"${disabled ? ' disabled' : ''}>${esc(rg.label)}</button>`;
+  }).join('');
+  const cards = BOARD_TERR.map((t, i) => {
+    const on  = state.terrainCard === i;
+    const img = (config.terrain && config.terrain[i] && config.terrain[i].image) ? config.terrain[i].image : '';
+    const imgHtml = img ? `<img src="${esc(img)}" alt="" loading="lazy"/>` : '<span class="sd-tcard__ph" aria-hidden="true"></span>';
+    return `<button class="sd-tcard${on ? ' is-on' : ''}" data-sd-action="terrain-pick" data-index="${i}" aria-pressed="${on}">
+        <span class="sd-tcard__img">${imgHtml}</span>
+        <span class="sd-tcard__cap"><strong>${esc(t.label)}</strong><span>${esc(t.note)}</span></span>
       </button>`;
   }).join('');
-
-  const dayHtml = dayDefs.map(d => {
-    const on     = state.dayTypes.indexOf(d.value) >= 0;
-    const imgHtml = d.image
-      ? `<img src="${esc(d.image)}" alt="${esc(d.label)}" loading="lazy"/>`
-      : '<span class="sd-pcard-placeholder"></span>';
-    return `<button class="sd-pcard${on?' is-on':''}"
-        data-sd-action="toggle-daytype" data-value="${esc(d.value)}" aria-pressed="${on}">
-        <div class="sd-pcard-img">${imgHtml}${on?'<span class="sd-pcard-check" aria-hidden="true">✓</span>':''}</div>
-        <div class="sd-pcard-label">${esc(d.label)}</div>
-      </button>`;
-  }).join('');
-
-  const terrainHtml = terrainDefs.map(t => {
-    const on       = state.terrain.indexOf(t.value) >= 0;
-    const disabled = !on && tCount >= 3;
-    const imgHtml  = t.image
-      ? `<img src="${esc(t.image)}" alt="${esc(t.label)}" loading="lazy"/>`
-      : '<span class="sd-pcard-placeholder"></span>';
-    return `<button class="sd-pcard sd-pcard--sm${on?' is-on':''}${disabled?' is-disabled':''}"
-        data-sd-action="toggle-terrain" data-value="${esc(t.value)}"
-        aria-pressed="${on}"${disabled?' disabled':''}>
-        <div class="sd-pcard-img">${imgHtml}${on?'<span class="sd-pcard-check" aria-hidden="true">✓</span>':''}</div>
-        <div class="sd-pcard-label">${esc(t.label)}</div>
-      </button>`;
-  }).join('');
-
-  const { regions: errRegion, dayTypes: errDay, terrain: errTerrain } = state.errors;
-
   return `
-    <div class="sd-act sd-act--2">
-      <div class="sd-split sd-split--scroll">
-        <div class="sd-form-col sd-form-col--scroll">
-          ${annaIntro('Where & when', "Let's start with where and when you ski — it shapes the ski more than anything else.", 'Region, conditions and terrain set the waist width and the profile.')}
-          <div class="sd-q-block${errRegion?' sd-q-block--error':''}">
-            <h2 class="sd-h2">Where do you want to ski with these?</h2>
-            <p class="sd-body">Pick up to three regions.</p>
-            <div class="sd-chip-map">
-              <div class="sd-chip-group">${regionHtml}</div>
-              ${rCount > 0 ? `<span class="sd-count" aria-live="polite">● ${rCount} of 3 selected</span>` : ''}
-            </div>
-            ${errRegion ? `<div class="sd-alert" role="alert">${esc(errRegion)}</div>` : ''}
-          </div>
-          <hr class="sd-divider"/>
-          <div class="sd-q-block${errDay?' sd-q-block--error':''}">
-            <h2 class="sd-h2">What kind of days are these for?</h2>
-            <p class="sd-body">Choose one or more.</p>
-            <div class="sd-pcard-grid sd-pcard-grid--2">${dayHtml}</div>
-            ${errDay ? `<div class="sd-alert" role="alert">${esc(errDay)}</div>` : ''}
-          </div>
-          <hr class="sd-divider"/>
-          <div class="sd-q-block${errTerrain?' sd-q-block--error':''}">
-            <h2 class="sd-h2">What terrain are you riding?</h2>
-            <p class="sd-body">Pick up to three.</p>
-            <div class="sd-pcard-grid sd-pcard-grid--4">${terrainHtml}</div>
-            ${tCount > 0 ? `<span class="sd-count" aria-live="polite" style="margin-top:12px;display:inline-block">● ${tCount} of 3 selected</span>` : ''}
-            ${errTerrain ? `<div class="sd-alert" role="alert">${esc(errTerrain)}</div>` : ''}
-          </div>
-          <div class="sd-btn-row">
-            <button class="sd-btn ${btnCls(config.settings.buttonBack)}" data-sd-action="back">← Back</button>
-            <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act2-continue">Continue →</button>
-          </div>
-        </div>
-        ${skiAside(state)}
-      </div>
-    </div>`;
+    <p class="sd-step__sub">Where do you ski most?</p>
+    <div class="sd-chips">${regions}</div>
+    <div class="sd-tcards">${cards}</div>`;
 }
 
-// ── Act 3 ──────────────────────────────────────────────────────────────────────
-function renderAct3(state, config) {
-  const stabPos    = Math.round(state.stability * 100);
-  const stabLabels = ['Stable', 'Balanced‑stable', 'Balanced‑light', 'Light'];
-  const stabIdx    = Math.min(3, Math.round(state.stability * 3));
-
-  const bindingItems = ['Alpine', 'Alpine Touring', 'Telemark', "I don't know"];
-  const bindingHtml  = bindingItems.map(b => {
-    const on = state.bindings === b;
-    return `<button class="sd-radio${on?' is-on':''}"
-        data-sd-action="bindings" data-value="${esc(b)}" aria-pressed="${on}">
-        <span class="sd-radio-dot" aria-hidden="true"></span>${esc(b)}
+// Step 4 · Turn — four turn-path drawings (board SVG paths verbatim)
+function stepTurn(state) {
+  const cards = BOARD_TURNS.map((t, i) => {
+    const on = state.turnShape === i;
+    return `<button class="sd-turn${on ? ' is-on' : ''}" data-sd-action="turn-pick" data-index="${i}" aria-pressed="${on}">
+        <svg viewBox="0 0 120 220" class="sd-turn__svg" aria-hidden="true"><rect x="0" y="0" width="120" height="220" fill="#eef1f2"></rect><path d="${t.path}" fill="none" stroke="#1a3a5c" stroke-width="2.5" stroke-linecap="round"></path></svg>
+        <strong class="sd-turn__label">${esc(t.label)}</strong>
+        <span class="sd-turn__note">${esc(t.note)}</span>
       </button>`;
   }).join('');
-
-  const stabStops = stabLabels.map((l, i) =>
-    `<span${i === stabIdx ? ' class="is-active"' : ''}>${esc(l)}</span>`).join('');
-
-  return `
-    <div class="sd-act sd-act--3">
-      <div class="sd-split">
-        <div class="sd-form-col sd-form-col--scroll">
-          ${annaIntro('How should it feel?', "Now the feel — this is the character I'll tune the ski around.", 'Stability and your bindings decide the layup and how damp the ski rides.')}
-          <div class="sd-q-block">
-            <h3 class="sd-h3">Stability vs Weight</h3>
-            <div class="sd-slider-wrap">
-              <div class="sd-slider">
-                <div class="sd-track"></div>
-                <div class="sd-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <div class="sd-knob" style="left:${stabPos}%" aria-hidden="true"></div>
-                <input type="range" min="0" max="100" value="${stabPos}"
-                  class="sd-range-input" data-sd-action="stability"
-                  aria-label="Stability vs Weight" aria-valuetext="${esc(stabLabels[stabIdx])}"/>
-              </div>
-              <div class="sd-stops" aria-hidden="true">${stabStops}</div>
-            </div>
-            <p class="sd-hint" style="margin-top:10px">Slide toward "stable" for more damp and edge hold; toward "light" for a livelier feel.</p>
-          </div>
-          <hr class="sd-divider"/>
-          <div class="sd-q-block">
-            <h3 class="sd-h3">Your current skis</h3>
-            <p class="sd-body">Tell us what you ride now — gives us a real reference point.</p>
-            <div class="sd-grid-4" style="margin-bottom:14px">
-              <div class="sd-field">
-                <label class="sd-label" for="sd-ski-brand">Brand</label>
-                <input id="sd-ski-brand" class="sd-input" type="text" placeholder="e.g. Wagner" value="${esc(state.currentSki.brand)}" data-sd-action="ski-brand"/>
-              </div>
-              <div class="sd-field">
-                <label class="sd-label" for="sd-ski-model">Model</label>
-                <input id="sd-ski-model" class="sd-input" type="text" placeholder="Pro Carve" value="${esc(state.currentSki.model)}" data-sd-action="ski-model"/>
-              </div>
-              <div class="sd-field">
-                <label class="sd-label" for="sd-ski-year">Year</label>
-                <input id="sd-ski-year" class="sd-input" type="text" placeholder="2022" inputmode="numeric" value="${esc(state.currentSki.year)}" data-sd-action="ski-year"/>
-              </div>
-              <div class="sd-field">
-                <label class="sd-label" for="sd-ski-length">Length (cm)</label>
-                <input id="sd-ski-length" class="sd-input" type="text" placeholder="178" inputmode="numeric" value="${esc(state.currentSki.length)}" data-sd-action="ski-length"/>
-              </div>
-            </div>
-            <div class="sd-grid-2">
-              <div class="sd-field">
-                <label class="sd-label" for="sd-ski-likes">What do you like about these skis?</label>
-                <textarea id="sd-ski-likes" class="sd-textarea" placeholder="Free text…" data-sd-action="ski-likes">${esc(state.currentSkiLikes)}</textarea>
-              </div>
-              <div class="sd-field">
-                <label class="sd-label" for="sd-ski-improve">Where could they perform better?</label>
-                <textarea id="sd-ski-improve" class="sd-textarea" placeholder="Free text…" data-sd-action="ski-improve">${esc(state.currentSkiImprovements)}</textarea>
-              </div>
-            </div>
-          </div>
-          <hr class="sd-divider"/>
-          <div class="sd-q-block">
-            <h3 class="sd-h3">Bindings</h3>
-            <div class="sd-radio-group">${bindingHtml}</div>
-          </div>
-          <div class="sd-btn-row">
-            <button class="sd-btn ${btnCls(config.settings.buttonBack)}" data-sd-action="back">← Back</button>
-            <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act3-continue"
-              ${!state.bindings ? 'disabled aria-disabled="true"' : ''}>Continue →</button>
-          </div>
-        </div>
-        ${skiAside(state)}
-      </div>
-    </div>`;
+  return `<div class="sd-turns">${cards}</div>`;
 }
 
-// ── Act 4 ──────────────────────────────────────────────────────────────────────
-function renderAct4(state, config) {
-  const copy  = config.copy || {};
-  const hErr  = state.errors.height ? ' is-error' : '';
-  const levels = ['Level I', 'Level II', 'Level III', 'III+'];
-  const pillsHtml = levels.map(l => {
-    const on = state.ability === l;
-    return `<button class="sd-pill${on?' is-on':''}" data-sd-action="ability" data-value="${esc(l)}" aria-pressed="${on}">${esc(l)}</button>`;
+// Steps 5–7 · Snow / Feel / Season — two-column option cards
+function stepList(state, st) {
+  const arr    = st === 5 ? BOARD_SNOW : st === 6 ? BOARD_FEEL : BOARD_GOALS;
+  const action = st === 5 ? 'snow-pick' : st === 6 ? 'feel-pick' : 'goal-pick';
+  const sel    = st === 5 ? state.snow : st === 6 ? state.feel : BOARD_GOALS.findIndex(g => g.label === state.goal);
+  const cards  = arr.map((o, i) => {
+    const on = sel === i;
+    return `<button class="sd-lcard${on ? ' is-on' : ''}" data-sd-action="${action}" data-index="${i}" aria-pressed="${on}">
+        <strong>${esc(o.label)}</strong><span>${esc(o.note)}</span>
+      </button>`;
   }).join('');
+  return `<div class="sd-lcards">${cards}</div>`;
+}
 
-  const heightInputHtml = state.heightUnit === 'ft'
-    ? `<div class="sd-height-imperial">
-          <div class="sd-input-with-unit">
-            <input id="sd-height" class="sd-input${hErr}" type="text" inputmode="numeric" placeholder="5" value="${esc(state.heightVal)}" data-sd-action="height"/>
-            <span class="sd-input-unit-label" aria-hidden="true">ft</span>
-          </div>
-          <div class="sd-input-with-unit">
-            <input id="sd-height-in" class="sd-input${hErr}" type="text" inputmode="numeric" placeholder="10" value="${esc(state.heightIn)}" data-sd-action="height-in"/>
-            <span class="sd-input-unit-label" aria-hidden="true">in</span>
-          </div>
-        </div>`
-    : `<div class="sd-input-with-unit">
-          <input id="sd-height" class="sd-input${hErr}" type="text" inputmode="numeric" placeholder="178" value="${esc(state.heightVal)}" data-sd-action="height"/>
-          <span class="sd-input-unit-label" aria-hidden="true">cm</span>
-        </div>`;
-
-  const wPlaceholder = state.weightUnit === 'lb' ? '165' : '75';
-
+function renderFitting(state, config) {
+  const v  = computeBoard(state);
+  const st = v.st;
+  let body = '';
+  if (st === 1)      body = stepYou(state);
+  else if (st === 2) body = stepHistory(state);
+  else if (st === 3) body = stepMountain(state, config);
+  else if (st === 4) body = stepTurn(state);
+  else               body = stepList(state, st);
+  const nextLabel = st === 7 ? 'See my first sketch' : 'Continue';
   return `
-    <div class="sd-act sd-act--4">
-      <div class="sd-split">
-        <div class="sd-form-col">
-          ${annaIntro('A few personal details', 'Last few details, so I can scale the ski to you.', 'Height, weight and ability set the length, the stiffness and where we mount it.')}
-          <h1 class="sd-h1" style="font-size:clamp(22px,2.8vw,34px)">${esc(copy.gateCopy || 'Ready for some personal questions?')}</h1>
-          <p class="sd-sub">These help us nail your spec.</p>
-          <div class="sd-grid-2" style="margin-bottom:0">
-            <div class="sd-field">
-              <label class="sd-label" for="sd-height">Height</label>
-              <div class="sd-unit-seg" role="group" aria-label="Height unit">
-                <button class="sd-unit-seg-btn${state.heightUnit==='ft'?' is-on':''}" data-sd-action="height-unit" data-value="ft" aria-pressed="${state.heightUnit==='ft'}">ft / in</button>
-                <button class="sd-unit-seg-btn${state.heightUnit==='cm'?' is-on':''}" data-sd-action="height-unit" data-value="cm" aria-pressed="${state.heightUnit==='cm'}">cm</button>
-              </div>
-              ${heightInputHtml}
-              ${state.errors.height ? `<div class="sd-alert" role="alert">${esc(state.errors.height)}</div>` : ''}
-            </div>
-            <div class="sd-field">
-              <label class="sd-label" for="sd-weight">Weight</label>
-              <div class="sd-unit-seg" role="group" aria-label="Weight unit">
-                <button class="sd-unit-seg-btn${state.weightUnit==='lb'?' is-on':''}" data-sd-action="weight-unit" data-value="lb" aria-pressed="${state.weightUnit==='lb'}">lb</button>
-                <button class="sd-unit-seg-btn${state.weightUnit==='kg'?' is-on':''}" data-sd-action="weight-unit" data-value="kg" aria-pressed="${state.weightUnit==='kg'}">kg</button>
-              </div>
-              <div class="sd-input-with-unit">
-                <input id="sd-weight" class="sd-input${state.errors.weight?' is-error':''}" type="text" inputmode="numeric"
-                  placeholder="${wPlaceholder}" value="${esc(state.weightVal)}" data-sd-action="weight"/>
-                <span class="sd-input-unit-label" aria-hidden="true">${esc(state.weightUnit)}</span>
-              </div>
-              ${state.errors.weight ? `<div class="sd-alert" role="alert">${esc(state.errors.weight)}</div>` : ''}
-            </div>
-            <div class="sd-field">
-              <label class="sd-label" for="sd-age">Age <span class="sd-label-hint">Optional</span></label>
-              <input id="sd-age" class="sd-input" type="text" placeholder="—" inputmode="numeric" value="${esc(state.age)}" data-sd-action="age"/>
-            </div>
-            <div class="sd-field">
-              <label class="sd-label" for="sd-bsl">Boot Sole Length (BSL) <span class="sd-label-hint">Optional</span></label>
-              <div class="sd-input-with-unit">
-                <input id="sd-bsl" class="sd-input" type="text" placeholder="—" inputmode="numeric" value="${esc(state.bsl)}" data-sd-action="bsl"/>
-                <span class="sd-input-unit-label" aria-hidden="true">mm</span>
-              </div>
-            </div>
+    <div class="sd-act sd-act--fitting">
+      <div class="sd-fitting">
+        <main class="sd-step">
+          ${renderAnnaHead(v)}
+          ${body}
+          <div class="sd-step__nav">
+            <button class="sd-step__back" data-sd-action="prev-step">Back</button>
+            <button class="sd-step__next" data-sd-action="next-step">${nextLabel}</button>
           </div>
-          <div class="sd-field" style="margin-top:16px">
-            <label class="sd-label">Skier ability</label>
-            <p class="sd-hint">Cautious, lower speeds (I) → aggressive, higher speeds (III+)</p>
-            <div class="sd-pills" style="margin-top:8px">${pillsHtml}</div>
-            ${state.errors.ability ? `<div class="sd-alert" role="alert">${esc(state.errors.ability)}</div>` : ''}
-          </div>
-          <div class="sd-field" style="margin-top:16px">
-            <label class="sd-label" for="sd-notes">Anything else we should know? <span class="sd-label-hint">Optional</span></label>
-            <textarea id="sd-notes" class="sd-textarea sd-textarea--tall" placeholder="Injuries, preferences, goals…" data-sd-action="notes">${esc(state.personalNotes)}</textarea>
-          </div>
-          <div class="sd-btn-row" style="margin-top:24px">
-            <button class="sd-btn ${btnCls(config.settings.buttonBack)}" data-sd-action="back">← Back</button>
-            <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act4-continue">See my design →</button>
-          </div>
-        </div>
-        ${skiAside(state, { heading: 'Scaled to you', act: 4 })}
+        </main>
+        ${renderAsideSketch(state, v)}
       </div>
     </div>`;
 }
@@ -1045,207 +984,199 @@ function renderLoading(extended) {
     </div>`;
 }
 
-// ── Act 5 ──────────────────────────────────────────────────────────────────────
-function renderAct5(state, config, spec) {
-  const personalities     = computePersonalities(state, spec, config.materials || []);
-  const narratives        = state.personalityNarratives;
-  const narrativesLoading = state.personalityNarrativesLoading && !narratives;
-  const name              = state.name || 'you';
-  const sel               = state.personality;
+// ── results (board step 8) ──────────────────────────────────────────────────────
+function resultsSpecs(state, spec, r) {
+  const STIFF    = ['Medium-', 'Medium', 'Medium+', 'Stiff'];
+  const recLen   = spec.lengthMid, recWaist = spec.waistMid, recRad = r.radius, recStiff = r.stiffLvl;
+  const selLen   = state.selectedLength != null ? state.selectedLength : recLen;
+  const selWaist = state.selectedWaist  != null ? state.selectedWaist  : recWaist;
+  const selRad   = state.selectedRadius != null ? state.selectedRadius : recRad;
+  const selStiff = state.selectedStiffness != null ? state.selectedStiffness : recStiff;
+  const H = heightLabel(state), W = weightLabel(state);
+  const jt = (state.joints || []).filter(j => j !== 'Nothing to report').map(j => j.toLowerCase());
+  const jointText = jt.length ? jt.join(' and ') : '';
+  const terr = BOARD_TERR[state.terrainCard].label.toLowerCase();
+  const snow = BOARD_SNOW[state.snow].label.toLowerCase();
+  const turn = BOARD_TURNS[state.turnShape].label.toLowerCase();
 
-  const finalPersonalities = narratives
-    ? personalities.map((p, i) => { const n = narratives[i]; return n ? Object.assign({}, p, { aiName: n.name, tagline: n.tagline, desc: n.desc }) : p; })
-    : personalities;
-
-  const p = finalPersonalities[sel];
-
-  const pcards = finalPersonalities.map((pc, i) => {
-    const on       = i === sel;
-    const diffsHtml = pc.diffs.map(d =>
-      `<div class="sd-p-diff"><span class="sd-p-dot" aria-hidden="true"></span>${esc(d)}</div>`).join('');
-    const cardName  = pc.aiName || `Personality ${i + 1}`;
-    const nameHtml  = narrativesLoading
-      ? '<div class="sd-skel" style="height:1.3em;width:70%;margin-bottom:6px;border-radius:4px"></div>'
-      : `<h3 class="sd-h3">${esc(cardName)}</h3>`;
-    const taglineHtml = narrativesLoading
-      ? '<div class="sd-skel" style="height:0.9em;width:88%;margin-bottom:12px;border-radius:4px"></div>'
-      : `<p class="sd-body" style="margin-bottom:12px">${esc(pc.tagline)}</p>`;
+  const row = (label, unit, field, val, start, lim, more, less, why, fmt) => {
+    const f = fmt || (x => x);
+    const off = field === 'radius' ? Math.round((val - start) * 10) / 10 : (val - start);
+    const changed = off !== 0;
+    const mark   = !changed ? `Anna's starting point` : `Yours. Anna started at ${f(start)}`;
+    const effect = off > 0 ? more : off < 0 ? less : 'This is where Anna would start for you.';
+    const flag   = Math.abs(off) >= lim ? 'Beyond what Anna would usually suggest for you. Worth talking through.' : '';
     return `
-      <div class="sd-personality-card${on?' is-selected':''}" data-sd-action="personality" data-value="${i}">
-        <div class="sd-p-tag">ride personality ${i + 1}</div>
-        ${nameHtml}
-        ${taglineHtml}
-        <div class="sd-p-diffs">
-          <div class="sd-p-diffs-label">What's different</div>
-          ${diffsHtml}
+      <div class="sd-specrow">
+        <div class="sd-specrow__num">
+          <div class="sd-specrow__label">${esc(label)}</div>
+          <div class="sd-specrow__val"><span class="sd-specrow__big">${esc(f(val))}</span>${unit ? ` <span class="sd-specrow__u">${esc(unit)}</span>` : ''}</div>
+          <div class="sd-specrow__mark" style="color:${changed ? '#a9481f' : '#59616a'}">${esc(mark)}</div>
         </div>
-        <button class="sd-btn ${on ? btnCls(config.settings.buttonContinue) : btnCls(config.settings.buttonBack)} sd-btn--sm"
-          data-sd-action="personality" data-value="${i}" style="margin-top:auto;width:100%">
-          ${on ? '✓ Selected' : 'Select'}
-        </button>
+        <div class="sd-specrow__ctrl">
+          <button data-sd-action="spec-down" data-field="${field}" aria-label="Less ${esc(label.toLowerCase())}">−</button>
+          <button data-sd-action="spec-up" data-field="${field}" aria-label="More ${esc(label.toLowerCase())}">+</button>
+          <button class="sd-specrow__reset" data-sd-action="spec-reset" data-field="${field}">Reset</button>
+        </div>
+        <div class="sd-specrow__copy">
+          <div>${esc(effect)}</div>
+          <div class="sd-specrow__why"><strong>Why Anna started here:</strong> ${esc(why)}</div>
+          ${flag ? `<div class="sd-specrow__flag">${esc(flag)}</div>` : ''}
+          <button class="sd-specrow__ask" data-sd-action="spec-ask" data-field="${field}">Ask Anna about this</button>
+        </div>
       </div>`;
+  };
+
+  const rows = [
+    row('LENGTH', 'CM', 'len', selLen, recLen, 6, 'Longer: more stability at speed and more float; a little less quick in tight trees.', 'Shorter: quicker and easier to turn; less stable at speed.', `your height (${H}), your terrain and how you want it to feel.`),
+    row('WAIST', 'MM', 'waist', selWaist, recWaist, 10, 'Wider: more float in soft snow; slower edge to edge on hard snow.', 'Narrower: quicker edge to edge and more grip on firm snow; less float.', `${terr} and ${snow}.`),
+    row('RADIUS', 'M', 'radius', selRad, recRad, 3, 'Longer radius: bigger, faster arcs; more effort for short turns.', 'Shorter radius: tighter, quicker turns; can feel busy at speed.', `your ${turn} turns.`, x => Number(x).toFixed(1)),
+    row('STIFFNESS', '', 'stiff', selStiff, recStiff, 2, 'Stiffer: more hold and stability; more effort and less forgiving.', 'Softer: more forgiving and easier on joints; less hold at speed.', `your weight (${W})${jointText ? ' and your ' + jointText : ''}.`, x => STIFF[Math.max(0, Math.min(3, x))]),
+  ].join('');
+
+  const fig = `<figure class="sd-specfig">${renderSkiSVG(skiGeom(state, spec, { uid: 'spec', svgId: 'sd-spec-figure' }))}<figcaption>Your spec render · from the Wagner design app</figcaption></figure>`;
+  return `${fig}<p class="sd-specintro">Try a different number and see what it does. Anna's starting point stays marked; anything you change goes to her as a question, not an order.</p>${rows}`;
+}
+
+function resultsMaterials(state, config) {
+  const PKG    = ['Essential', 'Silver', 'Ultra'];
+  const choice = state.pkgChoice || PKG[0];
+  const cards  = PKG.map(nm => {
+    const blk   = (config.packageTiers || []).find(p => p.name === nm);
+    const blurb = blk && blk.blurb ? blk.blurb : '';
+    const on    = choice === nm;
+    return `<button class="sd-pkg${on ? ' is-on' : ''}" data-sd-action="pkg-pick" data-value="${esc(nm)}" aria-pressed="${on}">
+        <strong>${esc(nm)}</strong>${blurb ? `<span>${esc(blurb)}</span>` : ''}<span class="sd-pkg__price">[PRICE]</span>
+      </button>`;
   }).join('');
+  const pkgOn  = choice !== 'Essential';
+  const LAYERS = [['Topsheet', true], ['Fiberglass', true], ['CarbonWrap', pkgOn], ['Wood core', true], ['Fiberglass', true], ['Aramid', true], [pkgOn ? 'Super Durable Base' : 'Base', true]];
+  const layers = LAYERS.map(l => `<li style="color:${l[1] ? '#0b1118' : '#c9cfd3'}">${esc(l[0])}</li>`).join('');
+  return `
+    <p class="sd-matintro">Every Wagner starts with the same construction. Packages change what goes around the core.</p>
+    <div class="sd-pkgs">${cards}</div>
+    <div class="sd-layers"><ol class="sd-layers__list">${layers}</ol></div>
+    <dl class="sd-matdl">
+      <dt>CORE AND CONSTRUCTION</dt>
+      <dd>Sugar Maple and Aspen core, fiberglass structural layers and a Carbon Fiber Torsion Box, for a smooth, stable ride and a light feel.</dd>
+      <dt>OTHER CORES AND LAMINATES</dt>
+      <dd>Your ski designer can suggest others for how you ski. [CONFIRM OPTIONS WITH WAGNER] <button class="sd-inline-ask" data-sd-action="ask-core">Ask Anna</button></dd>
+    </dl>`;
+}
 
-  let constructionStr = spec.construction;
-  if (p.selectedMaterials) {
-    const matParts = [];
-    const coreM = p.selectedMaterials['core'], lamM = p.selectedMaterials['laminate'];
-    if (coreM) matParts.push(coreM.name);
-    if (lamM)  matParts.push(lamM.name);
-    if (matParts.length) constructionStr = matParts.join(' · ');
-  }
-  const specRows = [
-    ['Length range',   `${spec.lengthRange[0]} – ${spec.lengthRange[1]} cm`],
-    ['Waist width',    `${spec.waistRange[0]} – ${spec.waistRange[1]} mm`],
-    ['Sidecut radius', spec.sidecut],
-    ['Tip design',     spec.tipDesign],
-    ['Tail design',    spec.tailDesign],
-    ['Construction',   constructionStr],
-    ['Camber',         spec.camber],
-  ];
-  if (config.showPackages) specRows.push(['Recommended package', spec.pkg]);
+function resultsGraphics(state, config) {
+  const lib    = config.graphicsLibrary || [];
+  const cats   = ['All'].concat(lib.map(c => c.name));
+  const colIdx = state._graphicCol || 0;
+  const chips  = cats.map((label, i) => `<button class="sd-gchip${colIdx === i ? ' is-on' : ''}" data-sd-action="graphic-col" data-index="${i}" aria-pressed="${colIdx === i}">${esc(label)}</button>`).join('');
+  let products = [];
+  if (colIdx === 0) lib.forEach(c => (c.products || []).forEach(p => products.push(p)));
+  else if (lib[colIdx - 1]) products = lib[colIdx - 1].products || [];
 
-  const specHtml = specRows.map(r => `
-    <div class="sd-spec-row">
-      <span class="sd-spec-key">${esc(r[0])}</span>
-      <span class="sd-spec-val">${esc(r[1])}</span>
-    </div>`).join('');
-
-  const camberPills = ['Low', 'Medium', 'High'];
-  const camberHtml  = camberPills.map(l => {
-    const on = state.selectedCamber === l.toLowerCase();
-    return `<button class="sd-pill${on?' is-on':''}" data-sd-action="camber" data-value="${l.toLowerCase()}" aria-pressed="${on}">${esc(l)}</button>`;
+  const specOn   = !state.graphic;
+  const specTile = `<button class="sd-gtile${specOn ? ' is-on' : ''}" data-sd-action="pick-spec-render" aria-pressed="${specOn}">
+      <span class="sd-gtile__img sd-gtile__img--spec" aria-hidden="true"></span>
+      <span class="sd-gtile__name">Spec render</span><span class="sd-gtile__note">Default · Wagner design app</span>
+    </button>`;
+  const tiles = products.map(p => {
+    const on  = !!(state.graphic && state.graphic.handle === p.handle);
+    const img = p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy"/>` : '';
+    return `<button class="sd-gtile${on ? ' is-on' : ''}" data-sd-action="pick-graphic" data-handle="${esc(p.handle)}" aria-pressed="${on}">
+        <span class="sd-gtile__img">${img}</span>
+        <span class="sd-gtile__name">${esc(p.title)}</span>
+      </button>`;
   }).join('');
+  const total = lib.reduce((n, c) => n + (c.products ? c.products.length : 0), 0);
+  const note  = total ? `${total} graphics from Wagner's library.` : 'Graphics load from Wagner’s library once collections are connected.';
+  return `
+    <p class="sd-gintro">Your pair starts as the spec render from the Wagner design app. Browse every collection and tap a graphic to put it on your pair; tap the spec render to go back.</p>
+    <div class="sd-gchips">${chips}</div>
+    <div class="sd-gtiles">${specTile}${tiles}</div>
+    <p class="sd-gnote">${esc(note)}</p>
+    <p class="sd-gcustom">Have your own artwork or an idea? <button class="sd-inline-ask" data-sd-action="ask-art">Add it to your questions</button> <span class="sd-bracket">[CONFIRM CUSTOM ARTWORK OFFER]</span></p>`;
+}
 
-  const lMin = spec.lengthRange[0], lMax = spec.lengthRange[1];
-  const wMin = spec.waistRange[0],  wMax = spec.waistRange[1];
-  const lPos = lMax > lMin ? Math.round((state.selectedLength - lMin) / (lMax - lMin) * 100) : 50;
-  const wPos = wMax > wMin ? Math.round((state.selectedWaist  - wMin) / (wMax - wMin) * 100) : 50;
+function resultsSaveBlock(state) {
+  if (state.saveState === 'saving')  return `<p class="sd-save-status" aria-live="polite">Saving your design…</p>`;
+  if (state.saveState === 'saved')   return `<p class="sd-save-status" aria-live="polite">Saved — we emailed it to ${esc(state.email)}.</p>`;
+  if (state.saveState === 'pending') return `<p class="sd-save-status" aria-live="polite">Got it — we'll be in touch at ${esc(state.email)}.</p>`;
+  const err = state.errors.email ? `<p class="sd-save-err" role="alert">${esc(state.errors.email)}</p>` : '';
+  return `
+    <label class="sd-qaside__ql" for="sd-email">Or keep this sketch and your questions</label>
+    <div class="sd-qaside__qrow">
+      <input id="sd-email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(state.email)}" data-sd-action="email"/>
+      <button data-sd-action="save-submit">Save</button>
+    </div>
+    ${err}
+    <label class="sd-qaside__news"><input type="checkbox" data-sd-action="klaviyo-opt"${state.klaviyoOptIn ? ' checked' : ''}/> Also send me Wagner news. Optional.</label>`;
+}
 
-  const cats           = config.graphicCategories?.length ? config.graphicCategories : [{ name: 'House Graphics' }, { name: 'Artist Series' }, { name: 'James Niehues' }, { name: 'Wood Veneers' }];
-  const featuredGraphics = config.featuredGraphics?.length ? config.featuredGraphics : [];
-  let graphicStrip     = '';
-  for (let gfi = 0; gfi < 5; gfi++) {
-    const gfx = featuredGraphics[gfi];
-    graphicStrip += `<div class="sd-graphic-tile${gfi===0?' is-selected':''}"${gfx?.title?` title="${esc(gfx.title)}"`:''}>
-        ${gfx?.image ? `<img src="${esc(gfx.image)}" alt="${esc(gfx.title||'')}" loading="lazy" class="sd-graphic-tile-img">` : '<div class="sd-graphic-placeholder"></div>'}
-      </div>`;
-  }
-  graphicStrip += '<button class="sd-graphic-all" data-sd-action="open-graphics">+ All</button>';
+function renderResults(state, config, spec) {
+  const v     = computeBoard(state);
+  const r     = v.r;
+  const name  = v.nm;
+  const greet = name ? `${name}, here is` : 'Here is';
+  const len   = state.selectedLength || spec.lengthMid;
+  const tsName = (state.graphic && state.graphic.title) ? state.graphic.title : 'Spec render';
+  const skiH  = Math.round(620 * len / 195);
 
-  const activePF  = state._activePlayField;
-  const lDelta    = state.selectedLength - (state._recLength || spec.lengthMid);
-  const lDeltaMsg = activePF === 'length' && lDelta !== 0
-                  ? (lDelta < 0 ? SD_FIELD_INFO.length.shorter(lDelta) : SD_FIELD_INFO.length.longer(lDelta)) : '';
-  const wDelta    = state.selectedWaist - (state._recWaist || spec.waistMid);
-  const wDeltaMsg = activePF === 'waist' && wDelta !== 0
-                  ? (wDelta < 0 ? SD_FIELD_INFO.waist.narrower(wDelta) : SD_FIELD_INFO.waist.wider(wDelta)) : '';
-  const recCamber = state._recCamber || 'medium';
-  const cDeltaMsg = activePF === 'camber' && state.selectedCamber !== recCamber
-                  ? (SD_FIELD_INFO.camber[state.selectedCamber] || '') : '';
+  // Decision 5: show the stability-matched personality narrative as Anna's closing
+  // when it returns; board closing text is the fallback.
+  computePersonalities(state, spec, config.materials || []); // computed silently; saved with the design
+  const narr    = state.personalityNarratives;
+  const closing = (narr && narr[0] && narr[0].desc) ? narr[0].desc : v.closing;
+
+  const TABS = ['Specs', 'Materials', 'Graphics'];
+  const tabsHtml = TABS.map((label, i) =>
+    `<button role="tab" class="sd-rtab${state.tab === i ? ' is-on' : ''}" aria-selected="${state.tab === i}" data-sd-action="result-tab" data-index="${i}">${esc(label)}</button>`).join('');
+  let tabBody = '';
+  if (state.tab === 0)      tabBody = resultsSpecs(state, spec, r);
+  else if (state.tab === 1) tabBody = resultsMaterials(state, config);
+  else                      tabBody = resultsGraphics(state, config);
+
+  const qs = state.questions || [];
+  const questionsHtml = qs.length
+    ? qs.map(q => `<li>${esc(q)}</li>`).join('')
+    : '<li class="sd-q-empty">Nothing yet. Tap “Ask Anna about this” on anything you want to talk through.</li>';
 
   return `
-    <div class="sd-act sd-act--5">
-      <div class="sd-split sd-split--act5">
-        <div class="sd-hero-ski-col">
-          <div class="sd-eyebrow" style="margin-bottom:8px">${esc(name)} — here's the ski we'd build for you</div>
-          ${renderSkiSVG(skiParams(state, 5))}
-          <div class="sd-hero-tags">
-            ${config.showPackages ? `<span class="sd-tag">${esc(spec.pkg)} package</span>` : ''}
-            <span class="sd-tag">${state.selectedLength} cm · ${state.selectedWaist} mm</span>
-          </div>
-          <div style="display:flex;justify-content:center;margin-top:12px">
-            <button class="sd-btn sd-btn--ghost sd-btn--sm" data-sd-action="open-graphics">◇ Explore topsheet graphics →</button>
-          </div>
+    <div class="sd-act sd-act--results">
+      <section class="sd-reveal__head">
+        <div class="sd-reveal__headmain">
+          <p class="sd-reveal__eyebrow">Your Skier DNA · First sketch, not your final skis</p>
+          <h1 class="sd-reveal__title">${esc(greet)} <em>your starting point.</em></h1>
+          <p class="sd-reveal__intro">I sketched this from your answers. Push on it: change the numbers, try the build options, put a topsheet on it, and note anything you want to ask. Then we design the final pair together on a call. Nothing is built until you approve it.</p>
         </div>
-        <div class="sd-design-col">
-          <div class="sd-btn-row" style="margin-bottom:20px">
-            <button class="sd-btn ${btnCls(config.settings.buttonBack)} sd-btn--sm" data-sd-action="back">← Edit answers</button>
-          </div>
-          <div>
-            <h2 class="sd-h2">Three ways this ski could ride</h2>
-            <p class="sd-body">Pick the personality that sounds most like you.</p>
-          </div>
-          <div class="sd-personality-grid">${pcards}</div>
-          <div class="sd-desc-block">
-            ${narrativesLoading
-              ? '<div class="sd-skel" style="height:0.85em;width:52%;margin-bottom:8px;border-radius:4px"></div>'
-              : `<div class="sd-eyebrow">${esc(p.aiName || `Personality ${sel + 1}`)} — in your skier's words</div>`}
-            ${narrativesLoading
-              ? '<div class="sd-skel" style="height:3.5em;border-radius:4px" aria-label="Generating description…"></div>'
-              : `<p class="sd-body" style="line-height:1.65">${esc(p.desc)}</p>`}
-          </div>
-          <div class="sd-2col-grid">
-            <div class="sd-spec-sheet">
-              <div class="sd-spec-head"><span class="sd-eyebrow" style="margin:0">Recommended spec — ranges, not fixed</span></div>
-              ${specHtml}
-            </div>
-            <div class="sd-explore-controls">
-              <div class="sd-eyebrow">Play with it</div>
-              <div class="sd-field">
-                <div class="sd-label-row">
-                  <label class="sd-label">Length — ${state.selectedLength} cm</label>
-                  <button class="sd-info-btn" data-sd-action="toggle-tip" aria-label="About ski length" tabindex="0">ⓘ</button>
-                  <div class="sd-tooltip" role="tooltip">${SD_FIELD_INFO.length.info}</div>
-                </div>
-                <div class="sd-slider-wrap"><div class="sd-slider">
-                  <div class="sd-track"></div>
-                  <div class="sd-fillbar" style="width:${lPos}%"></div>
-                  <div class="sd-knob" style="left:${lPos}%" aria-hidden="true"></div>
-                  <input type="range" min="${lMin}" max="${lMax}" value="${state.selectedLength}" class="sd-range-input" data-sd-action="selected-length" aria-label="Ski length"/>
-                </div><div class="sd-stops"><span>${lMin}</span><span>${lMax}</span></div></div>
-                <div class="sd-delta-msg" data-sd-delta="length">${esc(lDeltaMsg)}</div>
-              </div>
-              <div class="sd-field">
-                <div class="sd-label-row">
-                  <label class="sd-label">Waist width — ${state.selectedWaist} mm</label>
-                  <button class="sd-info-btn" data-sd-action="toggle-tip" aria-label="About waist width" tabindex="0">ⓘ</button>
-                  <div class="sd-tooltip" role="tooltip">${SD_FIELD_INFO.waist.info}</div>
-                </div>
-                <div class="sd-slider-wrap"><div class="sd-slider">
-                  <div class="sd-track"></div>
-                  <div class="sd-fillbar" style="width:${wPos}%"></div>
-                  <div class="sd-knob" style="left:${wPos}%" aria-hidden="true"></div>
-                  <input type="range" min="${wMin}" max="${wMax}" value="${state.selectedWaist}" class="sd-range-input" data-sd-action="selected-waist" aria-label="Waist width"/>
-                </div><div class="sd-stops"><span>${wMin}</span><span>${wMax}</span></div></div>
-                <div class="sd-delta-msg" data-sd-delta="waist">${esc(wDeltaMsg)}</div>
-              </div>
-              <div class="sd-field">
-                <div class="sd-label-row" style="margin-bottom:8px">
-                  <div class="sd-label">Camber</div>
-                  <button class="sd-info-btn" data-sd-action="toggle-tip" aria-label="About camber" tabindex="0">ⓘ</button>
-                  <div class="sd-tooltip" role="tooltip">${SD_FIELD_INFO.camber.info}</div>
-                </div>
-                <div class="sd-pills">${camberHtml}</div>
-                ${cDeltaMsg ? `<div class="sd-delta-msg">${esc(cDeltaMsg)}</div>` : ''}
-              </div>
-              <div class="sd-field">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-                  <div class="sd-label-row">
-                    <div class="sd-label">Topsheet graphic</div>
-                    <button class="sd-info-btn" data-sd-action="toggle-tip" aria-label="About topsheet graphics" tabindex="0">ⓘ</button>
-                    <div class="sd-tooltip" role="tooltip">${SD_FIELD_INFO.graphic.info}</div>
-                  </div>
-                  <button class="sd-link" data-sd-action="open-graphics">Explore graphics →</button>
-                </div>
-                <div class="sd-hint" style="margin-bottom:8px">Featured · ${esc(cats[0].name)}</div>
-                <div class="sd-graphic-strip">${graphicStrip}</div>
-              </div>
-            </div>
-          </div>
-          <div class="sd-cta-row">
-            <button class="sd-btn ${btnCls(config.settings.buttonContinue)} sd-btn--lg" data-sd-action="open-book">Book my design call</button>
-            <button class="sd-btn ${btnCls(config.settings.buttonCta)} sd-btn--lg" data-sd-action="open-save">Email me this design</button>
-          </div>
-          <div style="text-align:center;margin-top:12px">
-            <button class="sd-btn sd-btn--link" data-sd-action="new-design">Start a new design →</button>
-          </div>
+        <button class="sd-btn sd-btn--dark sd-reveal__cta" data-sd-action="open-book">Schedule a Call with Anna</button>
+      </section>
+      <div class="sd-reveal__body">
+        <div class="sd-pair-col">
+          <p class="sd-pair-col__eyebrow">Your pair · ${esc(tsName)}</p>
+          <div class="sd-pair-stage" style="--sd-ski-h:${skiH}px">${renderPair(state, spec)}</div>
+          <p class="sd-pair-col__cap">Drawn to scale at ${len} cm, as the Wagner design app renders it. Pick a graphic to preview it on your pair.</p>
         </div>
-      </div>
-      <div class="sd-sticky-cta">
-        <button class="sd-btn ${btnCls(config.settings.buttonContinue)} sd-btn--block" data-sd-action="open-book">Book my design call</button>
-        <button class="sd-btn sd-btn--link" data-sd-action="open-save">Email me this design</button>
-        <button class="sd-btn sd-btn--link" data-sd-action="new-design">Start a new design →</button>
+        <main class="sd-reveal__main">
+          <div class="sd-rtabs" role="tablist" aria-label="Explore your skis">${tabsHtml}</div>
+          <div class="sd-rtab-body">${tabBody}</div>
+        </main>
+        <aside class="sd-qaside" aria-label="Your questions and next step">
+          <p class="sd-qaside__eyebrow">Your Skier DNA</p>
+          <p class="sd-qaside__dna">${esc(v.dnaSentence)}</p>
+          <p class="sd-qaside__eyebrow">Questions for your call · ${qs.length}</p>
+          <ol class="sd-qaside__list">${questionsHtml}</ol>
+          <label class="sd-qaside__ql" for="sd-draftq">Ask anything else</label>
+          <div class="sd-qaside__qrow">
+            <input id="sd-draftq" type="text" placeholder="Your question" value="${esc(state.draftQ)}" data-sd-action="draftq"/>
+            <button data-sd-action="add-question">Add</button>
+          </div>
+          <div class="sd-qaside__anna">
+            <div class="sd-qaside__avatar" aria-hidden="true">A</div>
+            <p>${esc(closing)} <span class="sd-qaside__sig">Anna · Ski designer</span></p>
+          </div>
+          <button class="sd-btn sd-btn--dark sd-qaside__call" data-sd-action="open-book">Schedule a Call with Anna</button>
+          ${resultsSaveBlock(state)}
+          <button class="sd-qaside__restart" data-sd-action="restart">Change an answer</button>
+        </aside>
       </div>
     </div>`;
 }
@@ -1326,16 +1257,21 @@ function renderSaveModal(state, config) {
 // ── render ─────────────────────────────────────────────────────────────────────
 function render(root, state, config) {
   let spec = null;
-  if (state.act === 5) {
+  if (state.step === 8) {
     spec = computeSpec(state);
+    const r = refineSpec(state, spec);
     if (!state._specInited) {
       state.selectedLength    = spec.lengthMid;
       state.selectedWaist     = spec.waistMid;
+      state.selectedRadius    = r.radius;
+      state.selectedStiffness = r.stiffLvl;
       state._recLength        = spec.lengthMid;
       state._recWaist         = spec.waistMid;
+      state._recRadius        = r.radius;
+      state._recStiffness     = r.stiffLvl;
       state._recCamber        = 'medium';
-      state._activePlayField  = null;
       state._specInited       = true;
+      if (!state.pkgChoice) state.pkgChoice = spec.pkg;  // decision 6: preselect computeSpec().pkg
     }
   }
 
@@ -1344,15 +1280,16 @@ function render(root, state, config) {
     actHtml = renderDesignPicker(state, config);
   } else if (state.loading) {
     actHtml = renderLoading(state.loadingExtended);
+  } else if (state.step === 0) {
+    actHtml = renderArrival(state, config);
+  } else if (state.step >= 1 && state.step <= 7) {
+    actHtml = renderFitting(state, config);
   } else {
-    switch (state.act) {
-      case 1: actHtml = renderAct1(state, config); break;
-      case 2: actHtml = renderAct2(state, config); break;
-      case 3: actHtml = renderAct3(state, config); break;
-      case 4: actHtml = renderAct4(state, config); break;
-      case 5: actHtml = renderAct5(state, config, spec); break;
-    }
+    actHtml = renderResults(state, config, spec);
   }
+
+  const showRoute = !state.showDesignPicker && !state.loading && state.step >= 1 && state.step <= 7;
+  const routeHtml = showRoute ? renderRouteBar(computeBoard(state)) : '';
 
   const resumeCopy = state.resumeSource === 'url'
     ? "We've reopened your saved design — pick up right where you left off."
@@ -1370,19 +1307,19 @@ function render(root, state, config) {
   const selStart  = activeId && document.activeElement.tagName === 'INPUT' ? document.activeElement.selectionStart : null;
   const selEnd    = activeId && document.activeElement.tagName === 'INPUT' ? document.activeElement.selectionEnd   : null;
   const scrollTop = root.scrollTop;
-  const prevDesignCol = root.querySelector('.sd-design-col');
-  const designColScrollTop = prevDesignCol ? prevDesignCol.scrollTop : 0;
+  const preserveSel = root.querySelector('.sd-reveal__main');
+  const mainScrollTop = preserveSel ? preserveSel.scrollTop : 0;
 
   root.innerHTML =
     resumeHtml +
-    renderSubHeader(state, config.copy || {}) +
+    routeHtml +
     `<div class="sd-acts-wrap">${actHtml}</div>` +
     modalsHtml;
 
   root.scrollTop = scrollTop;
-  if (designColScrollTop) {
-    const newDesignCol = root.querySelector('.sd-design-col');
-    if (newDesignCol) newDesignCol.scrollTop = designColScrollTop;
+  if (mainScrollTop) {
+    const m = root.querySelector('.sd-reveal__main');
+    if (m) m.scrollTop = mainScrollTop;
   }
   if (activeId) {
     const el = root.querySelector('#' + activeId);
@@ -1394,216 +1331,225 @@ function render(root, state, config) {
 }
 
 // ── event handling ─────────────────────────────────────────────────────────────
+// ── results spec steppers ────────────────────────────────────────────────────────
+function specBounds(state) {
+  const spec = computeSpec(state), r = refineSpec(state, spec);
+  return {
+    len:    { rec: spec.lengthMid, step: 1,   min: spec.lengthMid - 12, max: spec.lengthMid + 12 },
+    waist:  { rec: spec.waistMid,  step: 2,   min: spec.waistMid - 20,  max: spec.waistMid + 20 },
+    radius: { rec: r.radius,       step: 0.5, min: Math.round((r.radius - 6) * 10) / 10, max: Math.round((r.radius + 6) * 10) / 10 },
+    stiff:  { rec: r.stiffLvl,     step: 1,   min: 0, max: 3 },
+  };
+}
+function specBump(state, field, dir) {
+  const b = specBounds(state)[field]; if (!b) return;
+  if (field === 'len')         { const v = (state.selectedLength    != null ? state.selectedLength    : b.rec) + dir * b.step; state.selectedLength    = Math.max(b.min, Math.min(b.max, v)); }
+  else if (field === 'waist')  { const v = (state.selectedWaist     != null ? state.selectedWaist     : b.rec) + dir * b.step; state.selectedWaist     = Math.max(b.min, Math.min(b.max, v)); }
+  else if (field === 'radius') { let v = (state.selectedRadius      != null ? state.selectedRadius     : b.rec) + dir * b.step; v = Math.round(v * 10) / 10; state.selectedRadius = Math.max(b.min, Math.min(b.max, v)); }
+  else if (field === 'stiff')  { const v = (state.selectedStiffness != null ? state.selectedStiffness : b.rec) + dir * b.step; state.selectedStiffness = Math.max(0, Math.min(3, v)); }
+}
+function specReset(state, field) {
+  const bs = specBounds(state);
+  if (field === 'len')         state.selectedLength    = bs.len.rec;
+  else if (field === 'waist')  state.selectedWaist     = bs.waist.rec;
+  else if (field === 'radius') state.selectedRadius    = bs.radius.rec;
+  else if (field === 'stiff')  state.selectedStiffness = bs.stiff.rec;
+}
+function specAskText(state, field) {
+  const bs = specBounds(state), STIFF = ['Medium-', 'Medium', 'Medium+', 'Stiff'];
+  const map = {
+    len:    { label: 'length',    unit: 'cm', start: bs.len.rec,    val: state.selectedLength,    f: x => x },
+    waist:  { label: 'waist',     unit: 'mm', start: bs.waist.rec,  val: state.selectedWaist,     f: x => x },
+    radius: { label: 'radius',    unit: 'm',  start: bs.radius.rec, val: state.selectedRadius,    f: x => Number(x).toFixed(1) },
+    stiff:  { label: 'stiffness', unit: '',   start: bs.stiff.rec,  val: state.selectedStiffness, f: x => STIFF[Math.max(0, Math.min(3, x))] },
+  }[field];
+  if (!map) return '';
+  const changed = map.val != null && map.val !== map.start;
+  const raw = !changed
+    ? `Why ${map.f(map.start)} ${map.unit} for my ${map.label}?`
+    : `What would ${map.f(map.val)} ${map.unit} ${map.label} do instead of ${map.f(map.start)}?`;
+  return raw.replace(/\s+/g, ' ').replace(' ?', '?').trim();
+}
+function addQuestion(state, text) {
+  const t = (text || '').replace(/\s+/g, ' ').replace(' ?', '?').trim();
+  if (t && (state.questions || []).indexOf(t) < 0) {
+    state.questions = (state.questions || []).concat([t]);
+    state.personalNotes = composePersonalNotes(state);
+  }
+}
+function findGraphic(config, handle) {
+  const lib = config.graphicsLibrary || [];
+  for (let i = 0; i < lib.length; i++) {
+    const p = (lib[i].products || []).find(x => x.handle === handle);
+    if (p) return p;
+  }
+  return null;
+}
+function openBookDialog(state) {
+  const bookDlg = document.getElementById('sd-book-dialog');
+  if (!bookDlg) return;
+  const spec = computeSpec(state), r = refineSpec(state, spec);
+  const len   = state.selectedLength || spec.lengthMid;
+  const waist = state.selectedWaist  || spec.waistMid;
+  const rad   = (state.selectedRadius != null ? state.selectedRadius : r.radius);
+  const summary = `${state.pkgChoice || spec.pkg} package · ${len} cm · ${waist} mm waist · radius ${Number(rad).toFixed(1)} m`;
+  const summaryEl = bookDlg.querySelector('.sd-book-dialog__summary');
+  if (summaryEl) summaryEl.textContent = summary;
+  const iframeEl = document.getElementById('sd-book-iframe');
+  if (iframeEl) { const baseUrl = iframeEl.src.split('?')[0]; iframeEl.src = `${baseUrl}?sd_design=${encodeURIComponent(summary)}`; }
+  bookDlg.showDialog();
+}
+
+// ── event handling (board step model) ────────────────────────────────────────────
 function dispatch(e, root, state, config, scheduleRender) {
   const target = e.target.closest('[data-sd-action]');
   if (!target) return;
-
   const action = target.dataset.sdAction;
-  // Block backdrop close when the click originated inside the modal box (not on a button).
-  if (action === 'close-save' && target.classList.contains('sd-modal-backdrop') && e.target.closest('[data-sd-modal]')) return;
+  const value  = target.dataset.value;
+  const index  = target.dataset.index !== undefined ? parseInt(target.dataset.index, 10) : null;
 
-  const value = target.dataset.value;
+  const advance = (n) => {
+    state.step = n; state.errors = {}; root.scrollTo(0, 0);
+    state.personalNotes = composePersonalNotes(state);
+    fireAnalytics('dna_step', { step: n, name: BOARD_ROUTE[n - 1] || '' });
+    syncDna(state, config);
+  };
 
   switch (action) {
-    case 'name': {
-      state.name = target.value;
-      const btn = root.querySelector('[data-sd-action="act1-continue"]');
-      if (btn) {
-        const ok = state.name.trim().length > 0 && state.email.trim().length > 0;
-        btn.disabled = !ok;
-        btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-      }
-      return;
-    }
-    case 'act1-continue': {
-      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      const act1Errs = {};
-      if (!state.name.trim())             act1Errs.name  = 'We just need a first name to continue.';
-      if (!emailRe.test(state.email.trim())) act1Errs.email = 'Please enter a valid email address.';
-      if (Object.keys(act1Errs).length) { state.errors = act1Errs; break; }
-      state.errors = {}; state.act = 2; root.scrollTo(0, 0); fireAnalytics('act_transition', { to: 2 }); syncDna(state, config);
-      break;
-    }
+    // arrival
+    case 'name':  state.name = target.value; return;
+    case 'begin': advance(1); break;
 
-    case 'back':
-      if (state.act === 5) { state.personalityNarratives = null; state.personalityNarrativesLoading = false; state._specInited = false; state._activePlayField = null; }
-      if (state.act > 1)   { state.act--; state.errors = {}; root.scrollTo(0, 0); }
-      return scheduleRender();
-
-    case 'toggle-region': {
-      const idx = state.regions.indexOf(value);
-      if (idx >= 0) state.regions.splice(idx, 1);
-      else if (state.regions.length < 3) state.regions.push(value);
-      if (state.regions.length > 0) delete state.errors.regions;
+    // step navigation
+    case 'prev-step':
+      if (state.step === 8) { state.personalityNarratives = null; state.personalityNarrativesLoading = false; state._specInited = false; }
+      if (state.step > 0) { state.step--; state.errors = {}; root.scrollTo(0, 0); }
       break;
-    }
-    case 'toggle-daytype': {
-      const idx = state.dayTypes.indexOf(value);
-      if (idx >= 0) state.dayTypes.splice(idx, 1);
-      else state.dayTypes.push(value);
-      if (state.dayTypes.length > 0) delete state.errors.dayTypes;
-      break;
-    }
-    case 'toggle-terrain': {
-      const idx = state.terrain.indexOf(value);
-      if (idx >= 0) state.terrain.splice(idx, 1);
-      else if (state.terrain.length < 3) state.terrain.push(value);
-      if (state.terrain.length > 0) delete state.errors.terrain;
-      break;
-    }
-    case 'act2-continue': {
-      const errs = {};
-      if (!state.regions.length)  errs.regions  = 'Pick at least one region where you ski.';
-      if (!state.dayTypes.length) errs.dayTypes  = 'Choose at least one type of day.';
-      if (!state.terrain.length)  errs.terrain   = 'Pick at least one type of terrain.';
-      if (Object.keys(errs).length) { state.errors = errs; break; }
-      state.errors = {};
-      state.act    = 3;
-      root.scrollTo(0, 0);
-      fireAnalytics('act_transition', { to: 3 });
-      syncDna(state, config);
-      break;
-    }
-    case 'stability':
-      state.stability = parseInt(target.value, 10) / 100;
-      break;
-
-    case 'ski-brand':   state.currentSki = Object.assign({}, state.currentSki, { brand:  target.value }); return;
-    case 'ski-model':   state.currentSki = Object.assign({}, state.currentSki, { model:  target.value }); return;
-    case 'ski-year':    state.currentSki = Object.assign({}, state.currentSki, { year:   target.value }); return;
-    case 'ski-length':  state.currentSki = Object.assign({}, state.currentSki, { length: target.value }); return;
-    case 'ski-likes':   state.currentSkiLikes        = target.value; return;
-    case 'ski-improve': state.currentSkiImprovements = target.value; return;
-
-    case 'bindings':      state.bindings = value; break;
-    case 'act3-continue': state.act = 4; state.errors = {}; root.scrollTo(0, 0); fireAnalytics('act_transition', { to: 4 }); syncDna(state, config); break;
-
-    case 'height':      state.heightVal  = target.value; if (state.errors.height) delete state.errors.height; return;
-    case 'height-in':   state.heightIn   = target.value; if (state.errors.height) delete state.errors.height; return;
-    case 'height-unit':
-      if (value !== state.heightUnit) { state.heightUnit = value; state.heightVal = ''; state.heightIn = ''; delete state.errors.height; }
-      break;
-    case 'weight':      state.weightVal  = target.value; if (state.errors.weight) delete state.errors.weight; return;
-    case 'weight-unit':
-      if (value !== state.weightUnit) { state.weightUnit = value; state.weightVal = ''; delete state.errors.weight; }
-      break;
-    case 'age':         state.age           = target.value; return;
-    case 'bsl':         state.bsl           = target.value; return;
-    case 'ability':     state.ability       = value; delete state.errors.ability; break;
-    case 'notes':       state.personalNotes = target.value; return;
-
-    case 'act4-continue': {
-      const errs = {};
-      const hasHeight = state.heightUnit === 'ft'
-        ? (parseFloat(state.heightVal) > 0 || parseFloat(state.heightIn) > 0)
-        : parseFloat(state.heightVal) > 0;
-      if (!hasHeight) errs.height = 'Please enter your height.';
-      if (!state.weightVal || parseFloat(state.weightVal) <= 0) errs.weight = 'Please enter your weight.';
-      if (!state.ability) errs.ability = 'Please select your skier ability level.';
-      if (Object.keys(errs).length) { state.errors = errs; break; }
-
+    case 'next-step':
+      if (state.step < 7) { advance(state.step + 1); break; }
+      // step 7 → results: loading gate + personality narratives (preserved engine path)
       state.loading = true; state.loadingExtended = false; state.errors = {};
       state.personalityNarratives = null; state.personalityNarrativesLoading = false;
-      scheduleRender();
-      root.scrollTo(0, 0);
-
-      const gate = { timer: false, fetch: false };
-      const tryTransition = () => {
-        if (!gate.timer || !gate.fetch) return;
-        state.loading = false; state.loadingExtended = false;
-        state.act = 5; state._specInited = false;
-        scheduleRender();
-        fireAnalytics('act_transition', { to: 5 });
-        syncDna(state, config);
-      };
-      setTimeout(() => {
-        gate.timer = true;
-        if (!gate.fetch) { state.loadingExtended = true; scheduleRender(); }
-        tryTransition();
-      }, 2200);
-      fetchPersonalityNarratives(state, config, () => { gate.fetch = true; tryTransition(); });
-      return;
-    }
-
-    case 'personality':     state.personality    = parseInt(value, 10); fireAnalytics('personality_select', { index: state.personality }); break;
-    case 'camber':          state._activePlayField = 'camber'; state.selectedCamber = value; break;
-    case 'selected-length': state._activePlayField = 'length'; state.selectedLength = parseInt(target.value, 10); break;
-    case 'selected-waist':  state._activePlayField = 'waist';  state.selectedWaist  = parseInt(target.value, 10); break;
-
-    case 'toggle-tip': {
-      const row = target.closest('.sd-label-row');
-      const wasOpen = row?.classList.contains('is-open');
-      root.querySelectorAll('.sd-label-row.is-open').forEach(r => r.classList.remove('is-open'));
-      if (!wasOpen && row) row.classList.add('is-open');
-      return;
-    }
-
-    case 'new-design':  startNewDesign(state); break;
-    case 'open-design': openDesign(state, config, value, scheduleRender); return;
-
-    case 'open-save':
-      state.saveModalOpen = true;
-      state.errors = {};
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) {
-        // Email already captured in Act 1 — save immediately, skip the form
-        handleSave(state, config, scheduleRender);
-        return;
+      state.personalNotes = composePersonalNotes(state);
+      scheduleRender(); root.scrollTo(0, 0);
+      {
+        const gate = { timer: false, fetch: false };
+        const tryT = () => {
+          if (!gate.timer || !gate.fetch) return;
+          state.loading = false; state.loadingExtended = false; state.step = 8; state._specInited = false;
+          scheduleRender(); fireAnalytics('dna_step', { step: 8, name: 'Your skis' }); syncDna(state, config);
+        };
+        setTimeout(() => { gate.timer = true; if (!gate.fetch) { state.loadingExtended = true; scheduleRender(); } tryT(); }, 2200);
+        fetchPersonalityNarratives(state, config, () => { gate.fetch = true; tryT(); });
       }
-      state.saveState = 'idle';
+      return;
+
+    // step 1 · You
+    case 'units-toggle': {
+      if (value === state.heightUnit) return;
+      if (value === 'cm') {
+        state.heightVal = String(heightCm(state)); state.heightIn = ''; state.heightUnit = 'cm';
+        state.weightVal = String(weightKg(state)); state.weightUnit = 'kg';
+      } else {
+        const totIn = Math.round(heightCm(state) / 2.54);
+        state.heightVal = String(Math.floor(totIn / 12)); state.heightIn = String(totIn % 12); state.heightUnit = 'ft';
+        state.weightVal = String(Math.round(weightKg(state) * 2.20462)); state.weightUnit = 'lb';
+      }
       break;
-    case 'close-save': state.saveModalOpen = false; state.errors = {}; break;
+    }
+    case 'height-step': {
+      const dir = target.dataset.dir === 'up' ? 1 : -1;
+      if (state.heightUnit === 'ft') {
+        let totIn = (parseInt(state.heightVal, 10) || 0) * 12 + (parseInt(state.heightIn, 10) || 0) + dir;
+        totIn = Math.max(48, Math.min(84, totIn));
+        state.heightVal = String(Math.floor(totIn / 12)); state.heightIn = String(totIn % 12);
+      } else {
+        let cm = (parseInt(state.heightVal, 10) || 0) + dir; cm = Math.max(140, Math.min(215, cm)); state.heightVal = String(cm);
+      }
+      break;
+    }
+    case 'weight-step': {
+      const dir = target.dataset.dir === 'up' ? 1 : -1;
+      let n = (parseInt(state.weightVal, 10) || 0) + dir;
+      n = state.weightUnit === 'lb' ? Math.max(80, Math.min(330, n)) : Math.max(36, Math.min(150, n));
+      state.weightVal = String(n);
+      break;
+    }
+    case 'age-pick': state.ageRange = BOARD_AGES[index]; break;
 
-    case 'open-book': {
-      const bookDlg = document.getElementById('sd-book-dialog');
-      if (bookDlg) {
-        const spec2    = state.act === 5 ? computeSpec(state) : null;
-        const pkg      = spec2?.pkg || 'Silver';
-        const summary  = `${pkg} package · ${state.selectedLength} cm · ${state.selectedWaist} mm waist · ${state.selectedCamber} camber · Personality ${state.personality + 1}`;
-        const summaryEl = bookDlg.querySelector('.sd-book-dialog__summary');
-        if (summaryEl) summaryEl.textContent = summary;
-        const iframeEl = document.getElementById('sd-book-iframe');
-        if (iframeEl) {
-          const baseUrl = iframeEl.src.split('?')[0];
-          iframeEl.src  = `${baseUrl}?sd_design=${encodeURIComponent(summary)}`;
-        }
-        bookDlg.showDialog();
-      }
-      return;
+    // step 2 · History
+    case 'joint-toggle': {
+      const label = BOARD_JOINTS[index];
+      let j = state.joints.slice();
+      if (label === 'Nothing to report') j = (j.indexOf(label) >= 0) ? [] : ['Nothing to report'];
+      else { j = j.filter(x => x !== 'Nothing to report'); j = (j.indexOf(label) >= 0) ? j.filter(x => x !== label) : j.concat([label]); }
+      state.joints = j; mapBoardToEngine(state); break;
     }
-    case 'close-book': {
-      const bookDlg = document.getElementById('sd-book-dialog');
-      if (bookDlg) bookDlg.closeDialog();
-      return;
+    case 'years-pick': state.years = BOARD_YEARS[index]; mapBoardToEngine(state); break;
+
+    // step 3 · Mountain
+    case 'toggle-region': {
+      const i = state.regions.indexOf(value);
+      if (i >= 0) state.regions.splice(i, 1); else if (state.regions.length < 3) state.regions.push(value);
+      state.personalNotes = composePersonalNotes(state); break;
     }
-    case 'open-graphics': {
-      const gvOverlay = document.getElementById('sd-graphics-overlay');
-      if (gvOverlay) {
-        gvOverlay.hidden = false;
-        document.body.style.overflow = 'hidden';
-        const closeBtn = gvOverlay.querySelector('[data-sd-gv-close]');
-        if (closeBtn) closeBtn.focus();
-      }
-      return;
+    case 'terrain-pick': state.terrainCard = index; mapBoardToEngine(state); break;
+
+    // step 4 · Turn
+    case 'turn-pick': state.turnShape = index; state.selectedRadius = BOARD_RADII[index]; break;
+
+    // steps 5–7
+    case 'snow-pick': state.snow = index; mapBoardToEngine(state); break;
+    case 'feel-pick': state.feel = index; mapBoardToEngine(state); break;
+    case 'goal-pick': state.goal = BOARD_GOALS[index].label; state.personalNotes = composePersonalNotes(state); break;
+
+    // results · tabs
+    case 'result-tab': state.tab = index; return scheduleRender();
+
+    // results · specs
+    case 'spec-up':    specBump(state, target.dataset.field, 1);  break;
+    case 'spec-down':  specBump(state, target.dataset.field, -1); break;
+    case 'spec-reset': specReset(state, target.dataset.field);    break;
+    case 'spec-ask':   addQuestion(state, specAskText(state, target.dataset.field)); break;
+
+    // results · materials
+    case 'pkg-pick': state.pkgChoice = value; break;
+    case 'ask-core': addQuestion(state, 'Which core and laminates would you suggest for how I ski?'); break;
+
+    // results · graphics
+    case 'graphic-col':       state._graphicCol = index; break;
+    case 'pick-spec-render':  state.graphic = null; break;
+    case 'pick-graphic': {
+      const prod = findGraphic(config, target.dataset.handle);
+      if (prod) state.graphic = { handle: prod.handle, variantId: prod.variantId || '', title: prod.title, image: prod.image };
+      break;
+    }
+    case 'ask-art': addQuestion(state, 'Can I bring my own artwork or idea for the topsheet?'); break;
+
+    // results · questions
+    case 'draftq': state.draftQ = target.value; return;
+    case 'add-question': {
+      const t = (state.draftQ || '').trim();
+      if (t) { addQuestion(state, t); state.draftQ = ''; }
+      break;
     }
 
-    case 'email': {
-      state.email = target.value; state.emailSuggestion = null;
-      if (state.act === 1) {
-        const btn = root.querySelector('[data-sd-action="act1-continue"]');
-        if (btn) {
-          const ok = state.name.trim().length > 0 && state.email.trim().length > 0;
-          btn.disabled = !ok;
-          btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-        }
-      }
-      return;
-    }
+    // results · email save
+    case 'email':       state.email = target.value; state.emailSuggestion = null; return;
     case 'klaviyo-opt': state.klaviyoOptIn = target.checked; return;
-    case 'save-submit': handleSave(state, config, scheduleRender); return;
+    case 'save-submit': state.personalNotes = composePersonalNotes(state); handleSave(state, config, scheduleRender); return;
+
+    case 'restart': state.step = 1; state.errors = {}; root.scrollTo(0, 0); break;
+
+    // booking
+    case 'open-book':  openBookDialog(state); return;
+    case 'close-book': { const d = document.getElementById('sd-book-dialog'); if (d) d.closeDialog(); return; }
+
+    // picker / resume
+    case 'new-design':  startNewDesign(state); state.step = 0; break;
+    case 'open-design': openDesign(state, config, value, scheduleRender); return;
     case 'close-resume': state.resumeBanner = false; break;
-    case 'accept-suggestion':
-      if (state.emailSuggestion) { state.email = state.emailSuggestion; state.emailSuggestion = null; }
-      break;
+    case 'accept-suggestion': if (state.emailSuggestion) { state.email = state.emailSuggestion; state.emailSuggestion = null; } break;
 
     default: return;
   }
@@ -1682,7 +1628,7 @@ async function handleSave(state, config, scheduleRender) {
         klaviyo_list_id:     config.settings?.klaviyoListId || '',
         shopify_customer_id: config.settings?.shopifyCustomerId || '',
         state:               state,
-        spec:                computeSpec(state),
+        spec:                refineSpec(state, computeSpec(state)),
         image,
       }),
     })
@@ -1861,7 +1807,7 @@ function boot(root) {
   const sdDesign = urlParams.get('sd_design');
   state.savedDesigns = config.savedDesigns || [];
   if (sdDesign) {
-    state.resumeBanner = true; state.resumeSource = 'url'; state.act = 5;
+    state.resumeBanner = true; state.resumeSource = 'url'; state.step = 8;
     const apiBase = config.settings?.apiBase || '';
     if (apiBase) {
       fetch(`${apiBase}/api/designs/${encodeURIComponent(sdDesign)}`)
@@ -1871,7 +1817,7 @@ function boot(root) {
           const savedDesigns = state.savedDesigns;
           Object.assign(state, data.state);
           state.savedDesigns = savedDesigns;
-          state.act = 5;
+          state.step = 8;
           saveSession(state);
           scheduleRender();
         })
@@ -1881,7 +1827,9 @@ function boot(root) {
     const saved = loadSession();
     if (saved) {
       PERSIST_KEYS.forEach(k => { if (saved[k] !== undefined) state[k] = saved[k]; });
-      if (state.act > 1) { state.resumeBanner = true; state.resumeSource = 'local'; }
+      // Migrate pre-step sessions (act-based) to the step model
+      if (saved.step === undefined && saved.act) state.step = saved.act >= 5 ? 8 : 1;
+      if (state.step > 0) { state.resumeBanner = true; state.resumeSource = 'local'; }
     } else if (state.savedDesigns.length > 0) {
       // Logged-in customer with prior designs, no active local session — show picker
       state.showDesignPicker = true;
@@ -1891,6 +1839,14 @@ function boot(root) {
   // Pre-fill email for logged-in Shopify customers
   if (config.settings.shopifyCustomerEmail && !state.email) {
     state.email = config.settings.shopifyCustomerEmail;
+  }
+
+  // ?graphic=<handle> (from the graphics pages) preselects that graphic and the Graphics tab
+  const gParam = urlParams.get('graphic');
+  if (gParam) {
+    const prod = findGraphic(config, gParam);
+    if (prod) state.graphic = { handle: prod.handle, variantId: prod.variantId || '', title: prod.title, image: prod.image };
+    state.tab = 2;
   }
 
   // rAF-throttled render — saves session after every paint
@@ -1912,45 +1868,10 @@ function boot(root) {
     dispatch(e, root, state, config, scheduleRender);
   });
 
-  // input / change (sliders, text inputs, checkboxes)
+  // input — text fields (name, draftq, email). No re-render: these update state only.
   root.addEventListener('input', e => {
-    const t = e.target, action = t.dataset.sdAction;
-    if (!action) return;
-    if (action === 'stability' || action === 'selected-length' || action === 'selected-waist') {
-      const min = parseFloat(t.min) || 0, max = parseFloat(t.max) || 100;
-      const pct = max > min ? ((parseFloat(t.value) - min) / (max - min)) * 100 : 50;
-      const slider = t.closest('.sd-slider');
-      if (slider) {
-        const knob = slider.querySelector('.sd-knob');
-        const fill = slider.querySelector('.sd-fillbar');
-        if (knob) knob.style.left  = `${pct}%`;
-        if (fill) fill.style.width = `${pct}%`;
-      }
-      if (action === 'stability') {
-        state.stability = parseFloat(t.value) / 100;
-      } else if (action === 'selected-length') {
-        state._activePlayField = 'length';
-        state.selectedLength = parseInt(t.value, 10);
-        const recL  = state._recLength || computeSpec(state).lengthMid;
-        const dL    = state.selectedLength - recL;
-        const elL   = root.querySelector('[data-sd-delta="length"]');
-        if (elL) elL.textContent = dL < 0 ? SD_FIELD_INFO.length.shorter(dL)
-                                 : dL > 0 ? SD_FIELD_INFO.length.longer(dL) : '';
-        const elW   = root.querySelector('[data-sd-delta="waist"]');
-        if (elW) elW.textContent = '';
-      } else if (action === 'selected-waist') {
-        state._activePlayField = 'waist';
-        state.selectedWaist = parseInt(t.value, 10);
-        const recW  = state._recWaist || computeSpec(state).waistMid;
-        const dW    = state.selectedWaist - recW;
-        const elW   = root.querySelector('[data-sd-delta="waist"]');
-        if (elW) elW.textContent = dW < 0 ? SD_FIELD_INFO.waist.narrower(dW)
-                                 : dW > 0 ? SD_FIELD_INFO.waist.wider(dW) : '';
-        const elL   = root.querySelector('[data-sd-delta="length"]');
-        if (elL) elL.textContent = '';
-      }
-      return;
-    }
+    const t = e.target;
+    if (!t.dataset.sdAction) return;
     dispatch({ target: t, type: 'input' }, root, state, config, scheduleRender);
   });
 
@@ -1980,14 +1901,6 @@ function boot(root) {
   root.addEventListener('mouseleave', e => {
     if (e.target.classList?.contains('sd-label-row')) e.target.classList.remove('is-open');
   }, { capture: true, signal });
-
-  // Graphics overlay close — AbortController cleans this up on disconnectedCallback
-  const gvOverlay = document.getElementById('sd-graphics-overlay');
-  if (gvOverlay) {
-    const closeGvOverlay = () => { gvOverlay.hidden = true; document.body.style.overflow = ''; };
-    gvOverlay.addEventListener('click', e => { if (e.target.closest('[data-sd-gv-close]')) closeGvOverlay(); }, { signal });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !gvOverlay.hidden) closeGvOverlay(); }, { signal });
-  }
 }
 
 // ── custom element ─────────────────────────────────────────────────────────────
