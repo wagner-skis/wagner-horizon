@@ -107,6 +107,31 @@
 /* ── split layout (all acts) ─────────────────────────────────────────────── */
 .sd-act { min-height: calc(100svh - 49px); }
 
+/* Act 1 brand grind: a band pinned to the bottom of the first screen with a
+   single orange glint on the 58% form/ski column seam. Plain (dark) grind
+   because the act sits on the paper surface. Wipe-in + reduced-motion guard
+   are inherited from the .wagner-grind foundation in wagner-brand.css. */
+.sd-act--1 { position: relative; }
+.sd-act1-grind {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  z-index: 1;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.sd-act1-glint {
+  position: absolute;
+  left: 58%;
+  bottom: 0;
+  width: 12px;
+  height: 32px;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .sd-split {
   display: flex;
   min-height: inherit;

@@ -584,6 +584,8 @@ function renderAct1(state, config) {
           </div>
         </div>
       </div>
+      <div class="wagner-grind sd-act1-grind" aria-hidden="true"></div>
+      <div class="wagner-grind-glint sd-act1-glint" aria-hidden="true"></div>
     </div>`;
 }
 
