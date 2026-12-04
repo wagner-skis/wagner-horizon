@@ -1,0 +1,114 @@
+{%- comment -%}
+  Wagner Factory Skis — "In every pair" (board FactorySkis.dc.html, S6). Four
+  fixed construction columns (Bases / Edges / Fiberglass / Sidewalls), then a
+  dark FLOW Bundle upgrade card and a light "choose your graphic" card. Copy is
+  board-verbatim in settings. Pricing (+$350 FLOW, +$100 / +$300 graphics) per
+  the board — confirm with Pete before launch.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div class="color-{{ s.color_scheme }} fstd spacing-style" style="{% render 'spacing-style', settings: s %}">
+  <div class="fstd__inner page-width">
+    {%- if s.eyebrow != blank -%}<p class="mono fstd__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="serif fstd__heading">{{ s.heading }}</h2>{%- endif -%}
+
+    <div class="fstd__grid wa-g4">
+      {%- for i in (1..4) -%}
+        {%- assign n_key = 'col_name_' | append: i -%}
+        {%- assign b_key = 'col_body_' | append: i -%}
+        {%- if s[n_key] != blank -%}
+          <div class="fstd__col">
+            <p class="fstd__col-name">{{ s[n_key] }}</p>
+            {%- if s[b_key] != blank -%}<p class="fstd__col-body">{{ s[b_key] }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="fstd__cards wa-g2">
+      <div class="fstd__card fstd__card--flow">
+        {%- if s.flow_kicker != blank -%}<p class="mono fstd__card-kicker">{{ s.flow_kicker }}</p>{%- endif -%}
+        {%- if s.flow_heading != blank -%}<h3 class="serif fstd__card-heading">{{ s.flow_heading }}</h3>{%- endif -%}
+        {%- if s.flow_body != blank -%}<p class="fstd__card-body">{{ s.flow_body }}</p>{%- endif -%}
+      </div>
+      <div class="fstd__card fstd__card--graphic">
+        {%- if s.graphic_kicker != blank -%}<p class="mono fstd__card-kicker">{{ s.graphic_kicker }}</p>{%- endif -%}
+        {%- if s.graphic_heading != blank -%}<h3 class="serif fstd__card-heading">{{ s.graphic_heading }}</h3>{%- endif -%}
+        {%- if s.graphic_body != blank -%}<p class="fstd__card-body">{{ s.graphic_body }}</p>{%- endif -%}
+        {%- if s.graphic_link_label != blank -%}<a class="fstd__card-link" href="{{ s.graphic_link_url | default: '/collections/graphics' }}">{{ s.graphic_link_label }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .fstd { background-color: var(--color-background); color: var(--color-foreground); }
+  .fstd .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .fstd .serif { font-family: var(--font-heading--family); font-weight: 400; }
+  .fstd__inner { padding-block: clamp(2.625rem, 7.22vw, 6.5rem); }
+  .fstd__eyebrow { margin: 0; font-size: 0.75rem; color: var(--wagner-slate, #59616a); }
+  .fstd__heading { margin: 14px 0 32px; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .fstd__grid { grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--wagner-ink, #0b1118); }
+  .fstd__col { padding: 22px 24px 0; border-left: 1px solid var(--wagner-line, #d5d9db); }
+  .fstd__col:first-child { padding-left: 0; border-left: 0; }
+  .fstd__col:last-child { padding-right: 0; }
+  .fstd__col-name { margin: 0; font-weight: 200; font-size: clamp(1.75rem, 3.19vw, 2.5rem); }
+  .fstd__col-body { margin: 10px 0 0; font-size: 0.875rem; line-height: 1.57; color: var(--wagner-slate, #59616a); }
+  .fstd__cards { margin-top: clamp(1.375rem, 3.89vw, 3.5rem); grid-template-columns: 1fr 1fr; gap: 24px; }
+  .fstd__card { padding: 32px; }
+  .fstd__card--flow { background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .fstd__card--graphic { background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); }
+  .fstd__card-kicker { margin: 0; font-size: 0.6875rem; }
+  .fstd__card--flow .fstd__card-kicker { color: rgba(236, 238, 234, 0.82); }
+  .fstd__card--graphic .fstd__card-kicker { color: var(--wagner-slate, #59616a); }
+  .fstd__card-heading { margin: 12px 0 0; font-size: clamp(1.75rem, 3.19vw, 2.5rem); }
+  .fstd__card-body { margin: 14px 0 0; font-size: 0.9375rem; line-height: 1.6; }
+  .fstd__card--flow .fstd__card-body { font-weight: 300; }
+  .fstd__card-link { display: inline-block; margin-top: 16px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  @media (max-width: 749px) {
+    .fstd__grid { grid-template-columns: 1fr 1fr; }
+    .fstd__col { border-left: 0; padding: 22px 0 0; }
+    .fstd__cards { grid-template-columns: minmax(0, 1fr); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner FS standard",
+  "tag": "section",
+  "class": "custom-factory-skis-standard-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "05 · In every pair" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built the custom way, as standard." },
+    { "type": "header", "content": "Construction columns" },
+    { "type": "text", "id": "col_name_1", "label": "Column 1 name", "default": "Bases" },
+    { "type": "textarea", "id": "col_body_1", "label": "Column 1 body", "default": "Extra-thick, so they take many more grinds before they are done." },
+    { "type": "text", "id": "col_name_2", "label": "Column 2 name", "default": "Edges" },
+    { "type": "textarea", "id": "col_body_2", "label": "Column 2 body", "default": "Oversized hardened steel that survives rocks and tunes." },
+    { "type": "text", "id": "col_name_3", "label": "Column 3 name", "default": "Fiberglass" },
+    { "type": "textarea", "id": "col_body_3", "label": "Column 3 body", "default": "Layers above and below the core for a damp, even flex." },
+    { "type": "text", "id": "col_name_4", "label": "Column 4 name", "default": "Sidewalls" },
+    { "type": "textarea", "id": "col_body_4", "label": "Column 4 body", "default": "P-tex sidewalls along the full length." },
+    { "type": "header", "content": "FLOW Bundle card" },
+    { "type": "text", "id": "flow_kicker", "label": "Kicker", "default": "Upgrade · +$350" },
+    { "type": "text", "id": "flow_heading", "label": "Heading", "default": "The FLOW Bundle" },
+    { "type": "textarea", "id": "flow_body", "label": "Body", "default": "World Cup Base (P-tex 4000 Electra, high-carbon) for glide in every condition, plus Aramid Impact Resistance in the sidewalls, edges and base. Faster and tougher." },
+    { "type": "header", "content": "Graphic card" },
+    { "type": "text", "id": "graphic_kicker", "label": "Kicker", "default": "Your topsheet · 97 graphics" },
+    { "type": "text", "id": "graphic_heading", "label": "Heading", "default": "Choose your graphic" },
+    { "type": "textarea", "id": "graphic_body", "label": "Body", "default": "House Graphics +$100. James Niehues Collection and Artist Series +$300. Wood veneers and one-off graphics are for Custom skis." },
+    { "type": "text", "id": "graphic_link_label", "label": "Link label", "default": "Browse the graphics" },
+    { "type": "url", "id": "graphic_link_url", "label": "Link", "default": "/collections/graphics" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner factory skis standard", "category": "Wagner" } ]
+}
+{% endschema %}

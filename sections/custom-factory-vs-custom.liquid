@@ -1,87 +1,71 @@
 {%- comment -%}
-  Wagner "Factory vs Custom" comparison band. Two columns (Factory, Custom) with
-  a heading, blurb and CTA each, plus a set of comparison rows added as blocks
-  (label + what Factory gives + what Custom gives). All content is section and
-  block settings, so it is safe anywhere.
+  Wagner "Factory or Custom" band (board FactorySkis.dc.html, S5). A two-column
+  band: a full-height builder photo on one side, and on the other an eyebrow,
+  serif H2, body blurb, and a two-column pair of bullet lists (Factory / Custom)
+  each with its own text link. Copy is board-verbatim in settings; [CONFIRM]
+  placeholders are kept. Bullets are one per line.
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
+  assign factory_bullets = s.factory_bullets | newline_to_br | split: '<br />'
+  assign custom_bullets = s.custom_bullets | newline_to_br | split: '<br />'
 -%}
 
-<div
-  class="color-{{ s.color_scheme }} fvc spacing-style"
-  style="{% render 'spacing-style', settings: s %}"
->
-  <div class="fvc__inner page-width">
-    {%- if s.eyebrow != blank or s.heading != blank -%}
-      <div class="fvc__head">
-        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-        {%- if s.heading != blank -%}<h2 class="fvc__heading">{{ s.heading }}</h2>{%- endif -%}
-      </div>
-    {%- endif -%}
+<div class="color-{{ s.color_scheme }} fvc spacing-style" style="{% render 'spacing-style', settings: s %}">
+  <div class="fvc__inner wa-ga page-width">
+    <div class="fvc__media">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 48vw, 100vw', widths: '600, 900, 1400', class: 'fvc__img', alt: s.image_alt | escape }}
+      {%- else -%}
+        <div class="fvc__img fvc__slot" role="img" aria-label="{{ s.image_alt | escape }}"><span>{{ s.image_alt }}</span></div>
+      {%- endif -%}
+    </div>
+    <div class="fvc__body">
+      {%- if s.eyebrow != blank -%}<p class="mono fvc__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="serif fvc__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.blurb != blank -%}<p class="fvc__blurb">{{ s.blurb }}</p>{%- endif -%}
 
-    <div class="fvc__cols">
-      <div class="fvc__col">
-        <h3 class="fvc__col-title">{{ s.factory_title | default: 'Factory Skis' }}</h3>
-        {%- if s.factory_blurb != blank -%}<p class="fvc__col-blurb">{{ s.factory_blurb }}</p>{%- endif -%}
-      </div>
-      <div class="fvc__col">
-        <h3 class="fvc__col-title">{{ s.custom_title | default: 'Custom Skis' }}</h3>
-        {%- if s.custom_blurb != blank -%}<p class="fvc__col-blurb">{{ s.custom_blurb }}</p>{%- endif -%}
+      <div class="fvc__cols wa-g2">
+        <div class="fvc__col fvc__col--factory">
+          <p class="mono fvc__col-title">{{ s.factory_title | default: 'Factory' }}</p>
+          <ul class="fvc__list">
+            {%- for b in factory_bullets -%}{%- assign bt = b | strip -%}{%- if bt != blank -%}<li>{{ bt }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+          {%- if s.factory_cta_label != blank -%}<a class="fvc__link" href="{{ s.factory_cta_url | default: '#' }}">{{ s.factory_cta_label }}</a>{%- endif -%}
+        </div>
+        <div class="fvc__col fvc__col--custom">
+          <p class="mono fvc__col-title">{{ s.custom_title | default: 'Custom' }}</p>
+          <ul class="fvc__list">
+            {%- for b in custom_bullets -%}{%- assign bt = b | strip -%}{%- if bt != blank -%}<li>{{ bt }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+          {%- if s.custom_cta_label != blank -%}<a class="fvc__link" href="{{ s.custom_cta_url | default: '#' }}">{{ s.custom_cta_label }}</a>{%- endif -%}
+        </div>
       </div>
     </div>
-
-    {%- if section.blocks.size > 0 -%}
-      <dl class="fvc__rows">
-        {%- for block in section.blocks -%}
-          <div class="fvc__row" {{ block.shopify_attributes }}>
-            <dt class="fvc__row-label">{{ block.settings.label }}</dt>
-            <dd class="fvc__row-factory"><span class="fvc__mini">{{ s.factory_title | default: 'Factory' }}</span>{{ block.settings.factory }}</dd>
-            <dd class="fvc__row-custom"><span class="fvc__mini">{{ s.custom_title | default: 'Custom' }}</span>{{ block.settings.custom }}</dd>
-          </div>
-        {%- endfor -%}
-      </dl>
-    {%- endif -%}
-
-    {%- if s.factory_cta_label != blank or s.custom_cta_label != blank -%}
-      <div class="fvc__actions">
-        {%- if s.factory_cta_label != blank -%}
-          <a class="button button-secondary" href="{{ s.factory_cta_url | default: '#' }}">{{ s.factory_cta_label }}</a>
-        {%- endif -%}
-        {%- if s.custom_cta_label != blank -%}
-          <a class="button" href="{{ s.custom_cta_url | default: '#' }}">{{ s.custom_cta_label }}</a>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
   </div>
 </div>
 
 {% stylesheet %}
   .fvc { background-color: var(--color-background); color: var(--color-foreground); }
-  .fvc__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
-  .fvc__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
-
-  .fvc__cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-lg, 1.5rem); }
-  .fvc__col-title { font-family: var(--font-heading--family); font-size: var(--font-size--lg, 1.25rem); margin: 0 0 0.35rem; }
-  .fvc__col-blurb { margin: 0; line-height: 1.5; opacity: 0.85; }
-
-  .fvc__rows { margin: 0; display: flex; flex-direction: column; }
-  .fvc__row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-sm, 0.75rem) var(--gap-lg, 1.5rem);
-    padding-block: var(--padding-md, 1rem);
-    border-block-start: var(--style-border-width, 1px) solid var(--color-border);
-  }
-  .fvc__row:last-child { border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
-  .fvc__row-label {
-    grid-column: 1 / -1; font-family: 'Fragment Mono', ui-monospace, monospace;
-    font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin: 0;
-  }
-  .fvc__row dd { margin: 0; line-height: 1.5; }
-  .fvc__mini { display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.5; margin-block-end: 0.15rem; }
-
-  .fvc__actions { display: flex; flex-wrap: wrap; gap: var(--gap-sm, 0.75rem); }
-  @media (max-width: 749px) { .fvc__cols { grid-template-columns: 1fr; } }
+  .fvc .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .fvc .serif { font-family: var(--font-heading--family); font-weight: 400; }
+  .fvc__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.1875rem, 3.33vw, 3rem); align-items: stretch; padding-block: clamp(2.625rem, 7.22vw, 6.5rem) clamp(1rem, 2.78vw, 2.5rem); }
+  .fvc__media { position: relative; min-height: clamp(300px, 38.89vw, 560px); background: var(--wagner-ink, #0b1118); }
+  .fvc__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fvc__slot { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--wagner-dark-muted, #9aa3ac); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; padding: 1rem; }
+  .fvc__body { display: flex; flex-direction: column; justify-content: center; }
+  .fvc__eyebrow { margin: 0; font-size: 0.75rem; color: var(--wagner-slate, #59616a); }
+  .fvc__heading { margin: 14px 0 0; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .fvc__heading em { font-style: italic; }
+  .fvc__blurb { margin: 20px 0 0; font-size: 1rem; line-height: 1.625; }
+  .fvc__cols { margin-top: 28px; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--wagner-ink, #0b1118); }
+  .fvc__col--factory { padding: 20px 20px 0 0; border-right: 1px solid var(--wagner-line, #d5d9db); }
+  .fvc__col--custom { padding: 20px 0 0 20px; }
+  .fvc__col-title { margin: 0; font-size: 0.6875rem; }
+  .fvc__list { margin: 12px 0 0; padding: 0 0 0 18px; font-size: 0.875rem; line-height: 1.71; }
+  .fvc__link { display: inline-block; margin-top: 16px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  @media (max-width: 749px) { .fvc__inner { grid-template-columns: minmax(0, 1fr); } .fvc__cols { grid-template-columns: minmax(0, 1fr); } .fvc__col--factory { border-right: 0; border-bottom: 1px solid var(--wagner-line, #d5d9db); padding: 20px 0; } .fvc__col--custom { padding: 20px 0 0; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -91,30 +75,26 @@
   "class": "custom-fvc-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Two ways in" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Factory or fully custom" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_alt", "label": "Photo alt", "default": "A Wagner builder holding a finished pair in the Telluride factory" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "04 · Factory or Custom" },
+    { "type": "text", "id": "heading", "label": "Heading (supports <em>)", "default": "Same hands. Same materials. <em>Different starting point.</em>" },
+    { "type": "textarea", "id": "blurb", "label": "Blurb", "default": "What other brands call custom, we call Factory. Every Factory ski is pressed in the same Telluride shop, from the same cores, Titanal and carbon as our custom skis." },
     { "type": "header", "content": "Factory column" },
-    { "type": "text", "id": "factory_title", "label": "Title", "default": "Factory Skis" },
-    { "type": "textarea", "id": "factory_blurb", "label": "Blurb" },
-    { "type": "text", "id": "factory_cta_label", "label": "CTA label" },
+    { "type": "text", "id": "factory_title", "label": "Title", "default": "Factory" },
+    { "type": "textarea", "id": "factory_bullets", "label": "Bullets (one per line)", "default": "One of five proven shapes\nYou choose length, flex, graphic\nShips in days [CONFIRM]\nFrom $1,550" },
+    { "type": "text", "id": "factory_cta_label", "label": "CTA label", "default": "Build Factory skis" },
     { "type": "url", "id": "factory_cta_url", "label": "CTA link" },
     { "type": "header", "content": "Custom column" },
-    { "type": "text", "id": "custom_title", "label": "Title", "default": "Custom Skis" },
-    { "type": "textarea", "id": "custom_blurb", "label": "Blurb" },
-    { "type": "text", "id": "custom_cta_label", "label": "CTA label" },
+    { "type": "text", "id": "custom_title", "label": "Title", "default": "Custom" },
+    { "type": "textarea", "id": "custom_bullets", "label": "Bullets (one per line)", "default": "Shape designed for you from your Skier DNA\nA ski designer works with you start to finish\nYour own graphic or wood veneer\nLead time and price [CONFIRM]" },
+    { "type": "text", "id": "custom_cta_label", "label": "CTA label", "default": "Start your Skier DNA" },
     { "type": "url", "id": "custom_cta_url", "label": "CTA link" },
     { "type": "header", "content": "Colors" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
-  ],
-  "blocks": [
-    { "type": "row", "name": "Comparison row", "settings": [
-      { "type": "text", "id": "label", "label": "Label" },
-      { "type": "text", "id": "factory", "label": "Factory" },
-      { "type": "text", "id": "custom", "label": "Custom" }
-    ] }
   ],
   "presets": [ { "name": "Wagner factory vs custom", "category": "Wagner" } ]
 }

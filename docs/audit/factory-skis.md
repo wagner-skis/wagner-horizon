@@ -25,3 +25,22 @@ Note on data model: the board draws from `const MODELS` (5 entries, full specs) 
 
 ## Board details that could not be read from the files (need Brian screenshot?)
 None — the FactorySkis board (markup, inline styles, and full `const MODELS`/`STORY` script) is complete and readable. Open content items are `[CONFIRM]` placeholders already flagged in the board: "ship in days, not weeks [CONFIRM]", Summit 107 shape `[CONFIRM]`, Custom "Lead time and price [CONFIRM]". FLOW price shows as `+$350` on the board while BUILD-PLAN decision #3 still lists "$300 or $350" as open — confirm with Pete Wagner before seeding.
+
+---
+
+## Stage 2 result
+
+Rebuilt to the board with **full interactivity** (Brian's call). `collection.factory-skis.json` is now **factory-skis (interactive) → factory-or-custom → in-every-pair → close**. The generic `hero`, the four separate model sections, the two `layer-explainer`s and the off-board `faq` were removed.
+
+| Board section / behavior | Theme | Status | Note |
+| --- | --- | --- | --- |
+| S1 Hero / lineup (dark) | `custom-factory-skis` | **Match** | Dark two-col: board eyebrow/title/intro/CTAs/price verbatim; right side is the five models drawn to scale with orange waist ticks, rendered by the component. |
+| S2 Model showcase | `custom-factory-skis` | **Match** | `01 · The lineup` / `Pick your shape.`; tab row (starts on model index 1 = Summit 97); dark panel redraws the planform with dashed ghost lengths + WAIST/TIP/TAIL + orange waist line; specs + `Build the {name}` + `Ask a ski designer`→`/pages/ski-designers`. |
+| S3 Terrain map | `custom-factory-skis` | **Match** | `02 · …` light 2-col; intro + `Book a 15-minute call`→`/pages/ski-designers`; axis labels `Firm snow`/`Soft snow`/`Touring`/`Lift-served`; 112px numbered dots **select the model** (shared state updates the showcase drawing). |
+| S4 Compare | `custom-factory-skis` | **Match** | `03 · Side by side` / `Compare the five.`; `id="compare"` anchor; rows Best for / Waist / Lengths / Turn radius / Core / Structure / Shape / Price; selected column highlighted; `Build {n}` per column; own-box scroll on phones. |
+| S5 Factory or Custom | `custom-factory-vs-custom` (reworked) | **Match** (needs image) | Light 2-col: builder photo panel + `04 · …` eyebrow, board H2 (italic 2nd line), blurb, 4+4 bullet lists, `Build Factory skis` + `Start your Skier DNA`→`/pages/skierdna`. |
+| S6 In every pair | `custom-factory-skis-standard` (new) | **Match** | `05 · …` four construction columns + dark FLOW `+$350` card + light graphics card with `Browse the graphics`→`/collections/graphics`. |
+| S7 Close | `custom-factory-skis-close` (new) | **Match** | Dark grind band, `Five shapes. One factory. Your graphic.`, five `Build the Summit {n}` buttons, gift line (`Gift Factory skis` kept at `#`). |
+| Behaviors: shared `m` state, scale drawings, terrain-select, `#compare` | `wagner-factory-skis.js` (new web component) | **Match** | One `<factory-skis>` element owns `m` (default 1) and renders all four model-driven bands with the board's exact `hw`/`planPath` math; ported `MODELS`/`STORY`. |
+
+**Open items:** the "Build" / Factory-builder CTAs point to `#` until the configurator product handle is set (resolved on the Factory Ski builder page). Model data is baked into the component (board specs; `[CONFIRM]` kept) rather than read from `ski_model` metaobjects — so the page renders fully **without** seeding; `ski_model` seeding is now optional for this page. FLOW `+$350` per the board — confirm with Pete. Theme Check: 0 errors.

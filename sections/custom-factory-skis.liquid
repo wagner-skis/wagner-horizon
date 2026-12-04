@@ -1,0 +1,219 @@
+{%- comment -%}
+  Wagner Factory Skis — interactive lineup (board FactorySkis.dc.html, S1–S4).
+  One <factory-skis> web component shares the selected-model state across the
+  hero drawing, the showcase tabs + planform, the terrain-map dots and the
+  compare table. Static copy (eyebrows, headings, hero text, CTAs) is rendered
+  here; the component fills the drawings and model-driven detail from the
+  board's Summit model data. Loaded on demand via @theme/wagner-factory-skis.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<factory-skis
+  class="color-{{ s.color_scheme }} fskis"
+  data-start="{{ s.start_index | default: 1 }}"
+  data-build-url="{{ s.build_url | default: '#' }}"
+  data-designer-url="{{ s.designer_url | default: '/pages/ski-designers' }}"
+>
+  {%- comment -%} S1 — hero / lineup {%- endcomment -%}
+  <section class="fskis-hero">
+    <div class="fskis-hero__inner wa-ga page-width">
+      <div class="fskis-hero__text">
+        {%- if s.hero_eyebrow != blank -%}<p class="fskis-hero__eyebrow mono">{{ s.hero_eyebrow }}</p>{%- endif -%}
+        {%- if s.hero_title != blank -%}<h1 class="fskis-hero__title serif">{{ s.hero_title }}</h1>{%- endif -%}
+        {%- if s.hero_intro != blank -%}<p class="fskis-hero__intro">{{ s.hero_intro }}</p>{%- endif -%}
+        <div class="fskis-hero__actions">
+          {%- if s.hero_cta1_label != blank -%}<a class="fs-btn fs-btn--solid" href="{{ s.build_url | default: '#' }}">{{ s.hero_cta1_label }}</a>{%- endif -%}
+          {%- if s.hero_cta2_label != blank -%}<a class="fs-btn fs-btn--ghost-line" href="#compare">{{ s.hero_cta2_label }}</a>{%- endif -%}
+        </div>
+        {%- if s.hero_price != blank -%}<p class="fskis-hero__price mono">{{ s.hero_price }}</p>{%- endif -%}
+      </div>
+      <div class="fskis-hero__draw">
+        <div data-fs-hero class="fskis-hero__svg"></div>
+        {%- if s.hero_draw_note != blank -%}<p class="fskis-hero__note mono">{{ s.hero_draw_note }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div aria-hidden="true" class="fskis-hero__grind wagner-grind wagner-grind--night"></div>
+  </section>
+
+  {%- comment -%} S2 — model showcase {%- endcomment -%}
+  <section class="fskis-show page-width" aria-labelledby="fskis-pick">
+    <div class="fskis-show__head">
+      <div>
+        {%- if s.show_eyebrow != blank -%}<p class="mono fskis-kicker">{{ s.show_eyebrow }}</p>{%- endif -%}
+        {%- if s.show_heading != blank -%}<h2 id="fskis-pick" class="serif fskis-h2">{{ s.show_heading }}</h2>{%- endif -%}
+      </div>
+      <div data-fs-tabs class="fskis-tabs wa-scrollx" role="tablist" aria-label="Models"></div>
+    </div>
+    <div data-fs-show class="fskis-show__panel"></div>
+  </section>
+
+  {%- comment -%} S3 — terrain map {%- endcomment -%}
+  <section class="fskis-terrain wa-ga page-width" aria-labelledby="fskis-terrain-h">
+    <div class="fskis-terrain__text">
+      {%- if s.terrain_eyebrow != blank -%}<p class="mono fskis-kicker">{{ s.terrain_eyebrow }}</p>{%- endif -%}
+      {%- if s.terrain_heading != blank -%}<h2 id="fskis-terrain-h" class="serif fskis-h2">{{ s.terrain_heading }}</h2>{%- endif -%}
+      {%- if s.terrain_intro != blank -%}<p class="fskis-terrain__intro">{{ s.terrain_intro }}</p>{%- endif -%}
+      {%- if s.terrain_link_label != blank -%}<a class="fskis-terrain__link" href="{{ s.terrain_link_url | default: '/pages/ski-designers' }}">{{ s.terrain_link_label }}</a>{%- endif -%}
+    </div>
+    <div class="fskis-map">
+      <div aria-hidden="true" class="fskis-map__vline"></div>
+      <div aria-hidden="true" class="fskis-map__hline"></div>
+      <span class="mono fskis-map__axis fskis-map__axis--bl">{{ s.axis_firm | default: 'Firm snow' }}</span>
+      <span class="mono fskis-map__axis fskis-map__axis--br">{{ s.axis_soft | default: 'Soft snow' }}</span>
+      <span class="mono fskis-map__axis fskis-map__axis--tl">{{ s.axis_touring | default: 'Touring' }}</span>
+      <span class="mono fskis-map__axis fskis-map__axis--ml">{{ s.axis_lift | default: 'Lift-served' }}</span>
+      <div data-fs-terrain class="fskis-map__dots"></div>
+    </div>
+  </section>
+
+  {%- comment -%} S4 — compare {%- endcomment -%}
+  <section id="compare" class="fskis-compare page-width" aria-labelledby="fskis-cmp-h">
+    {%- if s.compare_eyebrow != blank -%}<p class="mono fskis-kicker">{{ s.compare_eyebrow }}</p>{%- endif -%}
+    {%- if s.compare_heading != blank -%}<h2 id="fskis-cmp-h" class="serif fskis-h2 fskis-compare__h2">{{ s.compare_heading }}</h2>{%- endif -%}
+    <div class="wa-xbox">
+      <div data-fs-compare class="fskis-cmp" role="table" aria-label="The five Factory models compared"></div>
+    </div>
+  </section>
+
+  <script type="module">import '@theme/wagner-factory-skis';</script>
+</factory-skis>
+
+{% stylesheet %}
+  .fskis .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .fskis .serif { font-family: var(--font-heading--family); font-weight: 400; }
+  .fskis .fs-ski { transition: d 650ms var(--wagner-ease, cubic-bezier(0.2, 0.7, 0.2, 1)); }
+  .fskis-kicker { margin: 0; font-size: 0.75rem; color: var(--wagner-slate, #59616a); }
+  .fskis-h2 { margin: 14px 0 0; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .fskis-h2 em { font-style: italic; }
+
+  .fs-btn { display: inline-flex; align-items: center; text-decoration: none; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; min-height: 56px; padding: 0 30px; }
+  .fs-btn--solid { background: var(--wagner-mist, #eceeea); color: var(--wagner-ink, #0b1118); }
+  .fs-btn--ghost-line { border: 1px solid rgba(236, 238, 234, 0.58); color: var(--wagner-mist, #eceeea); }
+  .fs-btn--ghost { color: var(--wagner-mist, #eceeea); padding: 0 4px; }
+  .fs-btn--outline-sm { min-height: 48px; padding: 0 18px; border: 1px solid var(--wagner-ink, #0b1118); color: var(--wagner-ink, #0b1118); font-size: 0.75rem; }
+
+  /* S1 hero */
+  .fskis-hero { position: relative; background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); overflow: hidden; }
+  .fskis-hero__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.1875rem, 3.33vw, 3rem); align-items: center; padding-block: clamp(1.8125rem, 5vw, 4.5rem); }
+  .fskis-hero__eyebrow { margin: 0; font-size: 0.75rem; color: rgba(236, 238, 234, 0.82); }
+  .fskis-hero__title { margin: 20px 0 0; font-size: clamp(2.5rem, 8.31vw, 6.5rem); line-height: 0.92; letter-spacing: -0.02em; }
+  .fskis-hero__intro { margin: 28px 0 0; max-width: 500px; font-size: 1.125rem; line-height: 1.6; font-weight: 300; }
+  .fskis-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .fskis-hero__price { margin: 28px 0 0; font-size: 0.6875rem; color: rgba(236, 238, 234, 0.58); }
+  .fskis-hero__note { margin: 10px 0 0; font-size: 0.656rem; color: rgba(236, 238, 234, 0.58); text-align: right; }
+  .fskis-hero__grind { height: 32px; }
+
+  /* S2 showcase */
+  .fskis-show { padding-block: clamp(2.625rem, 7.22vw, 6.5rem) clamp(1rem, 2.78vw, 2.5rem); }
+  .fskis-show__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .fskis-tabs { display: flex; border: 1px solid var(--wagner-ink, #0b1118); }
+  .fs-tab { min-width: 104px; min-height: 72px; padding: 0 18px; border: 0; border-right: 1px solid var(--wagner-ink, #0b1118); background: transparent; color: var(--wagner-ink, #0b1118); cursor: pointer; text-align: left; font-family: inherit; }
+  .fs-tab:last-child { border-right: 0; }
+  .fs-tab--sel { background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .fs-tab__n { display: block; font-weight: 200; font-size: clamp(1.75rem, 3.03vw, 2.375rem); line-height: 1; }
+  .fs-tab__cat { display: block; margin-top: 4px; font-size: 0.594rem; opacity: 0.75; }
+  .fskis-show__panel { margin-top: clamp(1rem, 2.78vw, 2.5rem); background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); padding: clamp(1.1875rem, 3.33vw, 3rem) clamp(1.1875rem, 3.33vw, 3rem) clamp(1rem, 2.78vw, 2.5rem); }
+  .fs-fade { animation: fs-fade 650ms var(--wagner-ease, cubic-bezier(0.2, 0.7, 0.2, 1)); }
+  @keyframes fs-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fs-fade { animation: none; } }
+  .fskis-show__grid { margin-top: clamp(1rem, 2.78vw, 2.5rem); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.625rem, 4.44vw, 4rem); }
+  .fskis-show__cat { margin: 0; font-size: 0.6875rem; color: rgba(236, 238, 234, 0.82); }
+  .fskis-show__name { margin: 10px 0 0; font-size: clamp(1.75rem, 5.75vw, 4.5rem); line-height: 0.95; }
+  .fskis-show__line { margin: 10px 0 0; font-style: italic; font-size: clamp(1.25rem, 2.08vw, 1.625rem); color: rgba(236, 238, 234, 0.82); }
+  .fskis-show__story { margin: 22px 0 0; max-width: 540px; font-size: 1rem; line-height: 1.625; font-weight: 300; }
+  .fskis-show__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .fskis-show__specs { margin: 0; border-top: 1px solid rgba(236, 238, 234, 0.58); font-size: 0.9375rem; }
+  .fs-spec { display: flex; justify-content: space-between; gap: 24px; padding: 13px 0; border-bottom: 1px solid rgba(236, 238, 234, 0.18); }
+  .fs-spec dt { font-size: 0.656rem; color: rgba(236, 238, 234, 0.82); }
+  .fs-spec dd { margin: 0; text-align: right; }
+
+  /* S3 terrain */
+  .fskis-terrain { display: grid; grid-template-columns: 380px 1fr; gap: clamp(1.625rem, 4.44vw, 4rem); align-items: center; padding-block: clamp(1.8125rem, 5vw, 4.5rem) clamp(1rem, 2.78vw, 2.5rem); }
+  .fskis-terrain__intro { margin: 20px 0 0; font-size: 1rem; line-height: 1.625; }
+  .fskis-terrain__link { display: inline-block; margin-top: 22px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .fskis-map { position: relative; height: clamp(300px, 36.11vw, 520px); background: var(--wagner-card, #fafaf8); border: 1px solid var(--wagner-line, #d5d9db); }
+  .fskis-map__vline { position: absolute; left: 50%; top: 24px; bottom: 24px; border-left: 1px dashed var(--wagner-line, #d5d9db); }
+  .fskis-map__hline { position: absolute; top: 50%; left: 24px; right: 24px; border-top: 1px dashed var(--wagner-line, #d5d9db); }
+  .fskis-map__axis { position: absolute; font-size: 0.625rem; color: var(--wagner-slate, #59616a); }
+  .fskis-map__axis--bl { left: 20px; bottom: 14px; }
+  .fskis-map__axis--br { right: 20px; bottom: 14px; }
+  .fskis-map__axis--tl { left: 20px; top: 14px; }
+  .fskis-map__axis--ml { left: 20px; top: calc(50% + 10px); }
+  .fskis-map__dots { position: absolute; inset: 0; }
+  .fs-dot { position: absolute; transform: translate(-50%, -50%); width: 112px; height: 112px; border-radius: 50%; border: 1px solid var(--wagner-ink, #0b1118); background: #fff; color: var(--wagner-ink, #0b1118); cursor: pointer; font-family: inherit; transition: transform 180ms, background-color 180ms; }
+  .fs-dot:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .fs-dot--sel { background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .fs-dot__n { display: block; font-weight: 200; font-size: clamp(1.75rem, 2.72vw, 2.125rem); line-height: 1; }
+  .fs-dot__cat { display: block; margin-top: 4px; font-size: 0.531rem; letter-spacing: 0.1em; }
+
+  /* S4 compare */
+  .fskis-compare { padding-block: clamp(1.8125rem, 5vw, 4.5rem) clamp(1rem, 2.78vw, 2.5rem); }
+  .fskis-compare__h2 { margin-bottom: 32px; }
+  .fskis-cmp { font-size: 0.9375rem; }
+  .fskis-cmp .fs-cmp__row { display: grid; grid-template-columns: 15% repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--wagner-line, #d5d9db); }
+  .fskis-cmp .fs-cmp__row--head { border-bottom: 1px solid var(--wagner-ink, #0b1118); }
+  .fskis-cmp .fs-cmp__row--build { border-bottom: 0; }
+  .fs-cmp__col { padding: 0 12px 16px; }
+  .fs-cmp__n { display: block; font-weight: 200; font-size: clamp(1.75rem, 3.51vw, 2.75rem); line-height: 1; }
+  .fs-cmp__cat { display: block; margin-top: 6px; font-size: 0.625rem; color: var(--wagner-slate, #59616a); }
+  .fs-cmp__k { padding: 16px 12px 16px 0; font-size: 0.656rem; color: var(--wagner-slate, #59616a); }
+  .fs-cmp__cell { padding: 16px 12px; line-height: 1.47; }
+  .fs-cmp__col--sel, .fs-cmp__cell--sel { background: rgba(26, 58, 92, 0.06); }
+  .fs-cmp__buildcell { padding: 20px 12px 0; }
+
+  @media (max-width: 749px) {
+    .fskis-hero__inner, .fskis-terrain { grid-template-columns: minmax(0, 1fr); }
+    .fskis-hero__note { text-align: left; }
+    .fskis-show__grid { grid-template-columns: minmax(0, 1fr); }
+    .fskis-tabs { overflow-x: auto; }
+    .fskis-cmp { min-width: 880px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner factory skis",
+  "tag": "section",
+  "class": "custom-factory-skis-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Interactive Summit lineup: hero drawing, showcase tabs, terrain dots and compare table share one selected model. Model data is built in; set the links below." },
+    { "type": "url", "id": "build_url", "label": "Build (Factory builder) link" },
+    { "type": "url", "id": "designer_url", "label": "Ski designer link", "default": "/pages/ski-designers" },
+    { "type": "range", "id": "start_index", "label": "Start on model #", "min": 0, "max": 4, "step": 1, "default": 1 },
+    { "type": "header", "content": "S1 — Hero" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "Factory Skis · 5 models · Handbuilt in Telluride" },
+    { "type": "text", "id": "hero_title", "label": "Title (supports <em>)", "default": "Wagner, <em>without the wait.</em>" },
+    { "type": "textarea", "id": "hero_intro", "label": "Intro", "default": "Five proven Summit shapes, pressed by the same hands and from the same materials as our custom skis. Choose the model, length, flex and graphic. We build them and ship in days, not weeks [CONFIRM]." },
+    { "type": "text", "id": "hero_cta1_label", "label": "CTA 1 label", "default": "Build your Factory skis" },
+    { "type": "text", "id": "hero_cta2_label", "label": "CTA 2 label (to #compare)", "default": "Compare the five" },
+    { "type": "text", "id": "hero_price", "label": "Price line", "default": "From $1,550 · Graphic from +$100 · Bindings optional" },
+    { "type": "text", "id": "hero_draw_note", "label": "Drawing caption", "default": "Longest length of each model, top view to scale · orange marks the waist" },
+    { "type": "header", "content": "S2 — Showcase" },
+    { "type": "text", "id": "show_eyebrow", "label": "Eyebrow", "default": "01 · The lineup" },
+    { "type": "text", "id": "show_heading", "label": "Heading", "default": "Pick your shape." },
+    { "type": "header", "content": "S3 — Terrain map" },
+    { "type": "text", "id": "terrain_eyebrow", "label": "Eyebrow", "default": "02 · Where each one lives" },
+    { "type": "text", "id": "terrain_heading", "label": "Heading", "default": "Start with where you ski." },
+    { "type": "textarea", "id": "terrain_intro", "label": "Intro", "default": "Firm or soft. Lift or skin track. Tap a model to see its shape above. If you sit between two, a ski designer can tell you which in five minutes." },
+    { "type": "text", "id": "terrain_link_label", "label": "Link label", "default": "Book a 15-minute call" },
+    { "type": "url", "id": "terrain_link_url", "label": "Link", "default": "/pages/ski-designers" },
+    { "type": "text", "id": "axis_firm", "label": "Axis: firm", "default": "Firm snow" },
+    { "type": "text", "id": "axis_soft", "label": "Axis: soft", "default": "Soft snow" },
+    { "type": "text", "id": "axis_touring", "label": "Axis: touring", "default": "Touring" },
+    { "type": "text", "id": "axis_lift", "label": "Axis: lift-served", "default": "Lift-served" },
+    { "type": "header", "content": "S4 — Compare" },
+    { "type": "text", "id": "compare_eyebrow", "label": "Eyebrow", "default": "03 · Side by side" },
+    { "type": "text", "id": "compare_heading", "label": "Heading", "default": "Compare the five." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner factory skis", "category": "Wagner" } ]
+}
+{% endschema %}

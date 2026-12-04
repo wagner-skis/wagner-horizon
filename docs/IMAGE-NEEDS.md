@@ -24,3 +24,4 @@ them in the theme editor. Per page, in Stage 2 order.
 | The Factory | The San Juans (`custom-factory-story`) | A skier in deep powder in the San Juan Mountains | 4:5, b/w, focal 30% 60% |
 | Ski Designers | Designer cards (`custom-designer-profiles`) | 3× ski designer portraits in the factory | 4:5 |
 | Ski Designers | Team photo (`custom-team-photo`) | The Wagner team outside a cabin in the snow with their skis and boards | 2400×1058, b/w |
+| Factory Skis | Factory or Custom (`custom-factory-vs-custom`) | A Wagner builder holding a finished pair in the Telluride factory | full-height panel (~3:4) |
