@@ -1,0 +1,138 @@
+{%- comment -%}
+  Wagner pricing — the "One ski, three ways to build it" section from
+  Commission.dc.html. A head (eyebrow + serif heading + a muted intro on the
+  right), a row of package cards (name, price, sub-line, feature list, CTA; one
+  can be marked featured for the dark treatment), then an optional "what each
+  upgrade does" definition list. Package and upgrade are separate block types.
+  Feature lists are one item per line. Safe with no blocks.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign packages = ''
+  assign upgrades = ''
+  for block in section.blocks
+    if block.type == 'package'
+      assign packages = packages | append: block.id | append: ','
+    elsif block.type == 'upgrade'
+      assign upgrades = upgrades | append: block.id | append: ','
+    endif
+  endfor
+  assign has_packages = packages | split: ',' | size
+  assign has_upgrades = upgrades | split: ',' | size
+-%}
+
+<div class="color-{{ s.color_scheme }} pricing spacing-style" id="{{ s.anchor | default: 'packages' }}" style="{% render 'spacing-style', settings: s %}">
+  <div class="pricing__inner page-width">
+    <div class="pricing__head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="pricing__heading">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      {%- if s.intro != blank -%}<p class="pricing__intro">{{ s.intro }}</p>{%- endif -%}
+    </div>
+
+    {%- if has_packages > 0 -%}
+      <div class="pricing__cards">
+        {%- for block in section.blocks -%}
+          {%- unless block.type == 'package' -%}{%- continue -%}{%- endunless -%}
+          {%- assign b = block.settings -%}
+          <div class="pricing__card{% if b.featured %} pricing__card--featured{% endif %}" {{ block.shopify_attributes }}>
+            {%- if b.name != blank -%}<p class="pricing__name">{{ b.name }}</p>{%- endif -%}
+            {%- if b.price != blank -%}<p class="pricing__price">{{ b.price }}</p>{%- endif -%}
+            {%- if b.sub != blank -%}<p class="pricing__sub">{{ b.sub }}</p>{%- endif -%}
+            {%- if b.features != blank -%}
+              <ul class="pricing__list">
+                {%- assign feats = b.features | newline_to_br | split: '<br />' -%}
+                {%- for f in feats -%}
+                  {%- assign item = f | strip -%}
+                  {%- if item != blank -%}<li>{{ item }}</li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if b.cta_label != blank -%}
+              <a class="pricing__cta{% if b.featured %} pricing__cta--featured{% endif %}" href="{{ b.cta_url | default: '/pages/skierdna' }}">{{ b.cta_label }}</a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if has_upgrades > 0 -%}
+      <div class="pricing__upgrades">
+        {%- if s.upgrades_label != blank -%}<p class="wagner-eyebrow">{{ s.upgrades_label }}</p>{%- endif -%}
+        <dl class="pricing__upgrade-grid">
+          {%- for block in section.blocks -%}
+            {%- unless block.type == 'upgrade' -%}{%- continue -%}{%- endunless -%}
+            {%- assign b = block.settings -%}
+            <div class="pricing__upgrade" {{ block.shopify_attributes }}>
+              {%- if b.title != blank -%}<dt class="pricing__upgrade-dt">{{ b.title }}</dt>{%- endif -%}
+              {%- if b.body != blank -%}<dd class="pricing__upgrade-dd">{{ b.body }}</dd>{%- endif -%}
+            </div>
+          {%- endfor -%}
+        </dl>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pricing { background-color: var(--color-background); color: var(--color-foreground); }
+  .pricing__inner { padding-block: clamp(3rem, 9.72vw, 8.75rem) clamp(1.5rem, 4.17vw, 3.75rem); }
+  .pricing__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem clamp(1.625rem, 4.44vw, 4rem); }
+  .pricing__heading { margin: 1rem 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.79vw, 3.75rem); line-height: 1; }
+  .pricing__heading em { font-style: italic; }
+  .pricing__intro { margin: 0; max-width: 420px; font-size: 1rem; line-height: 1.625; color: var(--wagner-slate, #59616a); }
+  .pricing__cards { margin-top: clamp(1.5rem, 3.89vw, 3.5rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .pricing__card { padding: 32px; border: 1px solid var(--color-foreground); display: flex; flex-direction: column; }
+  .pricing__card--featured { background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); border-color: var(--wagner-ink, #0b1118); }
+  .pricing__name { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; }
+  .pricing__price { margin: 18px 0 0; font-weight: 200; font-size: clamp(1.75rem, 5.11vw, 4rem); line-height: 1; letter-spacing: -0.01em; }
+  .pricing__sub { margin: 10px 0 0; font-size: 0.875rem; color: var(--wagner-slate, #59616a); }
+  .pricing__card--featured .pricing__sub { color: var(--wagner-dark-muted, #9aa3ac); }
+  .pricing__list { margin: 24px 0 0; padding: 0 0 0 18px; font-size: 0.9375rem; line-height: 1.7; flex: 1; }
+  .pricing__cta { display: flex; align-items: center; justify-content: center; margin-top: 28px; min-height: 52px; border: 1px solid currentColor; text-decoration: none; color: inherit; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .pricing__cta--featured { background: var(--wagner-mist, #eceeea); color: var(--wagner-ink, #0b1118); border-color: var(--wagner-mist, #eceeea); }
+  .pricing__upgrades { margin-top: clamp(1.8rem, 5vw, 4.5rem); }
+  .pricing__upgrade-grid { margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 clamp(1.5rem, 2.78vw, 2rem); }
+  .pricing__upgrade { border-top: 1px solid var(--color-foreground); padding: 18px 0; }
+  .pricing__upgrade-dt { font-weight: 500; }
+  .pricing__upgrade-dd { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--wagner-slate, #59616a); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner pricing",
+  "tag": "section",
+  "class": "custom-pricing-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pricing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One ski, three ways <em>to build it.</em>" },
+    { "type": "textarea", "id": "intro", "label": "Intro (right)" },
+    { "type": "text", "id": "upgrades_label", "label": "Upgrades heading", "default": "What each upgrade does" },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "packages" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "package", "name": "Package", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "price", "label": "Price" },
+      { "type": "text", "id": "sub", "label": "Sub-line" },
+      { "type": "textarea", "id": "features", "label": "Features (one per line)" },
+      { "type": "checkbox", "id": "featured", "label": "Featured (dark card)", "default": false },
+      { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get Fitted" },
+      { "type": "url", "id": "cta_url", "label": "Button link" }
+    ] },
+    { "type": "upgrade", "name": "Upgrade", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ] }
+  ],
+  "presets": [ { "name": "Wagner pricing", "category": "Wagner", "blocks": [ { "type": "package" }, { "type": "package" }, { "type": "package" } ] } ]
+}
+{% endschema %}

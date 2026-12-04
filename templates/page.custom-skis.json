@@ -78,8 +78,29 @@
       "settings": { "eyebrow": "Construction", "heading": "What's inside", "variant": "all", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "packages": {
-      "type": "custom-feature-grid",
-      "settings": { "eyebrow": "Packages", "heading": "Ways to build", "columns": "3", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-pricing",
+      "settings": {
+        "eyebrow": "Pricing",
+        "heading": "One ski, three ways <em>to build it.</em>",
+        "intro": "Every package is fully custom. The package sets the materials; your ski designer recommends one on your call, and your design spec shows the itemized price before anything is built.",
+        "upgrades_label": "What each upgrade does",
+        "anchor": "packages",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
+      "blocks": {
+        "p1": { "type": "package", "settings": { "name": "Essential Wagner Ski", "price": "$2,095", "sub": "The base for every Wagner", "features": "Extra-thick sintered P-tex base\nStraight-grained wood core\nFiberglass structural layers\nP-tex sidewalls\nOversized hardened-steel edges\nHouse graphic", "featured": false, "cta_label": "Get Fitted", "cta_url": "/pages/skierdna" } },
+        "p2": { "type": "package", "settings": { "name": "Wagner Silver", "price": "$2,595", "sub": "Essential, plus $500", "features": "World Cup base for glide, or DuraJet base for toughness\nTitanal laminate or carbon-fiber torsion box\nAramid impact resistance", "featured": true, "cta_label": "Get Fitted", "cta_url": "/pages/skierdna" } },
+        "p3": { "type": "package", "settings": { "name": "Wagner Ultra", "price": "$2,995", "sub": "Essential, plus $900", "features": "World Cup or DuraJet base\nTitanal laminate or carbon-fiber torsion box\nUltralight core\nCalibrated visco damping\nAramid impact resistance\nBallistic ski travel case", "featured": false, "cta_label": "Get Fitted", "cta_url": "/pages/skierdna" } },
+        "u1": { "type": "upgrade", "settings": { "title": "Carbon-fiber torsion box", "body": "Light, with strong torsional hold. Best for wide skis and quick bump skis." } },
+        "u2": { "type": "upgrade", "settings": { "title": "Titanal alloy laminate", "body": "Smooth, stable tracking on hard snow, and it powers through crud." } },
+        "u3": { "type": "upgrade", "settings": { "title": "Calibrated visco damping", "body": "The smooth feel of metal at close to the weight of carbon." } },
+        "u4": { "type": "upgrade", "settings": { "title": "DuraJet base", "body": "Less damage from rocks, trees, boxes and rails." } },
+        "u5": { "type": "upgrade", "settings": { "title": "World Cup base", "body": "Faster in every condition, including wet, heavy snow, skating and traverses." } },
+        "u6": { "type": "upgrade", "settings": { "title": "Aramid impact resistance", "body": "Fewer core shots, compressed edges and blown sidewalls." } }
+      },
+      "block_order": ["p1", "p2", "p3", "u1", "u2", "u3", "u4", "u5", "u6"]
     },
     "promise": {
       "type": "custom-promise-proof",

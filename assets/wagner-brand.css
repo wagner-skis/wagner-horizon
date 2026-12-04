@@ -14,6 +14,7 @@
   --wagner-step-accent: #e58a5e; /* final process step accent (board) */
   --wagner-pale-blue: #c9d6df; /* pale-blue band backgrounds (why custom) */
   --wagner-rust: #a9481f; /* rust accent: comparison table custom column, kickers */
+  --wagner-dark-muted: #9aa3ac; /* muted text on ink/dark surfaces */
 
   --wagner-eyebrow-tracking: 0.18em;
   --wagner-link-underline-duration: 240ms;
