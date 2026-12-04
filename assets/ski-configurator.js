@@ -26,6 +26,66 @@ class SkiConfigurator extends Component {
 
     this.#renderPrice();
     this.#subscribeToVariantUpdates();
+    this.#preselectFromUrl();
+  }
+
+  // Preselect a graphic from a deep link: ?graphic=<handle>[&colorway=<variant title>].
+  // Links arrive from the graphic detail page ("Use on my Custom Skis" / "Use on Factory
+  // Skis") and from the collection graphics viewer. No-ops cleanly when the param is
+  // missing or the graphic is not among the available options in this configurator.
+  #preselectFromUrl() {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch {
+      return;
+    }
+    const wanted = params.get('graphic') || params.get('colorway');
+    if (!wanted) return;
+
+    const inputs = this.querySelectorAll('input[name="graphic"]');
+    let match = null;
+    for (const input of inputs) {
+      if (input.value === wanted) {
+        match = input;
+        break;
+      }
+    }
+    // The colorway value may be a variant title rather than the graphic handle; fall back to it.
+    if (!match) {
+      const colorway = params.get('colorway');
+      if (colorway) {
+        for (const input of inputs) {
+          if (input.value === colorway) {
+            match = input;
+            break;
+          }
+        }
+      }
+    }
+    if (!match) return;
+
+    // Activate the tab that holds this graphic.
+    const panel = match.closest('.ski-configurator__tab-panel');
+    if (panel && panel.id) {
+      for (const p of this.querySelectorAll('.ski-configurator__tab-panel')) {
+        p.dataset.active = p.id === panel.id ? 'true' : 'false';
+      }
+      for (const button of this.querySelectorAll('.ski-configurator__tab-button')) {
+        button.setAttribute('aria-selected', button.dataset.tabTarget === panel.id ? 'true' : 'false');
+      }
+      const select = this.querySelector('.ski-configurator__tabs-mobile');
+      if (select) select.value = panel.id;
+    }
+
+    // Open the graphics accordion if it is collapsed.
+    const details = match.closest('details');
+    if (details) details.open = true;
+
+    // Select the graphic and apply it to state/price.
+    match.checked = true;
+    this.handleGraphicChange({ target: match });
+    match.scrollIntoView({ block: 'nearest' });
   }
 
   disconnectedCallback() {
