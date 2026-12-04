@@ -22,6 +22,29 @@ Two structural gaps dominate: (1) the **process** and **layers** bands are metao
 
 **Counts — Custom Skis:** Match 4 · Partial 8 (12 band rows; global typography counted under home.md, not re-counted here).
 
+---
+
+## Stage 2 result (fixed — commit `Fidelity: Custom Skis`)
+
+| Board row | New status | Note |
+| --- | --- | --- |
+| S1 Hero | **Match** | AUDIT-DECISIONS #2: the theme hero copy ("From your first answer / to your first chair.", intro, "From $2,095. Every step on this page is included.") is correct; "Your custom pair starts here" belongs to the sticky bar. Only button-2 URL changed to /pages/ski-designers. Needs hero photo (image). |
+| S1 Sticky bar | **Match** | Rebuilt `custom-sticky-cta` to the board's top sticky bar (position: sticky; top 0; #0b1118/#eceeea; 1360 inner): kicker "Your custom pair starts here", intro (hidden <520px), "From $2,095 · or call (970) 728-0107", Schedule a Call + Get Fitted. Reveal script removed. |
+| S2 Audience | **Match** | Unchanged. |
+| S3 Comparison | **Match** | Unchanged. |
+| S4 Process walkthrough | **Partial** | Heading fixed to "Seven steps. Every one has a name on it." Still renders empty until `process_step` seeded (Brian). |
+| S5 Layer explainer | **Partial** | Heading fixed to "Every layer and every line is a decision about you." Source changed `material` → `material_library` (fields name, category/sub_category, description, image; variant filter dropped). Renders once `material_library` confirmed/seeded (~23 entries may already exist). |
+| S6 Pricing | **Match** | Unchanged; confirm prices with Pete. |
+| S7 Promise band | **Partial** | Proof URLs (`#`), owner quotes, `[GUARANTEE TERMS]` await Brian/Pete. |
+| S8 Pete Wagner quote | **Match** | Unchanged. Needs team photo (image). |
+| S9 Topsheet chooser | **Partial** | Needs 4 portrait photos + "How custom graphics work" link handle. |
+| S10 FAQ | **Partial** | Structure Match; `[DEPOSIT…]`, `[LEAD TIME…]`, `[GUARANTEE…]`, `[CHANGE POLICY]`, `[BOOKING POLICY]` await Pete. |
+| S11 Contact | **Partial** | Schedule a Call → /pages/ski-designers fixed; deposit/gift/factory-tour link handles await Brian. |
+
+**Remaining Partial on Custom Skis:** process + layers (seed), promise (proof/quotes/terms), topsheet (photos/link), FAQ (policy copy), contact (link handles). All missing-content/data, not build gaps. The site-wide ski-talk→ski-designers change for the header Talk link and Shop/Product is handled in those pages' commits.
+
+---
+
 **Notable non-copy findings (for SEED-PLAN / Stage 2):**
 - **`custom-layer-explainer` reads the wrong metaobject** — `shop.metaobjects.material` on lines 14 & 43; project rule and BUILD-PLAN use `material_library`. Section renders empty until corrected AND seeded. Highest-priority code fix on this page.
 - **`/pages/ski-talk` vs `/pages/ski-designers`** — appears in hero button 2, sticky secondary, and contact cc1. README maps "Talk to a Ski Designer" and "Schedule a Call" to `/pages/ski-designers`. Confirm the correct page handle with Brian, then fix all three (same issue flagged by header audit for the nav Talk link).

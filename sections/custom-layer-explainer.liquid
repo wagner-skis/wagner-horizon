@@ -1,28 +1,20 @@
 {%- comment -%}
-  Wagner layer explainer. Reads `material` metaobjects and lists them as the
-  construction stack (top sheet down), each with its role, description and
-  image. The "variant" setting filters by the material's included_in list so
-  the same section serves the standard build and the FLOW build. Shared by
-  Custom Skis and Factory Skis. Renders nothing until material entries exist.
+  Wagner layer explainer. Reads `material_library` metaobjects and lists them as
+  the construction stack (top sheet down), each with its role (category /
+  sub_category), description and image. Shared by Custom Skis and Factory Skis.
+  Renders nothing until material_library entries exist.
 
-  @data material metaobjects (shop.metaobjects.material)
+  The `variant` setting is kept for compatibility but no longer filters:
+  material_library has no included_in field (AUDIT-DECISIONS #7), so every entry
+  is listed. Factory Skis' standard/FLOW split is handled on that page.
+
+  @data material_library metaobjects (shop.metaobjects.material_library)
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
-  assign variant = s.variant
-  assign materials = shop.metaobjects.material.values
-  assign shown = 0
-  for m in materials
-    if variant == blank or variant == 'all'
-      assign shown = shown | plus: 1
-    else
-      assign inc = m.included_in.value
-      if inc contains variant
-        assign shown = shown | plus: 1
-      endif
-    endif
-  endfor
+  assign materials = shop.metaobjects.material_library.values
+  assign shown = materials.size
 -%}
 
 {%- if shown > 0 -%}
@@ -39,10 +31,7 @@
 
       <ol class="layer-explainer__stack" role="list">
         {%- for m in materials -%}
-          {%- if variant != blank and variant != 'all' -%}
-            {%- assign inc = m.included_in.value -%}
-            {%- unless inc contains variant -%}{%- continue -%}{%- endunless -%}
-          {%- endif -%}
+          {%- assign role = m.category.value | default: m.sub_category.value -%}
           <li class="layer-explainer__layer">
             {%- if m.image.value != blank -%}
               <div class="layer-explainer__media">
@@ -52,9 +41,9 @@
             <div class="layer-explainer__text">
               <p class="layer-explainer__name">
                 {{ m.name.value }}
-                {%- if m.role.value != blank -%}<span class="layer-explainer__role">{{ m.role.value }}</span>{%- endif -%}
+                {%- if role != blank -%}<span class="layer-explainer__role">{{ role }}</span>{%- endif -%}
               </p>
-              {%- if m.description.value != blank -%}<p class="layer-explainer__desc">{{ m.description.value | newline_to_br }}</p>{%- endif -%}
+              {%- if m.description.value != blank -%}<div class="layer-explainer__desc">{{ m.description.value }}</div>{%- endif -%}
             </div>
           </li>
         {%- endfor -%}
@@ -81,6 +70,8 @@
   .layer-explainer__name { font-weight: 500; margin: 0 0 0.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
   .layer-explainer__role { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
   .layer-explainer__desc { margin: 0; line-height: 1.5; max-width: 60ch; opacity: 0.9; }
+  .layer-explainer__desc > :first-child { margin-top: 0; }
+  .layer-explainer__desc > :last-child { margin-bottom: 0; }
 {% endstylesheet %}
 
 {% schema %}

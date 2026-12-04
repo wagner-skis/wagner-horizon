@@ -15,7 +15,7 @@
         "button_1_label": "Get Fitted",
         "button_1_url": "/pages/skierdna",
         "button_2_label": "Talk to a Ski Designer",
-        "button_2_url": "/pages/ski-talk",
+        "button_2_url": "/pages/ski-designers",
         "show_grind_band": true,
         "color_scheme": "scheme-2"
       }
@@ -23,13 +23,13 @@
     "sticky": {
       "type": "custom-sticky-cta",
       "settings": {
-        "price_line": "From $2,095",
-        "phone": "(970) 728-0107",
+        "kicker": "Your custom pair starts here",
+        "intro": "About six minutes of Skier DNA, then a call with your ski designer.",
+        "price_line": "From $2,095 · or call (970) 728-0107",
         "primary_label": "Get Fitted",
         "primary_url": "/pages/skierdna",
         "secondary_label": "Schedule a Call",
-        "secondary_url": "/pages/ski-talk",
-        "color_scheme": "scheme-2"
+        "secondary_url": "/pages/ski-designers"
       }
     },
     "audience": {
@@ -71,11 +71,11 @@
     },
     "process": {
       "type": "custom-process-walkthrough",
-      "settings": { "eyebrow": "The walkthrough", "heading": "Seven steps. One ski.", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "eyebrow": "The walkthrough", "heading": "Seven steps. Every one has a name on it.", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
     },
     "layers": {
       "type": "custom-layer-explainer",
-      "settings": { "eyebrow": "Deconstructed", "heading": "Every layer and every line", "variant": "all", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "Deconstructed", "heading": "Every layer and every line is a decision about you.", "variant": "all", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "packages": {
       "type": "custom-pricing",
@@ -184,7 +184,7 @@
         "padding-block-end": 24
       },
       "blocks": {
-        "cc1": { "type": "card", "settings": { "label": "Talk to a person", "phone": "(970) 728-0107", "body": "Rather buy over the phone? A ski designer will take you through it. 620 Mountain Village Blvd, Unit 1B, Mountain Village, CO.", "link_label": "Schedule a Call", "link_url": "/pages/ski-talk", "dark": false } },
+        "cc1": { "type": "card", "settings": { "label": "Talk to a person", "phone": "(970) 728-0107", "body": "Rather buy over the phone? A ski designer will take you through it. 620 Mountain Village Blvd, Unit 1B, Mountain Village, CO.", "link_label": "Schedule a Call", "link_url": "/pages/ski-designers", "dark": false } },
         "cc2": { "type": "card", "settings": { "label": "Hold your build slot", "title": "Place a deposit", "body": "Lock in a spot in the press schedule now and finish your design with your ski designer. [DEPOSIT AMOUNT AND TERMS]", "link_label": "Place a Deposit", "link_url": "#", "dark": false } },
         "cc3": { "type": "card", "settings": { "label": "Feeling generous?", "title": "Give custom skis", "body": "They open the gift, take their Skier DNA, and a ski designer builds the pair around them.", "link_label": "Gift a Custom Ski", "link_url": "#", "dark": true } }
       },
