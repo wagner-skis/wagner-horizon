@@ -8,6 +8,9 @@
 - Text: {{ total }} stories · {{ epCount }} episodes
 - H1: Journal
 - Text: Notes from the bench, the skin track and the chairlift.
+
+### Panel: nav "Journal desks" class=wa-scrollx
+
 - Link: {{ d.n }} -> JournalDesk.dc.html
 - Link: {{ d.c }} -> JournalDesk.dc.html
 

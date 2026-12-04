@@ -18,6 +18,9 @@
 - Form field: type=text value={{ name }} placeholder=Your first name
 - Button: Let's begin
 - Text: Questions written by our ski designers. Your answers go to Anna, who calls you before anything is built.
+
+### Panel: nav "Your fitting"
+
 - Item: {{ stop.label }}
 - Text: A
 - Text: {{ chapter }}
@@ -49,6 +52,9 @@
 - Button: {{ o.note }}
 - Button: Back
 - Button: {{ nextLabel }}
+
+### Panel: aside "Your skis so far"
+
 - Text: First sketch · for {{ displayName }}
 - Text: {{ r.label }}
 - Text: {{ r.value }}
@@ -108,6 +114,9 @@
 - Text: Have your own artwork or an idea?
 - Button: Add it to your questions
 - Text: [CONFIRM CUSTOM ARTWORK OFFER]
+
+### Panel: aside "Your questions and next step"
+
 - Text: Your Skier DNA
 - Text: {{ dnaSentence }}
 - Text: Questions for your call · {{ qCount }}

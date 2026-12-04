@@ -12,6 +12,9 @@
 - Link: Get Fitted -> SkierDNA.dc.html
 - Link: Talk to a Ski Designer -> SkiDesigners.dc.html
 - Text: From $2,095. Every step on this page is included.
+
+### Panel: aside "Start your custom skis" | position: sticky top 0
+
 - Text: Your custom pair starts here
 - Text: About six minutes of Skier DNA,
 - Text: then a call with your ski designer.

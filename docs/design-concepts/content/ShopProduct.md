@@ -1,6 +1,9 @@
 # Product  (board: ShopProduct.dc.html)
 
 - Component: SiteNav active=shop theme=light cart-count={{ cartCount }}
+
+### Panel: nav "Breadcrumb" class=mono
+
 - Link: Shop -> Shop.dc.html
 - Text: /
 - Link: {{ catName }} -> {{ catHref }}
@@ -77,6 +80,9 @@
 - Text: {{ price }}
 - Button: {{ addShort }}
 - Button: Cart · {{ cartCount }} · {{ cartSub }}
+
+### Panel: aside "Your cart" class=sh-drawer
+
 - Text: Your cart
 - Text: Nothing here yet.
 - Text: {{ l.t }}

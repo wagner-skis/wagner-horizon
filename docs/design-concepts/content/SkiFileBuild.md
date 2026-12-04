@@ -4,6 +4,9 @@
 - Text: Your ski file
 - Text: Brian Lorence
 - Link: Sign out -> #
+
+### Panel: nav "Your ski file"
+
 - Text: Your skis
 - Button: {{ p.label }}
 - Button: {{ p.note }}

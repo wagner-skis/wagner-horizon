@@ -16,6 +16,9 @@
 - Text: By Kimberly Beekman
 - Text: November 5, 2026
 - Text: Photos courtesy of Danielle Adams [CONFIRM credit]
+
+### Panel: aside "In this story" class=wa-hide-m
+
 - Text: In this story
 - Link: Starting out -> #s1
 - Link: Seeing in patterns -> #s2
@@ -30,6 +33,9 @@
 - Text: She has painted for as long as she can remember. She studied illustration and design and spent her university summers tree planting, earning enough to ski and paint. She graduated straight into the pandemic with no job offers, so she painted more, started selling, and found she could not give up working for herself.
 - H2: Seeing in patterns
 - Text: Where most people see a tree, she sees the shapes and colors that make it up, and she leans into the small absurdities of nature. People tell her the paintings look like the world seen through a very different lens. She is not sure whether she is revealing how the world is or how she sees it. Either way, the noticing is what keeps her happy.
+
+### Panel: aside "Her topsheets"
+
 - Text: Her topsheets · Artist Series
 - Link: {{ g.t }} -> GraphicDetail.dc.html
 - Text: Put her work on your skis. Available on Custom and Factory builds, +$300 on Factory.

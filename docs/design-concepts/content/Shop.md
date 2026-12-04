@@ -4,6 +4,9 @@
 
 ## Section 1
 
+
+### Panel: nav "Breadcrumb" class=mono
+
 - Button: Shop
 - Text: / {{ cat.t }}
 - H1: {{ h1 }}
@@ -94,6 +97,9 @@
 - Link: Factory Skis -> FactorySkis.dc.html
 - Component: SiteFooter 
 - Button: Cart · {{ cartCount }} · {{ cartSub }}
+
+### Panel: aside "Your cart" class=sh-drawer
+
 - Text: Your cart
 - Text: Nothing here yet.
 - Text: {{ l.t }}

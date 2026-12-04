@@ -1,6 +1,9 @@
 # Journal desk  (board: JournalDesk.dc.html)
 
 - Component: SiteNav active=journal theme=light
+
+### Panel: nav "Journal desks" class=wa-wrap
+
 - Link: Journal -> JournalHome.dc.html
 - Button: {{ t.n }}
 

@@ -4,6 +4,9 @@
 - Link: Factory Skis -> FactorySkis.dc.html
 - Text: /
 - Text: Build your {{ m.name }}
+
+### Panel: nav "Build steps" class=fb-steps
+
 - Button: {{ st.num }} {{ st.t }}
 - Button: {{ saveLabel }}
 - Link: Talk to a Ski Designer -> SkiDesigners.dc.html
@@ -24,6 +27,9 @@
 - Text: {{ r.k }}
 - Text: {{ r.v }}
 - Text: {{ r.u }}
+
+### Panel: aside "Build steps" class=fb-panel
+
 - Button: {{ rw.num }}
 - Button: {{ rw.t }}
 - Button: {{ rw.sum }}

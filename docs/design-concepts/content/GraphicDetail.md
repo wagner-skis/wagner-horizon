@@ -31,6 +31,9 @@
 
 ## Section 4
 
+
+### Panel: nav "Breadcrumb"
+
 - Button: GRAPHICS
 - Text: /
 - Button: {{ dSeriesUpper }}

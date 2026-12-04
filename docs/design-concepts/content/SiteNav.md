@@ -1,6 +1,9 @@
 # Site navigation  (board: SiteNav.dc.html)
 
 - Image: Wagner Custom, home
+
+### Panel: nav "Main" class=wn-main
+
 - Link: {{ it.t }} -> {{ it.href }}
 - H3: {{ c.h }}
 - Link: {{ l.t }} -> {{ l.href }}
@@ -11,6 +14,9 @@
 - Link: {{ cartCount }} -> Shop.dc.html
 - Link: Talk to a Ski Designer -> SkiDesigners.dc.html
 - Link: Get Fitted -> SkierDNA.dc.html
+
+### Panel: div "Menu" class=wn-sheet
+
 - Image: Wagner Custom, home
 - Link: {{ it.t }} -> {{ it.href }}
 - Link: {{ l.t }} -> {{ l.href }}
