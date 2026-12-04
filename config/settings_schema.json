@@ -2313,32 +2313,32 @@
         "type": "text",
         "id": "wagner_phone",
         "label": "Phone (display)",
-        "default": "970-728-0107"
+        "default": "(970) 728-0107"
       },
       {
         "type": "text",
         "id": "wagner_phone_tel",
         "label": "Phone (dial)",
-        "info": "Digits only, no spaces or dashes. Used for the tel: link.",
-        "default": "9707280107"
+        "info": "Digits only (a leading + is kept). Used for the tel: link.",
+        "default": "+19707280107"
       },
       {
         "type": "textarea",
         "id": "wagner_address",
         "label": "Address",
-        "default": "200 South Fir Street\nTelluride, CO 81435"
+        "default": "620 Mountain Village Blvd, Unit 1B\nMountain Village, Colorado"
       },
       {
         "type": "text",
         "id": "wagner_hours",
         "label": "Hours",
-        "default": "Mon–Fri · 9–5 MT"
+        "default": "Mon to Fri, 9 to 5"
       },
       {
         "type": "text",
         "id": "wagner_map_url",
         "label": "Map link",
-        "default": "https://maps.google.com/?q=200+South+Fir+Street+Telluride+CO+81435"
+        "default": "https://maps.google.com/?q=620+Mountain+Village+Blvd+Unit+1B+Mountain+Village+CO+81435"
       },
       {
         "type": "header",
@@ -2354,7 +2354,7 @@
         "type": "url",
         "id": "wagner_talk_url",
         "label": "Talk link URL",
-        "info": "Defaults to the Start a Call page when blank."
+        "info": "Defaults to the Ski Designers page when blank."
       },
       {
         "type": "text",

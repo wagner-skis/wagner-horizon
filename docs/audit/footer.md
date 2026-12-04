@@ -13,3 +13,19 @@
 | Newsletter "The Dispatch" column (`group_newsletter`: heading, text, email signup, social, payment icons, footer-group 73–156) | — | Theme-only; **not on the board** | — | — | — | — | — | email signup + social + payment | theme-added block | Missing-on-board | Decide: the board footer has no newsletter column. Either remove it or confirm Wagner wants it (it pushes Visit/columns out of the board's 5-col layout). |
 | Bottom row — copyright `© 2026 Wagner Custom Skis` (SiteFooter 40) | `footer-utilities` → `footer-copyright` block | Board `© 2026 Wagner Custom Skis`; theme renders `© {{ 'now'|date:'%Y' }} {{ shop.name }}` → `© 2026 wagner-skis` (shop name, dynamic year) | Board bottom `margin-top:56px; border-top:1px solid #222a33; Fragment Mono 11px .14em uppercase` (wagner-site 97) | mist-66 mono uppercase | wraps | — | shop.name links to root | — | `shop.name` + current year | Partial | Verify `shop.name` prints `Wagner Custom Skis`; case/format OK (uppercase). Year is dynamic (fine). |
 | Bottom row — legal/social links: Instagram, YouTube, Facebook, Privacy, Do not sell my information, Careers (SiteFooter 41) | `footer-utilities` → `footer-policy-list` (+ social in newsletter group) | Board names 6 specific links; theme policy-list prints **Shopify shop.policies** dynamically (not these names), behind a "Terms and policies" popover | Board `wf-bot nav` inline row `gap:8px 24px` (wagner-site 98) | mist-82 | wraps | — | All board links `#` or social (`Instagram`/`YouTube`/`Facebook`→`#`, `Privacy`→`#`, `Do not sell my information`→`#`, `Careers`→`#`) | policy-list opens a popover (theme) — board is a flat inline list | `shop.policies` (theme) vs named links (board) | Partial/Missing | Board's bottom bar is a flat row of 6 named links, not a policy popover. Build a menu/links block for Instagram/YouTube/Facebook/Privacy/Do not sell/Careers, or map to a `footer-legal` menu. Social currently lives in the newsletter group, not the bottom bar. |
+
+## Stage 2 result
+
+**Date:** 2026-12-03 · **Theme Check:** 69 warnings / 0 errors (baseline held)
+
+### Fixed (in-repo, board-faithful)
+- **Visit contact values** — corrected via the shared `wagner_*` settings defaults (see header.md Stage 2 result); the footer `custom-footer-visit` block now reads the board address, phone `(970) 728-0107`, `tel:+19707280107`, and hours.
+- **Visit column reordered to last** of the content columns — `block_order` `["visit", …]` → `["menu_skis", "menu_learn", "menu_service", "visit", "group_newsletter"]`, matching the board's Skis · Learn · Service · Visit order (row 12).
+
+### Still Partial / Missing — not doable / not verifiable in-repo
+- **Brand/tagline column (row 8):** board's first column (white logo + serif tagline "Skis designed for you, built by hand at the base of the lifts in Telluride.") — no block renders this today; needs a new footer block + logo asset.
+- **Footer menus (rows 9–11):** `footer-skis`, `footer-learn`, `footer-service` link lists live in the Shopify admin, not the repo — cannot verify or seed here.
+- **Newsletter "The Dispatch" column (row 13):** theme-only, not on the board. Kept pending Brian's call (removing it changes the column set).
+- **Grind strip + 5-col grid (row 7):** board `grind--night` top texture + `1.4fr repeat(4,1fr)` grid — a footer restyle/build, deferred.
+- **Bottom legal/social row (row 15):** board is a flat row of 6 named links (Instagram, YouTube, Facebook, Privacy, Do not sell my information, Careers); theme renders a Shopify policy popover. Needs a `footer-legal` menu/links block.
+- **Copyright (row 14):** verify `shop.name` prints "Wagner Custom Skis" (admin setting, not repo).

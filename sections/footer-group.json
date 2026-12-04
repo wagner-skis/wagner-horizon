@@ -155,7 +155,7 @@
           ]
         }
       },
-      "block_order": ["visit", "menu_skis", "menu_learn", "menu_service", "group_newsletter"],
+      "block_order": ["menu_skis", "menu_learn", "menu_service", "visit", "group_newsletter"],
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",

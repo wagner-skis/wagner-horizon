@@ -21,3 +21,25 @@
 | Phone sheet footer CTAs: Get Fitted, Talk to a Ski Designer, My Ski File (SiteNav 79–82) | `custom-drawer-contact` 23–34 | `Get Fitted`, `Talk to a Ski Designer`, `My Ski File` ✓ (defaults) | Board: primary CTA + two ghost buttons (wagner-site 64–65) | — | — | Get Fitted→/pages/skierdna ✓; Talk→default `/pages/ski-talk` (should be /pages/ski-designers); My Ski File→`routes.account_url` (board → SkiFileBuild = /pages/my-ski-file) | My Ski File only if accounts enabled | Wagner settings | Partial | Fix Talk URL; point My Ski File at /pages/my-ski-file. |
 | Phone sheet contact meta: phone, address, hours (SiteNav 83: `(970) 728-0107` / `620 Mountain Village Blvd, Unit 1B` / `Mountain Village, Colorado · Mon to Fri, 9 to 5`) | `custom-drawer-contact` 36–46 | Board phone `(970) 728-0107`; theme default `970-728-0107` (**no parens**). Board address `620 Mountain Village Blvd, Unit 1B / Mountain Village, Colorado`; theme default `200 South Fir Street / Telluride, CO 81435` (**WRONG ADDRESS**). Board hours `Mon to Fri, 9 to 5`; theme default `Mon–Fri · 9–5 MT`. | — | — | — | tel default `tel:9707280107` (board `tel:+19707280107`, **missing +1**) | — | **Wagner theme settings** (defaults wrong) | Partial | Set `wagner_address`, `wagner_phone` (with parens), `wagner_hours`, `wagner_phone_tel` (+19707280107) to board values (see SEED-chrome.md). |
 | Announcement bar | `header-announcements` + `_announcement` | Board has **no announcement bar**; theme has one with placeholder `Lorem Ipsum Announcement Bar Example` (header-group 22) | — | scheme-5 | — | — | link blank | autoplay only if >1 slide | section block | Partial | Board header has no announcement band — either remove/repurpose or confirm desired copy (placeholder must not ship). |
+
+## Stage 2 result
+
+**Date:** 2026-12-03 · **Theme Check:** 69 warnings / 0 errors (baseline held)
+
+### Fixed (in-repo, board-faithful)
+- **Contact defaults corrected** (`config/settings_schema.json` Wagner group; `settings_data.json` had no overrides, so schema defaults are the live values):
+  - `wagner_phone` `970-728-0107` → `(970) 728-0107`
+  - `wagner_phone_tel` `9707280107` → `+19707280107` (board `tel:+19707280107`)
+  - `wagner_address` `200 South Fir Street / Telluride, CO 81435` → `620 Mountain Village Blvd, Unit 1B / Mountain Village, Colorado`
+  - `wagner_hours` `Mon–Fri · 9–5 MT` → `Mon to Fri, 9 to 5`
+  - `wagner_map_url` repointed to the Mountain Village address
+  These feed the drawer footer, footer Visit block, and contact blocks at once.
+- **Talk link URL** default `/pages/ski-talk` → `/pages/ski-designers` in `snippets/header-actions.liquid` and `snippets/custom-drawer-contact.liquid` (+ schema `info` text).
+- **Announcement bar removed** — board has no announcement band and the shipped placeholder was "Lorem Ipsum Announcement Bar Example". Removed the `header-announcements` section from `sections/header-group.json` and its `order` entry. Merchant can re-add via the editor if ever wanted.
+
+### Still Partial — not doable / not verifiable in-repo
+- **Nav items + mega panels (rows 7–11):** content lives in the Shopify admin menu `2026-menu-left` (nested links + submenu columns), not in the repo — cannot verify or seed from here. Needs the 7 top-level items in order with the README URLs; "Ski Designers" is phone-only on the board (not expressible in one Shopify menu).
+- **Mega feature cards:** need `mega_menu_feature` metaobject entries (see SEED-chrome.md) — unseeded.
+- **Header rebuild (rows 7,16,20):** board 88px bar / logo-left / centered nav / 1440 max-width, desktop→drawer breakpoint 1180 (theme 750), full-screen dark phone sheet with serif rows. These are a header re-architecture of the stock Horizon header; deferred as a design-build, not a settings fix (changing the Horizon breakpoint risks the 3-col grid and editor behavior).
+- **Logo variants (row 8):** board swaps light vs white logo per header theme; theme has one white logo. `logo_position` left + both variants need a logo asset that isn't in the repo.
+- **Account icon mapping (row 12):** board account icon → My Ski File page; theme → `routes.account_url`. Auth-adjacent and the slug is ambiguous (`/pages/my-ski-file` on board vs `/pages/ski-file` live). Left as a decision for Brian rather than guessed.
