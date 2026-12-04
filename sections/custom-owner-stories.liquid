@@ -46,6 +46,7 @@
           </li>
         {%- endfor -%}
       </ul>
+      {%- if s.show_grind -%}<div class="owner-stories__grind wagner-grind" aria-hidden="true"></div>{%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -66,6 +67,7 @@
   .owner-stories__quote > :first-child { margin-top: 0; }
   .owner-stories__quote > :last-child { margin-bottom: 0; }
   .owner-stories__spec { margin: 0.75rem 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .owner-stories__grind { height: 24px; opacity: 0.7; margin-top: clamp(1.75rem, 3.5vw, 3rem); }
 {% endstylesheet %}
 
 {% schema %}
@@ -81,6 +83,7 @@
     { "type": "url", "id": "link_url", "label": "Link" },
     { "type": "range", "id": "limit", "label": "Stories shown", "min": 3, "max": 9, "step": 3, "default": 3 },
     { "type": "paragraph", "content": "Reads the testimonials metaobjects. Nothing renders until entries exist." },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

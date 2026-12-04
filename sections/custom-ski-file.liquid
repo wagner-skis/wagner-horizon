@@ -145,6 +145,7 @@
         </div>
       {%- endif -%}
     {%- endif -%}
+    {%- if s.show_grind -%}<div class="skifile__grind wagner-grind" aria-hidden="true"></div>{%- endif -%}
   </div>
 </div>
 
@@ -184,6 +185,7 @@
   .skifile__design-name { font-family: var(--font-heading--family); font-size: 1.2rem; margin: 0.6rem 0 0; }
   .skifile__design-label { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin: 0.2rem 0 0.4rem; }
   .skifile__empty { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .skifile__grind { height: 24px; opacity: 0.6; }
 {% endstylesheet %}
 
 {% schema %}
@@ -215,6 +217,7 @@
     { "type": "text", "id": "start_label", "label": "Start label", "default": "Start with Get Fitted" },
     { "type": "url", "id": "start_url", "label": "Get Fitted page" },
     { "type": "textarea", "id": "empty_text", "label": "Empty text", "default": "You don't have a design or a build yet." },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band", "default": true },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

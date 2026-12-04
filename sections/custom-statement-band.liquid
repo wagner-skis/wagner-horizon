@@ -25,7 +25,7 @@
       {%- if s.attribution != blank -%}<p class="statement__attr">{{ s.attribution }}</p>{%- endif -%}
     </div>
   </div>
-  {%- if s.show_grind -%}<div class="statement__grind" aria-hidden="true"></div>{%- endif -%}
+  {%- if s.show_grind -%}<div class="statement__grind wagner-grind" aria-hidden="true"></div>{%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -50,7 +50,7 @@
   .statement--split .statement__body { display: block; flex: 1 1 560px; min-width: 0; }
   .statement--split .statement__text { max-width: 20ch; }
   .statement--split .statement__attr { margin-top: 1.5rem; }
-  .statement__grind { height: 1px; width: 100%; max-width: var(--wagner-page-width, 1360px); margin: 0 auto; background-image: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 22px); opacity: 0.18; }
+  .statement__grind { height: 32px; width: 100%; max-width: var(--wagner-page-width, 1360px); margin: clamp(22px, 3.89vw, 56px) auto 0; opacity: 0.75; }
 {% endstylesheet %}
 
 {% schema %}
@@ -65,7 +65,7 @@
     { "type": "text", "id": "attribution", "label": "Attribution" },
     { "type": "select", "id": "layout", "label": "Layout", "options": [
       { "value": "center", "label": "Centered" }, { "value": "split", "label": "Eyebrow left, quote right" } ], "default": "center" },
-    { "type": "checkbox", "id": "show_grind", "label": "Show grind rule below", "default": false },
+    { "type": "checkbox", "id": "show_grind", "label": "Show grind band below", "default": false },
     { "type": "select", "id": "size", "label": "Size", "options": [
       { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }, { "value": "xl", "label": "Extra large" } ], "default": "lg" },
     { "type": "image_picker", "id": "image", "label": "Background image (optional)" },

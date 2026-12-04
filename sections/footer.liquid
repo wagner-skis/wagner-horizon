@@ -25,6 +25,7 @@
       assign has_isolated_grid_item_tablet = true
     endif
   %}
+  <div class="footer__grind wagner-grind wagner-grind--night" aria-hidden="true"></div>
   <div
     class="
       footer-content
@@ -45,6 +46,14 @@
 </div>
 
 {% stylesheet %}
+  .footer__grind {
+    height: 24px;
+    width: 100%;
+    max-width: var(--wagner-page-width, 1360px);
+    margin: 0 auto clamp(1.75rem, 3.5vw, 3rem);
+    opacity: 0.6;
+  }
+
   .footer-content {
     contain: content;
     content-visibility: auto;
