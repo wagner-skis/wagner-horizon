@@ -1,0 +1,209 @@
+{%- comment -%}
+  Wagner "Your ski file" — the logged-in customer's home for their custom skis.
+  Shows their saved Skier DNA designs (customer.metafields.skier_dna.designs) and
+  their commissions (commission metaobjects whose customer reference matches the
+  logged-in customer), each with a stage tracker, spec, images, ski designer and
+  links out to the design spec, tracking and invoice.
+
+  Login-gated: prompts to sign in when logged out. Empty-safe: shows a start
+  state when the customer has no designs or commissions. Commission data is read
+  only for the signed-in customer's own records.
+
+  @data commission + skier_dna_design metaobjects, customer
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign stage_names = s.stages | split: ','
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} skifile spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  <div class="skifile__inner page-width">
+    {%- if customer == nil -%}
+      {%- comment -%} Logged-out gate {%- endcomment -%}
+      <div class="skifile__gate">
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h1 class="skifile__title">{{ s.gate_heading | default: 'Your ski file' }}</h1>
+        <p class="skifile__gate-text">{{ s.gate_text | default: 'Sign in to see your saved designs, your build and where it is.' }}</p>
+        <div class="skifile__gate-actions">
+          <a class="button" href="/account/login">{{ s.login_label | default: 'Sign in' }}</a>
+          <a class="wagner-arrow-link" href="{{ s.start_url | default: '/pages/skierdna' }}">{{ s.start_label | default: 'Start with Get Fitted' }} <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    {%- else -%}
+      {%- liquid
+        assign designs = customer.metafields.skier_dna.designs.value
+        assign all_commissions = shop.metaobjects.commission.values
+        assign my_count = 0
+      -%}
+      <div class="skifile__head">
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h1 class="skifile__title">{{ s.heading | default: 'Your ski file' }}{% if customer.first_name != blank %}, {{ customer.first_name }}{% endif %}</h1>
+      </div>
+
+      {%- comment -%} Commissions for this customer {%- endcomment -%}
+      {%- assign printed_commissions = false -%}
+      {%- for c in all_commissions -%}
+        {%- if c.customer.value.id != customer.id -%}{%- continue -%}{%- endif -%}
+        {%- assign my_count = my_count | plus: 1 -%}
+        {%- unless printed_commissions -%}
+          <h2 class="skifile__section-title">{{ s.commissions_label | default: 'Your builds' }}</h2>
+          <ul class="skifile__builds" role="list">
+          {%- assign printed_commissions = true -%}
+        {%- endunless -%}
+        {%- liquid
+          assign designer = c.ski_designer.value.name.value
+          assign cur_stage = c.stage.value
+          assign cur_index = -1
+          for st in stage_names
+            assign st_trim = st | strip
+            if st_trim == cur_stage
+              assign cur_index = forloop.index0
+            endif
+          endfor
+        -%}
+        <li class="skifile__build">
+          <div class="skifile__build-head">
+            <p class="skifile__build-no">{% if c.number.value != blank %}No. {{ c.number.value }}{% else %}Build{% endif %}</p>
+            {%- if cur_stage != blank -%}<span class="skifile__stage-pill">{{ cur_stage }}</span>{%- endif -%}
+          </div>
+
+          {%- if stage_names.size > 0 -%}
+            <ol class="skifile__track" role="list">
+              {%- for st in stage_names -%}
+                {%- assign st_trim = st | strip -%}
+                {%- assign state = 'upcoming' -%}
+                {%- if cur_index >= 0 -%}
+                  {%- if forloop.index0 < cur_index -%}{%- assign state = 'done' -%}
+                  {%- elsif forloop.index0 == cur_index -%}{%- assign state = 'current' -%}{%- endif -%}
+                {%- endif -%}
+                <li class="skifile__step skifile__step--{{ state }}"><span class="skifile__dot"></span>{{ st_trim }}</li>
+              {%- endfor -%}
+            </ol>
+          {%- endif -%}
+
+          {%- if c.images.value.size > 0 -%}
+            <div class="skifile__images">
+              {%- for img in c.images.value limit: 3 -%}
+                {{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 600', class: 'skifile__img', alt: '' }}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <dl class="skifile__facts">
+            {%- if designer != blank -%}<div><dt>Ski designer</dt><dd>{{ designer }}</dd></div>{%- endif -%}
+            {%- if c.build_date.value != blank -%}<div><dt>Build date</dt><dd>{{ c.build_date.value | date: '%b %d, %Y' }}</dd></div>{%- endif -%}
+            {%- if c.ship_date.value != blank -%}<div><dt>Ship date</dt><dd>{{ c.ship_date.value | date: '%b %d, %Y' }}</dd></div>{%- endif -%}
+            <div><dt>Boots received</dt><dd>{% if c.boots_received.value %}Yes{% else %}Not yet{% endif %}</dd></div>
+          </dl>
+
+          <div class="skifile__build-actions">
+            <a class="wagner-arrow-link" href="{{ s.spec_url | default: '/pages/design-spec' }}?c={{ c.system.handle }}">{{ s.spec_label | default: 'Your design spec' }} <span aria-hidden="true">&rarr;</span></a>
+            {%- if c.invoice_url.value != blank -%}<a class="button skifile__pay" href="{{ c.invoice_url.value }}">{{ s.pay_label | default: 'Review &amp; pay' }}</a>{%- endif -%}
+            {%- if c.tracking_url.value != blank -%}<a class="wagner-link" href="{{ c.tracking_url.value }}" target="_blank" rel="noopener">{{ s.track_label | default: 'Track shipment' }}</a>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+      {%- if printed_commissions -%}</ul>{%- endif -%}
+
+      {%- comment -%} Saved designs {%- endcomment -%}
+      {%- if designs != blank and designs.size > 0 -%}
+        <h2 class="skifile__section-title">{{ s.designs_label | default: 'Your saved designs' }}</h2>
+        <ul class="skifile__designs" role="list">
+          {%- for d in designs -%}
+            <li class="skifile__design">
+              <div class="skifile__design-media wagner-img-hover">
+                {%- if d.image.value != blank -%}
+                  {{ d.image.value | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 600', class: 'skifile__design-img', alt: d.personality_name.value }}
+                {%- endif -%}
+              </div>
+              {%- if d.personality_name.value != blank -%}<p class="skifile__design-name">{{ d.personality_name.value }}</p>{%- endif -%}
+              {%- if d.label.value != blank -%}<p class="skifile__design-label">{{ d.label.value }}</p>{%- endif -%}
+              <a class="wagner-arrow-link" href="{{ s.start_url | default: '/pages/skierdna' }}">{{ s.continue_label | default: 'Continue' }} <span aria-hidden="true">&rarr;</span></a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- comment -%} Nothing yet {%- endcomment -%}
+      {%- if my_count == 0 and designs == blank -%}
+        <div class="skifile__empty">
+          <p class="skifile__empty-text">{{ s.empty_text | default: "You don't have a design or a build yet." }}</p>
+          <a class="button" href="{{ s.start_url | default: '/pages/skierdna' }}">{{ s.start_label | default: 'Start with Get Fitted' }}</a>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .skifile { background-color: var(--color-background); color: var(--color-foreground); }
+  .skifile__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .skifile__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 4rem); line-height: 0.98; margin: 0.3rem 0 0; }
+  .skifile__gate-text, .skifile__gate { max-width: 44rem; }
+  .skifile__gate { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .skifile__gate-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block-start: 0.5rem; }
+  .skifile__section-title { font-family: var(--font-heading--family); font-size: clamp(1.3rem, 2.4vw, 1.9rem); margin: 0; border-block-start: var(--style-border-width, 1px) solid var(--color-border); padding-block-start: var(--padding-md, 1rem); }
+  .skifile__builds, .skifile__designs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; }
+  @media (min-width: 990px) { .skifile__designs { grid-template-columns: repeat(3, 1fr); } }
+  .skifile__build { border: var(--style-border-width, 1px) solid var(--color-border); padding: var(--padding-lg, 1.5rem); display: flex; flex-direction: column; gap: var(--gap-md, 1rem); }
+  .skifile__build-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .skifile__build-no { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; }
+  .skifile__stage-pill { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px); }
+  .skifile__track { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .skifile__step { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.4rem; opacity: 0.4; }
+  .skifile__step--done { opacity: 0.7; }
+  .skifile__step--current { opacity: 1; font-weight: 600; }
+  .skifile__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; }
+  .skifile__step--done .skifile__dot, .skifile__step--current .skifile__dot { background: currentColor; }
+  .skifile__images { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .skifile__img { width: clamp(90px, 28%, 180px); aspect-ratio: 1 / 2; object-fit: cover; display: block; background: rgb(var(--color-foreground-rgb) / 0.05); }
+  .skifile__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem 1.5rem; margin: 0; }
+  .skifile__facts dt { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+  .skifile__facts dd { margin: 0.15rem 0 0; font-size: 0.95rem; }
+  .skifile__build-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .skifile__design-media { aspect-ratio: 1 / 1; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.05); display: block; }
+  .skifile__design-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .skifile__design-name { font-family: var(--font-heading--family); font-size: 1.2rem; margin: 0.6rem 0 0; }
+  .skifile__design-label { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin: 0.2rem 0 0.4rem; }
+  .skifile__empty { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner ski file",
+  "tag": "section",
+  "class": "custom-skifile-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Login-gated. Reads the signed-in customer's saved designs and their commissions. Shows a sign-in prompt when logged out and a start state when empty." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wagner" },
+    { "type": "text", "id": "heading", "label": "Heading (signed in)", "default": "Your ski file" },
+    { "type": "text", "id": "commissions_label", "label": "Builds heading", "default": "Your builds" },
+    { "type": "text", "id": "designs_label", "label": "Designs heading", "default": "Your saved designs" },
+    { "type": "text", "id": "stages", "label": "Stage order (comma-separated)", "default": "Fitted,Design spec,Proposal,Deposit,In the press,Born,Shipped,Delivered" },
+    { "type": "header", "content": "Sign-in gate" },
+    { "type": "text", "id": "gate_heading", "label": "Gate heading", "default": "Your ski file" },
+    { "type": "textarea", "id": "gate_text", "label": "Gate text", "default": "Sign in to see your saved designs, your build and where it is." },
+    { "type": "text", "id": "login_label", "label": "Sign-in label", "default": "Sign in" },
+    { "type": "header", "content": "Links & labels" },
+    { "type": "text", "id": "spec_label", "label": "Design spec label", "default": "Your design spec" },
+    { "type": "url", "id": "spec_url", "label": "Design spec page" },
+    { "type": "text", "id": "pay_label", "label": "Pay label", "default": "Review & pay" },
+    { "type": "text", "id": "track_label", "label": "Track label", "default": "Track shipment" },
+    { "type": "text", "id": "continue_label", "label": "Continue label", "default": "Continue" },
+    { "type": "text", "id": "start_label", "label": "Start label", "default": "Start with Get Fitted" },
+    { "type": "url", "id": "start_url", "label": "Get Fitted page" },
+    { "type": "textarea", "id": "empty_text", "label": "Empty text", "default": "You don't have a design or a build yet." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner ski file", "category": "Wagner" } ]
+}
+{% endschema %}

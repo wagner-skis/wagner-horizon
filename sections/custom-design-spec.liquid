@@ -1,0 +1,232 @@
+{%- comment -%}
+  Wagner "Design spec" — the proposal view for one commission. Renders the
+  signed-in customer's own commissions (filtered by the customer reference), each
+  as a panel keyed by its handle. A small script reads the ?c=<handle> query
+  parameter and shows the matching panel (or the first one). Shows the spec,
+  price lines, the proposal PDF and a review-and-pay button when the backend has
+  set an invoice URL.
+
+  Login-gated and empty-safe. Only the signed-in customer's own records are
+  rendered, so ?c= can only ever reveal their own commission.
+
+  @data commission metaobjects, customer
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_commissions = shop.metaobjects.commission.values
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} dspec spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  <div class="dspec__inner page-width">
+    {%- if customer == nil -%}
+      <div class="dspec__gate">
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h1 class="dspec__title">{{ s.gate_heading | default: 'Your design spec' }}</h1>
+        <p class="dspec__gate-text">{{ s.gate_text | default: 'Sign in to see your design and proposal.' }}</p>
+        <a class="button" href="/account/login">{{ s.login_label | default: 'Sign in' }}</a>
+      </div>
+    {%- else -%}
+      {%- assign my_count = 0 -%}
+      {%- for c in all_commissions -%}
+        {%- if c.customer.value.id != customer.id -%}{%- continue -%}{%- endif -%}
+        {%- assign my_count = my_count | plus: 1 -%}
+      {%- endfor -%}
+
+      {%- if my_count == 0 -%}
+        <div class="dspec__empty">
+          {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          <h1 class="dspec__title">{{ s.heading | default: 'Your design spec' }}</h1>
+          <p class="dspec__gate-text">{{ s.empty_text | default: 'Your design is being prepared. We will email you when your spec is ready.' }}</p>
+          <a class="button" href="{{ s.start_url | default: '/pages/skierdna' }}">{{ s.start_label | default: 'Start with Get Fitted' }}</a>
+        </div>
+      {%- else -%}
+        <custom-design-spec class="dspec__app">
+          <div class="dspec__head">
+            {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+            <h1 class="dspec__title">{{ s.heading | default: 'Your design spec' }}</h1>
+          </div>
+
+          {%- if my_count > 1 -%}
+            <nav class="dspec__chooser" aria-label="Your commissions" data-dspec-chooser>
+              {%- for c in all_commissions -%}
+                {%- if c.customer.value.id != customer.id -%}{%- continue -%}{%- endif -%}
+                <button type="button" class="dspec__chooser-btn" data-dspec-select="{{ c.system.handle }}">{% if c.number.value != blank %}No. {{ c.number.value }}{% else %}Build{% endif %}</button>
+              {%- endfor -%}
+            </nav>
+          {%- endif -%}
+
+          {%- for c in all_commissions -%}
+            {%- if c.customer.value.id != customer.id -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign designer = c.ski_designer.value.name.value
+              assign dna = c.skier_dna_design.value
+            -%}
+            <section class="dspec__panel" data-dspec-panel="{{ c.system.handle }}" hidden>
+              <div class="dspec__panel-head">
+                <p class="dspec__no">{% if c.number.value != blank %}No. {{ c.number.value }}{% else %}Build{% endif %}</p>
+                {%- if c.stage.value != blank -%}<span class="dspec__stage">{{ c.stage.value }}</span>{%- endif -%}
+              </div>
+
+              {%- if dna != blank and dna.personality_name.value != blank -%}
+                <p class="dspec__dna">{{ dna.personality_name.value }}{% if dna.label.value != blank %} &middot; {{ dna.label.value }}{% endif %}</p>
+              {%- endif -%}
+
+              {%- if c.images.value.size > 0 -%}
+                <div class="dspec__images">
+                  {%- for img in c.images.value limit: 4 -%}
+                    {{ img | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 800', class: 'dspec__img', alt: '' }}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              {%- assign spec = c.spec.value -%}
+              {%- if spec != blank and spec != empty -%}
+                <div class="dspec__block">
+                  <h2 class="dspec__block-title">{{ s.spec_label | default: 'The spec' }}</h2>
+                  <dl class="dspec__spec">
+                    {%- for pair in spec -%}
+                      <div><dt>{{ pair[0] | replace: '_', ' ' }}</dt><dd>{{ pair[1] }}</dd></div>
+                    {%- endfor -%}
+                  </dl>
+                </div>
+              {%- endif -%}
+
+              {%- assign lines = c.price_lines.value -%}
+              {%- if lines != blank and lines.size > 0 -%}
+                <div class="dspec__block">
+                  <h2 class="dspec__block-title">{{ s.price_label | default: 'Your proposal' }}</h2>
+                  <ul class="dspec__lines" role="list">
+                    {%- for line in lines -%}
+                      <li class="dspec__line">
+                        <span class="dspec__line-label">{{ line.label | default: line.description | default: line.name }}</span>
+                        <span class="dspec__line-amount">{{ line.amount | default: line.price | default: line.value }}</span>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+              <div class="dspec__facts">
+                {%- if designer != blank -%}<span>Ski designer: {{ designer }}</span>{%- endif -%}
+                {%- if c.build_date.value != blank -%}<span>Build: {{ c.build_date.value | date: '%b %d, %Y' }}</span>{%- endif -%}
+              </div>
+
+              <div class="dspec__actions">
+                {%- if c.invoice_url.value != blank -%}
+                  <a class="button dspec__pay" href="{{ c.invoice_url.value }}">{{ s.pay_label | default: 'Review & pay' }}</a>
+                {%- else -%}
+                  <p class="dspec__pending">{{ s.pending_text | default: 'Your proposal is being prepared. We will email you when it is ready to approve.' }}</p>
+                {%- endif -%}
+                {%- if c.proposal_pdf.value != blank -%}
+                  <a class="wagner-link" href="{{ c.proposal_pdf.value.url }}" target="_blank" rel="noopener">{{ s.pdf_label | default: 'Download proposal (PDF)' }}</a>
+                {%- endif -%}
+                <a class="wagner-link" href="{{ s.file_url | default: '/pages/ski-file' }}">{{ s.file_label | default: 'Back to your ski file' }}</a>
+              </div>
+            </section>
+          {%- endfor -%}
+        </custom-design-spec>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script type="module">
+  if (!customElements.get('custom-design-spec')) {
+    class CustomDesignSpec extends HTMLElement {
+      connectedCallback() {
+        this.panels = [...this.querySelectorAll('[data-dspec-panel]')];
+        if (!this.panels.length) return;
+        const params = new URLSearchParams(window.location.search);
+        const want = params.get('c');
+        const match = this.panels.find((p) => p.dataset.dspecPanel === want) || this.panels[0];
+        this.show(match.dataset.dspecPanel);
+        this.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-dspec-select]');
+          if (!btn) return;
+          this.show(btn.dataset.dspecSelect);
+          const url = new URL(window.location.href);
+          url.searchParams.set('c', btn.dataset.dspecSelect);
+          history.replaceState(null, '', url);
+        });
+      }
+      show(handle) {
+        for (const p of this.panels) p.hidden = p.dataset.dspecPanel !== handle;
+        for (const b of this.querySelectorAll('[data-dspec-select]')) {
+          const on = b.dataset.dspecSelect === handle;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      }
+    }
+    customElements.define('custom-design-spec', CustomDesignSpec);
+  }
+</script>
+
+{% stylesheet %}
+  .dspec { background-color: var(--color-background); color: var(--color-foreground); }
+  .dspec__inner { padding-block: var(--padding-xl, 2.5rem); }
+  .dspec__app { display: block; }
+  .dspec__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.98; margin: 0.3rem 0 0; }
+  .dspec__gate, .dspec__empty { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; max-width: 44rem; }
+  .dspec__head { margin-block-end: var(--gap-lg, 1.5rem); }
+  .dspec__chooser { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--gap-lg, 1.5rem); }
+  .dspec__chooser-btn { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; cursor: pointer; color: inherit; background: transparent; border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px); }
+  .dspec__chooser-btn.is-active { background: var(--color-foreground); color: var(--color-background); }
+  .dspec__panel { display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .dspec__panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .dspec__no { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; }
+  .dspec__stage { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px); }
+  .dspec__dna { font-family: var(--font-heading--family); font-size: clamp(1.2rem, 2.4vw, 1.8rem); margin: 0; }
+  .dspec__images { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .dspec__img { width: clamp(100px, 22%, 180px); aspect-ratio: 1 / 2; object-fit: cover; display: block; background: rgb(var(--color-foreground-rgb) / 0.05); }
+  .dspec__block-title { font-family: var(--font-heading--family); font-size: clamp(1.1rem, 2vw, 1.5rem); margin: 0 0 0.6rem; }
+  .dspec__spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem 1.5rem; margin: 0; }
+  .dspec__spec dt { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+  .dspec__spec dd { margin: 0.15rem 0 0; font-size: 0.95rem; }
+  .dspec__lines { list-style: none; margin: 0; padding: 0; }
+  .dspec__line { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-block-start: var(--style-border-width, 1px) solid var(--color-border); }
+  .dspec__line:last-child { border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
+  .dspec__line-amount { font-variant-numeric: tabular-nums; }
+  .dspec__facts { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .dspec__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .dspec__pending { margin: 0; font-size: 0.9rem; opacity: 0.8; max-width: 44ch; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner design spec",
+  "tag": "section",
+  "class": "custom-dspec-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Login-gated. Renders the signed-in customer's own commissions; ?c=<handle> selects which one to show. Pay button appears only when the backend has set an invoice URL." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wagner" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your design spec" },
+    { "type": "text", "id": "spec_label", "label": "Spec heading", "default": "The spec" },
+    { "type": "text", "id": "price_label", "label": "Proposal heading", "default": "Your proposal" },
+    { "type": "header", "content": "Sign-in gate" },
+    { "type": "text", "id": "gate_heading", "label": "Gate heading", "default": "Your design spec" },
+    { "type": "textarea", "id": "gate_text", "label": "Gate text", "default": "Sign in to see your design and proposal." },
+    { "type": "text", "id": "login_label", "label": "Sign-in label", "default": "Sign in" },
+    { "type": "header", "content": "Labels & links" },
+    { "type": "text", "id": "pay_label", "label": "Pay label", "default": "Review & pay" },
+    { "type": "textarea", "id": "pending_text", "label": "No-invoice text", "default": "Your proposal is being prepared. We will email you when it is ready to approve." },
+    { "type": "text", "id": "pdf_label", "label": "PDF label", "default": "Download proposal (PDF)" },
+    { "type": "text", "id": "file_label", "label": "Ski file label", "default": "Back to your ski file" },
+    { "type": "url", "id": "file_url", "label": "Ski file page" },
+    { "type": "text", "id": "start_label", "label": "Start label", "default": "Start with Get Fitted" },
+    { "type": "url", "id": "start_url", "label": "Get Fitted page" },
+    { "type": "textarea", "id": "empty_text", "label": "Empty text", "default": "Your design is being prepared. We will email you when your spec is ready." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner design spec", "category": "Wagner" } ]
+}
+{% endschema %}

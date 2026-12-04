@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "ski_file": {
+      "type": "custom-ski-file",
+      "settings": {
+        "eyebrow": "Wagner",
+        "heading": "Your ski file",
+        "spec_url": "/pages/design-spec",
+        "start_url": "/pages/skierdna",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    }
+  },
+  "order": ["ski_file"]
+}
