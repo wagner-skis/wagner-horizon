@@ -24,7 +24,7 @@
             "font_size": "3.5rem",
             "line_height": "tight",
             "letter_spacing": "loose",
-            "case": "uppercase",
+            "case": "none",
             "wrap": "pretty",
             "color": "var(--color-foreground)",
             "background": false,
@@ -84,7 +84,7 @@
             "text": "{{ closest.collection.description }}",
             "width": "100%",
             "max_width": "none",
-            "alignment": "center",
+            "alignment": "left",
             "type_preset": "rte",
             "font": "var(--font-primary--family)",
             "font_size": "",
@@ -284,6 +284,24 @@
         "padding-block-end": 32
       }
     },
+    "category_nav": {
+      "type": "custom-category-nav",
+      "settings": {
+        "shop_label": "Shop",
+        "shop_url": "/collections/shop",
+        "info_1_label": "Bindings",
+        "info_1_text": "Mounted free on Wagner skis, by hand in Telluride.",
+        "info_2_label": "Shipping",
+        "info_2_text": "Ships from Telluride [CONFIRM timing and free-shipping threshold].",
+        "info_3_label": "Questions",
+        "info_3_phone_label": "(970) 728-0107",
+        "info_3_phone_url": "tel:+19707280107",
+        "info_3_text": ", a real person at the factory.",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "category_guide": {
       "type": "custom-category-guide",
       "settings": {
@@ -292,12 +310,28 @@
         "padding-block-start": 24,
         "padding-block-end": 24
       }
+    },
+    "closing": {
+      "type": "custom-closing-cta",
+      "settings": {
+        "stamp_accent": "Bindings mounted free.",
+        "heading": "The best thing we sell is not on this page. Skis designed for you.",
+        "button_1_label": "Get Fitted",
+        "button_1_url": "/pages/skierdna",
+        "button_2_label": "Factory Skis",
+        "button_2_url": "/collections/factory-skis",
+        "color_scheme": "scheme-6",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
     "hero_NEfQXe",
     "section",
+    "category_nav",
     "main",
-    "category_guide"
+    "category_guide",
+    "closing"
   ]
 }

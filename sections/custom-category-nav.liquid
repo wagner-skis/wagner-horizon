@@ -1,0 +1,166 @@
+{%- comment -%}
+  Wagner category nav (board Shop.dc.html category view, §1 breadcrumb + info
+  list + §3 category chip bar). Shared top-of-page furniture for every shop
+  category (collection.json): a `Shop / {collection.title}` breadcrumb, the
+  three-row info/spec list (Bindings / Shipping / Questions), and a chip bar
+  linking the six shop categories (ordered by `wagner.shop_group` then
+  `wagner.sort_order`), with the current category marked active.
+
+  @data the current `collection` + shop category collections via wagner.shop_group
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign groups = 'Ski gear,Wagner goods' | split: ','
+  assign cats = collections
+
+  assign total_products = 0
+  for c in cats
+    if c.metafields.wagner.shop_group.value != blank
+      assign total_products = total_products | plus: c.products_count
+    endif
+  endfor
+
+  assign has_info = false
+  if s.info_1_label != blank or s.info_2_label != blank or s.info_3_label != blank
+    assign has_info = true
+  endif
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} custom-catnav spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  <div class="custom-catnav__inner page-width">
+    <nav class="custom-catnav__crumb" aria-label="Breadcrumb">
+      <a class="custom-catnav__crumb-link" href="{{ s.shop_url | default: '/collections/shop' }}">{{ s.shop_label | default: 'Shop' }}</a>
+      <span aria-hidden="true">/</span>
+      <span class="custom-catnav__crumb-current">{{ collection.title }}</span>
+    </nav>
+
+    {%- if has_info -%}
+      <ul class="custom-catnav__info" role="list">
+        {%- if s.info_1_label != blank -%}
+          <li class="custom-catnav__info-row">
+            <span class="custom-catnav__info-label">{{ s.info_1_label }}</span>
+            <span class="custom-catnav__info-text">{{ s.info_1_text }}</span>
+          </li>
+        {%- endif -%}
+        {%- if s.info_2_label != blank -%}
+          <li class="custom-catnav__info-row">
+            <span class="custom-catnav__info-label">{{ s.info_2_label }}</span>
+            <span class="custom-catnav__info-text">{{ s.info_2_text }}</span>
+          </li>
+        {%- endif -%}
+        {%- if s.info_3_label != blank -%}
+          <li class="custom-catnav__info-row">
+            <span class="custom-catnav__info-label">{{ s.info_3_label }}</span>
+            <span class="custom-catnav__info-text">
+              {%- if s.info_3_phone_label != blank -%}<a class="custom-catnav__info-link" href="{{ s.info_3_phone_url | default: '#' }}">{{ s.info_3_phone_label }}</a>{%- endif -%}
+              {{- s.info_3_text -}}
+            </span>
+          </li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="custom-catnav__chips" role="list" aria-label="Shop categories">
+      <a class="custom-catnav__chip" href="{{ s.shop_url | default: '/collections/shop' }}" role="listitem">
+        All <span class="custom-catnav__chip-count">{{ total_products }}</span>
+      </a>
+      {%- for group in groups -%}
+        {%- for i in (1..12) -%}
+          {%- for c in cats -%}
+            {%- if c.metafields.wagner.shop_group.value == group and c.metafields.wagner.sort_order.value == i -%}
+              <a
+                class="custom-catnav__chip{% if c.handle == collection.handle %} is-active{% endif %}"
+                href="{{ c.url }}"
+                role="listitem"
+                {% if c.handle == collection.handle %}aria-current="page"{% endif %}
+              >
+                {{ c.title }} <span class="custom-catnav__chip-count">{{ c.products_count }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .custom-catnav { background-color: var(--color-background); color: var(--color-foreground); }
+  .custom-catnav__inner { display: flex; flex-direction: column; gap: var(--gap-md, 1rem); padding-block: clamp(1.25rem, 3vw, 2rem); }
+
+  .custom-catnav__crumb {
+    display: flex; gap: 0.5em; align-items: center;
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem;
+    letter-spacing: 0.08em; opacity: 0.7;
+  }
+  .custom-catnav__crumb-link { color: inherit; text-decoration: none; }
+  .custom-catnav__crumb-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .custom-catnav__crumb-current { opacity: 0.85; }
+
+  .custom-catnav__info {
+    list-style: none; margin: 0; padding: 0; max-width: 32rem;
+    display: flex; flex-direction: column;
+  }
+  .custom-catnav__info-row {
+    display: grid; grid-template-columns: 5.75rem 1fr; gap: 1rem; padding-block: 0.75rem;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .custom-catnav__info-row:last-child { border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .custom-catnav__info-label {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem;
+    letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; padding-block-start: 0.15rem;
+  }
+  .custom-catnav__info-text { font-size: 0.9rem; line-height: 1.45; }
+  .custom-catnav__info-link { color: inherit; text-underline-offset: 0.2em; }
+
+  .custom-catnav__chips { display: flex; gap: var(--gap-2xs, 0.5rem); flex-wrap: wrap; }
+  .custom-catnav__chip {
+    display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px;
+    padding: 0 0.875rem; border: var(--style-border-width, 1px) solid var(--color-foreground);
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem;
+    letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: inherit;
+    white-space: nowrap;
+    transition: background-color var(--wagner-fast, 180ms) var(--wagner-ease, ease), color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+  .custom-catnav__chip:hover { background-color: var(--color-foreground); color: var(--color-background); }
+  .custom-catnav__chip.is-active { background-color: var(--color-foreground); color: var(--color-background); }
+  .custom-catnav__chip.is-active .custom-catnav__chip-count { opacity: 0.75; }
+  .custom-catnav__chip-count { opacity: 0.6; }
+  @media (max-width: 899px) {
+    .custom-catnav__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .custom-catnav__chips::-webkit-scrollbar { display: none; }
+    .custom-catnav__chips > * { flex: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner category nav",
+  "tag": "section",
+  "class": "custom-catnav-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "shop_label", "label": "Breadcrumb root label", "default": "Shop" },
+    { "type": "url", "id": "shop_url", "label": "Breadcrumb root link", "info": "The shop landing (e.g. /collections/shop)" },
+    { "type": "header", "content": "Info list" },
+    { "type": "text", "id": "info_1_label", "label": "Row 1 label", "default": "Bindings" },
+    { "type": "text", "id": "info_1_text", "label": "Row 1 text", "default": "Mounted free on Wagner skis, by hand in Telluride." },
+    { "type": "text", "id": "info_2_label", "label": "Row 2 label", "default": "Shipping" },
+    { "type": "text", "id": "info_2_text", "label": "Row 2 text", "default": "Ships from Telluride [CONFIRM timing and free-shipping threshold]." },
+    { "type": "text", "id": "info_3_label", "label": "Row 3 label", "default": "Questions" },
+    { "type": "text", "id": "info_3_phone_label", "label": "Row 3 phone link label", "default": "(970) 728-0107" },
+    { "type": "url", "id": "info_3_phone_url", "label": "Row 3 phone link" },
+    { "type": "text", "id": "info_3_text", "label": "Row 3 text", "default": ", a real person at the factory." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner category nav", "category": "Wagner" } ]
+}
+{% endschema %}

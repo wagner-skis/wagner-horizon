@@ -21,3 +21,26 @@
 **Counts — Match: 0, Partial: 7, Missing: 5.** (Only the H1 copy itself is a true match; it is scored under the Partial H1 row for type/photo issues.)
 
 **Notes for Brian:** the biggest gaps are the cross-category chip bar, the info list, the "Also in the shop" band and the closing CTA — none exist on `collection.json`. The binding guide band and all card chrome (eyebrow, colors/DIN, badges, Notify-me, alt-image) are partial. Tune (`Spa Tune`) has **no** Spa-Tune "What's included" guide on `collection.json` (board §6) — not built; flag. Everything on the board read cleanly; no screenshot needed.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Added the board category-view furniture to the shared `collection.json` (used by Bindings, Apparel, Hats & Beanies, Après & Home, Travel, Spa Tune): new `custom-category-nav` section (breadcrumb + info list + category chip bar), a board-copy `custom-closing-cta`, and type fixes on the Horizon hero. Theme Check: 69 warnings / 0 errors.
+
+**Built / now closer:**
+- **§1 breadcrumb** (was **Missing**): `Shop / {collection.title}` mono crumb in `custom-category-nav` (root label/url are settings, default `Shop` → `/collections/shop`). Sits below the hero (Horizon `hero` section is fixed) rather than above the H1 — minor order deviation.
+- **§1 H1 type** (was **Partial**): dropped `case: uppercase` → `none` so the collection title renders mixed-case serif like the board. Photo hero (`collection.image` + dark gradient) left intact — **decision for Brian** whether categories keep a photo hero or go paper/light like the board.
+- **§1 intro** (was **Partial**): left-aligned the description band (was centered). Still reads `collection.description`, so copy matches only when each category's description is set to the board `cat.line` (store data, not seeded here).
+- **§1 info list** (was **Missing**): 3-row spec list (Bindings / Shipping / Questions) in `custom-category-nav`, board copy as defaults incl. `(970) 728-0107` tel link and the `[CONFIRM timing and free-shipping threshold]` bracket verbatim. Shared across all categories (board shows it on every category view).
+- **§3 category chip bar** (was **Missing**): All + one chip per shop category (ordered by `wagner.shop_group`/`sort_order`), current category marked `is-active`/`aria-current`, horizontal-scroll ≤899px, board chip chrome. Links to each `collection.json` page (cross-category nav), not an in-place SPA switch. Non-sticky to avoid colliding with Horizon's sticky filter bar below.
+- **§8 closing CTA** (was **Missing**): added `custom-closing-cta` with board copy (`The best thing we sell is not on this page. Skis designed for you.`, italic `Bindings mounted free.`) + `Get Fitted` → /pages/skierdna and `Factory Skis` → /collections/factory-skis.
+
+**Still Partial / Missing (reasons):**
+- **§3 product card chrome** (**Partial**): left as Horizon `_product-card` (image + title + swatches + price + quick-add). The board's `sub` eyebrow, `N colors` / `Max release N` meta line, `wagner.badges`, hover alt-image and `Notify me when it's back` (Klaviyo) would require editing the base Horizon product-card snippet, which affects every product grid site-wide. Deferred — **decision for Brian**: enrich the base card, or accept the Horizon card on category pages.
+- **§3 sort / sub-filters** (**Partial**): Horizon sort menu + facet chips stand in for the board's 3 inline sort buttons and curated `Resort` / `Touring and hybrid` sub-labels. Needs storefront filters configured against the board's product tags (`resort`, `touring`) — store config, not theme.
+- **§3 count line** (**Partial**): Horizon's own results count stands in for the board `X of Y {category}` phrasing.
+- **§5 binding guide** (**Partial**): `custom-category-guide` is wired but renders nothing until a `binding-guide` `buying_guide` metaobject is seeded and assigned to the bindings collection via `wagner.guide` (seed plan on hold for launch). Theme guide is a light numbered FAQ; board is a dark 2-col Q/A band with a Talk-to-a-Ski-Designer CTA — layout divergence to revisit when seeded.
+- **§6 Spa Tune "What's included"** (**Missing**): no tune guide built on `collection.json`; the board parses it from the tune product description. Flagged for a later `custom-category-guide` variant or a dedicated tune section.
+- **§7 "Also in the shop" tiles** (**Missing, deliberate**): not built — the new category chip bar already provides cross-category navigation (the board's intent), so a second redundant tile band was deferred. Revisit if Brian wants the tile treatment.
+- **Data dependency:** the chip bar and counts read `wagner.shop_group` / `wagner.sort_order`, not seeded yet, so the chips render empty (All only) in the store until those collection metafields are populated.
