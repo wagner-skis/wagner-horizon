@@ -71,11 +71,11 @@
     },
     "process": {
       "type": "custom-process-walkthrough",
-      "settings": { "eyebrow": "How it works", "heading": "From first call to first run", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": { "eyebrow": "The walkthrough", "heading": "Seven steps. One ski.", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
     },
     "layers": {
       "type": "custom-layer-explainer",
-      "settings": { "eyebrow": "Construction", "heading": "What's inside", "variant": "all", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "Deconstructed", "heading": "Every layer and every line", "variant": "all", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "packages": {
       "type": "custom-pricing",
@@ -103,24 +103,92 @@
       "block_order": ["p1", "p2", "p3", "u1", "u2", "u3", "u4", "u5", "u6"]
     },
     "promise": {
-      "type": "custom-promise-proof",
-      "settings": { "eyebrow": "The promise", "heading": "More fun. Guaranteed.", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-promise-band",
+      "settings": {
+        "eyebrow": "Our promise",
+        "heading": "More fun on the hill. <em>Guaranteed.</em>",
+        "body": "<p>More balance, control, versatility, comfort and ease than any ski off a shelf. If your skis don't deliver, your ski designer makes it right: [GUARANTEE TERMS FROM WAGNER].</p>",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      },
+      "blocks": {
+        "pr1": { "type": "proof", "settings": { "label": "As seen in Forbes", "title": "Are custom skis worth it?", "link_url": "#" } },
+        "pr2": { "type": "proof", "settings": { "label": "Reviewed by Blister", "title": "Summit 97, 105, 106 and 107", "link_url": "#" } },
+        "pr3": { "type": "proof", "settings": { "label": "From owners", "title": "[3 OWNER QUOTES FROM MEDIA AND TESTIMONIALS]", "link_url": "#" } }
+      },
+      "block_order": ["pr1", "pr2", "pr3"]
     },
     "quote": {
-      "type": "custom-statement-band",
-      "settings": { "text": "A ski built for one skier skis like nothing else.", "size": "lg", "color_scheme": "scheme-3", "padding-block-start": 0, "padding-block-end": 0 }
+      "type": "custom-feature-banner",
+      "settings": {
+        "grayscale": true,
+        "focal": "center",
+        "scrim": false,
+        "layout": "quote",
+        "quote_text": "“We're not trying to fit people into the exact right model. <em>We're making the model exactly right for them.</em>”",
+        "quote_attribution": "Pete Wagner · Founder",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     },
     "tiers": {
-      "type": "custom-feature-grid",
-      "settings": { "eyebrow": "Topsheets", "heading": "Finish it your way", "columns": "3", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-topsheet-chooser",
+      "settings": {
+        "heading": "Choose your <em>topsheet</em>",
+        "link_label": "See every graphic",
+        "link_url": "/collections/graphics",
+        "promo_text": "Or make it yours. <em>A one-off graphic, designed with our in-house designers.</em>",
+        "promo_price": "+$500",
+        "promo_link_label": "How custom graphics work",
+        "promo_link_url": "#",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
+      "blocks": {
+        "t1": { "type": "topsheet", "settings": { "title": "House graphics", "badge": "Included" } },
+        "t2": { "type": "topsheet", "settings": { "title": "Artist Series", "badge": "+$300" } },
+        "t3": { "type": "topsheet", "settings": { "title": "James Niehues Collection", "badge": "+$300" } },
+        "t4": { "type": "topsheet", "settings": { "title": "Wagner Woodies", "badge": "+$300 · wood veneer" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
     },
     "faq": {
-      "type": "custom-faq",
-      "settings": { "heading": "Custom ski questions", "topic": "custom", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+      "type": "custom-faq-band",
+      "settings": {
+        "heading": "Questions <em>before you commit</em>",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "Will custom skis make me a better skier?", "answer": "<p>Skis that fit how you ski make every turn easier to start and finish, so you progress faster and tire less. The <a href=\"/blogs/journal\">Ski Buyer's Guide</a> explains why, part by part.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "What does it cost, and is there a deposit?", "answer": "<p>From $2,095 for the Essential Wagner Ski; Silver adds $500 and Ultra adds $900. You can place a deposit to hold a build slot: [DEPOSIT AMOUNT AND TERMS].</p>" } },
+        "q3": { "type": "qa", "settings": { "question": "How long from first call to first chair?", "answer": "<p>[LEAD TIME IN WEEKS]. Skiing sooner? <a href=\"/collections/factory-skis\">Factory Skis</a> ship in days.</p>" } },
+        "q4": { "type": "qa", "settings": { "question": "What if they do not ski the way I hoped?", "answer": "<p>[GUARANTEE TERMS FROM WAGNER]</p>" } },
+        "q5": { "type": "qa", "settings": { "question": "Can I change my design after approval?", "answer": "<p>[CHANGE POLICY]</p>" } },
+        "q6": { "type": "qa", "settings": { "question": "Do you keep my specification?", "answer": "<p>Yes. Your ski file stays on record, so your next pair can start from this one.</p>" } },
+        "q7": { "type": "qa", "settings": { "question": "Can I visit the factory?", "answer": "<p>620 Mountain Village Blvd, Unit 1B. Monday to Friday, 9 AM to 5 PM. [BOOKING POLICY]</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"]
     },
     "contact": {
       "type": "custom-contact-cards",
-      "settings": { "eyebrow": "Talk to us", "heading": "Three ways to start", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": {
+        "links_label": "Go deeper:",
+        "links": "<p><a href=\"/pages/factory-tour\">Tour the factory</a> · <a href=\"/blogs/journal\">Design your graphic like a pro</a> · <a href=\"/blogs/journal\">The Ski Buyer's Guide</a> · <a href=\"#\">FAQs</a> · <a href=\"#\">Our Guarantee</a> · <a href=\"#\">Media and Testimonials</a></p>",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 24
+      },
+      "blocks": {
+        "cc1": { "type": "card", "settings": { "label": "Talk to a person", "phone": "(970) 728-0107", "body": "Rather buy over the phone? A ski designer will take you through it. 620 Mountain Village Blvd, Unit 1B, Mountain Village, CO.", "link_label": "Schedule a Call", "link_url": "/pages/ski-talk", "dark": false } },
+        "cc2": { "type": "card", "settings": { "label": "Hold your build slot", "title": "Place a deposit", "body": "Lock in a spot in the press schedule now and finish your design with your ski designer. [DEPOSIT AMOUNT AND TERMS]", "link_label": "Place a Deposit", "link_url": "#", "dark": false } },
+        "cc3": { "type": "card", "settings": { "label": "Feeling generous?", "title": "Give custom skis", "body": "They open the gift, take their Skier DNA, and a ski designer builds the pair around them.", "link_label": "Gift a Custom Ski", "link_url": "#", "dark": true } }
+      },
+      "block_order": ["cc1", "cc2", "cc3"]
     }
   },
   "order": ["hero", "sticky", "audience", "compare", "process", "layers", "packages", "promise", "quote", "tiers", "faq", "contact"]

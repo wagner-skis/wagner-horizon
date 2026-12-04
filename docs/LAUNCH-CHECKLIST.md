@@ -93,6 +93,16 @@ hides until its data exists. Seed through admin or the Admin API.
 | "Your topsheet, your story" wide topsheet-fence banner image | home `custom-topsheet-list` | Brian |
 | "Made for one skier" full-bleed powder photo | home `custom-feature-banner` (spread) | Brian |
 | Package tier contents/prices, guarantee terms, deposit terms, lead times, binding specs, mounting rules | custom pages, shop | Pete (decisions #3–#12) |
+| Custom-skis **Pete Wagner quote** team photo (dark full-bleed, aspect ~2400×1058) | custom-skis `custom-feature-banner` (quote) | Brian |
+| Custom-skis **topsheet chooser** 4 portrait photos (House graphics, Artist Series, James Niehues, Wagner Woodies — 3:4) | custom-skis `custom-topsheet-chooser` | Brian |
+| Custom-skis **promise proof**: `[3 OWNER QUOTES FROM MEDIA AND TESTIMONIALS]` + Forbes / Blister article URLs (now `#`) | custom-skis `custom-promise-band` | Brian |
+| Custom-skis **copy placeholders** surfaced in FAQ / promise / deposit card: `[GUARANTEE TERMS]`, `[DEPOSIT AMOUNT AND TERMS]`, `[LEAD TIME IN WEEKS]`, `[CHANGE POLICY]`, `[BOOKING POLICY]` | custom-skis bands | Pete |
+| Custom-skis **go-deeper / FAQ link handles** to confirm or supply: `/blogs/journal` (Ski Buyer's Guide), `/pages/factory-tour`, "How custom graphics work", deposit & gift links (now `#`) | custom-skis `custom-contact-cards`, `custom-faq-band`, `custom-topsheet-chooser` | Brian |
+
+> **Custom-skis page status (2026-12-03):** every board band (Commission.dc.html)
+> is built and wired on `page.custom-skis.json`, verified via `?view=custom-skis`.
+> The **process walkthrough** (`process_step`) and **layer explainer** (`material`)
+> are metaobject-driven and render empty until those entries are seeded (rows above).
 
 ---
 

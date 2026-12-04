@@ -1,17 +1,17 @@
 {%- comment -%}
-  Wagner contact cards. A small grid of action cards — phone, place a deposit,
-  gift — added as blocks (eyebrow, title, body, link). All settings/blocks, so
-  it is safe anywhere. Used on Custom Skis and Ski Designers.
+  Wagner contact cards — the closing "three ways to start" grid from
+  Commission.dc.html. A row of action cards added as blocks: a mono label, then
+  either a large phone number or a serif title, a short body, and an uppercase
+  link. Any card can be set dark (ink field). Below the grid, an optional
+  "go deeper" rich-text line of links. All settings/blocks, so it is safe
+  anywhere. Used on Custom Skis and Ski Designers.
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
 -%}
 
-<div
-  class="color-{{ s.color_scheme }} contact-cards spacing-style"
-  style="{% render 'spacing-style', settings: s %}"
->
+<div class="color-{{ s.color_scheme }} contact-cards spacing-style" style="{% render 'spacing-style', settings: s %}">
   <div class="contact-cards__inner page-width">
     {%- if s.heading != blank -%}
       <div class="contact-cards__head">
@@ -22,36 +22,54 @@
     {%- if section.blocks.size > 0 -%}
       <ul class="contact-cards__list" role="list">
         {%- for block in section.blocks -%}
-          <li class="contact-cards__card" {{ block.shopify_attributes }}>
-            {%- if block.settings.eyebrow != blank -%}<p class="contact-cards__eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
-            {%- if block.settings.title != blank -%}<p class="contact-cards__title">{{ block.settings.title }}</p>{%- endif -%}
-            {%- if block.settings.body != blank -%}<p class="contact-cards__body">{{ block.settings.body }}</p>{%- endif -%}
-            {%- if block.settings.link_label != blank -%}
-              <a class="wagner-arrow-link contact-cards__link" href="{{ block.settings.link_url | default: '#' }}">{{ block.settings.link_label }} <span aria-hidden="true">&rarr;</span></a>
+          {%- assign b = block.settings -%}
+          <li class="contact-cards__card{% if b.dark %} contact-cards__card--dark{% endif %}" {{ block.shopify_attributes }}>
+            {%- if b.label != blank -%}<p class="contact-cards__label">{{ b.label }}</p>{%- endif -%}
+            {%- if b.phone != blank -%}
+              <p class="contact-cards__phone">{{ b.phone }}</p>
+            {%- elsif b.title != blank -%}
+              <p class="contact-cards__title">{{ b.title }}</p>
+            {%- endif -%}
+            {%- if b.body != blank -%}<p class="contact-cards__body">{{ b.body }}</p>{%- endif -%}
+            {%- if b.link_label != blank -%}
+              <a class="contact-cards__link" href="{{ b.link_url | default: '#' }}">{{ b.link_label }}</a>
             {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
+    {%- endif -%}
+    {%- if s.links != blank -%}
+      <p class="contact-cards__deeper">
+        {%- if s.links_label != blank -%}<span class="contact-cards__deeper-label">{{ s.links_label }}</span> {% endif -%}
+        {{ s.links }}
+      </p>
     {%- endif -%}
   </div>
 </div>
 
 {% stylesheet %}
   .contact-cards { background-color: var(--color-background); color: var(--color-foreground); }
-  .contact-cards__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
-  .contact-cards__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
-  .contact-cards__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-md, 1rem); grid-template-columns: 1fr; }
-  @media (min-width: 750px) { .contact-cards__list { grid-template-columns: repeat(3, 1fr); } }
+  .contact-cards__inner { padding-block: clamp(2rem, 6vw, 5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .contact-cards__heading { font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
+  .contact-cards__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 750px) { .contact-cards__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .contact-cards__card {
-    display: flex; flex-direction: column; gap: 0.4rem; height: 100%;
-    padding: var(--padding-lg, 1.5rem);
-    border: var(--style-border-width, 1px) solid var(--color-border);
-    background: rgb(var(--color-foreground-rgb) / 0.02);
+    display: flex; flex-direction: column; height: 100%;
+    padding: 32px;
+    border: 1px solid var(--wagner-ink, #0b1118);
   }
-  .contact-cards__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin: 0; }
-  .contact-cards__title { font-family: var(--font-heading--family); font-size: var(--font-size--lg, 1.25rem); margin: 0; }
-  .contact-cards__body { margin: 0; line-height: 1.5; opacity: 0.9; }
-  .contact-cards__link { margin-top: auto; padding-top: 0.5rem; }
+  .contact-cards__card--dark { border-color: var(--wagner-ink, #0b1118); background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .contact-cards__label { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .contact-cards__card--dark .contact-cards__label { color: var(--wagner-dark-muted, #9aa3ac); }
+  .contact-cards__phone { margin: 14px 0 0; font-weight: 200; font-size: clamp(1.75rem, 3.19vw, 2.5rem); line-height: 1; letter-spacing: -0.01em; }
+  .contact-cards__title { margin: 14px 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 2.88vw, 2.25rem); line-height: 1.05; }
+  .contact-cards__body { margin: 14px 0 0; font-size: 0.9375rem; line-height: 1.6; }
+  .contact-cards__card--dark .contact-cards__body { font-weight: 300; }
+  .contact-cards__link { display: inline-block; margin-top: 18px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: inherit; }
+  .contact-cards__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .contact-cards__deeper { margin: clamp(1rem, 2.78vw, 2.5rem) 0 0; font-size: 0.875rem; color: var(--wagner-slate, #59616a); }
+  .contact-cards__deeper a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .contact-cards__deeper-label { color: var(--wagner-slate, #59616a); }
 {% endstylesheet %}
 
 {% schema %}
@@ -61,21 +79,26 @@
   "class": "custom-contact-cards-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Talk to us" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Three ways to start" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "header", "content": "Go deeper links" },
+    { "type": "text", "id": "links_label", "label": "Lead-in label", "default": "Go deeper:" },
+    { "type": "richtext", "id": "links", "label": "Links line" },
     { "type": "header", "content": "Colors" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
   "blocks": [
     { "type": "card", "name": "Card", "settings": [
-      { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "label", "label": "Label (small)" },
+      { "type": "text", "id": "phone", "label": "Phone number (large)", "info": "If set, shows instead of the serif title" },
+      { "type": "text", "id": "title", "label": "Title (serif)" },
       { "type": "textarea", "id": "body", "label": "Body" },
       { "type": "text", "id": "link_label", "label": "Link label" },
-      { "type": "url", "id": "link_url", "label": "Link" }
+      { "type": "url", "id": "link_url", "label": "Link" },
+      { "type": "checkbox", "id": "dark", "label": "Dark card", "default": false }
     ] }
   ],
   "presets": [ { "name": "Wagner contact cards", "category": "Wagner", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" } ] } ]

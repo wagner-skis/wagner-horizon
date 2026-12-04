@@ -1,0 +1,108 @@
+{%- comment -%}
+  Wagner topsheet chooser — the "Choose your topsheet" band from
+  Commission.dc.html. A head (serif heading with <em>, plus a corner link),
+  a grid of topsheet figures (portrait image, serif title, mono price badge),
+  then a dark promo bar for the one-off custom graphic. Figures are blocks.
+  Safe with no blocks (renders head + promo bar).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div class="color-{{ s.color_scheme }} tschoose spacing-style" style="{% render 'spacing-style', settings: s %}">
+  <div class="tschoose__inner page-width">
+    <div class="tschoose__head">
+      {%- if s.heading != blank -%}<h2 class="tschoose__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.link_label != blank -%}
+        <a class="tschoose__seeall" href="{{ s.link_url | default: '#' }}">{{ s.link_label }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="tschoose__grid">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <figure class="tschoose__fig" {{ block.shopify_attributes }}>
+            {%- if b.link_url != blank -%}<a class="tschoose__figlink" href="{{ b.link_url }}">{%- endif -%}
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 320px, 90vw', widths: '300, 450, 600, 900', class: 'tschoose__img', alt: b.title }}
+            {%- else -%}
+              <span class="tschoose__img tschoose__img--empty" role="img" aria-label="{{ b.title | escape }}"></span>
+            {%- endif -%}
+            <figcaption class="tschoose__cap">
+              {%- if b.title != blank -%}{{ b.title }}{%- endif -%}
+              {%- if b.badge != blank -%}<span class="tschoose__badge">{{ b.badge }}</span>{%- endif -%}
+            </figcaption>
+            {%- if b.link_url != blank -%}</a>{%- endif -%}
+          </figure>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.promo_text != blank or s.promo_price != blank -%}
+      <div class="tschoose__promo">
+        {%- if s.promo_text != blank -%}<p class="tschoose__promo-text">{{ s.promo_text }}</p>{%- endif -%}
+        <p class="tschoose__promo-meta">
+          {%- if s.promo_price != blank -%}<span class="tschoose__promo-price">{{ s.promo_price }}</span>{%- endif -%}
+          {%- if s.promo_link_label != blank -%}<a class="tschoose__promo-link" href="{{ s.promo_link_url | default: '#' }}">{{ s.promo_link_label }}</a>{%- endif -%}
+        </p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .tschoose { background-color: var(--color-background); color: var(--color-foreground); }
+  .tschoose__inner { padding-block: clamp(3.5rem, 11.11vw, 10rem); }
+  .tschoose__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .tschoose__heading { margin: 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.47vw, 3.5rem); line-height: 1; }
+  .tschoose__heading em { font-style: italic; }
+  .tschoose__seeall { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: inherit; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+  .tschoose__grid { margin-top: clamp(1.1875rem, 3.33vw, 3rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .tschoose__fig { margin: 0; }
+  .tschoose__figlink { text-decoration: none; color: inherit; display: block; }
+  .tschoose__img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .tschoose__img--empty { background: var(--wagner-card, #fafaf8); }
+  .tschoose__cap { margin-top: 16px; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.25rem, 2.08vw, 1.625rem); line-height: 1.1; }
+  .tschoose__badge { display: block; margin-top: 6px; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wagner-slate, #59616a); }
+  .tschoose__promo { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 24px 28px; background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea); }
+  .tschoose__promo-text { margin: 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.3125rem, 2.4vw, 1.875rem); line-height: 1.15; }
+  .tschoose__promo-text em { font-style: italic; }
+  .tschoose__promo-meta { margin: 0; display: flex; align-items: center; gap: 24px; }
+  .tschoose__promo-price { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; }
+  .tschoose__promo-link { color: var(--wagner-mist, #eceeea); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner topsheet chooser",
+  "tag": "section",
+  "class": "custom-tschoose-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your <em>topsheet</em>" },
+    { "type": "text", "id": "link_label", "label": "Corner link label", "default": "See every graphic" },
+    { "type": "url", "id": "link_url", "label": "Corner link" },
+    { "type": "header", "content": "Custom-graphic promo bar" },
+    { "type": "text", "id": "promo_text", "label": "Promo text", "info": "Use <em> for italic emphasis", "default": "Or make it yours. <em>A one-off graphic, designed with our in-house designers.</em>" },
+    { "type": "text", "id": "promo_price", "label": "Promo price", "default": "+$500" },
+    { "type": "text", "id": "promo_link_label", "label": "Promo link label", "default": "How custom graphics work" },
+    { "type": "url", "id": "promo_link_url", "label": "Promo link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "topsheet", "name": "Topsheet", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image (portrait 3:4)" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "badge", "label": "Price badge" },
+      { "type": "url", "id": "link_url", "label": "Link" }
+    ] }
+  ],
+  "presets": [ { "name": "Wagner topsheet chooser", "category": "Wagner", "blocks": [ { "type": "topsheet" }, { "type": "topsheet" }, { "type": "topsheet" }, { "type": "topsheet" } ] } ]
+}
+{% endschema %}

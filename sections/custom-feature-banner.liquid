@@ -7,6 +7,8 @@
     and a mono subline, bottom-left. The "Built in Telluride" factory band.
   - "spread": a short caption split on "|" into words spread edge to edge, set in
     mono and centred over the photo. The "Made for one skier" band.
+  - "quote": a serif pull-quote with a mono attribution, bottom-left within the
+    page container, over a dimmed photo. The Pete Wagner team-photo band.
 
   Safe with no image (the caption renders over the ink field).
 {%- endcomment -%}
@@ -40,6 +42,11 @@
     {%- if layout == 'spread' -%}
       {%- assign parts = s.spread_text | split: '|' -%}
       {%- for p in parts -%}<span class="fban__word">{{ p | strip }}</span>{%- endfor -%}
+    {%- elsif layout == 'quote' -%}
+      <div class="fban__quote-inner">
+        {%- if s.quote_text != blank -%}<p class="fban__quote">{{ s.quote_text }}</p>{%- endif -%}
+        {%- if s.quote_attribution != blank -%}<p class="fban__quote-by">{{ s.quote_attribution }}</p>{%- endif -%}
+      </div>
     {%- else -%}
       {%- if s.eyebrow != blank -%}<p class="fban__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.headline != blank -%}<p class="fban__headline wc-drift">{{ s.headline }}</p>{%- endif -%}
@@ -55,6 +62,8 @@
   .fban--corner .fban__img { height: auto; }
   .fban--spread .fban__img { height: clamp(20rem, 44.44vw, 40rem); }
   .fban--spread:not(:has(.fban__img)) { min-height: clamp(20rem, 44.44vw, 40rem); }
+  .fban--quote .fban__img { aspect-ratio: 2400 / 1058; opacity: 0.55; }
+  .fban--quote:not(:has(.fban__img)) { min-height: clamp(20rem, 44.44vw, 40rem); }
   .fban__img--bw { filter: grayscale(1) contrast(1.08) brightness(0.92); }
   .fban__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,17,24,0) 35%, rgba(11,17,24,0.7) 100%); }
 
@@ -67,6 +76,13 @@
   /* Spread layout */
   .fban--spread .fban__cap { position: absolute; left: clamp(1.1875rem, 3.33vw, 3rem); right: clamp(1.1875rem, 3.33vw, 3rem); top: 46%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
   .fban__word { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: clamp(0.875rem, 1.6vw, 1.375rem); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(236, 238, 234, 0.9); }
+
+  /* Quote layout */
+  .fban--quote .fban__cap { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+  .fban__quote-inner { max-width: 1360px; width: 100%; margin: 0 auto; padding: 0 clamp(1.1875rem, 3.33vw, 3rem) clamp(1.625rem, 4.44vw, 4rem); box-sizing: border-box; color: var(--wagner-mist, #eceeea); }
+  .fban__quote { margin: 0; max-width: 940px; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 3.83vw, 3rem); line-height: 1.12; }
+  .fban__quote em { font-style: italic; }
+  .fban__quote-by { margin: 1.25rem 0 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(236, 238, 234, 0.82); }
 
   @supports (animation-timeline: view()) {
     .fban__headline.wc-drift { animation: fban-drift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
@@ -86,13 +102,16 @@
     { "type": "checkbox", "id": "grayscale", "label": "Grayscale image", "default": true },
     { "type": "text", "id": "focal", "label": "Image focal point", "info": "CSS object-position, e.g. center or 30% 35%", "default": "center" },
     { "type": "checkbox", "id": "scrim", "label": "Darken bottom (gradient)", "default": true },
-    { "type": "select", "id": "layout", "label": "Caption layout", "options": [ { "value": "corner", "label": "Corner headline" }, { "value": "spread", "label": "Spread words" } ], "default": "corner" },
+    { "type": "select", "id": "layout", "label": "Caption layout", "options": [ { "value": "corner", "label": "Corner headline" }, { "value": "spread", "label": "Spread words" }, { "value": "quote", "label": "Pull-quote" } ], "default": "corner" },
     { "type": "header", "content": "Corner layout" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wagner Custom Skis · 37.93° N 107.87° W" },
     { "type": "text", "id": "headline", "label": "Headline", "default": "Built in Telluride" },
     { "type": "text", "id": "subline", "label": "Subline", "default": "Finishing by hand · at the base of the lifts" },
     { "type": "header", "content": "Spread layout" },
     { "type": "text", "id": "spread_text", "label": "Spread words", "info": "Separate each group with a | pipe", "default": "Made for|one|skier" },
+    { "type": "header", "content": "Quote layout" },
+    { "type": "textarea", "id": "quote_text", "label": "Quote", "info": "Wrap words in <em>…</em> for italic emphasis", "default": "“We're not trying to fit people into the exact right model. <em>We're making the model exactly right for them.</em>”" },
+    { "type": "text", "id": "quote_attribution", "label": "Attribution", "default": "Pete Wagner · Founder" },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
