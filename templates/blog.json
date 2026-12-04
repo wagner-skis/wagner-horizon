@@ -16,13 +16,17 @@
       "type": "custom-journal-guide",
       "settings": { "eyebrow": "From the Workshop · A course in six parts", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
     },
-    "series": {
-      "type": "custom-journal-series",
-      "settings": { "eyebrow": "A series", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+    "artists": {
+      "type": "custom-journal-artists",
+      "settings": { "eyebrow": "From Topsheets · The Artist Series", "heading": "The people behind the topsheets.", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "podcast": {
       "type": "custom-journal-podcast",
-      "settings": { "eyebrow": "Listen", "heading": "Next Level Skiing podcast", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "The podcast · Season 8", "heading": "Next Level Skiing", "padding-block-start": 0, "padding-block-end": 0 }
+    },
+    "outthere": {
+      "type": "custom-journal-outthere",
+      "settings": { "heading": "Out there.", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
     },
     "archive": {
       "type": "custom-journal-archive",
@@ -33,5 +37,5 @@
       "settings": { "eyebrow": "The Dispatch", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
     }
   },
-  "order": ["masthead", "desk_header", "cover", "guide", "series", "podcast", "archive", "newsletter"]
+  "order": ["masthead", "desk_header", "cover", "guide", "artists", "podcast", "outthere", "archive", "newsletter"]
 }

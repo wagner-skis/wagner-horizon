@@ -1,21 +1,50 @@
 {%- comment -%}
   Wagner Journal "Ski Buyer's Guide" feature (journal home only). A dark band: a
-  serif pitch and a "skip to the answer" Skier DNA card, then a grid of the
-  guide's parts. Reads the buying_guide metaobject (title, intro, items
-  [metaobject references], cta_label, cta_url). Each item renders its number,
-  title and image when present. Renders nothing when there is no buying_guide
-  entry. Journal home only.
+  serif pitch and a "skip to the answer" Skier DNA card, then a 6-up grid of the
+  guide's parts.
 
-  @data buying_guide metaobjects (shop.metaobjects.buying_guide)
+  Data source, in order of preference:
+  1. A `buying_guide` metaobject (title, intro, items[metaobject references],
+     cta_label, cta_url) — lets Brian curate the course explicitly.
+  2. Otherwise, the real "Ski Buyer's Guide, Part N" blog articles (handles that
+     start with `ski-buyers-guide-part`), ordered by part number — matches the
+     JournalHome board, which builds this course from those articles.
+
+  Renders nothing when neither source exists, or on tag views. Journal home only.
+
+  @data buying_guide metaobjects (optional) / ski-buyers-guide-part* articles
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
   assign guide = shop.metaobjects.buying_guide.values.first
+
+  comment
+    Build the fallback list of Buyer's Guide articles, ordered by part number.
+  endcomment
+  assign guide_articles = ''
+  for n in (1..6)
+    for article in blog.articles
+      if article.handle contains 'ski-buyers-guide-part'
+        assign needle = 'part-' | append: n | append: '-'
+        if article.handle contains needle
+          assign guide_articles = guide_articles | append: article.handle | append: ','
+          break
+        endif
+      endif
+    endfor
+  endfor
+  assign guide_handles = guide_articles | split: ','
+
+  assign has_guide = false
+  if guide != blank
+    assign has_guide = true
+  elsif guide_handles.size > 0
+    assign has_guide = true
+  endif
 -%}
 
-{%- if guide != blank and current_tags == blank -%}
-  {%- assign items = guide.items.value -%}
+{%- if has_guide and current_tags == blank -%}
   <div
     class="color-{{ s.color_scheme }} jguide spacing-style"
     style="{% render 'spacing-style', settings: s %}"
@@ -24,23 +53,22 @@
       <div class="jguide__top">
         <div class="jguide__pitch">
           {%- if s.eyebrow != blank -%}<p class="jguide__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-          {%- if guide.title.value != blank -%}<h2 class="jguide__title">{{ guide.title.value }}</h2>{%- endif -%}
+          {%- assign guide_title = guide.title.value | default: s.heading -%}
+          {%- if guide_title != blank -%}<h2 class="jguide__title">{{ guide_title }}</h2>{%- endif -%}
           {%- if guide.intro.value != blank -%}<p class="jguide__intro">{{ guide.intro.value }}</p>{%- endif -%}
         </div>
 
-        {%- if s.skip_heading != blank or guide.cta_label.value != blank -%}
-          <aside class="jguide__skip">
-            {%- if s.skip_heading != blank -%}<p class="jguide__skip-heading">{{ s.skip_heading }}</p>{%- endif -%}
-            {%- if s.skip_text != blank -%}<p class="jguide__skip-text">{{ s.skip_text }}</p>{%- endif -%}
-            {%- if guide.cta_label.value != blank -%}
-              <a class="button jguide__skip-cta" href="{{ guide.cta_url.value | default: s.fallback_cta_url | default: '/pages/skierdna' }}">{{ guide.cta_label.value }}</a>
-            {%- endif -%}
-          </aside>
-        {%- endif -%}
+        <aside class="jguide__skip">
+          {%- if s.skip_heading != blank -%}<p class="jguide__skip-heading">{{ s.skip_heading }}</p>{%- endif -%}
+          {%- if s.skip_text != blank -%}<p class="jguide__skip-text">{{ s.skip_text }}</p>{%- endif -%}
+          {%- assign skip_label = guide.cta_label.value | default: s.skip_cta_label | default: 'Start your Skier DNA' -%}
+          <a class="jguide__skip-cta" href="{{ guide.cta_url.value | default: s.fallback_cta_url | default: '/pages/skierdna' }}">{{ skip_label }}</a>
+        </aside>
       </div>
 
-      {%- if items != blank and items.size > 0 -%}
-        <ol class="jguide__parts" role="list">
+      <ol class="jguide__parts" role="list">
+        {%- if guide != blank -%}
+          {%- assign items = guide.items.value -%}
           {%- for item in items -%}
             <li class="jguide__part">
               <a class="jguide__part-link" href="{{ item.system.url | default: item.url | default: '#' }}">
@@ -54,8 +82,30 @@
               </a>
             </li>
           {%- endfor -%}
-        </ol>
-      {%- endif -%}
+        {%- else -%}
+          {%- for handle in guide_handles -%}
+            {%- assign article = blank -%}
+            {%- for a in blog.articles -%}{%- if a.handle == handle -%}{%- assign article = a -%}{%- break -%}{%- endif -%}{%- endfor -%}
+            {%- if article == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign after = article.title | split: ': ' | last -%}
+            {%- assign label = after | remove_first: 'Ski ' | remove_first: 'SKI ' -%}
+            {%- assign words = article.content | strip_html | number_of_words -%}
+            {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+            <li class="jguide__part">
+              <a class="jguide__part-link" href="{{ article.url }}">
+                <span class="jguide__part-media">
+                  {%- if article.image != blank -%}
+                    {{ article.image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 500', class: 'jguide__part-img', alt: '' }}
+                  {%- endif -%}
+                </span>
+                <span class="jguide__part-no">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                <span class="jguide__part-title">{{ label }}</span>
+                <span class="jguide__part-min">{{ mins }} min read</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ol>
     </div>
     <div class="jguide__grind" aria-hidden="true"></div>
   </div>
@@ -72,15 +122,17 @@
   .jguide__skip { padding: var(--padding-lg, 1.5rem); border: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / 0.3); }
   .jguide__skip-heading { font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.15; margin: 0; }
   .jguide__skip-text { font-size: 0.9rem; line-height: 1.45; margin: 0.6rem 0 0; opacity: 0.85; }
-  .jguide__skip-cta { display: flex; justify-content: center; margin-top: 1rem; }
+  .jguide__skip-cta { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 1rem; background: var(--color-foreground); color: var(--color-background); text-decoration: none; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
   .jguide__parts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-md, 1rem); grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 750px) { .jguide__parts { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 990px) { .jguide__parts { grid-template-columns: repeat(6, 1fr); } }
   .jguide__part-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
   .jguide__part-media { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.08); }
-  .jguide__part-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+  .jguide__part-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: transform 650ms var(--animation-easing, cubic-bezier(0.2,0.7,0.2,1)); }
+  .jguide__part-link:hover .jguide__part-img { transform: scale(1.03); }
   .jguide__part-no { font-weight: 200; font-size: clamp(1.8rem, 3.5vw, 2.75rem); line-height: 1; margin-top: 0.8rem; }
-  .jguide__part-title { font-family: var(--font-heading--family); font-size: 1.1rem; line-height: 1.1; margin-top: 0.3rem; }
+  .jguide__part-title { font-family: var(--font-heading--family); font-size: 1.35rem; line-height: 1.1; margin-top: 0.3rem; }
+  .jguide__part-min { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; margin-top: 0.4rem; }
   .jguide__grind { height: 24px; opacity: 0.7; background-image: repeating-linear-gradient(90deg, rgb(var(--color-foreground-rgb) / 0.22) 0 1px, transparent 1px 7px); }
 {% endstylesheet %}
 
@@ -91,12 +143,14 @@
   "class": "custom-jguide-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "paragraph", "content": "Reads a buying_guide metaobject. Hidden when none exists or on tag views." },
+    { "type": "paragraph", "content": "Prefers a buying_guide metaobject; otherwise builds the course from the 'Ski Buyer's Guide, Part N' articles. Hidden when neither exists or on tag views." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From the Workshop · A course in six parts" },
+    { "type": "text", "id": "heading", "label": "Heading (when no metaobject)", "default": "The Ski Buyer's Guide." },
     { "type": "header", "content": "Skip-to-answer card" },
     { "type": "text", "id": "skip_heading", "label": "Heading", "default": "Or skip to the answer." },
     { "type": "textarea", "id": "skip_text", "label": "Text", "default": "Skier DNA turns how you ski into a starting spec in about four minutes. A ski designer takes it from there." },
-    { "type": "url", "id": "fallback_cta_url", "label": "Fallback CTA link (if the guide has none)" },
+    { "type": "text", "id": "skip_cta_label", "label": "Button label", "default": "Start your Skier DNA" },
+    { "type": "url", "id": "fallback_cta_url", "label": "Button link (if the guide has none)" },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },

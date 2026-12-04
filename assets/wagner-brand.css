@@ -15,10 +15,28 @@
   --wagner-eyebrow-tracking: 0.18em;
   --wagner-link-underline-duration: 240ms;
 
+  /* Content container width (concept boards use 1360px) */
+  --wagner-page-width: 1360px;
+
   /* Motion */
   --wagner-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --wagner-slow: 650ms;
   --wagner-fast: 180ms;
+}
+
+/* ---------- Content container ----------
+   Horizon v3 has NO bare `.page-width` class — only `.page-width-normal`,
+   `.page-width-wide`, etc. Every Wagner custom section wraps its inner content
+   in `.page-width`, so without this rule that content is full-bleed and text
+   hits the viewport edge. Define it here: a centered column with the concept's
+   gutters. Full-bleed section backgrounds stay full-bleed — only the inner
+   content column is constrained and guttered. */
+.page-width {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--wagner-page-width, 1360px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.33vw, 3rem);
 }
 
 /* ---------- Scrollbar ---------- */

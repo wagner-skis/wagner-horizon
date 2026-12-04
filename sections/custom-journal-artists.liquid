@@ -1,0 +1,105 @@
+{%- comment -%}
+  Wagner Journal "The people behind the topsheets" (journal home only). A grid of
+  the Artist Series artists, built from the real "Artist Series {year}: {name}"
+  blog articles (handles that start with `artist-series`) — matching the
+  JournalHome board. Each card shows the artist's portrait, the series year and
+  read time, and their name. Renders nothing when no such articles exist, or on
+  tag views.
+
+  @data artist-series* articles
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign limit = s.limit | default: 8
+
+  assign count = 0
+  for article in blog.articles
+    if article.handle contains 'artist-series'
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if count > 0 and current_tags == blank -%}
+  <div
+    class="color-{{ s.color_scheme }} jartists spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="jartists__inner page-width">
+      <div class="jartists__head">
+        <div>
+          {%- if s.eyebrow != blank -%}<p class="jartists__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="jartists__heading">{{ s.heading }}</h2>{%- endif -%}
+        </div>
+        {%- if s.link_label != blank -%}
+          <a class="jartists__all" href="{{ s.link_url | default: '/collections/graphics' }}">{{ s.link_label }}</a>
+        {%- endif -%}
+      </div>
+
+      <ul class="jartists__grid" role="list">
+        {%- assign shown = 0 -%}
+        {%- for article in blog.articles -%}
+          {%- unless article.handle contains 'artist-series' -%}{%- continue -%}{%- endunless -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign name = article.title | split: ': ' | last -%}
+          {%- assign year = article.title | remove: 'Artist Series ' | split: ':' | first -%}
+          {%- assign words = article.content | strip_html | number_of_words -%}
+          {%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+          <li class="jartists__item">
+            <a class="jartists__link" href="{{ article.url }}">
+              <span class="jartists__media wagner-img-hover">
+                {%- if article.image != blank -%}
+                  {{ article.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 600', sizes: '(min-width: 990px) 25vw, 50vw', class: 'jartists__img', alt: name }}
+                {%- endif -%}
+              </span>
+              <span class="jartists__meta">Artist Series {{ year }} · {{ mins }} min</span>
+              <span class="jartists__name">{{ name }}</span>
+            </a>
+          </li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .jartists { background-color: var(--color-background); color: var(--color-foreground); }
+  .jartists__inner { padding-block: clamp(3rem, 6vw, 6.5rem); }
+  .jartists__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .jartists__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin: 0; }
+  .jartists__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 5vw, 4rem); line-height: 1; margin: 0.75rem 0 0; }
+  .jartists__all { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: inherit; border-block-end: var(--style-border-width, 1px) solid currentColor; padding-block-end: 2px; white-space: nowrap; }
+  .jartists__grid { list-style: none; margin: clamp(1.5rem, 2.8vw, 2.5rem) 0 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 750px) { .jartists__grid { grid-template-columns: repeat(4, 1fr); } }
+  .jartists__link { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .jartists__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.06); }
+  .jartists__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .jartists__meta { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-top: 0.9rem; }
+  .jartists__name { font-family: var(--font-heading--family); font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.05; margin-top: 0.35rem; }
+  .jartists__link:hover .jartists__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner journal artists",
+  "tag": "section",
+  "class": "custom-jartists-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Builds a grid from the 'Artist Series {year}: {name}' articles. Hidden when none exist or on tag views." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From Topsheets · The Artist Series" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The people behind the topsheets." },
+    { "type": "range", "id": "limit", "label": "Max artists", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "See every Artist Series graphic" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner journal artists", "category": "Wagner" } ]
+}
+{% endschema %}

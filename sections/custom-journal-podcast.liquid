@@ -1,67 +1,131 @@
 {%- comment -%}
-  Wagner Journal podcast. Lists articles that carry a `journal.podcast_episode`
-  label, each with its audio player (`journal.audio_url`) embedded as a native
-  <audio> element. Renders nothing until an episode exists.
+  Wagner Journal podcast band (journal home only). The navy "Next Level Skiing"
+  split from the JournalHome board: a featured episode image on the left, the
+  show heading and an episode list on the right.
 
-  @data journal.podcast_episode / journal.audio_url on articles
+  Episodes, in order of preference:
+  1. Articles carrying a `journal.podcast_episode` label (Brian's explicit mark).
+  2. Otherwise, the real "Next Level Skiing" episodes — articles whose handle
+     contains `next-level-skiing`, or tagged with the podcast desk tag.
+
+  Renders nothing when no episodes exist, or on tag views.
+
+  @data journal.podcast_episode (optional) / next-level-skiing* articles
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
-  assign count = 0
+  assign pod_tag = s.podcast_tag | default: 'skiing-pod'
+  assign limit = s.limit | default: 8
+
+  assign use_metafield = false
   for article in blog.articles
     if article.metafields.journal.podcast_episode.value != blank
-      assign count = count | plus: 1
+      assign use_metafield = true
+      break
+    endif
+  endfor
+
+  assign count = 0
+  for article in blog.articles
+    if use_metafield
+      if article.metafields.journal.podcast_episode.value != blank
+        assign count = count | plus: 1
+      endif
+    else
+      if article.tags contains pod_tag
+        assign count = count | plus: 1
+      endif
     endif
   endfor
 -%}
 
-{%- if count > 0 -%}
-  <div
-    class="color-{{ s.color_scheme }} jpod spacing-style"
-    style="{% render 'spacing-style', settings: s %}"
-  >
+{%- if count > 0 and current_tags == blank -%}
+  {%- liquid
+    assign featured = blank
+    for article in blog.articles
+      if use_metafield
+        if article.metafields.journal.podcast_episode.value == blank
+          continue
+        endif
+      else
+        unless article.tags contains pod_tag
+          continue
+        endunless
+      endif
+      if article.image != blank
+        assign featured = article
+        break
+      endif
+    endfor
+  -%}
+  <div class="jpod spacing-style" style="{% render 'spacing-style', settings: s %}">
     <div class="jpod__inner page-width">
-      <div class="jpod__head">
-        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-        {%- if s.heading != blank -%}<h2 class="jpod__heading">{{ s.heading }}</h2>{%- endif -%}
-      </div>
-      <ul class="jpod__list" role="list">
-        {%- for article in blog.articles -%}
-          {%- assign ep = article.metafields.journal.podcast_episode.value -%}
-          {%- if ep == blank -%}{%- continue -%}{%- endif -%}
-          {%- assign audio = article.metafields.journal.audio_url.value -%}
-          <li class="jpod__ep">
-            <div class="jpod__ep-head">
-              <span class="jpod__ep-num">{{ ep }}</span>
-              <a class="jpod__ep-title" href="{{ article.url }}">{{ article.title }}</a>
+      <div class="jpod__band">
+        <div class="jpod__media">
+          {%- if featured != blank and featured.image != blank -%}
+            {{ featured.image | image_url: width: 1040 | image_tag: loading: 'lazy', widths: '520, 1040', sizes: '(min-width: 990px) 520px, 100vw', class: 'jpod__img', alt: featured.title }}
+            <div class="jpod__media-scrim" aria-hidden="true"></div>
+            <div class="jpod__media-cap">
+              <p class="jpod__now">{{ s.now_label | default: 'Latest episode' }}</p>
+              <p class="jpod__now-title">{{ featured.title }}</p>
             </div>
-            {%- assign dek = article.metafields.journal.dek.value -%}
-            {%- if dek != blank -%}<p class="jpod__ep-dek">{{ dek }}</p>{%- endif -%}
-            {%- if audio != blank -%}
-              <audio class="jpod__player" controls preload="none" src="{{ audio }}"></audio>
-            {%- else -%}
-              <a class="wagner-arrow-link" href="{{ article.url }}">Listen <span aria-hidden="true">&rarr;</span></a>
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
+          {%- endif -%}
+        </div>
+        <div class="jpod__text">
+          {%- if s.eyebrow != blank -%}<p class="jpod__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="jpod__heading">{{ s.heading }}</h2>{%- endif -%}
+          {%- if s.intro != blank -%}<p class="jpod__intro">{{ s.intro }}</p>{%- endif -%}
+          <ol class="jpod__list" role="list">
+            {%- assign shown = 0 -%}
+            {%- for article in blog.articles -%}
+              {%- if use_metafield -%}
+                {%- assign ep = article.metafields.journal.podcast_episode.value -%}
+                {%- if ep == blank -%}{%- continue -%}{%- endif -%}
+              {%- else -%}
+                {%- unless article.tags contains pod_tag -%}{%- continue -%}{%- endunless -%}
+                {%- assign ep = '' -%}
+              {%- endif -%}
+              {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+              {%- assign ep_title = article.title | split: ': ' | last -%}
+              <li class="jpod__ep">
+                <a class="jpod__ep-link" href="{{ article.url }}">
+                  <span class="jpod__ep-mark">{%- if ep != blank -%}{{ ep }}{%- else -%}Listen{%- endif -%}</span>
+                  <span class="jpod__ep-title">{{ ep_title }}</span>
+                </a>
+              </li>
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endfor -%}
+          </ol>
+          {%- if s.all_url != blank or s.all_label != blank -%}
+            <a class="jpod__all" href="{{ s.all_url | default: '/blogs/journal/tagged/' | append: pod_tag }}">{{ s.all_label | default: 'All episodes' }}</a>
+          {%- endif -%}
+        </div>
+      </div>
     </div>
   </div>
 {%- endif -%}
 
 {% stylesheet %}
-  .jpod { background-color: var(--color-background); color: var(--color-foreground); }
-  .jpod__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
-  .jpod__heading { font-family: var(--font-heading--family); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.06; margin: 0.25rem 0 0; }
-  .jpod__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .jpod__ep { display: flex; flex-direction: column; gap: 0.5rem; padding-block: var(--padding-md, 1rem); border-block-start: var(--style-border-width, 1px) solid var(--color-border); }
-  .jpod__ep:last-child { border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
-  .jpod__ep-head { display: flex; align-items: baseline; gap: var(--gap-sm, 0.75rem); flex-wrap: wrap; }
-  .jpod__ep-num { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--wagner-alpen, #e8794a); flex: none; }
-  .jpod__ep-title { font-family: var(--font-heading--family); font-size: var(--font-size--lg, 1.3rem); text-decoration: none; color: inherit; }
-  .jpod__ep-dek { margin: 0; opacity: 0.8; line-height: 1.5; max-width: 60ch; }
-  .jpod__player { width: 100%; max-width: 32rem; }
+  .jpod__inner { padding-block: clamp(2rem, 4vw, 4rem); }
+  .jpod__band { display: grid; grid-template-columns: 1fr; background: var(--wagner-navy, #1a3a5c); color: #eceeea; }
+  @media (min-width: 990px) { .jpod__band { grid-template-columns: 520px 1fr; } }
+  .jpod__media { position: relative; min-height: clamp(18rem, 44vw, 40rem); }
+  .jpod__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .jpod__media-scrim { position: absolute; inset: auto 0 0 0; height: 60%; background: linear-gradient(transparent, rgba(11,17,24,0.92)); }
+  .jpod__media-cap { position: absolute; inset: auto 0 0 0; padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+  .jpod__now { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.82; margin: 0; }
+  .jpod__now-title { font-family: var(--font-heading--family); font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.05; margin: 0.5rem 0 0; }
+  .jpod__text { padding: clamp(1.5rem, 3.33vw, 3rem); }
+  .jpod__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.82; margin: 0; }
+  .jpod__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 5vw, 4.5rem); line-height: 0.95; margin: 0.75rem 0 0; }
+  .jpod__intro { margin: 0.9rem 0 0; max-width: 34rem; font-size: 0.95rem; line-height: 1.55; opacity: 0.85; }
+  .jpod__list { list-style: none; margin: 1.5rem 0 0; padding: 0; border-block-start: var(--style-border-width, 1px) solid rgba(236,238,234,0.3); }
+  .jpod__ep-link { display: grid; grid-template-columns: 84px 1fr; gap: 1rem; align-items: baseline; padding-block: 0.85rem; border-block-end: var(--style-border-width, 1px) solid rgba(236,238,234,0.18); text-decoration: none; color: inherit; }
+  .jpod__ep-mark { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.82; }
+  .jpod__ep-title { font-size: 1rem; line-height: 1.25; }
+  .jpod__ep-link:hover .jpod__ep-title { text-decoration: underline; text-underline-offset: 3px; }
+  .jpod__all { display: inline-block; margin-top: 1.4rem; color: #eceeea; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-block-end: var(--style-border-width, 1px) solid currentColor; padding-block-end: 2px; }
 {% endstylesheet %}
 
 {% schema %}
@@ -71,11 +135,15 @@
   "class": "custom-jpod-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Listen" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Next Level Skiing podcast" },
-    { "type": "paragraph", "content": "Reads journal.podcast_episode / journal.audio_url on articles. Nothing renders until an episode exists." },
-    { "type": "header", "content": "Colors" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "paragraph", "content": "Navy 'Next Level Skiing' band. Prefers podcast_episode-labelled articles; otherwise uses the 'next-level-skiing' / podcast-tagged articles. Hidden when none exist or on tag views." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The podcast · Season 8" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Next Level Skiing" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Coaches, guides and pros on how to ski better, train smarter and keep loving it." },
+    { "type": "text", "id": "now_label", "label": "Featured label", "default": "Latest episode" },
+    { "type": "text", "id": "podcast_tag", "label": "Podcast desk tag", "default": "skiing-pod" },
+    { "type": "range", "id": "limit", "label": "Episodes listed", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "all_label", "label": "All-episodes label", "default": "All episodes" },
+    { "type": "url", "id": "all_url", "label": "All-episodes link" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
