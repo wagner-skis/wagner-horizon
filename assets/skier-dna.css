@@ -386,6 +386,13 @@
 }
 .sd-rtab.is-on { background: var(--sd-ink); color: var(--sd-paper); }
 
+/* Spec render diagram (top view + profile), used in the Specs figure and the aside */
+.sd-specdiagram { display: block; width: 100%; height: auto; }
+.sd-specdiagram text { font-family: var(--sd-mono); }
+.sd-specdiagram .sd-sd-val { font-family: var(--sd-body); font-size: 15px; font-weight: 600; }
+.sd-specdiagram .sd-sd-cap { font-size: 13px; letter-spacing: 0.06em; }
+.sd-specdiagram .sd-sd-lbl { font-size: 11px; letter-spacing: 0.14em; }
+
 /* Specs tab */
 .sd-specfig { margin: 24px 0 0; background: var(--sd-white); border: 1px solid var(--sd-line); padding: 20px 20px 16px; }
 .sd-specfig svg { display: block; width: 100%; height: auto; }

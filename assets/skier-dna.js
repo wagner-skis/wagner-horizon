@@ -404,7 +404,6 @@ function renderAsideSketch(state, v) {
       <div class="sd-read__label">${esc(rr.label)}</div>
       <div class="sd-read__val" style="opacity:${rr.op}"><span class="sd-read__num">${esc(rr.value)}</span>${rr.unit ? ` <span class="sd-read__unit">${esc(rr.unit)}</span>` : ''}</div>
     </div>`).join('');
-  const geom = skiGeom(state, v.spec, { uid: 'aside', svgId: 'sd-aside-svg' });
   const blur = ((1 - v.progress) * 6).toFixed(1);
   const op   = (0.4 + 0.6 * v.progress).toFixed(2);
   const notesHtml = v.notes.map(n => `<li class="sd-note">${esc(n.text)}</li>`).join('');
@@ -413,7 +412,7 @@ function renderAsideSketch(state, v) {
       <div class="wagner-grind wagner-grind--night sd-aside__grind" aria-hidden="true"></div>
       <p class="sd-aside__eyebrow">First sketch${v.nm ? ' · for ' + esc(v.nm) : ''}</p>
       <div class="sd-read">${readoutHtml}</div>
-      <div class="sd-sketch-card" style="filter:blur(${blur}px);opacity:${op}">${renderSkiSVG(geom)}</div>
+      <div class="sd-sketch-card" style="filter:blur(${blur}px);opacity:${op}">${renderSpecDiagram(state, v.spec, v.r)}</div>
       ${v.changed ? `<p class="sd-aside__label sd-aside__label--changed">Just changed</p><p class="sd-aside__changed">${esc(v.changed)}</p>` : ''}
       ${v.notes.length ? `<p class="sd-aside__label">Anna's notes</p><ol class="sd-notes">${notesHtml}</ol>` : ''}
     </aside>`;
@@ -986,6 +985,75 @@ function renderLoading(extended) {
     </div>`;
 }
 
+// ── spec render diagram (board / Wagner proposal style) ──────────────────────────
+// Horizontal top view with tip/waist/tail/radius/length callouts + a camber-rocker
+// profile. Landscape viewBox so width:100% gives a sane height (the old vertical
+// renderSkiSVG stretched to ~2000px tall in the Specs figure).
+function renderSpecDiagram(state, spec, r) {
+  const len   = Math.round(state.selectedLength != null ? state.selectedLength : spec.lengthMid);
+  const waist = Math.round(state.selectedWaist  != null ? state.selectedWaist  : spec.waistMid);
+  const rad   = (state.selectedRadius != null ? state.selectedRadius : r.radius);
+  const tipMm = waist + 33, tailMm = waist + 19;
+
+  const CY = 140, tipX = 70, tailX = 690, waistX = 380, k = 0.16;
+  const th = tipMm * k, wh = waist * k, lh = tailMm * k;
+  const INK = '#0b1118', NAVY = '#1a3a5c', DIM = '#59616a';
+
+  const outline = [
+    `M ${tipX} ${CY}`,
+    `C ${tipX+8} ${CY-th} ${tipX+26} ${CY-th} ${tipX+50} ${CY-th}`,
+    `C ${tipX+180} ${CY-th} ${waistX-150} ${CY-wh} ${waistX} ${CY-wh}`,
+    `C ${waistX+150} ${CY-wh} ${tailX-180} ${CY-lh} ${tailX-50} ${CY-lh}`,
+    `C ${tailX-26} ${CY-lh} ${tailX-8} ${CY-lh} ${tailX} ${CY}`,
+    `C ${tailX-8} ${CY+lh} ${tailX-26} ${CY+lh} ${tailX-50} ${CY+lh}`,
+    `C ${tailX-180} ${CY+lh} ${waistX+150} ${CY+wh} ${waistX} ${CY+wh}`,
+    `C ${waistX-150} ${CY+wh} ${tipX+180} ${CY+th} ${tipX+50} ${CY+th}`,
+    `C ${tipX+26} ${CY+th} ${tipX+8} ${CY+th} ${tipX} ${CY}`, 'Z',
+  ].join(' ');
+
+  // vertical I-beam measure across the ski thickness at x, label above
+  const vmeas = (x, half, label) => `
+    <line x1="${x}" y1="${CY-half}" x2="${x}" y2="${CY+half}" stroke="${DIM}" stroke-width="1"/>
+    <line x1="${x-4}" y1="${CY-half}" x2="${x+4}" y2="${CY-half}" stroke="${DIM}" stroke-width="1"/>
+    <line x1="${x-4}" y1="${CY+half}" x2="${x+4}" y2="${CY+half}" stroke="${DIM}" stroke-width="1"/>
+    <text x="${x}" y="${CY-half-8}" text-anchor="middle" fill="${INK}" class="sd-sd-val">${label}</text>`;
+
+  // length measure below the ski
+  const LY = CY + lh + 40;
+  const lengthMeas = `
+    <line x1="${tipX}" y1="${LY}" x2="${tailX}" y2="${LY}" stroke="${DIM}" stroke-width="1"/>
+    <line x1="${tipX}" y1="${LY-5}" x2="${tipX}" y2="${LY+5}" stroke="${DIM}" stroke-width="1"/>
+    <line x1="${tailX}" y1="${LY-5}" x2="${tailX}" y2="${LY+5}" stroke="${DIM}" stroke-width="1"/>
+    <rect x="${waistX-70}" y="${LY-10}" width="140" height="20" fill="#ffffff"/>
+    <text x="${waistX}" y="${LY+4}" text-anchor="middle" fill="${INK}" class="sd-sd-cap">LENGTH: ${len} cm</text>`;
+
+  // camber + rocker profile
+  const PY = 300;
+  const profile = `
+    <line x1="${tipX}" y1="${PY}" x2="${tailX}" y2="${PY}" stroke="#c9cfd3" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M ${tipX} ${PY-11}
+             C ${tipX+48} ${PY-2} ${tipX+78} ${PY} ${tipX+112} ${PY}
+             C ${waistX-60} ${PY-6} ${waistX+60} ${PY-6} ${tailX-112} ${PY}
+             C ${tailX-78} ${PY} ${tailX-48} ${PY-2} ${tailX} ${PY-11}"
+          fill="none" stroke="${NAVY}" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="${tipX+112}" y1="${PY-6}" x2="${tipX+112}" y2="${PY+8}" stroke="#c9cfd3" stroke-width="1"/>
+    <line x1="${tailX-112}" y1="${PY-6}" x2="${tailX-112}" y2="${PY+8}" stroke="#c9cfd3" stroke-width="1"/>
+    <text x="${(tipX+tipX+112)/2}" y="${PY+24}" text-anchor="middle" fill="${DIM}" class="sd-sd-lbl">ROCKER</text>
+    <text x="${waistX}" y="${PY+24}" text-anchor="middle" fill="${DIM}" class="sd-sd-lbl">CAMBER</text>
+    <text x="${(tailX+tailX-112)/2}" y="${PY+24}" text-anchor="middle" fill="${DIM}" class="sd-sd-lbl">ROCKER</text>`;
+
+  return `
+    <svg class="sd-specdiagram" viewBox="0 0 760 350" role="img" aria-label="Spec render: top view with tip ${tipMm} mm, waist ${waist} mm, tail ${tailMm} mm, radius ${Number(rad).toFixed(1)} m, length ${len} cm, and camber-rocker profile">
+      <path d="${outline}" fill="${NAVY}" stroke="${INK}" stroke-width="1.6"/>
+      ${vmeas(tipX+50, th, tipMm + ' mm')}
+      ${vmeas(waistX, wh, waist + ' mm')}
+      ${vmeas(tailX-50, lh, tailMm + ' mm')}
+      <text x="${waistX}" y="${CY-th-26}" text-anchor="middle" fill="${INK}" class="sd-sd-cap">RADIUS: ${Number(rad).toFixed(1)} m</text>
+      ${lengthMeas}
+      ${profile}
+    </svg>`;
+}
+
 // ── results (board step 8) ──────────────────────────────────────────────────────
 function resultsSpecs(state, spec, r) {
   const STIFF    = ['Medium-', 'Medium', 'Medium+', 'Stiff'];
@@ -1036,7 +1104,7 @@ function resultsSpecs(state, spec, r) {
     row('STIFFNESS', '', 'stiff', selStiff, recStiff, 2, 'Stiffer: more hold and stability; more effort and less forgiving.', 'Softer: more forgiving and easier on joints; less hold at speed.', `your weight (${W})${jointText ? ' and your ' + jointText : ''}.`, x => STIFF[Math.max(0, Math.min(3, x))]),
   ].join('');
 
-  const fig = `<figure class="sd-specfig">${renderSkiSVG(skiGeom(state, spec, { uid: 'spec', svgId: 'sd-spec-figure' }))}<figcaption>Your spec render · from the Wagner design app</figcaption></figure>`;
+  const fig = `<figure class="sd-specfig">${renderSpecDiagram(state, spec, r)}<figcaption>Your spec render · from the Wagner design app</figcaption></figure>`;
   return `${fig}<p class="sd-specintro">Try a different number and see what it does. Anna's starting point stays marked; anything you change goes to her as a question, not an order.</p>${rows}`;
 }
 
