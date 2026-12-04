@@ -246,6 +246,29 @@ function renderSkiSVG(opts) {
   return `<div class="sd-ski-panel-inner">${topSvg}${profileSvg}</div>`;
 }
 
+// ── fitting-aside panel (Acts 2–4) ──────────────────────────────────────────────
+// Dark "first sketch" readout (board SkierDNA.dc.html): a night grind band, the
+// "First sketch · for {name}" label, and the evolving ski drawing on dark. The
+// ski face stays light so it reads as a crisp sketch; --sd-ink/--sd-accent are
+// flipped light inside .sd-ski-panel--sketch (see skier-dna.css) so the skier
+// figure and rocker labels stay visible on the dark surface.
+function skiAside(state, opts) {
+  const o       = opts || {};
+  const name    = (state.name || '').trim();
+  const who     = name ? ` · for ${esc(name)}` : '';
+  const heading = o.heading || 'First sketch';
+  const sticky  = o.sticky ? ' sd-ski-col--sticky' : '';
+  const params  = o.act !== undefined ? skiParams(state, o.act) : skiParams(state);
+  return `
+        <div class="sd-ski-col sd-ski-col--sketch${sticky}">
+          <div class="sd-ski-panel sd-ski-panel--sketch">
+            <div aria-hidden="true" class="wagner-grind wagner-grind--night sd-sketch-grind"></div>
+            <div class="sd-ski-panel-heading sd-ski-panel-heading--sketch">${heading}${who}</div>
+            ${renderSkiSVG(params)}
+          </div>
+        </div>`;
+}
+
 // ── derive ski visual params from state ────────────────────────────────────────
 function skiParams(state, overrideAct) {
   const act       = overrideAct !== undefined ? overrideAct : state.act;
@@ -539,6 +562,7 @@ function renderSubHeader(state, copy) {
 // ── Act 1 ──────────────────────────────────────────────────────────────────────
 function renderAct1(state, config) {
   const copy     = config.copy || {};
+  const hero     = config.hero || {};
   const hasName  = state.name.trim().length > 0;
   const hasEmail = state.email.trim().length > 0;
   const canContinue = hasName && hasEmail;
@@ -549,43 +573,55 @@ function renderAct1(state, config) {
   const savedDesignHint = (state.savedDesigns && state.savedDesigns.length > 0)
     ? '<p class="sd-hint" style="margin-top:6px">Use the same email address as your saved designs to keep them connected.</p>'
     : '';
+  const bylineHtml = (hero.designerName || hero.designerAvatar)
+    ? `<div class="sd-hero__byline">
+         <div class="sd-hero__avatar">${hero.designerAvatar ? `<img src="${esc(hero.designerAvatar)}" alt="" loading="lazy"/>` : '[PHOTO]'}</div>
+         ${hero.designerName ? `<div class="sd-hero__who">
+           <div class="sd-hero__name">${esc(hero.designerName)}</div>
+           ${hero.designerRole ? `<div class="sd-hero__role">${esc(hero.designerRole)}</div>` : ''}
+         </div>` : ''}
+       </div>`
+    : '';
+  const heroImgHtml = hero.image
+    ? `<img class="sd-hero__img bw" src="${esc(hero.image)}" alt="" aria-hidden="true"/>` : '';
+  const footHtml = hero.footnote
+    ? `<p class="sd-hero__foot">${esc(hero.footnote)}</p>` : '';
+
   return `
-    <div class="sd-act sd-act--1">
-      <div class="sd-split">
-        <div class="sd-form-col">
-          <div class="sd-eyebrow">${esc(copy.heading || "Let's find your ski.")}</div>
-          <h1 class="sd-h1">${esc(copy.namePrompt || 'First, what should we call you?')}</h1>
-          <p class="sd-sub">${esc(copy.subhead || "Answer a few questions and watch the ski we'd build for you come to life.")}</p>
-          ${copy.pageIntro ? `<div class="sd-page-intro">${copy.pageIntro}</div>` : ''}
-          <div class="sd-field">
-            <label class="sd-label" for="sd-name">Your first name</label>
-            <input id="sd-name" class="sd-input${state.errors.name ? ' is-error' : ''}"
+    <div class="sd-act sd-act--1 sd-act--hero">
+      <section class="sd-hero">
+        ${heroImgHtml}
+        <div class="sd-hero__scrim" aria-hidden="true"></div>
+        <div class="wagner-grind wagner-grind--night sd-act1-grind" aria-hidden="true"></div>
+        <div class="wagner-grind-glint sd-act1-glint" aria-hidden="true"></div>
+        <div class="sd-hero__inner">
+          ${bylineHtml}
+          <div class="sd-eyebrow sd-hero__eyebrow">${esc(copy.heading || "Let's find your ski.")}</div>
+          <h1 class="sd-h1 sd-hero__title">${esc(copy.namePrompt || 'First, what should we call you?')}</h1>
+          <p class="sd-sub sd-hero__sub">${esc(copy.subhead || "Answer a few questions and watch the ski we'd build for you come to life.")}</p>
+          ${copy.pageIntro ? `<div class="sd-page-intro sd-hero__intro">${copy.pageIntro}</div>` : ''}
+          <div class="sd-field sd-hero__field">
+            <label class="sd-label sd-hero__label" for="sd-name">Your first name</label>
+            <input id="sd-name" class="sd-input sd-input--invert${state.errors.name ? ' is-error' : ''}"
               type="text" autocomplete="given-name" placeholder="Type your name…"
               value="${esc(state.name)}" data-sd-action="name" autofocus/>
             ${nameErrHtml}
           </div>
-          <div class="sd-field" style="margin-top:16px">
-            <label class="sd-label" for="sd-email-act1">Email address</label>
+          <div class="sd-field sd-hero__field" style="margin-top:16px">
+            <label class="sd-label sd-hero__label" for="sd-email-act1">Email address</label>
             ${savedDesignHint}
-            <input id="sd-email-act1" class="sd-input${state.errors.email ? ' is-error' : ''}"
+            <input id="sd-email-act1" class="sd-input sd-input--invert${state.errors.email ? ' is-error' : ''}"
               type="email" autocomplete="email" placeholder="you@email.com"
               value="${esc(state.email)}" data-sd-action="email"/>
             ${emailErrHtml}
           </div>
           <div class="sd-btn-row" style="margin-top:28px">
-            <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act1-continue"
+            <button class="sd-btn sd-btn--hero" data-sd-action="act1-continue"
               ${!canContinue ? 'disabled aria-disabled="true"' : ''}>Continue →</button>
           </div>
+          ${footHtml}
         </div>
-        <div class="sd-ski-col">
-          <div class="sd-ski-panel">
-            <div class="sd-ski-panel-heading">Your ski, so far</div>
-            ${renderSkiSVG(skiParams(state))}
-          </div>
-        </div>
-      </div>
-      <div class="wagner-grind sd-act1-grind" aria-hidden="true"></div>
-      <div class="wagner-grind-glint sd-act1-glint" aria-hidden="true"></div>
+      </section>
     </div>`;
 }
 
@@ -692,12 +728,7 @@ function renderAct2(state, config) {
             <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act2-continue">Continue →</button>
           </div>
         </div>
-        <div class="sd-ski-col sd-ski-col--sticky">
-          <div class="sd-ski-panel">
-            <div class="sd-ski-panel-heading">Your ski, so far</div>
-            ${renderSkiSVG(skiParams(state))}
-          </div>
-        </div>
+        ${skiAside(state, { sticky: true })}
       </div>
     </div>`;
 }
@@ -784,12 +815,7 @@ function renderAct3(state, config) {
               ${!state.bindings ? 'disabled aria-disabled="true"' : ''}>Continue →</button>
           </div>
         </div>
-        <div class="sd-ski-col">
-          <div class="sd-ski-panel">
-            <div class="sd-ski-panel-heading">Your ski, so far</div>
-            ${renderSkiSVG(skiParams(state))}
-          </div>
-        </div>
+        ${skiAside(state)}
       </div>
     </div>`;
 }
@@ -879,12 +905,7 @@ function renderAct4(state, config) {
             <button class="sd-btn ${btnCls(config.settings.buttonContinue)}" data-sd-action="act4-continue">See my design →</button>
           </div>
         </div>
-        <div class="sd-ski-col">
-          <div class="sd-ski-panel">
-            <div class="sd-ski-panel-heading">Scaled to you</div>
-            ${renderSkiSVG(skiParams(state, 4))}
-          </div>
-        </div>
+        ${skiAside(state, { heading: 'Scaled to you', act: 4 })}
       </div>
     </div>`;
 }

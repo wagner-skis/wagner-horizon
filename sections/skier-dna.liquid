@@ -49,6 +49,17 @@
         "gateCopy": {{ section.settings.gate_copy | json }},
         "pageIntro": {{ page.content | default: '' | json }}
       },
+      {%- assign sd_hero_img = '' -%}
+      {%- if section.settings.hero_image != blank -%}{%- assign sd_hero_img = section.settings.hero_image | image_url: width: 1600 -%}{%- endif -%}
+      {%- assign sd_hero_avatar = '' -%}
+      {%- if section.settings.designer_avatar != blank -%}{%- assign sd_hero_avatar = section.settings.designer_avatar | image_url: width: 160 -%}{%- endif -%}
+      "hero": {
+        "image": {{ sd_hero_img | json }},
+        "designerName": {{ section.settings.designer_name | json }},
+        "designerRole": {{ section.settings.designer_role | json }},
+        "designerAvatar": {{ sd_hero_avatar | json }},
+        "footnote": {{ section.settings.designer_footnote | json }}
+      },
       "regions": [
         {%- assign sep = '' -%}
         {%- for block in section.blocks -%}{%- if block.type == 'region' -%}
@@ -181,6 +192,13 @@
     { "type": "textarea", "id": "email_save_copy", "label": "Email-save copy", "default": "We'll email you your design so you don't lose it. No spam." },
     { "type": "text", "id": "micro_cta_label", "label": "Header micro-CTA (Act 3+)", "default": "Prefer to talk it through? Book a 20-min call." },
     { "type": "textarea", "id": "gate_copy", "label": "Act 4 gate copy", "default": "Ready for some personal questions? Optional, but they help us nail the spec." },
+
+    { "type": "header", "content": "Act 1 hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero background photo", "info": "Grayscale factory / bench photo behind the opening screen. Shows on a dark ground; a left scrim keeps the copy legible." },
+    { "type": "image_picker", "id": "designer_avatar", "label": "Designer avatar", "info": "Small round portrait beside the designer name. Leave blank to show a [PHOTO] placeholder." },
+    { "type": "text", "id": "designer_name", "label": "Designer name", "info": "e.g. the ski designer who greets the skier. Leave blank to hide the byline." },
+    { "type": "text", "id": "designer_role", "label": "Designer role / location" },
+    { "type": "textarea", "id": "designer_footnote", "label": "Hero footnote", "info": "Small reassurance line under the button. Leave blank to hide." },
 
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Button styles" },

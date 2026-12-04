@@ -108,10 +108,11 @@
 .sd-act { min-height: calc(100svh - 49px); }
 
 /* Act 1 brand grind: a band pinned to the bottom of the first screen with a
-   single orange glint on the 58% form/ski column seam. Plain (dark) grind
-   because the act sits on the paper surface. Wipe-in + reduced-motion guard
-   are inherited from the .wagner-grind foundation in wagner-brand.css. */
+   single orange glint on the 58% seam. Night grind — the hero sits on the dark
+   #0b1118 ground (board SkierDNA.dc.html isArrive). Wipe-in + reduced-motion
+   guard are inherited from the .wagner-grind foundation in wagner-brand.css. */
 .sd-act--1 { position: relative; }
+.sd-act--hero { min-height: calc(100svh - 49px); }
 .sd-act1-grind {
   position: absolute;
   left: 0;
@@ -131,6 +132,97 @@
   z-index: 2;
   pointer-events: none;
 }
+
+/* ── Act 1 dark hero (board SkierDNA.dc.html, isArrive) ───────────────────────
+   Full-bleed dark "pull up a stool" hero: a grayscale factory photo under a
+   left-weighted scrim, Anna's byline, a serif prompt and the name + email
+   capture (kept from the working build), with the night grind pinned to the
+   bottom. The ski preview now begins at Act 2, as in the board. */
+.sd-hero {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: inherit;
+  background: var(--wagner-ink, #0b1118);
+  overflow: hidden;
+}
+.sd-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+  filter: grayscale(1);
+}
+.sd-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(11, 17, 24, 0.92) 0%,
+    rgba(11, 17, 24, 0.75) 45%,
+    rgba(11, 17, 24, 0.2) 100%);
+}
+.sd-hero__inner {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  padding: 0 clamp(26px, 4.44vw, 64px) clamp(52px, 7.5vw, 104px);
+  color: var(--wagner-mist, #eceeea);
+}
+.sd-hero__byline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2.78vw, 36px);
+}
+.sd-hero__avatar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1c2b38;
+  border: 1px solid #5e6873;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #9aa3ac;
+}
+.sd-hero__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.sd-hero__name { font-size: 15px; font-weight: 500; }
+.sd-hero__role { font-size: 13px; color: #9aa3ac; }
+.sd-hero .sd-eyebrow { color: #9aa3ac; }
+.sd-hero .sd-h1 { color: var(--wagner-mist, #eceeea); margin-top: 14px; }
+.sd-hero .sd-sub,
+.sd-hero .sd-page-intro { color: color-mix(in srgb, var(--wagner-mist, #eceeea) 88%, transparent); }
+.sd-hero__inner .sd-hint { color: #9aa3ac; }
+.sd-hero .sd-label { color: #9aa3ac; }
+.sd-input.sd-input--invert {
+  background: rgba(236, 238, 234, 0.08);
+  border-color: #9aa3ac;
+  color: var(--wagner-mist, #eceeea);
+}
+.sd-input.sd-input--invert::placeholder { color: color-mix(in srgb, #9aa3ac 80%, transparent); }
+.sd-btn--hero {
+  min-height: 56px;
+  padding: 0 clamp(18px, 2.78vw, 40px);
+  background: var(--wagner-mist, #eceeea);
+  color: var(--wagner-ink, #0b1118);
+  border: 0;
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sd-btn--hero[disabled] { opacity: 0.45; cursor: not-allowed; }
+.sd-hero__foot { margin-top: 20px; font-size: 12px; line-height: 18px; color: #9aa3ac; }
 
 .sd-split {
   display: flex;
@@ -205,6 +297,34 @@
 }
 .sd-ski-profile { width: 100%; max-width: 300px; }
 .sd-ski-profile svg { width: 100%; display: block; }
+
+/* ── fitting aside: dark "first sketch" readout (Acts 2–4) ────────────────────
+   Board SkierDNA.dc.html: the evolving ski sits on a dark surface with a night
+   grind band and a "First sketch · for {name}" label. --sd-ink / --sd-accent are
+   flipped light inside the panel so the skier figure, outline and rocker labels
+   read on the dark ground; the ski face fill stays light, so the ski reads as a
+   bright sketch floating on dark. */
+.sd-ski-col--sketch {
+  background: var(--wagner-ink, #0b1118);
+  border-left: 0;
+  overflow: hidden;
+}
+.sd-ski-panel--sketch {
+  --sd-ink: var(--wagner-mist, #eceeea);
+  --sd-accent: #c9d6df;
+  color: var(--wagner-mist, #eceeea);
+  padding-top: 0;
+}
+.sd-sketch-grind {
+  height: 24px;
+  width: auto;
+  margin: 0 -20px 20px;
+  opacity: 0.75;
+}
+.sd-ski-panel-heading--sketch {
+  color: color-mix(in srgb, var(--wagner-mist, #eceeea) 60%, transparent);
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+}
 
 /* ── typography ───────────────────────────────────────────────────────────── */
 .sd-eyebrow {
@@ -1124,6 +1244,12 @@
   .sd-ski-col--sticky { position: static; height: 220px; }
   .sd-ski-panel { padding: 16px; }
   .sd-ski-topview { max-height: 180px; }
+
+  /* Dark "first sketch" aside: let it size to the grind + heading + ski on
+     mobile (the fixed 220px strip would clip the taller dark panel), and stop
+     the grind bleeding past the panel so there is no horizontal overflow. */
+  .sd-ski-col--sketch { height: auto; overflow: visible; }
+  .sd-sketch-grind { margin-left: 0; margin-right: 0; }
 
   .sd-split--act5 { flex-direction: column; }
   .sd-hero-ski-col {
