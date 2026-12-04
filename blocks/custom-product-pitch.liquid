@@ -1,0 +1,34 @@
+{%- doc -%}
+  Wagner product pitch line — the short board "pitch" under the PDP badges.
+  Reads the product's `wagner.pitch` metafield in Liquid (not as a theme-editor
+  dynamic source) so the block uploads cleanly whether or not the metafield
+  definition exists yet, and renders nothing when the field is blank.
+{%- enddoc -%}
+
+{%- liquid
+  assign p = closest.product
+  assign pitch = p.metafields.wagner.pitch.value
+-%}
+
+{%- if pitch != blank -%}
+  <p class="custom-product-pitch" {{ block.shopify_attributes }}>{{ pitch }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .custom-product-pitch {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-foreground);
+    text-wrap: pretty;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner pitch",
+  "tag": "custom-product-pitch",
+  "settings": []
+}
+{% endschema %}
