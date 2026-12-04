@@ -91,6 +91,7 @@ hides until its data exists. Seed through admin or the Admin API.
 | "Built in Telluride" factory banner photo + builder name / ski no. for its subline | home `custom-feature-banner` | Brian |
 | "Without the wait" factory-skis photo + factory-ski price ([YOUR PRICE]) | home `custom-media-text` | Brian / Pete |
 | "Your topsheet, your story" wide topsheet-fence banner image | home `custom-topsheet-list` | Brian |
+| "Made for one skier" full-bleed powder photo | home `custom-feature-banner` (spread) | Brian |
 | Package tier contents/prices, guarantee terms, deposit terms, lead times, binding specs, mounting rules | custom pages, shop | Pete (decisions #3–#12) |
 
 ---

@@ -165,10 +165,13 @@
       }
     },
     "made_for_one": {
-      "type": "custom-statement-band",
+      "type": "custom-feature-banner",
       "settings": {
-        "text": "Made for one skier.",
-        "size": "xl",
+        "layout": "spread",
+        "grayscale": true,
+        "scrim": false,
+        "focal": "30% 35%",
+        "spread_text": "Made for|one|skier",
         "color_scheme": "scheme-2",
         "padding-block-start": 0,
         "padding-block-end": 0
