@@ -1,0 +1,89 @@
+{%- comment -%}
+  Wagner Journal masthead (journal home only). Large title, season line, a story
+  count, and the desk navigation built from the `journal_desk` metaobjects in
+  their sort order. Each desk links to its first tag view. Renders only when no
+  tag is active (the desk header takes over on tag views).
+
+  @data journal_desk metaobjects (shop.metaobjects.journal_desk)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign desks = shop.metaobjects.journal_desk.values
+-%}
+
+{%- if current_tags == blank or current_tags == empty -%}
+  <div
+    class="color-{{ s.color_scheme }} jmast spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="jmast__inner page-width">
+      <div class="jmast__head">
+        {%- if s.season != blank -%}<p class="wagner-eyebrow">{{ s.season }}</p>{%- endif -%}
+        <h1 class="jmast__title">{{ s.title | default: blog.title }}</h1>
+        {%- if s.intro != blank -%}<div class="jmast__intro">{{ s.intro }}</div>{%- endif -%}
+        {%- if blog.articles_count > 0 -%}
+          <p class="jmast__count">{{ blog.articles_count }} {{ s.count_label | default: 'stories and counting' }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if desks.size > 0 -%}
+        <nav class="jmast__desks" aria-label="Journal desks">
+          {%- for i in (1..12) -%}
+            {%- for desk in desks -%}
+              {%- if desk.sort.value == i -%}
+                {%- assign first_tag = desk.tags.value | first -%}
+                <a class="jmast__desk" href="{{ blog.url }}/tagged/{{ first_tag }}">
+                  <span class="jmast__desk-name">{{ desk.name.value }}</span>
+                  {%- if desk.intro.value != blank -%}<span class="jmast__desk-intro">{{ desk.intro.value }}</span>{%- endif -%}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .jmast { background-color: var(--color-background); color: var(--color-foreground); }
+  .jmast__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .jmast__title { font-family: var(--font-heading--family); font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1; margin: 0.25rem 0 0; text-transform: uppercase; }
+  .jmast__intro { max-width: 48rem; line-height: 1.6; }
+  .jmast__count { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.78rem; letter-spacing: 0.08em; opacity: 0.7; margin: 0; }
+  .jmast__desks { display: grid; gap: var(--gap-sm, 0.75rem); grid-template-columns: 1fr; border-block-start: var(--style-border-width, 1px) solid var(--color-border); }
+  @media (min-width: 750px) { .jmast__desks { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 990px) { .jmast__desks { grid-template-columns: repeat(6, 1fr); } }
+  .jmast__desk {
+    display: flex; flex-direction: column; gap: 0.3rem; text-decoration: none; color: inherit;
+    padding-block: var(--padding-md, 1rem); padding-inline-end: var(--padding-sm, 0.75rem);
+    border-block-end: var(--style-border-width, 1px) solid var(--color-border);
+    transition: opacity var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+  }
+  .jmast__desk:hover { opacity: 0.65; }
+  .jmast__desk-name { font-family: var(--font-heading--family); font-size: var(--font-size--lg, 1.2rem); }
+  .jmast__desk-intro { font-size: 0.78rem; opacity: 0.7; line-height: 1.4; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner journal masthead",
+  "tag": "section",
+  "class": "custom-jmast-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "season", "label": "Season line", "default": "Winter 2026 / 27" },
+    { "type": "text", "id": "title", "label": "Title (defaults to blog title)" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "count_label", "label": "Count label", "default": "stories and counting" },
+    { "type": "paragraph", "content": "Desk nav reads the journal_desk metaobjects. Shows only on the journal home (no active tag)." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner journal masthead", "category": "Wagner" } ]
+}
+{% endschema %}

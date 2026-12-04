@@ -1,0 +1,115 @@
+{%- comment -%}
+  Wagner Journal desk header (tag views only). Figures out which desk the active
+  tag belongs to (first `journal_desk` by sort whose tags include a current
+  tag), then shows a desk switcher, the desk title and intro, topic chips for
+  the desk's tags, and an optional bridge CTA. Renders only on tag views.
+
+  @data journal_desk metaobjects (shop.metaobjects.journal_desk)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign desks = shop.metaobjects.journal_desk.values
+  assign active_tag = current_tags | first
+
+  assign current_desk = nil
+  for i in (1..12)
+    for desk in desks
+      if desk.sort.value == i
+        assign dtags = desk.tags.value
+        if dtags contains active_tag
+          assign current_desk = desk
+          break
+        endif
+      endif
+    endfor
+    if current_desk != nil
+      break
+    endif
+  endfor
+-%}
+
+{%- if current_tags != blank and current_tags != empty -%}
+  <div
+    class="color-{{ s.color_scheme }} jdesk spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="jdesk__inner page-width">
+      {%- if desks.size > 0 -%}
+        <nav class="jdesk__switch" aria-label="Journal desks">
+          <a class="jdesk__switch-link" href="{{ blog.url }}">All</a>
+          {%- for i in (1..12) -%}
+            {%- for desk in desks -%}
+              {%- if desk.sort.value == i -%}
+                {%- assign ft = desk.tags.value | first -%}
+                {%- assign is_active = false -%}
+                {%- if current_desk != nil and desk.system.handle == current_desk.system.handle -%}{%- assign is_active = true -%}{%- endif -%}
+                <a class="jdesk__switch-link{% if is_active %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ ft }}"{% if is_active %} aria-current="page"{% endif %}>{{ desk.name.value }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+
+      <div class="jdesk__head">
+        <h1 class="jdesk__title">{{ current_desk.name.value | default: active_tag }}</h1>
+        {%- if current_desk.intro.value != blank -%}<div class="jdesk__intro">{{ current_desk.intro.value }}</div>{%- endif -%}
+        {%- assign dtags = current_desk.tags.value -%}
+        {%- if dtags.size > 1 -%}
+          <div class="jdesk__chips">
+            {%- for t in dtags -%}
+              <a class="jdesk__chip{% if t == active_tag %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ t }}">{{ t | replace: '-', ' ' }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if current_desk.bridge_text.value != blank or current_desk.bridge_label.value != blank -%}
+        <aside class="jdesk__bridge">
+          {%- if current_desk.bridge_eyebrow.value != blank -%}<p class="wagner-eyebrow">{{ current_desk.bridge_eyebrow.value }}</p>{%- endif -%}
+          {%- if current_desk.bridge_text.value != blank -%}<p class="jdesk__bridge-text">{{ current_desk.bridge_text.value }}</p>{%- endif -%}
+          {%- if current_desk.bridge_label.value != blank -%}
+            <a class="button jdesk__bridge-cta" href="{{ current_desk.bridge_url.value | default: '#' }}">{{ current_desk.bridge_label.value }}</a>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .jdesk { background-color: var(--color-background); color: var(--color-foreground); }
+  .jdesk__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .jdesk__switch { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
+  .jdesk__switch-link {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none; color: inherit; padding: 0.3rem 0.7rem;
+    border: var(--style-border-width, 1px) solid var(--color-border); border-radius: var(--style-border-radius-buttons, 999px);
+  }
+  .jdesk__switch-link.is-active { background: var(--color-foreground); color: var(--color-background); }
+  .jdesk__title { font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.02; margin: 0; text-transform: uppercase; }
+  .jdesk__intro { max-width: 46rem; line-height: 1.6; }
+  .jdesk__chips { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
+  .jdesk__chip { font-size: 0.75rem; text-decoration: none; color: inherit; padding: 0.25rem 0.6rem; border: var(--style-border-width, 1px) solid var(--color-border); }
+  .jdesk__chip.is-active { background: rgb(var(--color-foreground-rgb) / 0.08); }
+  .jdesk__bridge { padding: var(--padding-lg, 1.5rem); border: var(--style-border-width, 1px) solid var(--color-border); background: rgb(var(--color-foreground-rgb) / 0.02); display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+  .jdesk__bridge-text { margin: 0; max-width: 54ch; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner desk header",
+  "tag": "section",
+  "class": "custom-jdesk-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Shows on journal tag views only. Reads the journal_desk metaobjects to label the desk." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner desk header", "category": "Wagner" } ]
+}
+{% endschema %}

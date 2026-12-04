@@ -1,0 +1,98 @@
+{%- comment -%}
+  Wagner Journal series rail. A "course" rail of the articles in one series
+  (`journal.series`), ordered by `journal.series_part`. Set the series name, or
+  leave it blank to auto-pick the first series found in the blog. Renders
+  nothing until articles carry a series.
+
+  @data journal.series / journal.series_part on articles
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign series_name = s.series_name
+
+  if series_name == blank
+    for article in blog.articles
+      assign a_series = article.metafields.journal.series.value
+      if a_series != blank
+        assign series_name = a_series
+        break
+      endif
+    endfor
+  endif
+
+  assign count = 0
+  if series_name != blank
+    for article in blog.articles
+      if article.metafields.journal.series.value == series_name
+        assign count = count | plus: 1
+      endif
+    endfor
+  endif
+-%}
+
+{%- if count > 0 -%}
+  <div
+    class="color-{{ s.color_scheme }} jseries spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="jseries__inner page-width">
+      <div class="jseries__head">
+        {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="jseries__heading">{{ series_name }}</h2>
+        {%- if s.intro != blank -%}<div class="jseries__intro">{{ s.intro }}</div>{%- endif -%}
+      </div>
+      <ol class="jseries__list" role="list">
+        {%- for part in (1..30) -%}
+          {%- for article in blog.articles -%}
+            {%- if article.metafields.journal.series.value == series_name and article.metafields.journal.series_part.value == part -%}
+              <li class="jseries__item">
+                <a class="jseries__link" href="{{ article.url }}">
+                  <span class="jseries__part">Part {{ part }}</span>
+                  <span class="jseries__title">{{ article.title }}</span>
+                  {%- assign dek = article.metafields.journal.dek.value -%}
+                  {%- if dek != blank -%}<span class="jseries__dek">{{ dek | truncatewords: 20 }}</span>{%- endif -%}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .jseries { background-color: var(--color-background); color: var(--color-foreground); }
+  .jseries__inner { padding-block: var(--padding-xl, 2.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .jseries__heading { font-family: var(--font-heading--family); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.06; margin: 0.25rem 0 0; }
+  .jseries__intro { max-width: 46rem; line-height: 1.6; }
+  .jseries__list { list-style: none; margin: 0; padding: 0; counter-reset: ser; display: grid; gap: var(--gap-md, 1rem); grid-template-columns: 1fr; }
+  @media (min-width: 750px) { .jseries__list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .jseries__list { grid-template-columns: repeat(4, 1fr); } }
+  .jseries__link { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; text-decoration: none; color: inherit; padding: var(--padding-md, 1rem); border: var(--style-border-width, 1px) solid var(--color-border); }
+  .jseries__part { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wagner-alpen, #e8794a); }
+  .jseries__title { font-family: var(--font-heading--family); font-size: var(--font-size--lg, 1.2rem); line-height: 1.2; }
+  .jseries__dek { font-size: 0.82rem; line-height: 1.4; opacity: 0.8; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner journal series",
+  "tag": "section",
+  "class": "custom-jseries-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A series" },
+    { "type": "text", "id": "series_name", "label": "Series name", "info": "Matches journal.series. Leave blank to auto-pick the first series." },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "paragraph", "content": "Reads journal.series / journal.series_part on articles. Nothing renders until a series exists." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner journal series", "category": "Wagner" } ]
+}
+{% endschema %}

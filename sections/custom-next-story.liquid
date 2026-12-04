@@ -1,0 +1,120 @@
+{%- comment -%}
+  Wagner "Next story" for article pages. Shows the next story in the blog after
+  this one, plus up to three related stories that share this article's first
+  tag. Reads the current `article` and `blog`. Safe on any article.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign first_tag = article.tags | first
+
+  assign next_story = nil
+  assign found = false
+  for a in blog.articles
+    if found and next_story == nil
+      assign next_story = a
+    endif
+    if a.handle == article.handle
+      assign found = true
+    endif
+  endfor
+
+  assign related = ''
+  assign rel_count = 0
+  if first_tag != blank
+    for a in blog.articles
+      if rel_count >= 3
+        break
+      endif
+      if a.handle == article.handle
+        continue
+      endif
+      if next_story != nil and a.handle == next_story.handle
+        continue
+      endif
+      if a.tags contains first_tag
+        assign related = related | append: a.handle | append: ','
+        assign rel_count = rel_count | plus: 1
+      endif
+    endfor
+  endif
+-%}
+
+{%- if next_story != nil or rel_count > 0 -%}
+  <div
+    class="color-{{ s.color_scheme }} nextstory spacing-style"
+    style="{% render 'spacing-style', settings: s %}"
+  >
+    <div class="nextstory__inner page-width">
+      {%- if next_story != nil -%}
+        <a class="nextstory__next" href="{{ next_story.url }}">
+          <span class="nextstory__label">{{ s.next_label | default: 'Next story' }}</span>
+          <span class="nextstory__next-grid">
+            <span class="nextstory__media wagner-img-hover">
+              {%- if next_story.image -%}
+                {{ next_story.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '400, 600, 900', class: 'nextstory__img' }}
+              {%- endif -%}
+            </span>
+            <span class="nextstory__next-body">
+              {%- if next_story.tags.size > 0 -%}<span class="wagner-eyebrow">{{ next_story.tags.first | replace: '-', ' ' }}</span>{%- endif -%}
+              <span class="nextstory__next-title">{{ next_story.title }}</span>
+            </span>
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if rel_count > 0 -%}
+        <div class="nextstory__related">
+          <p class="nextstory__label">{{ s.related_label | default: 'Related' }}</p>
+          <ul class="nextstory__related-list" role="list">
+            {%- assign handles = related | split: ',' -%}
+            {%- for h in handles -%}
+              {%- for a in blog.articles -%}
+                {%- if a.handle == h -%}
+                  <li class="nextstory__rel">
+                    <a class="nextstory__rel-link" href="{{ a.url }}">{{ a.title }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .nextstory { background-color: var(--color-background); color: var(--color-foreground); }
+  .nextstory__inner { padding-block: var(--padding-xl, 2.5rem); display: grid; gap: var(--gap-xl, 2.5rem); }
+  @media (min-width: 990px) { .nextstory__inner { grid-template-columns: 2fr 1fr; align-items: start; } }
+  .nextstory__label { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; display: block; margin-block-end: 0.5rem; }
+  .nextstory__next { text-decoration: none; color: inherit; display: block; }
+  .nextstory__next-grid { display: grid; gap: var(--gap-md, 1rem); }
+  @media (min-width: 750px) { .nextstory__next-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap-lg, 1.5rem); } }
+  .nextstory__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.04); }
+  .nextstory__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nextstory__next-title { font-family: var(--font-heading--family); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1; display: block; }
+  .nextstory__related-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .nextstory__rel-link { display: block; text-decoration: none; color: inherit; padding-block: var(--padding-sm, 0.75rem); border-block-start: var(--style-border-width, 1px) solid var(--color-border); line-height: 1.3; }
+  .nextstory__rel:last-child .nextstory__rel-link { border-block-end: var(--style-border-width, 1px) solid var(--color-border); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner next story",
+  "tag": "section",
+  "class": "custom-nextstory-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "next_label", "label": "Next label", "default": "Next story" },
+    { "type": "text", "id": "related_label", "label": "Related label", "default": "Related" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner next story", "category": "Wagner" } ]
+}
+{% endschema %}

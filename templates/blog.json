@@ -1,206 +1,33 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "main-blog",
-      "blocks": {
-        "tag-filter": {
-          "type": "blog-tag-filter",
-          "name": "Tag filter",
-          "settings": {
-            "color_scheme": "",
-            "alignment": "center",
-            "tile_size": 110,
-            "gap": 20,
-            "show_all": true,
-            "all_label": "All",
-            "padding-block-start": 8,
-            "padding-block-end": 32
-          },
-          "blocks": {
-            "tile-buyers-guide": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Buyer's Guide",
-                "tag": "buyers-guide"
-              },
-              "blocks": {}
-            },
-            "tile-factory-tour": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Factory Tour",
-                "tag": "factory-tour"
-              },
-              "blocks": {}
-            },
-            "tile-adventure-travel": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Adventure Travel",
-                "tag": "adventure-travel"
-              },
-              "blocks": {}
-            },
-            "tile-athletes-creators": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Athletes / Creators",
-                "tag": "athletes-creators"
-              },
-              "blocks": {}
-            },
-            "tile-fitness-nutrition": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Fitness / Nutrition",
-                "tag": "fitness-nutrition"
-              },
-              "blocks": {}
-            },
-            "tile-hard-goods": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Hard Goods",
-                "tag": "hard-goods"
-              },
-              "blocks": {}
-            },
-            "tile-topsheet-graphics": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Topsheet Graphics",
-                "tag": "graphics-inspiration"
-              },
-              "blocks": {}
-            },
-            "tile-snow-safety": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Snow Safety",
-                "tag": "snow-safety"
-              },
-              "blocks": {}
-            },
-            "tile-skiing-podcast": {
-              "type": "_blog-tag-tile",
-              "settings": {
-                "label": "Skiing Podcast",
-                "tag": "skiing-pod"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "tile-buyers-guide",
-            "tile-factory-tour",
-            "tile-adventure-travel",
-            "tile-athletes-creators",
-            "tile-fitness-nutrition",
-            "tile-hard-goods",
-            "tile-topsheet-graphics",
-            "tile-snow-safety",
-            "tile-skiing-podcast"
-          ]
-        },
-        "static-blog-post-card": {
-          "type": "_blog-post-card",
-          "static": true,
-          "settings": {
-            "alignment": "left"
-          },
-          "blocks": {
-            "image": {
-              "type": "_blog-post-image",
-              "static": true,
-              "settings": {
-                "height": "large",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 4
-              },
-              "blocks": {}
-            },
-            "heading": {
-              "type": "_heading",
-              "name": "t:names.title",
-              "static": true,
-              "settings": {
-                "type_preset": "h4",
-                "font": "var(--font-primary--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "",
-                "text": "",
-                "read_only": true,
-                "alignment": "left",
-                "show_alignment": false,
-                "padding-block-start": 0,
-                "padding-block-end": 10,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "blog-post-details": {
-              "type": "_blog-post-info-text",
-              "name": "t:names.details",
-              "static": true,
-              "settings": {
-                "show_date": true,
-                "show_author": false,
-                "type_preset": "",
-                "alignment": "left",
-                "show_alignment": false,
-                "padding-block-start": 0,
-                "padding-block-end": 0
-              },
-              "blocks": {}
-            },
-            "content": {
-              "type": "_blog-post-description",
-              "static": true,
-              "settings": {
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "padding-block-start": 16,
-                "padding-block-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": []
-        }
-      },
-      "block_order": [
-        "tag-filter"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "padding-block-start": 0,
-        "padding-block-end": 48
-      }
+    "masthead": {
+      "type": "custom-journal-masthead",
+      "settings": { "season": "Winter 2026 / 27", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 0 }
+    },
+    "desk_header": {
+      "type": "custom-journal-desk-header",
+      "settings": { "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 0 }
+    },
+    "cover": {
+      "type": "custom-journal-cover",
+      "settings": { "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "series": {
+      "type": "custom-journal-series",
+      "settings": { "eyebrow": "A series", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "podcast": {
+      "type": "custom-journal-podcast",
+      "settings": { "eyebrow": "Listen", "heading": "Next Level Skiing podcast", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "archive": {
+      "type": "custom-journal-archive",
+      "settings": { "eyebrow": "The archive", "heading": "Every story", "color_scheme": "scheme-1", "padding-block-start": 24, "padding-block-end": 24 }
+    },
+    "newsletter": {
+      "type": "custom-newsletter",
+      "settings": { "eyebrow": "The Dispatch", "color_scheme": "scheme-3", "padding-block-start": 24, "padding-block-end": 24 }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["masthead", "desk_header", "cover", "series", "podcast", "archive", "newsletter"]
 }

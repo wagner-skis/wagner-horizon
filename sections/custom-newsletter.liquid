@@ -1,0 +1,118 @@
+{%- comment -%}
+  Wagner "The Dispatch" newsletter sign-up (shared). Posts to Klaviyo's
+  client-side subscribe endpoint when a list ID and company (public API key)
+  are set in settings; otherwise shows the form in a ready state for wiring.
+  Klaviyo list IDs are pending (see integrations table), so this is structural.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+-%}
+
+<div
+  class="color-{{ s.color_scheme }} newsletter spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
+>
+  <div class="newsletter__inner page-width">
+    <div class="newsletter__head">
+      {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="newsletter__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.body != blank -%}<div class="newsletter__body">{{ s.body }}</div>{%- endif -%}
+    </div>
+
+    <form
+      class="newsletter__form"
+      data-newsletter
+      {% if s.klaviyo_list_id != blank and s.klaviyo_company_id != blank %}data-list="{{ s.klaviyo_list_id }}" data-company="{{ s.klaviyo_company_id }}"{% endif %}
+      action="{{ s.fallback_action | default: '#' }}"
+      method="post"
+    >
+      <label class="visually-hidden" for="newsletter-email-{{ section.id }}">{{ s.placeholder | default: 'Email address' }}</label>
+      <input
+        class="newsletter__input"
+        id="newsletter-email-{{ section.id }}"
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="{{ s.placeholder | default: 'Email address' }}"
+      >
+      <button class="button newsletter__submit" type="submit">{{ s.button_label | default: 'Sign up' }}</button>
+      <p class="newsletter__status" data-newsletter-status aria-live="polite" hidden></p>
+    </form>
+    {%- if s.fine_print != blank -%}<p class="newsletter__fine">{{ s.fine_print }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .newsletter { background-color: var(--color-background); color: var(--color-foreground); }
+  .newsletter__inner { padding-block: var(--padding-2xl, 3rem); display: grid; gap: var(--gap-lg, 1.5rem); }
+  @media (min-width: 990px) { .newsletter__inner { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap-2xl, 3rem); } }
+  .newsletter__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.06; margin: 0.25rem 0 0; }
+  .newsletter__body { line-height: 1.6; margin-block-start: var(--margin-xs, 0.5rem); max-width: 42ch; }
+  .newsletter__form { display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem); }
+  .newsletter__input {
+    flex: 1 1 14rem; padding: 0.75rem 1rem;
+    border: var(--style-border-width, 1px) solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs, 0);
+    background: var(--color-background); color: inherit; font: inherit;
+  }
+  .newsletter__submit { flex: none; }
+  .newsletter__status { flex-basis: 100%; margin: 0.25rem 0 0; font-size: 0.85rem; }
+  .newsletter__status[data-state="error"] { color: var(--wagner-alpen, #e8794a); }
+  .newsletter__fine { font-size: 0.75rem; opacity: 0.6; margin: 0; }
+{% endstylesheet %}
+
+<script type="module">
+  const forms = document.querySelectorAll('[data-newsletter]:not([data-wired])');
+  for (const form of forms) {
+    form.dataset.wired = 'true';
+    const list = form.dataset.list;
+    const company = form.dataset.company;
+    if (!list || !company) continue; // Not wired to Klaviyo yet — leave native submit.
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector('[data-newsletter-status]');
+      const email = form.querySelector('input[type="email"]').value;
+      const show = (msg, state) => { if (status) { status.hidden = false; status.textContent = msg; status.dataset.state = state; } };
+      try {
+        const res = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent(company), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', revision: '2024-10-15' },
+          body: JSON.stringify({ data: { type: 'subscription', attributes: { profile: { data: { type: 'profile', attributes: { email } } } }, relationships: { list: { data: { type: 'list', id: list } } } } }),
+        });
+        if (res.ok) { show('Thanks — check your inbox.', 'ok'); form.reset(); }
+        else { show('Something went wrong. Please try again.', 'error'); }
+      } catch (e) {
+        show('Something went wrong. Please try again.', 'error');
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Wagner newsletter",
+  "tag": "section",
+  "class": "custom-newsletter-section",
+  "disabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Dispatch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stories from the shop, every other week" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "Email address" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "No spam. Unsubscribe anytime." },
+    { "type": "header", "content": "Klaviyo" },
+    { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo list ID", "info": "Pending — see integrations. Without it the form stays in a ready state." },
+    { "type": "text", "id": "klaviyo_company_id", "label": "Klaviyo public API key (company ID)" },
+    { "type": "url", "id": "fallback_action", "label": "Fallback form action" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Wagner newsletter", "category": "Wagner" } ]
+}
+{% endschema %}
