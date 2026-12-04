@@ -112,7 +112,7 @@
                   "type": "text",
                   "name": "Eyebrow",
                   "settings": {
-                    "text": "<p>{{ closest.product.vendor }}{% if closest.product.type != blank %} · {{ closest.product.type }}{% endif %}</p>",
+                    "text": "<p>{{ closest.product.vendor }}</p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",

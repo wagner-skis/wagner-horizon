@@ -4,11 +4,11 @@
   snow they ski and sees the five levers we tune — each with its setting, a track
   marker and a "why" sentence, plus the trade-off.
 
-  All copy and data are editable: the five conditions are `_custom-condition` blocks
+  All copy and data are editable: the five conditions are `custom-condition` blocks
   (label, goal, trade-off, and for each of the five levers a marker position, setting
   and why). The lever names and end labels are section settings. An optional spec
   preview (length / waist / radius with "where you ski" and "how it should feel"
-  chips) is built from `_custom-terrain` and `_custom-feel` blocks and is hidden
+  chips) is built from `custom-terrain` and `custom-feel` blocks and is hidden
   unless "Show spec preview" is on.
 
   Server-rendered in its first-condition state so it reads with JavaScript off, then
@@ -17,9 +17,9 @@
 
 {%- liquid
   assign s = section.settings
-  assign conds = section.blocks | where: 'type', '_custom-condition'
-  assign terrains = section.blocks | where: 'type', '_custom-terrain'
-  assign feels = section.blocks | where: 'type', '_custom-feel'
+  assign conds = section.blocks | where: 'type', 'custom-condition'
+  assign terrains = section.blocks | where: 'type', 'custom-terrain'
+  assign feels = section.blocks | where: 'type', 'custom-feel'
   assign first = conds.first
 
   assign names = s.lever_names | split: ','
@@ -233,7 +233,7 @@
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
   ],
   "blocks": [
-    { "type": "_custom-condition", "name": "Condition", "settings": [
+    { "type": "custom-condition", "name": "Condition", "settings": [
       { "type": "text", "id": "label", "label": "Chip label" },
       { "type": "textarea", "id": "goal", "label": "Goal line" },
       { "type": "textarea", "id": "trade", "label": "Trade-off text" },
@@ -258,13 +258,13 @@
       { "type": "text", "id": "set5", "label": "Setting" },
       { "type": "textarea", "id": "why5", "label": "Why" }
     ] },
-    { "type": "_custom-terrain", "name": "Spec preview: terrain", "settings": [
+    { "type": "custom-terrain", "name": "Spec preview: terrain", "settings": [
       { "type": "text", "id": "label", "label": "Chip label" },
       { "type": "number", "id": "waist", "label": "Waist (mm)" },
       { "type": "text", "id": "radius", "label": "Radius (m)" },
       { "type": "textarea", "id": "line", "label": "Line" }
     ] },
-    { "type": "_custom-feel", "name": "Spec preview: feel", "settings": [
+    { "type": "custom-feel", "name": "Spec preview: feel", "settings": [
       { "type": "text", "id": "label", "label": "Chip label" },
       { "type": "number", "id": "dl", "label": "Length change (cm)" },
       { "type": "text", "id": "dr", "label": "Radius change (m)" },
@@ -275,18 +275,18 @@
     "name": "Wagner what we control",
     "category": "Wagner",
     "blocks": [
-      { "type": "_custom-condition", "settings": { "label": "Deep powder", "goal": "In deep snow, the goal is float: staying on top with less effort.", "trade": "wide, rockered skis are slower edge to edge and hold less on ice.", "pos1": 85, "set1": "Wide", "why1": "More surface under your foot lifts you up, so you ski on the snow instead of through it.", "pos2": 80, "set2": "Rocker tip and tail", "why2": "The tip rises over deep snow and the ski pivots easily, so turns take less work.", "pos3": 70, "set3": "Longer", "why3": "Long, open turns that stay calm and quiet at speed in soft snow.", "pos4": 40, "set4": "Softer tip, solid middle", "why4": "A softer tip bends up and planes; a supportive middle keeps you stable.", "pos5": 65, "set5": "Longer", "why5": "More length means more float and more stability when the snow is deep." } },
-      { "type": "_custom-condition", "settings": { "label": "Hard groomers", "goal": "On firm snow, the goal is grip: an edge that holds from tip to tail.", "trade": "a narrow, cambered ski sinks in soft snow and feels demanding in bumps.", "pos1": 15, "set1": "Narrow", "why1": "A narrow waist rolls onto its edge quickly, from one turn into the next.", "pos2": 15, "set2": "Mostly camber", "why2": "Camber presses the full length of the edge into the snow for grip on ice.", "pos3": 30, "set3": "Shorter", "why3": "A tighter sidecut pulls the ski into a clean, carved arc.", "pos4": 75, "set4": "Stiffer", "why4": "Stiffness and torsional strength keep the edge biting at speed and on ice.", "pos5": 50, "set5": "Matched to you", "why5": "Set to your height and speed: shorter turns quicker, longer holds more speed." } },
-      { "type": "_custom-condition", "settings": { "label": "Chop and crud", "goal": "In cut-up snow, the goal is calm: a ski that stays on line.", "trade": "more weight and more effort in tight terrain.", "pos1": 60, "set1": "Medium-wide", "why1": "Enough float for soft piles without feeling slow on the firm patches between.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "The rockered tip deflects less in chop; camber underfoot keeps your grip.", "pos3": 60, "set3": "Medium-long", "why3": "Steady through uneven snow, without wanting to hook into a turn.", "pos4": 75, "set4": "Stiffer, damp", "why4": "A stiff, damp build stops the ski getting knocked around by the snow.", "pos5": 65, "set5": "Longer", "why5": "More length is more stable when the snow under you keeps changing." } },
-      { "type": "_custom-condition", "settings": { "label": "Trees and bumps", "goal": "In tight terrain, the goal is quickness: a ski that turns the moment you ask.", "trade": "less stability at high speed in open terrain.", "pos1": 45, "set1": "Medium", "why1": "Narrow enough to turn quickly, wide enough for the soft snow between the trees.", "pos2": 65, "set2": "Rocker tip and tail", "why2": "Easy to pivot and release, so the ski goes where you look.", "pos3": 25, "set3": "Shorter", "why3": "Quick, short turns where there is no room for long ones.", "pos4": 35, "set4": "Softer", "why4": "A softer flex absorbs bumps and forgives a late turn.", "pos5": 35, "set5": "Shorter", "why5": "Less ski to swing around in tight spaces." } },
-      { "type": "_custom-condition", "settings": { "label": "Backcountry", "goal": "Out of bounds, the goal is range: light on the climb, trusted on the way down.", "trade": "a lighter ski is less damp in crud and at speed.", "pos1": 55, "set1": "Medium-wide", "why1": "Wide enough for untracked snow, narrow enough to carry up the climb.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "Float on the way down, grip on icy traverses and skin tracks.", "pos3": 50, "set3": "Medium", "why3": "Versatile for whatever snow the day brings.", "pos4": 50, "set4": "Medium, light build", "why4": "Light to carry, supportive enough to trust on the descent.", "pos5": 50, "set5": "Matched to you", "why5": "Long enough to float, short enough for kick turns on the climb." } },
-      { "type": "_custom-terrain", "settings": { "label": "Groomers", "waist": 88, "radius": "15.5", "line": "Narrow and quick edge to edge, made to carve hard snow." } },
-      { "type": "_custom-terrain", "settings": { "label": "The whole mountain", "waist": 112, "radius": "20.4", "line": "Floats in soft snow and still holds an edge on groomers." } },
-      { "type": "_custom-terrain", "settings": { "label": "Bowls and off-piste", "waist": 118, "radius": "22.0", "line": "More float and calm in deep, broken snow." } },
-      { "type": "_custom-terrain", "settings": { "label": "Backcountry and heli", "waist": 106, "radius": "21.0", "line": "Light for the climb, wide enough for the run down." } },
-      { "type": "_custom-feel", "settings": { "label": "Quick", "dl": -4, "dr": "-2.0", "line": "Shorter turns, easy to throw around." } },
-      { "type": "_custom-feel", "settings": { "label": "Balanced", "dl": 0, "dr": "0", "line": "A wide range of turn shapes." } },
-      { "type": "_custom-feel", "settings": { "label": "Stable", "dl": 4, "dr": "2.5", "line": "Longer turns, calm at speed." } }
+      { "type": "custom-condition", "settings": { "label": "Deep powder", "goal": "In deep snow, the goal is float: staying on top with less effort.", "trade": "wide, rockered skis are slower edge to edge and hold less on ice.", "pos1": 85, "set1": "Wide", "why1": "More surface under your foot lifts you up, so you ski on the snow instead of through it.", "pos2": 80, "set2": "Rocker tip and tail", "why2": "The tip rises over deep snow and the ski pivots easily, so turns take less work.", "pos3": 70, "set3": "Longer", "why3": "Long, open turns that stay calm and quiet at speed in soft snow.", "pos4": 40, "set4": "Softer tip, solid middle", "why4": "A softer tip bends up and planes; a supportive middle keeps you stable.", "pos5": 65, "set5": "Longer", "why5": "More length means more float and more stability when the snow is deep." } },
+      { "type": "custom-condition", "settings": { "label": "Hard groomers", "goal": "On firm snow, the goal is grip: an edge that holds from tip to tail.", "trade": "a narrow, cambered ski sinks in soft snow and feels demanding in bumps.", "pos1": 15, "set1": "Narrow", "why1": "A narrow waist rolls onto its edge quickly, from one turn into the next.", "pos2": 15, "set2": "Mostly camber", "why2": "Camber presses the full length of the edge into the snow for grip on ice.", "pos3": 30, "set3": "Shorter", "why3": "A tighter sidecut pulls the ski into a clean, carved arc.", "pos4": 75, "set4": "Stiffer", "why4": "Stiffness and torsional strength keep the edge biting at speed and on ice.", "pos5": 50, "set5": "Matched to you", "why5": "Set to your height and speed: shorter turns quicker, longer holds more speed." } },
+      { "type": "custom-condition", "settings": { "label": "Chop and crud", "goal": "In cut-up snow, the goal is calm: a ski that stays on line.", "trade": "more weight and more effort in tight terrain.", "pos1": 60, "set1": "Medium-wide", "why1": "Enough float for soft piles without feeling slow on the firm patches between.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "The rockered tip deflects less in chop; camber underfoot keeps your grip.", "pos3": 60, "set3": "Medium-long", "why3": "Steady through uneven snow, without wanting to hook into a turn.", "pos4": 75, "set4": "Stiffer, damp", "why4": "A stiff, damp build stops the ski getting knocked around by the snow.", "pos5": 65, "set5": "Longer", "why5": "More length is more stable when the snow under you keeps changing." } },
+      { "type": "custom-condition", "settings": { "label": "Trees and bumps", "goal": "In tight terrain, the goal is quickness: a ski that turns the moment you ask.", "trade": "less stability at high speed in open terrain.", "pos1": 45, "set1": "Medium", "why1": "Narrow enough to turn quickly, wide enough for the soft snow between the trees.", "pos2": 65, "set2": "Rocker tip and tail", "why2": "Easy to pivot and release, so the ski goes where you look.", "pos3": 25, "set3": "Shorter", "why3": "Quick, short turns where there is no room for long ones.", "pos4": 35, "set4": "Softer", "why4": "A softer flex absorbs bumps and forgives a late turn.", "pos5": 35, "set5": "Shorter", "why5": "Less ski to swing around in tight spaces." } },
+      { "type": "custom-condition", "settings": { "label": "Backcountry", "goal": "Out of bounds, the goal is range: light on the climb, trusted on the way down.", "trade": "a lighter ski is less damp in crud and at speed.", "pos1": 55, "set1": "Medium-wide", "why1": "Wide enough for untracked snow, narrow enough to carry up the climb.", "pos2": 50, "set2": "Tip rocker, camber underfoot", "why2": "Float on the way down, grip on icy traverses and skin tracks.", "pos3": 50, "set3": "Medium", "why3": "Versatile for whatever snow the day brings.", "pos4": 50, "set4": "Medium, light build", "why4": "Light to carry, supportive enough to trust on the descent.", "pos5": 50, "set5": "Matched to you", "why5": "Long enough to float, short enough for kick turns on the climb." } },
+      { "type": "custom-terrain", "settings": { "label": "Groomers", "waist": 88, "radius": "15.5", "line": "Narrow and quick edge to edge, made to carve hard snow." } },
+      { "type": "custom-terrain", "settings": { "label": "The whole mountain", "waist": 112, "radius": "20.4", "line": "Floats in soft snow and still holds an edge on groomers." } },
+      { "type": "custom-terrain", "settings": { "label": "Bowls and off-piste", "waist": 118, "radius": "22.0", "line": "More float and calm in deep, broken snow." } },
+      { "type": "custom-terrain", "settings": { "label": "Backcountry and heli", "waist": 106, "radius": "21.0", "line": "Light for the climb, wide enough for the run down." } },
+      { "type": "custom-feel", "settings": { "label": "Quick", "dl": -4, "dr": "-2.0", "line": "Shorter turns, easy to throw around." } },
+      { "type": "custom-feel", "settings": { "label": "Balanced", "dl": 0, "dr": "0", "line": "A wide range of turn shapes." } },
+      { "type": "custom-feel", "settings": { "label": "Stable", "dl": 4, "dr": "2.5", "line": "Longer turns, calm at speed." } }
     ]
   } ]
 }
