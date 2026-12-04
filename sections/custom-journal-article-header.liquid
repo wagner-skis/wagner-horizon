@@ -1,0 +1,72 @@
+{%- comment -%}
+  Wagner Journal article header. The dark, full-bleed masthead from
+  JournalArticle.dc.html: the featured image under a bottom gradient, a mono
+  eyebrow (first tag, plus the series when set), the big serif title, the italic
+  serif dek (article.metafields.journal.dek), and a byline row (author, date,
+  photo credit). Reads the current `article`. Safe on any article.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign a = article
+  assign dek = a.metafields.journal.dek.value
+  assign series = a.metafields.journal.series.value
+  assign photo_credit = a.metafields.journal.photo_credit.value
+-%}
+
+<div class="color-{{ s.color_scheme }} jahead">
+  <header class="jahead__hero{% unless a.image %} jahead__hero--flat{% endunless %}">
+    {%- if a.image -%}
+      {{ a.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2000, 2400', class: 'jahead__img', alt: a.title }}
+      <div class="jahead__scrim" aria-hidden="true"></div>
+    {%- endif -%}
+    <div class="jahead__hero-inner page-width">
+      <p class="jahead__eyebrow">
+        {%- if a.tags.size > 0 -%}{{ a.tags.first | replace: '-', ' ' }}{%- endif -%}
+        {%- if series != blank -%} &middot; {{ series }}{%- endif -%}
+      </p>
+      <h1 class="jahead__title">{{ a.title }}</h1>
+      {%- if dek != blank -%}<p class="jahead__dek">{{ dek }}</p>{%- endif -%}
+    </div>
+  </header>
+
+  <div class="jahead__byline-wrap page-width">
+    <div class="jahead__byline">
+      {%- if a.author != blank -%}<span class="jahead__by">By {{ a.author }}</span>{%- endif -%}
+      <span class="jahead__by jahead__by--muted">{{ a.published_at | date: '%B %-d, %Y' }}</span>
+      {%- if photo_credit != blank -%}<span class="jahead__by jahead__by--muted">{{ photo_credit }}</span>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .jahead { background-color: var(--color-background); color: var(--color-foreground); }
+  .jahead__hero { position: relative; height: clamp(26rem, 57vw, 51rem); overflow: hidden; display: flex; align-items: flex-end; background: var(--color-foreground); }
+  .jahead__hero--flat { height: auto; min-height: clamp(18rem, 34vw, 30rem); background: var(--color-foreground); color: var(--color-background); }
+  .jahead__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .jahead__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,17,24,0) 40%, rgba(11,17,24,0.86) 100%); }
+  .jahead__hero-inner { position: relative; width: 100%; padding-block-end: clamp(1.5rem, 3.9vw, 3.5rem); padding-block-start: clamp(2rem, 6vw, 4rem); color: #eceeea; }
+  .jahead__hero--flat .jahead__hero-inner { color: var(--color-background); }
+  .jahead__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0; opacity: 0.85; }
+  .jahead__title { font-family: var(--font-heading--family); font-size: clamp(3rem, 12vw, 10rem); line-height: 0.88; letter-spacing: -0.02em; margin: 0.6rem 0 0; }
+  .jahead__dek { font-family: var(--font-heading--family); font-style: italic; font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.2; max-width: 48rem; margin: 1.1rem 0 0; opacity: 0.95; }
+  .jahead__byline-wrap { }
+  .jahead__byline { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.25rem; border-block-end: var(--style-border-width, 1px) solid var(--color-foreground); }
+  .jahead__by { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.04em; }
+  .jahead__by--muted { opacity: 0.6; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wagner article header",
+  "tag": "section",
+  "class": "custom-jahead-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "The dark journal article masthead. Reads the article's featured image, title, first tag, journal.dek, journal.series and journal.photo_credit." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "Wagner article header", "category": "Wagner" } ]
+}
+{% endschema %}
