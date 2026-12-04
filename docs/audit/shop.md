@@ -25,3 +25,30 @@ Template order: `custom-page-hero` (hero) → `custom-shop-groups` (groups) → 
 **Counts — Match: 0, Partial: 7, Missing: 7** (plus 2 Extra: theme-only FAQ + grind band; 1 n/a cart drawer handled elsewhere).
 
 **Unreadable / needs Brian:** none for layout — all board sections read cleanly. Open content: `[CONFIRM timing and free-shipping threshold]` (shipping line), `[Email capture CONFIRM]` (notify), `[CONFIRM timing]` (cart). Biggest decision for Brian: the theme's static grouped-landing approach drops the board's inline add-to-cart, sort, notify-me, category-tiles and "Also in the shop" — confirm whether the shop page should be the reactive SPA of the board or the simplified routing landing the theme built.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Rebuilt the Shop all-view (`collection.shop.json` → `custom-page-hero` + `custom-shop-groups` + `custom-faq` + `custom-closing-cta`) to the board `Shop.dc.html` all-view structure: hero (breadcrumb/eyebrow + H1 + intro + info list) → category tiles → sticky chips → flat per-category grids → closing CTA. Theme Check: 69 warnings / 0 errors (baseline held).
+
+**Built / now Match:**
+- **§1 hero copy + light** (was **Mismatch**): H1 `The Shop`, intro `Gear we ski on and things we make, from the factory in Telluride.`, eyebrow `Shop`. Dropped `night`/overlay/grind → light paper look (scheme-1, plain hero). Title size `large`.
+- **§1 info list** (was **Missing**): added an additive, optional right-column info list to the shared `custom-page-hero` (renders only when `info_*` settings are set, so Home/Custom Skis/Factory/Designers heroes are untouched). Three board rows wired: Bindings / Mounted free…; Shipping / `Ships from Telluride [CONFIRM timing and free-shipping threshold].` (bracket kept verbatim); Questions / `(970) 728-0107` tel link + `, a real person at the factory.`
+- **§2 category tiles** (was **Missing**): new tile band in `custom-shop-groups` — 6-up (3 tablet / 2 phone), 4:5 image (collection image, falling back to first product image), serif name + mono `{count} items · {group}`, links to each `collection.json`.
+- **§3 chips** (was **Partial**): added `All` chip with total count; board chip chrome (1px solid ink border, 44px min-height, fill on hover/active); horizontal scroll ≤899px; **scroll-spy active state** (IntersectionObserver fills the chip of the category in view). Still anchor-nav (not the SPA tab-filter) — see Partial note below.
+- **§4 flat per-category grids** (was **Partial** 2-tier): restructured from the 2-tier `Ski gear / Wagner goods` grouping to the board's flat per-category sections — each with `{group} · {count} items` eyebrow, category title, tagline, and `Shop {category} →` link.
+- **§4 card chrome** (was **Partial**): added subtitle eyebrow (`wagner.subtitle`), `From` on varying prices, colors/options count (from the Color/Colour/Material option), `Max release N` DIN line (`wagner.max_release`), badge (`wagner.badges`, else `Sold out`), and a CSS-only hover alt-image swap (`p.media[1]`). All new metafield reads are guarded — they render nothing when the field is absent.
+- **§4 story body** (was **Partial**): story card now renders `wagner.story` body on an ink card (board `g.story.d`), min-height 300px.
+- **§8 closing CTA** (was **Mismatch**): heading `The best thing we sell is not on this page. Skis designed for you.`, serif-italic accent `Bindings mounted free.`, buttons `Get Fitted` → /pages/skierdna and **`Factory Skis` → /collections/factory-skis** (was `Talk to a Ski Designer` → /pages/ski-talk). Removed the invented `Built in Telluride, Colorado` stamp and `Still want skis built around you?` heading.
+- Blanked the invented `custom-shop-groups` eyebrow (`Browse`) and heading (`Everything for the day and after`) — not board copy; the board has no section heading above the chips.
+
+**Still Partial / Missing (reasons):**
+- **Inline Add to cart / Choose options / Notify me** (board §3/§4): **not built** — deliberate simplification. The theme routes shop cards to the PDP (`collection.json` carries quick-add); the board's inline buy controls, notify-me email capture (`[Email capture CONFIRM]`) and per-card cart writes are a SPA behavior. **Decision for Brian:** keep the routing landing, or build inline quick-add on the shop grid.
+- **Sort control** (board §3): correctly absent on the all-view — the board hides sort outside category view; sort lives on `collection.json` (see bindings.md).
+- **Binding guide §5 / Spa Tune §6 / "Also in the shop" §7**: category-view only; audited under bindings.md, not the shop template.
+- **Chips are anchor-nav, not tab-filter**: the theme shop page is a single static landing (all categories on one page) with scroll-spy chips, not the board's reactive category-switch SPA. Partial by the same deliberate-simplification decision above.
+- **Closing CTA layout**: board is a bordered, left-aligned box; `custom-closing-cta` is a shared centered full-band used on Home/Shop/Custom Skis. Copy + links now match; layout stays centered (changing the shared section would alter the already-built Home/Custom Skis closings). The italic accent sits above the heading rather than below.
+- **Data dependency:** the tiles, chips and grids all read `wagner.shop_group` / `wagner.sort_order` (+ `wagner.tagline` / `wagner.story`, and optional `wagner.subtitle` / `wagner.max_release` / `wagner.badges`). These are **not seeded yet** (seed plan on hold for launch), so the shop body renders empty in the store until those collection metafields are populated. Markup is board-correct for when seeding lands.
+
+**Extra (theme-only, kept):** Shop FAQ (`custom-faq` topic shop) — board has none; kept pending Brian. (Grind band on hero now removed to match the board's light hero.)

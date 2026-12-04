@@ -3,16 +3,23 @@
     "hero": {
       "type": "custom-page-hero",
       "settings": {
-        "night": true,
-        "overlay": true,
-        "overlay_opacity": 45,
+        "night": false,
+        "overlay": false,
         "height": "short",
-        "eyebrow": "The Shop",
-        "title_line_1": "Gear and goods,",
-        "title_line_2": "chosen by the factory.",
-        "intro": "<p>Bindings we mount in Telluride, the Spa Tune, and goods for the house after the mountain.</p>",
-        "show_grind_band": true,
-        "color_scheme": "scheme-6",
+        "eyebrow": "Shop",
+        "title_line_1": "The Shop",
+        "title_size": "large",
+        "intro": "<p>Gear we ski on and things we make, from the factory in Telluride.</p>",
+        "info_1_label": "Bindings",
+        "info_1_text": "Mounted free on Wagner skis, by hand in Telluride.",
+        "info_2_label": "Shipping",
+        "info_2_text": "Ships from Telluride [CONFIRM timing and free-shipping threshold].",
+        "info_3_label": "Questions",
+        "info_3_phone_label": "(970) 728-0107",
+        "info_3_phone_url": "tel:+19707280107",
+        "info_3_text": ", a real person at the factory.",
+        "show_grind_band": false,
+        "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
@@ -20,11 +27,9 @@
     "groups": {
       "type": "custom-shop-groups",
       "settings": {
-        "eyebrow": "Browse",
-        "heading": "Everything for the day and after",
         "products_per_category": 4,
         "color_scheme": "scheme-1",
-        "padding-block-start": 24,
+        "padding-block-start": 0,
         "padding-block-end": 24
       }
     },
@@ -42,12 +47,12 @@
     "closing": {
       "type": "custom-closing-cta",
       "settings": {
-        "stamp": "Built in Telluride, Colorado",
-        "heading": "Still want skis built around you?",
+        "stamp_accent": "Bindings mounted free.",
+        "heading": "The best thing we sell is not on this page. Skis designed for you.",
         "button_1_label": "Get Fitted",
         "button_1_url": "/pages/skierdna",
-        "button_2_label": "Talk to a Ski Designer",
-        "button_2_url": "/pages/ski-talk",
+        "button_2_label": "Factory Skis",
+        "button_2_url": "/collections/factory-skis",
         "color_scheme": "scheme-6",
         "padding-block-start": 0,
         "padding-block-end": 0

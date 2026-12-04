@@ -1,13 +1,16 @@
 {%- comment -%}
-  Wagner shop groups. Finds every collection that carries a `wagner.shop_group`
-  metafield, buckets them into their groups (Ski gear, Wagner goods), orders
-  them by `wagner.sort_order`, and renders: a sticky chip bar with per-category
-  counts, then one grid per category showing a preview of its products with a
-  "View all" link, plus a story card when the collection has `wagner.story`.
-  The category pages (collection.json) carry the full grid and quick add, so
-  add-to-cart lives there; this page routes to them.
+  Wagner shop groups (all-view of the board Shop.dc.html). Finds every collection
+  that carries a `wagner.shop_group` metafield, orders them by group then
+  `wagner.sort_order`, and renders the board's all-view: a "Shop by category"
+  tile band, a sticky chip bar (All + one chip per category, with counts and a
+  scroll-spy active state), then one flat section per category — group·count
+  eyebrow, category title, tagline, "Shop {category}" link, a product grid, and
+  an optional story card. The per-category pages (collection.json) carry the full
+  grid, sort, sub-filters and quick add, so add-to-cart lives there; this page
+  routes to them.
 
   @data category collections + wagner.shop_group / sort_order / tagline / story
+        (+ optional wagner.subtitle / wagner.max_release / wagner.badges per product)
 {%- endcomment -%}
 
 {%- liquid
@@ -15,153 +18,275 @@
   assign per = s.products_per_category
   assign groups = 'Ski gear,Wagner goods' | split: ','
   assign cats = collections
+
+  assign total_products = 0
+  for c in cats
+    if c.metafields.wagner.shop_group.value != blank
+      assign total_products = total_products | plus: c.products_count
+    endif
+  endfor
 -%}
 
 <div
   class="color-{{ s.color_scheme }} custom-shop spacing-style"
   style="{% render 'spacing-style', settings: s %}"
 >
-  <div class="custom-shop__inner page-width">
+  <div class="custom-shop__inner page-width" id="shop-all">
     {%- if s.eyebrow != blank or s.heading != blank -%}
       <div class="custom-shop__head">
         {%- if s.eyebrow != blank -%}<p class="wagner-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-        {%- if s.heading != blank -%}<h1 class="custom-shop__heading">{{ s.heading }}</h1>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="custom-shop__heading">{{ s.heading }}</h2>{%- endif -%}
         {%- if s.intro != blank -%}<div class="custom-shop__intro">{{ s.intro }}</div>{%- endif -%}
       </div>
     {%- endif -%}
 
-    {%- comment -%} Sticky chip bar — one chip per category, ordered by group then sort_order {%- endcomment -%}
-    <nav class="custom-shop__chips" aria-label="Shop categories">
+    {%- comment -%} Board §2 — "Shop by category" tile band (all-view only) {%- endcomment -%}
+    <section class="custom-shop__tiles" aria-label="Shop by category">
       {%- for group in groups -%}
         {%- for i in (1..12) -%}
           {%- for c in cats -%}
             {%- if c.metafields.wagner.shop_group.value == group and c.metafields.wagner.sort_order.value == i -%}
-              <a class="custom-shop__chip" href="#shop-{{ c.handle }}">
-                {{ c.title }} <span class="custom-shop__chip-count">{{ c.products_count }}</span>
+              <a class="custom-shop__tile wagner-img-hover" href="{{ c.url }}">
+                <span class="custom-shop__tile-media">
+                  {%- if c.image != blank -%}
+                    {{ c.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 16vw, 45vw', widths: '300, 450, 600', class: 'custom-shop__tile-img' }}
+                  {%- elsif c.products.first.featured_media != blank -%}
+                    {{ c.products.first.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 16vw, 45vw', widths: '300, 450, 600', class: 'custom-shop__tile-img' }}
+                  {%- endif -%}
+                </span>
+                <span class="custom-shop__tile-name">{{ c.title }}</span>
+                <span class="custom-shop__tile-meta">{{ c.products_count }} {% if c.products_count == 1 %}item{% else %}items{% endif %} · {{ group }}</span>
               </a>
             {%- endif -%}
           {%- endfor -%}
         {%- endfor -%}
       {%- endfor -%}
-    </nav>
+    </section>
 
-    {%- for group in groups -%}
-      {%- assign group_has = false -%}
-      {%- for c in cats -%}
-        {%- if c.metafields.wagner.shop_group.value == group -%}{%- assign group_has = true -%}{%- break -%}{%- endif -%}
-      {%- endfor -%}
-      {%- if group_has -%}
-        <section class="custom-shop__group">
-          <h2 class="custom-shop__group-title">{{ group }}</h2>
+    {%- comment -%} Board §3 — sticky chip bar: All + one chip per category {%- endcomment -%}
+    <nav class="custom-shop__chips" aria-label="Shop categories" data-shop-chips>
+      <div class="custom-shop__chiprow">
+        <a class="custom-shop__chip is-active" href="#shop-all" data-chip="shop-all">
+          All <span class="custom-shop__chip-count">{{ total_products }}</span>
+        </a>
+        {%- for group in groups -%}
           {%- for i in (1..12) -%}
             {%- for c in cats -%}
               {%- if c.metafields.wagner.shop_group.value == group and c.metafields.wagner.sort_order.value == i -%}
-                <div class="custom-shop__cat" id="shop-{{ c.handle }}">
-                  <div class="custom-shop__cat-head">
-                    <div>
-                      <h3 class="custom-shop__cat-title">{{ c.title }}</h3>
-                      {%- if c.metafields.wagner.tagline.value != blank -%}
-                        <p class="custom-shop__cat-tagline">{{ c.metafields.wagner.tagline.value }}</p>
-                      {%- endif -%}
-                    </div>
-                    <a class="wagner-arrow-link custom-shop__viewall" href="{{ c.url }}">View all {{ c.products_count }} <span aria-hidden="true">&rarr;</span></a>
-                  </div>
-                  <ul class="custom-shop__grid" role="list">
-                    {%- for p in c.products limit: per -%}
-                      <li class="custom-shop__card">
-                        <a class="custom-shop__card-link" href="{{ p.url }}">
-                          <span class="custom-shop__card-media wagner-img-hover">
-                            {%- if p.featured_media -%}
-                              {{ p.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 450, 600', class: 'custom-shop__card-img' }}
-                            {%- endif -%}
-                            {%- unless p.available -%}<span class="custom-shop__soldout">Sold out</span>{%- endunless -%}
-                          </span>
-                          <span class="custom-shop__card-title">{{ p.title }}</span>
-                          <span class="custom-shop__card-price">
-                            {%- if p.price_varies -%}From {% endif -%}{{ p.price | money }}
-                          </span>
-                        </a>
-                      </li>
-                    {%- endfor -%}
-                    {%- assign cstory = c.metafields.wagner.story.value -%}
-                    {%- if cstory != blank -%}
-                      <li class="custom-shop__card custom-shop__card--story">
-                        <a class="custom-shop__story" href="{{ cstory.link_url.value | default: c.url }}">
-                          {%- if cstory.eyebrow.value != blank -%}<span class="wagner-eyebrow">{{ cstory.eyebrow.value }}</span>{%- endif -%}
-                          {%- if cstory.title.value != blank -%}<span class="custom-shop__story-title">{{ cstory.title.value }}</span>{%- endif -%}
-                          {%- if cstory.link_label.value != blank -%}<span class="wagner-arrow-link">{{ cstory.link_label.value }} <span aria-hidden="true">&rarr;</span></span>{%- endif -%}
-                        </a>
-                      </li>
-                    {%- endif -%}
-                  </ul>
-                </div>
+                <a class="custom-shop__chip" href="#shop-{{ c.handle }}" data-chip="shop-{{ c.handle }}">
+                  {{ c.title }} <span class="custom-shop__chip-count">{{ c.products_count }}</span>
+                </a>
               {%- endif -%}
             {%- endfor -%}
           {%- endfor -%}
-        </section>
-      {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </nav>
+
+    {%- comment -%} Board §4 — flat per-category grids, ordered by group then sort_order {%- endcomment -%}
+    {%- for group in groups -%}
+      {%- for i in (1..12) -%}
+        {%- for c in cats -%}
+          {%- if c.metafields.wagner.shop_group.value == group and c.metafields.wagner.sort_order.value == i -%}
+            <section class="custom-shop__cat" id="shop-{{ c.handle }}">
+              <div class="custom-shop__cat-head">
+                <div>
+                  <p class="custom-shop__cat-eyebrow">{{ group }} · {{ c.products_count }} {% if c.products_count == 1 %}item{% else %}items{% endif %}</p>
+                  <h2 class="custom-shop__cat-title">{{ c.title }}</h2>
+                  {%- if c.metafields.wagner.tagline.value != blank -%}
+                    <p class="custom-shop__cat-tagline">{{ c.metafields.wagner.tagline.value }}</p>
+                  {%- endif -%}
+                </div>
+                <a class="wagner-arrow-link custom-shop__viewall" href="{{ c.url }}">Shop {{ c.title }} <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              <ul class="custom-shop__grid" role="list">
+                {%- for p in c.products limit: per -%}
+                  {%- assign colorway = nil -%}
+                  {%- for opt in p.options_with_values -%}
+                    {%- assign optname = opt.name | downcase -%}
+                    {%- if optname == 'color' or optname == 'colour' or optname == 'material' -%}
+                      {%- assign colorway = opt -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <li class="custom-shop__card">
+                    <a class="custom-shop__card-link" href="{{ p.url }}">
+                      <span class="custom-shop__card-media wagner-img-hover">
+                        {%- if p.featured_media -%}
+                          {{ p.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 450, 600', class: 'custom-shop__card-img' }}
+                        {%- endif -%}
+                        {%- if p.media[1] != blank -%}
+                          {{ p.media[1] | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 450, 600', class: 'custom-shop__card-img custom-shop__card-img--alt' }}
+                        {%- endif -%}
+                        {%- if p.metafields.wagner.badges.value != blank -%}
+                          <span class="custom-shop__badge">{{ p.metafields.wagner.badges.value }}</span>
+                        {%- elsif p.available == false -%}
+                          <span class="custom-shop__badge custom-shop__badge--sold">Sold out</span>
+                        {%- endif -%}
+                      </span>
+                      {%- if p.metafields.wagner.subtitle.value != blank -%}
+                        <span class="custom-shop__card-sub">{{ p.metafields.wagner.subtitle.value }}</span>
+                      {%- endif -%}
+                      <span class="custom-shop__card-title">{{ p.title }}</span>
+                      <span class="custom-shop__card-price">
+                        {%- if p.price_varies -%}From {% endif -%}{{ p.price | money }}
+                      </span>
+                      {%- if colorway != nil or p.metafields.wagner.max_release.value != blank -%}
+                        <span class="custom-shop__card-meta">
+                          {%- if colorway != nil and colorway.values.size > 1 -%}
+                            {%- assign optname = colorway.name | downcase -%}
+                            {{ colorway.values.size }} {% if optname == 'material' %}options{% else %}colors{% endif %}
+                          {%- endif -%}
+                          {%- if p.metafields.wagner.max_release.value != blank -%}Max release {{ p.metafields.wagner.max_release.value }}{%- endif -%}
+                        </span>
+                      {%- endif -%}
+                    </a>
+                  </li>
+                {%- endfor -%}
+                {%- assign cstory = c.metafields.wagner.story.value -%}
+                {%- if cstory != blank -%}
+                  <li class="custom-shop__card custom-shop__card--story">
+                    <a class="custom-shop__story" href="{{ cstory.link_url.value | default: c.url }}">
+                      {%- if cstory.eyebrow.value != blank -%}<span class="custom-shop__story-k">{{ cstory.eyebrow.value }}</span>{%- endif -%}
+                      {%- if cstory.title.value != blank -%}<span class="custom-shop__story-title">{{ cstory.title.value }}</span>{%- endif -%}
+                      {%- if cstory.body.value != blank -%}<span class="custom-shop__story-body">{{ cstory.body.value }}</span>{%- endif -%}
+                      {%- if cstory.link_label.value != blank -%}<span class="wagner-arrow-link">{{ cstory.link_label.value }} <span aria-hidden="true">&rarr;</span></span>{%- endif -%}
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </section>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
     {%- endfor -%}
   </div>
 </div>
 
+<script type="module">
+  (() => {
+    const nav = document.querySelector('[data-shop-chips]');
+    if (!nav) return;
+    const chips = new Map();
+    nav.querySelectorAll('[data-chip]').forEach((a) => chips.set(a.dataset.chip, a));
+    const setActive = (id) => {
+      chips.forEach((a, key) => {
+        const on = key === id;
+        a.classList.toggle('is-active', on);
+        if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+      });
+    };
+    const sections = [document.getElementById('shop-all')].concat(
+      Array.from(document.querySelectorAll('.custom-shop__cat'))
+    ).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting && e.target.id) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach((el) => io.observe(el));
+  })();
+</script>
+
 {% stylesheet %}
   .custom-shop { background-color: var(--color-background); color: var(--color-foreground); }
-  .custom-shop__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .custom-shop__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); scroll-margin-top: 4rem; }
   .custom-shop__heading { font-family: var(--font-heading--family); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; margin: 0.25rem 0 0; }
   .custom-shop__intro { max-width: 46rem; line-height: 1.5; margin-block-start: var(--margin-xs, 0.5rem); }
 
+  /* Board §2 — category tiles */
+  .custom-shop__tiles {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-md, 1rem);
+  }
+  @media (min-width: 750px) { .custom-shop__tiles { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 990px) { .custom-shop__tiles { grid-template-columns: repeat(6, 1fr); } }
+  .custom-shop__tile { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; }
+  .custom-shop__tile-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, currentColor 5%, transparent); }
+  .custom-shop__tile-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .custom-shop__tile-name { font-family: var(--font-heading--family); font-size: clamp(1.1rem, 1.6vw, 1.5rem); line-height: 1.1; }
+  .custom-shop__tile-meta {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem;
+    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6;
+  }
+
+  /* Board §3 — sticky chips */
   .custom-shop__chips {
     position: sticky; top: 0; z-index: var(--layer-sticky, 5);
-    display: flex; flex-wrap: wrap; gap: var(--gap-2xs, 0.5rem);
-    padding-block: var(--padding-xs, 0.5rem);
     background-color: var(--color-background);
     border-block-end: var(--style-border-width, 1px) solid var(--color-border);
+    margin-inline: calc(-1 * clamp(1.25rem, 3.33vw, 3rem));
+    padding-inline: clamp(1.25rem, 3.33vw, 3rem);
+  }
+  .custom-shop__chiprow {
+    display: flex; gap: var(--gap-2xs, 0.5rem); flex-wrap: wrap;
+    padding-block: var(--padding-xs, 0.75rem);
   }
   .custom-shop__chip {
-    display: inline-flex; align-items: center; gap: 0.4em;
-    padding: 0.4rem 0.8rem; border: var(--style-border-width, 1px) solid var(--color-border);
-    border-radius: var(--style-border-radius-buttons, 999px);
+    display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px;
+    padding: 0 0.875rem; border: var(--style-border-width, 1px) solid var(--color-foreground);
     font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem;
     letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: inherit;
-    transition: background-color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
+    white-space: nowrap;
+    transition: background-color var(--wagner-fast, 180ms) var(--wagner-ease, ease), color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
   }
-  .custom-shop__chip:hover { background-color: rgb(var(--color-foreground-rgb) / 0.06); }
+  .custom-shop__chip:hover { background-color: var(--color-foreground); color: var(--color-background); }
+  .custom-shop__chip.is-active { background-color: var(--color-foreground); color: var(--color-background); }
+  .custom-shop__chip.is-active .custom-shop__chip-count { opacity: 0.75; }
   .custom-shop__chip-count { opacity: 0.6; }
-
-  .custom-shop__group { display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
-  .custom-shop__group-title {
-    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.8rem;
-    letter-spacing: var(--wagner-eyebrow-tracking, 0.18em); text-transform: uppercase;
-    margin: 0; padding-block-end: var(--padding-2xs, 0.5rem); border-block-end: var(--style-border-width, 1px) solid var(--color-border);
+  @media (max-width: 899px) {
+    .custom-shop__chiprow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .custom-shop__chiprow::-webkit-scrollbar { display: none; }
+    .custom-shop__chiprow > * { flex: none; }
   }
-  .custom-shop__cat { display: flex; flex-direction: column; gap: var(--gap-md, 1rem); scroll-margin-top: 4rem; }
+
+  /* Board §4 — flat per-category sections */
+  .custom-shop__cat { display: flex; flex-direction: column; gap: var(--gap-md, 1rem); scroll-margin-top: 5rem; }
   .custom-shop__cat-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
-  .custom-shop__cat-title { font-family: var(--font-heading--family); font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0; }
-  .custom-shop__cat-tagline { margin: 0.25rem 0 0; opacity: 0.75; max-width: 48ch; }
+  .custom-shop__cat-eyebrow {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem;
+    letter-spacing: var(--wagner-eyebrow-tracking, 0.18em); text-transform: uppercase;
+    margin: 0; opacity: 0.6;
+  }
+  .custom-shop__cat-title { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3.3vw, 3rem); line-height: 1; margin: 0.375rem 0 0; }
+  .custom-shop__cat-tagline { margin: 0.5rem 0 0; opacity: 0.75; max-width: 48ch; }
   .custom-shop__viewall { flex: none; }
 
   .custom-shop__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-md, 1rem);
     grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 750px) { .custom-shop__grid { grid-template-columns: repeat(4, 1fr); } }
   .custom-shop__card-link { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: inherit; }
-  .custom-shop__card-media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.04); }
+  .custom-shop__card-media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: color-mix(in srgb, currentColor 4%, transparent); }
   .custom-shop__card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .custom-shop__soldout {
+  .custom-shop__card-img--alt { position: absolute; inset: 0; opacity: 0; transition: opacity var(--animation-speed-medium, 300ms) var(--wagner-ease, ease); }
+  .custom-shop__card-link:hover .custom-shop__card-img--alt { opacity: 1; }
+  .custom-shop__badge {
     position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0.5rem;
     background: var(--color-background); color: var(--color-foreground);
     font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.1em;
-    text-transform: uppercase; padding: 0.2rem 0.45rem;
+    text-transform: uppercase; padding: 0.2rem 0.45rem; max-width: calc(100% - 1rem);
   }
-  .custom-shop__card-title { font-size: 0.95rem; line-height: 1.25; }
+  .custom-shop__badge--sold { background: var(--color-foreground); color: var(--color-background); }
+  .custom-shop__card-sub {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem;
+    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6;
+  }
+  .custom-shop__card-title { font-family: var(--font-heading--family); font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.15; }
   .custom-shop__card-price { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.8rem; opacity: 0.85; }
+  .custom-shop__card-meta { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.65rem; letter-spacing: 0.06em; opacity: 0.6; }
 
   .custom-shop__card--story { grid-column: span 2; }
   .custom-shop__story {
-    display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; height: 100%;
-    padding: var(--padding-lg, 1.5rem); text-decoration: none; color: inherit;
-    border: var(--style-border-width, 1px) solid var(--color-border); background: rgb(var(--color-foreground-rgb) / 0.02);
+    display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; height: 100%; min-height: 18.75rem;
+    padding: var(--padding-lg, 1.75rem); text-decoration: none;
+    background: var(--wagner-ink, #0b1118); color: var(--wagner-mist, #eceeea);
   }
-  .custom-shop__story-title { font-family: var(--font-heading--family); font-size: var(--font-size--lg, 1.25rem); line-height: 1.15; }
+  .custom-shop__story-k { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+  .custom-shop__story-title { font-family: var(--font-heading--family); font-size: clamp(1.4rem, 2.2vw, 1.875rem); line-height: 1.1; }
+  .custom-shop__story-body { font-size: 0.95rem; line-height: 1.5; opacity: 0.85; }
+  .custom-shop__story .wagner-arrow-link { margin-block-start: 0.25rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .custom-shop__card-img--alt { transition: none; }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -171,8 +296,8 @@
   "class": "custom-shop-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Shop" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Gear and goods" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "richtext", "id": "intro", "label": "Intro" },
     { "type": "range", "id": "products_per_category", "label": "Products shown per category", "min": 2, "max": 8, "step": 1, "default": 4 },
     { "type": "header", "content": "Colors" },

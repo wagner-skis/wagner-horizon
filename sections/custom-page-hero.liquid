@@ -12,6 +12,10 @@
   if s.button_1_label != blank or s.button_2_label != blank
     assign has_buttons = true
   endif
+  assign has_info = false
+  if s.info_1_label != blank or s.info_2_label != blank or s.info_3_label != blank
+    assign has_info = true
+  endif
 -%}
 
 <div
@@ -45,7 +49,7 @@
     </div>
   {%- endif -%}
 
-  <div class="custom-hero__inner page-width{% if s.intro_position == 'right' %} custom-hero--split{% endif %}">
+  <div class="custom-hero__inner page-width{% if s.intro_position == 'right' or has_info %} custom-hero--split{% endif %}">
     <div class="custom-hero__lead">
       {%- if s.eyebrow != blank -%}
         <p class="wagner-eyebrow custom-hero__eyebrow">{{ s.eyebrow }}</p>
@@ -87,6 +91,32 @@
 
     {%- if s.intro != blank and s.intro_position == 'right' -%}
       <div class="custom-hero__intro custom-hero__intro--aside">{{ s.intro }}</div>
+    {%- endif -%}
+
+    {%- if has_info -%}
+      <ul class="custom-hero__info" role="list">
+        {%- if s.info_1_label != blank -%}
+          <li class="custom-hero__info-row">
+            <span class="custom-hero__info-label">{{ s.info_1_label }}</span>
+            <span class="custom-hero__info-text">{{ s.info_1_text }}</span>
+          </li>
+        {%- endif -%}
+        {%- if s.info_2_label != blank -%}
+          <li class="custom-hero__info-row">
+            <span class="custom-hero__info-label">{{ s.info_2_label }}</span>
+            <span class="custom-hero__info-text">{{ s.info_2_text }}</span>
+          </li>
+        {%- endif -%}
+        {%- if s.info_3_label != blank -%}
+          <li class="custom-hero__info-row">
+            <span class="custom-hero__info-label">{{ s.info_3_label }}</span>
+            <span class="custom-hero__info-text">
+              {%- if s.info_3_phone_label != blank -%}<a class="custom-hero__info-link" href="{{ s.info_3_phone_url | default: '#' }}">{{ s.info_3_phone_label }}</a>{%- endif -%}
+              {{- s.info_3_text -}}
+            </span>
+          </li>
+        {%- endif -%}
+      </ul>
     {%- endif -%}
   </div>
 </div>
@@ -141,6 +171,27 @@
   }
   .custom-hero--split .custom-hero__lead { flex: 1 1 min(820px, 100%); }
   .custom-hero__intro--aside { flex: 1 1 420px; max-width: 420px; }
+
+  /* Optional info/spec list (Shop hero) */
+  .custom-hero__info {
+    list-style: none; margin: 0; padding: 0;
+    flex: 1 1 420px; max-width: 420px;
+    display: flex; flex-direction: column;
+    align-self: end;
+  }
+  .custom-hero__info-row {
+    display: grid; grid-template-columns: 5.75rem 1fr; gap: 1rem;
+    padding-block: 0.85rem;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .custom-hero__info-row:last-child { border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .custom-hero__info-label {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem;
+    letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7;
+    padding-block-start: 0.15rem;
+  }
+  .custom-hero__info-text { font-size: 0.95rem; line-height: 1.45; }
+  .custom-hero__info-link { color: inherit; text-underline-offset: 0.2em; }
 
   .custom-hero__eyebrow { margin: 0; }
   .custom-hero__title {
@@ -231,6 +282,15 @@
     { "type": "url", "id": "button_1_url", "label": "Button 1 link" },
     { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
     { "type": "url", "id": "button_2_url", "label": "Button 2 link" },
+    { "type": "header", "content": "Info list (optional)", "info": "A right-column spec list of up to three label/value rows. Leave labels blank to hide." },
+    { "type": "text", "id": "info_1_label", "label": "Row 1 label" },
+    { "type": "text", "id": "info_1_text", "label": "Row 1 text" },
+    { "type": "text", "id": "info_2_label", "label": "Row 2 label" },
+    { "type": "text", "id": "info_2_text", "label": "Row 2 text" },
+    { "type": "text", "id": "info_3_label", "label": "Row 3 label" },
+    { "type": "text", "id": "info_3_phone_label", "label": "Row 3 phone link label", "info": "Optional link rendered before the row 3 text" },
+    { "type": "url", "id": "info_3_phone_url", "label": "Row 3 phone link" },
+    { "type": "text", "id": "info_3_text", "label": "Row 3 text" },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
