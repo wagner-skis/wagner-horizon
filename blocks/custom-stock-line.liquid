@@ -1,56 +1,82 @@
 {%- doc -%}
-  Wagner stock line. Small rows under the buy area: stock status, ships-in
-  (from `wagner.ships_in`), returns and a questions row (phone from theme
-  settings). When the product is sold out it shows a "Notify me" button in
-  place of the stock status. The notify button links to a back-in-stock URL
-  setting; the live Klaviyo back-in-stock flow is wired in Phase 5, so until a
-  URL is set the button falls back to the Talk to a Ski Designer link.
+  Wagner stock line. Board ShopProduct §1 info rows: label/value rows for stock,
+  returns and questions. Stock value is binding-aware (mounted-and-shipped vs
+  ships-from-Telluride) and can be overridden per product with `wagner.ships_in`.
+  When sold out the stock row is replaced by a "Notify me" button; the live
+  Klaviyo back-in-stock flow is wired in Phase 5, so until a URL is set the
+  button falls back to the Talk to a Ski Designer link.
 
-  @data wagner.ships_in on the product; theme contact settings
+  @data wagner.ships_in / wagner.binding_type on the product; theme contact settings
 {%- enddoc -%}
 
 {%- liquid
   assign bs = block.settings
   assign p = closest.product
   assign ships_in = p.metafields.wagner.ships_in.value
-  assign phone = settings.wagner_phone
-  assign phone_tel = settings.wagner_phone_tel | default: phone
-  assign talk_url = settings.wagner_talk_url | default: '/pages/ski-talk'
+
+  assign is_binding = false
+  if p.metafields.wagner.binding_type.value != blank
+    assign is_binding = true
+  elsif p.type contains 'Binding'
+    assign is_binding = true
+  endif
+
+  if ships_in != blank
+    assign stock_value = ships_in
+  elsif is_binding
+    assign stock_value = bs.stock_binding | default: 'Mounted and shipped with your skis, or ships in [CONFIRM] days.'
+  else
+    assign stock_value = bs.stock_default | default: 'Ships from Telluride in [CONFIRM] days.'
+  endif
+
+  assign phone = settings.wagner_phone | default: '(970) 728-0107'
+  assign phone_tel = settings.wagner_phone_tel | default: '+19707280107'
+  assign talk_url = settings.wagner_talk_url | default: '/pages/ski-designers'
   assign notify_url = bs.notify_url | default: talk_url
 -%}
 
-<div class="custom-stock spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
+<dl class="custom-stock spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
   {%- if p.available -%}
-    <p class="custom-stock__row custom-stock__row--in">
-      <span class="custom-stock__dot" aria-hidden="true"></span>
-      {{ bs.in_stock_label | default: 'In stock' }}{% if ships_in != blank %} · {{ ships_in }}{% endif %}
-    </p>
+    <div class="custom-stock__row">
+      <dt class="custom-stock__k">{{ bs.in_stock_label | default: 'In stock' }}</dt>
+      <dd class="custom-stock__v">{{ stock_value }}</dd>
+    </div>
   {%- else -%}
-    <div class="custom-stock__notify">
-      <p class="custom-stock__row custom-stock__row--out">{{ bs.out_label | default: 'Sold out' }}</p>
-      <a class="button button-secondary custom-stock__notify-btn" href="{{ notify_url }}">{{ bs.notify_label | default: 'Notify me when back' }}</a>
+    <div class="custom-stock__row custom-stock__row--out">
+      <dt class="custom-stock__k">{{ bs.out_label | default: 'Sold out' }}</dt>
+      <dd class="custom-stock__v">
+        <a class="button button-secondary custom-stock__notify-btn" href="{{ notify_url }}">{{ bs.notify_label | default: 'Notify me when it’s back' }}</a>
+      </dd>
     </div>
   {%- endif -%}
 
-  {%- if bs.returns != blank -%}
-    <p class="custom-stock__row">{{ bs.returns }}</p>
-  {%- endif -%}
+  <div class="custom-stock__row">
+    <dt class="custom-stock__k">{{ bs.returns_label | default: 'Returns' }}</dt>
+    <dd class="custom-stock__v">{{ bs.returns | default: '[RETURN POLICY FROM WAGNER]' }}</dd>
+  </div>
 
-  {%- if phone != blank -%}
-    <p class="custom-stock__row">
-      {{ bs.questions_label | default: 'Questions?' }}
-      <a class="custom-stock__link" href="tel:{{ phone_tel | remove: ' ' | remove: '-' }}">{{ phone }}</a>
-    </p>
-  {%- endif -%}
-</div>
+  <div class="custom-stock__row">
+    <dt class="custom-stock__k">{{ bs.questions_label | default: 'Questions' }}</dt>
+    <dd class="custom-stock__v">
+      Call the factory, <a class="custom-stock__link" href="tel:{{ phone_tel | remove: ' ' | remove: '-' }}">{{ phone }}</a>, or <a class="custom-stock__link" href="{{ talk_url }}">talk to a ski designer</a>.
+    </dd>
+  </div>
+</dl>
 
 {% stylesheet %}
-  .custom-stock { display: flex; flex-direction: column; gap: var(--gap-2xs, 0.5rem); font-size: 0.85rem; }
-  .custom-stock__row { margin: 0; display: flex; align-items: center; gap: 0.5rem; color: rgb(var(--color-foreground-rgb) / 0.75); }
-  .custom-stock__row--in { color: var(--color-foreground); }
-  .custom-stock__dot { width: 7px; height: 7px; border-radius: 50%; background: #2e8b57; flex: none; }
-  .custom-stock__row--out { color: var(--color-foreground); font-weight: 500; }
-  .custom-stock__notify { display: flex; flex-direction: column; gap: var(--gap-2xs, 0.5rem); }
+  .custom-stock { margin: 0; display: flex; flex-direction: column; }
+  .custom-stock__row {
+    display: grid; grid-template-columns: 5.25rem 1fr; gap: 1rem; align-items: start;
+    padding-block: 0.75rem;
+    border-block-start: var(--style-border-width, 1px) solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .custom-stock__row:last-child { border-block-end: var(--style-border-width, 1px) solid color-mix(in srgb, currentColor 16%, transparent); }
+  .custom-stock__k {
+    font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.625rem;
+    letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; padding-block-start: 0.15rem; margin: 0;
+  }
+  .custom-stock__v { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+  .custom-stock__row--out .custom-stock__v { display: flex; }
   .custom-stock__notify-btn { align-self: flex-start; }
   .custom-stock__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 {% endstylesheet %}
@@ -61,11 +87,14 @@
   "tag": "custom-stock-line",
   "settings": [
     { "type": "text", "id": "in_stock_label", "label": "In-stock label", "default": "In stock" },
+    { "type": "text", "id": "stock_binding", "label": "Stock value (bindings)", "default": "Mounted and shipped with your skis, or ships in [CONFIRM] days." },
+    { "type": "text", "id": "stock_default", "label": "Stock value (other goods)", "default": "Ships from Telluride in [CONFIRM] days." },
     { "type": "text", "id": "out_label", "label": "Sold-out label", "default": "Sold out" },
-    { "type": "text", "id": "notify_label", "label": "Notify button label", "default": "Notify me when back" },
+    { "type": "text", "id": "notify_label", "label": "Notify button label", "default": "Notify me when it’s back" },
     { "type": "url", "id": "notify_url", "label": "Back-in-stock link", "info": "Klaviyo back-in-stock form (Phase 5). Falls back to the Talk link until set." },
-    { "type": "text", "id": "returns", "label": "Returns line", "default": "Free returns within 30 days on unused gear." },
-    { "type": "text", "id": "questions_label", "label": "Questions label", "default": "Questions?" },
+    { "type": "text", "id": "returns_label", "label": "Returns label", "default": "Returns" },
+    { "type": "text", "id": "returns", "label": "Returns value", "default": "[RETURN POLICY FROM WAGNER]" },
+    { "type": "text", "id": "questions_label", "label": "Questions label", "default": "Questions" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }

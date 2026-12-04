@@ -35,19 +35,28 @@
   {%- assign options = bs.options | newline_to_br | split: '<br />' -%}
   <div class="custom-mount__options">
     {%- for opt in options -%}
-      {%- assign label = opt | strip -%}
-      {%- if label != blank -%}
+      {%- assign row = opt | strip -%}
+      {%- if row != blank -%}
+        {%- assign parts = row | split: '|' -%}
+        {%- assign title = parts[0] | strip -%}
+        {%- assign desc = parts[1] | strip -%}
+        {%- assign price = parts[2] | strip -%}
         {%- assign oid = base | append: '-' | append: forloop.index -%}
         <label class="custom-mount__opt" for="{{ oid }}">
           <input
             type="radio"
             id="{{ oid }}"
             name="{{ key }}"
-            value="{{ label | escape }}"
+            value="{{ title | escape }}"
             form="{{ product_form_id }}"
             {% if forloop.first %}checked{% endif %}
           >
-          <span class="custom-mount__opt-label">{{ label }}</span>
+          <span class="custom-mount__opt-dot" aria-hidden="true"></span>
+          <span class="custom-mount__opt-body">
+            <span class="custom-mount__opt-title">{{ title }}</span>
+            {%- if desc != blank -%}<span class="custom-mount__opt-desc">{{ desc }}</span>{%- endif -%}
+          </span>
+          {%- if price != blank -%}<span class="custom-mount__opt-price">{{ price }}</span>{%- endif -%}
         </label>
       {%- endif -%}
     {%- endfor -%}
@@ -55,7 +64,7 @@
 
   {%- if bs.show_boot_sole -%}
     <div class="custom-mount__boot">
-      <label class="custom-mount__boot-label" for="{{ boot_id }}">{{ bs.boot_label | default: 'Boot sole length (mm)' }}</label>
+      <label class="custom-mount__boot-label" for="{{ boot_id }}">{{ bs.boot_label | default: 'Boot sole length (mm)' }} <span class="custom-mount__boot-optional">optional</span></label>
       <input
         type="text"
         inputmode="numeric"
@@ -75,6 +84,7 @@
   .custom-mount { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
   .custom-mount__boot { margin-block-start: var(--padding-md, 1rem); display: flex; flex-direction: column; gap: 0.35rem; }
   .custom-mount__boot-label { font-weight: 500; }
+  .custom-mount__boot-optional { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; font-weight: 400; }
   .custom-mount__boot-input {
     width: 100%; max-width: 12rem; min-height: var(--minimum-touch-target, 44px);
     padding: 0 var(--padding-sm, 0.75rem); border: var(--style-border-width, 1px) solid var(--color-border);
@@ -85,15 +95,28 @@
   .custom-mount__note { font-size: 0.85rem; color: rgb(var(--color-foreground-rgb) / 0.7); margin: 0 0 var(--padding-sm, 0.75rem); }
   .custom-mount__options { display: flex; flex-direction: column; gap: var(--gap-2xs, 0.5rem); }
   .custom-mount__opt {
-    display: flex; align-items: center; gap: 0.6rem; cursor: pointer;
+    display: grid; grid-template-columns: 1.25rem 1fr auto; align-items: start; gap: 0.6rem 0.75rem; cursor: pointer;
     border: var(--style-border-width, 1px) solid var(--color-border);
     border-radius: var(--style-border-radius-inputs, 4px);
     padding: var(--padding-sm, 0.75rem); min-height: var(--minimum-touch-target, 44px);
     transition: border-color var(--wagner-fast, 180ms) var(--wagner-ease, ease);
   }
-  .custom-mount__opt:has(input:checked) { border-color: var(--color-foreground); }
+  .custom-mount__opt:has(input:checked) { border-color: var(--color-foreground); border-width: 2px; }
   .custom-mount__opt:has(input:focus-visible) { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
-  .custom-mount__opt input { accent-color: var(--color-foreground); width: 1.1rem; height: 1.1rem; flex: none; }
+  .custom-mount__opt input {
+    position: absolute; opacity: 0; width: 0; height: 0;
+  }
+  .custom-mount__opt-dot {
+    width: 1.1rem; height: 1.1rem; border-radius: 50%; margin-block-start: 0.1rem;
+    border: var(--style-border-width, 1px) solid var(--color-foreground); flex: none; position: relative;
+  }
+  .custom-mount__opt:has(input:checked) .custom-mount__opt-dot::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--color-foreground);
+  }
+  .custom-mount__opt-body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+  .custom-mount__opt-title { font-weight: 500; }
+  .custom-mount__opt-desc { font-size: 0.8rem; line-height: 1.4; color: rgb(var(--color-foreground-rgb) / 0.7); }
+  .custom-mount__opt-price { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.06em; opacity: 0.8; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .custom-mount__opt { transition: none; } }
 {% endstylesheet %}
 
@@ -104,12 +127,12 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Mounting" },
     { "type": "text", "id": "note", "label": "Note", "default": "Free when you buy new Wagner skis. We mount them in Telluride." },
-    { "type": "textarea", "id": "options", "label": "Options (one per line)", "default": "Mount on my new Wagner skis\nMount on skis I own\nShip unmounted", "info": "The chosen line becomes the Mounting cart property." },
+    { "type": "textarea", "id": "options", "label": "Options (one per line)", "default": "On new Wagner skis I’m ordering | We mount them before your skis ship. Add your skis to the same cart, or tell your ski designer. | Free\nOn Wagner skis I already own | Send us your skis and boots, or drop them at the factory. | Free\nShip unmounted | For a shop near you to mount. [CONFIRM option] |", "info": "One option per line as: title | description | price. The chosen title becomes the Mounting cart property." },
     { "type": "header", "content": "Boot sole length" },
     { "type": "checkbox", "id": "show_boot_sole", "label": "Show boot sole length field", "default": true },
     { "type": "text", "id": "boot_label", "label": "Boot sole length label", "default": "Boot sole length (mm)" },
-    { "type": "text", "id": "boot_placeholder", "label": "Boot sole length placeholder", "default": "e.g. 305" },
-    { "type": "text", "id": "boot_hint", "label": "Boot sole length hint", "default": "Not sure? Leave it blank and your ski designer will ask before mounting." },
+    { "type": "text", "id": "boot_placeholder", "label": "Boot sole length placeholder", "default": "Printed on your boot heel, e.g. 305" },
+    { "type": "text", "id": "boot_hint", "label": "Boot sole length hint", "default": "" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }

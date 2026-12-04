@@ -108,6 +108,32 @@
                 "padding-inline-end": 0
               },
               "blocks": {
+                "eyebrow_wag": {
+                  "type": "text",
+                  "name": "Eyebrow",
+                  "settings": {
+                    "text": "<p>{{ closest.product.vendor }}{% if closest.product.type != blank %} · {{ closest.product.type }}{% endif %}</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "'Fragment Mono', ui-monospace, monospace",
+                    "font_size": "0.6875rem",
+                    "line_height": "normal",
+                    "letter_spacing": "loose",
+                    "case": "uppercase",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
                 "text_xpVMaM": {
                   "type": "text",
                   "name": "t:names.title",
@@ -116,10 +142,10 @@
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
+                    "type_preset": "h2",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "clamp(2.25rem, 3.9vw, 3.5rem)",
+                    "line_height": "tight",
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
@@ -140,11 +166,11 @@
                     "show_sale_price_first": true,
                     "show_installments": false,
                     "show_tax_info": false,
-                    "type_preset": "paragraph",
+                    "type_preset": "",
                     "width": "100%",
                     "alignment": "left",
                     "font": "var(--font-body--family)",
-                    "font_size": "1rem",
+                    "font_size": "1.75rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
@@ -158,6 +184,7 @@
                 }
               },
               "block_order": [
+                "eyebrow_wag",
                 "text_xpVMaM",
                 "price_tVjtKg"
               ]
@@ -222,17 +249,17 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
+            "pitch_wag": {
               "type": "text",
-              "name": "Product description",
+              "name": "Pitch",
               "settings": {
-                "text": "{{ closest.product.description }}",
+                "text": "{% if closest.product.metafields.wagner.pitch != blank %}<p>{{ closest.product.metafields.wagner.pitch }}</p>{% endif %}",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-primary--family)",
-                "font_size": "",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -247,6 +274,54 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "accordion_wag": {
+              "type": "accordion",
+              "name": "t:names.accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h6",
+                "inherit_color_scheme": true,
+                "border": "none",
+                "padding-block-start": 8,
+                "padding-block-end": 0
+              },
+              "blocks": {
+                "acc_details": {
+                  "type": "_accordion-row",
+                  "settings": { "open_by_default": true, "heading": "Details" },
+                  "blocks": {
+                    "acc_details_text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "{{ closest.product.description }}",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": ["acc_details_text"]
+                },
+                "acc_shipping": {
+                  "type": "_accordion-row",
+                  "settings": { "open_by_default": false, "heading": "Shipping and returns" },
+                  "blocks": {
+                    "acc_shipping_text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Ships from Telluride, Colorado. [SHIPPING TIMES AND RETURN POLICY FROM WAGNER]</p>",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": ["acc_shipping_text"]
+                }
+              },
+              "block_order": ["acc_details", "acc_shipping"]
             },
             "custom_badges": {
               "type": "custom-badges",
@@ -266,15 +341,16 @@
             }
           },
           "block_order": [
-            "custom_badges",
             "group_icgrde",
+            "custom_badges",
+            "pitch_wag",
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "custom_option_guard",
             "custom_mounting_choice",
             "buy_buttons_eYQEYi",
             "custom_stock_line",
-            "text_aEtTtq"
+            "accordion_wag"
           ]
         }
       },
@@ -297,7 +373,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h3>You may also like </h3>",
+            "text": "<h3>Goes well with</h3>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",

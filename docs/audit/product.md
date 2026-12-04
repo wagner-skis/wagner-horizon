@@ -31,3 +31,30 @@ Theme `product.json` = `product-information` (media-gallery + product-details bl
 **Counts — Match: 2, Partial: 11, Missing: 5.**
 
 **Notes for Brian:** two signature behaviors are absent and should be prioritised — (1) the **accordions** (Specifications / Fit and care / Shipping and returns), entirely missing from `product.json`; (2) the **option-aware add button** that names the missing option and the price (the theme's `custom-option-guard` only shows a side hint; its own doc defers the real wording to Phase 6). Also missing: breadcrumb, eyebrow, apparel fit line. Everything else is partial (copy/type/seed). All three boards read cleanly; no screenshot needed. Open brackets to preserve: `[CONFIRM measurements]`, `[RETURN POLICY FROM WAGNER]`, `[CONFIRM option]`, `[CONFIRM]` days, `[Email capture CONFIRM]`.
+
+---
+
+## Stage 2 result (built 2026-12-03)
+
+Reworked the shop PDP (`product.json` + the custom blocks it owns). Theme Check: 69 warnings / 0 errors. `product.json` is shared by every shop good (beanie, tee, bindings…), so category-specific branches (apparel fit line, Specifications vs Fit-and-care) can't be expressed in one JSON — those stay Missing/Partial below.
+
+**Built / now closer:**
+- **§1 title type** (was **Partial**): header H1 restyled from body 1rem → `--font-heading--family` at `clamp(2.25rem, 3.9vw, 3.5rem)`, tight leading, mixed-case (board serif).
+- **§1 price type** (was **Partial**): price bumped from 1rem → 1.75rem (board 34px light; weight not exposed by the Horizon price block, so size only).
+- **§1 eyebrow** (was **Missing**): added a mono eyebrow above the title — `{{ product.vendor }} · {{ product.type }}` (board `brand · sub`). Falls back to vendor alone when type is empty.
+- **§1 pitch** (was **Partial**): short pitch line under the badges, reads `wagner.pitch` (renders nothing when unset). Full description moved out of the inline block into the Details accordion (board puts the pitch up top, full text in Details).
+- **§1 mounting** (was **Partial copy mismatch**): `custom-mounting-choice` options restructured to `title | description | price`, seeded with board copy verbatim — `On new Wagner skis I’m ordering` / `On Wagner skis I already own` / `Ship unmounted` with the board descriptions and `Free` / `Free` / `` (`[CONFIRM option]` kept in the ship-unmounted description). Radio cards now show a dot indicator, description and price column; the chosen title still writes `properties[Mounting]` (key unchanged).
+- **§1 boot sole** (was **Partial**): placeholder set to board `Printed on your boot heel, e.g. 305`; added the `optional` tag on the label; removed the extra hint line (board has none).
+- **§1 info rows / stock line** (was **Partial**): `custom-stock-line` rebuilt as board label/value rows (mono labels, border rows). Stock value is binding-aware — `Mounted and shipped with your skis, or ships in [CONFIRM] days.` vs `Ships from Telluride in [CONFIRM] days.` (overridable by `wagner.ships_in`). Returns row = `[RETURN POLICY FROM WAGNER]` (bracket kept). Questions row now reads `Call the factory, (970) 728-0107, or talk to a ski designer` with the tel link and the ski-designer link (default `/pages/ski-designers`). Sold-out swaps the stock value for the Notify button.
+- **§1 accordions** (was **Missing**): added an `accordion` block (plus icon) with **Details** (open, full description) and **Shipping and returns** (`Ships from Telluride, Colorado. [SHIPPING TIMES AND RETURN POLICY FROM WAGNER]`, bracket kept).
+- **§3 related heading** (was **Mismatch**): `You may also like` → `Goes well with` (board general `pairTitle`).
+
+**Still Partial / Missing (reasons):**
+- **Breadcrumb** (**Missing**): the Horizon `product-information` header group has no slot for a full-width breadcrumb above the gallery; deferred rather than forcing one into the details column.
+- **Option-aware add button** (**Missing**): the add button still shows Horizon's default label, not `Choose a {size}` / `Add · $x` / `Notify me`. This is the board's signature behavior but requires hooking Horizon's add-to-cart JS/label; the theme's own doc defers it to Phase 6. The `custom-option-guard` side hint remains.
+- **Option echo / hints / relabel** (**Partial**): Horizon variant picker still lacks the `chosen` value echo, the `N options` / `Unisex sizes` hint, and the `Size → Release value` / `Color → Topsheet` relabels.
+- **Apparel fit line + Fit-and-care, binding Specifications, tune What's-included** (**Missing/Partial**): category-specific — can't branch in a shared `product.json`. Would need per-product-type template suffixes or conditional custom blocks reading `wagner.fit_note` / `wagner.care` / `wagner.max_release_value` / `wagner.brake_widths` / `wagner.included_steps`. Deferred — **decision for Brian**: split product templates by category or add category-aware blocks.
+- **§3 related source + "The whole shop" link** (**Partial**): still Horizon `related` algorithm (not `complementary_products`), and the `product-recommendations` section has no slot for the board's `The whole shop` link.
+- **§2 story band** (**Partial**): `custom-product-story` renders only when `wagner.story` is seeded; board stories are per-category with set copy/image and a dark bw treatment (seed on hold).
+- **§1 badges / pitch data** (**Partial**): `custom-badges` and the pitch line need `wagner.badges` / `wagner.pitch` seeded per product.
+- **Gallery thumbnails** (**Partial**): left on Horizon's right-column thumbnails (board puts them below) — acceptable.
