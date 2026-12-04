@@ -27,7 +27,7 @@
         "price_link_url": "/pages/wagner-custom-skis",
         "title_size": "display",
         "show_grind_band": false,
-        "grind_bottom": true,
+        "grind_bottom": false,
         "grind_glint": true,
         "glint_position": 62,
         "button_1_label": "Get Fitted",
