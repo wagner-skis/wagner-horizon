@@ -9,12 +9,18 @@
 
 {%- liquid
   assign s = section.settings
+  assign fcol = collections['factory-skis']
+  assign fcol_url = fcol.url | default: s.build_url | default: '#'
 -%}
+{%- comment -%} Per-model Build URLs pulled from the factory-skis collection,
+  keyed by the Summit number in each product title ("Summit 97: …" -> "97"). {%- endcomment -%}
+{%- capture build_urls_json -%}{ {%- assign sep = '' -%}{%- for p in fcol.products -%}{%- assign fnum = p.title | split: ':' | first | split: ' ' | last -%}{{ sep }}{{ fnum | json }}:{{ p.url | json }}{%- assign sep = ',' -%}{%- endfor -%} }{%- endcapture -%}
 
 <factory-skis
   class="color-{{ s.color_scheme }} fskis"
   data-start="{{ s.start_index | default: 1 }}"
-  data-build-url="{{ s.build_url | default: '#' }}"
+  data-build-url="{{ fcol_url }}"
+  data-build-urls='{{ build_urls_json }}'
   data-designer-url="{{ s.designer_url | default: '/pages/ski-designers' }}"
 >
   {%- comment -%} S1 — hero / lineup {%- endcomment -%}
@@ -25,7 +31,7 @@
         {%- if s.hero_title != blank -%}<h1 class="fskis-hero__title serif">{{ s.hero_title }}</h1>{%- endif -%}
         {%- if s.hero_intro != blank -%}<p class="fskis-hero__intro">{{ s.hero_intro }}</p>{%- endif -%}
         <div class="fskis-hero__actions">
-          {%- if s.hero_cta1_label != blank -%}<a class="fs-btn fs-btn--solid" href="{{ s.build_url | default: '#' }}">{{ s.hero_cta1_label }}</a>{%- endif -%}
+          {%- if s.hero_cta1_label != blank -%}<a class="fs-btn fs-btn--solid" href="{{ fcol_url }}">{{ s.hero_cta1_label }}</a>{%- endif -%}
           {%- if s.hero_cta2_label != blank -%}<a class="fs-btn fs-btn--ghost-line" href="#compare">{{ s.hero_cta2_label }}</a>{%- endif -%}
         </div>
         {%- if s.hero_price != blank -%}<p class="fskis-hero__price mono">{{ s.hero_price }}</p>{%- endif -%}

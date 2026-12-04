@@ -7,6 +7,7 @@
 
 {%- liquid
   assign s = section.settings
+  assign fcol = collections['factory-skis']
   assign numbers = s.model_numbers | newline_to_br | split: '<br />'
 -%}
 
@@ -15,12 +16,19 @@
   <div class="fclose__inner page-width">
     {%- if s.heading != blank -%}<h2 class="serif fclose__heading">{{ s.heading }}</h2>{%- endif -%}
     <div class="fclose__buttons">
-      {%- for num in numbers -%}
-        {%- assign n = num | strip -%}
-        {%- if n != blank -%}
-          <a class="fclose__btn" href="{{ s.build_url | default: '#' }}">Build the Summit {{ n }}</a>
-        {%- endif -%}
-      {%- endfor -%}
+      {%- if fcol != blank and fcol.products.size > 0 -%}
+        {%- for p in fcol.products -%}
+          {%- assign model_label = p.title | split: ':' | first | strip -%}
+          <a class="fclose__btn" href="{{ p.url }}">Build the {{ model_label }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for num in numbers -%}
+          {%- assign n = num | strip -%}
+          {%- if n != blank -%}
+            <a class="fclose__btn" href="{{ s.build_url | default: '#' }}">Build the Summit {{ n }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
     </div>
     {%- if s.gift_line != blank or s.gift_label != blank -%}
       <p class="mono fclose__gift">

@@ -10,6 +10,10 @@
   assign s = section.settings
   assign factory_bullets = s.factory_bullets | newline_to_br | split: '<br />'
   assign custom_bullets = s.custom_bullets | newline_to_br | split: '<br />'
+  assign factory_cta_url = s.factory_cta_url
+  if factory_cta_url == blank or factory_cta_url == '#'
+    assign factory_cta_url = collections['factory-skis'].url | default: '#'
+  endif
 -%}
 
 <div class="color-{{ s.color_scheme }} fvc spacing-style" style="{% render 'spacing-style', settings: s %}">
@@ -32,7 +36,7 @@
           <ul class="fvc__list">
             {%- for b in factory_bullets -%}{%- assign bt = b | strip -%}{%- if bt != blank -%}<li>{{ bt }}</li>{%- endif -%}{%- endfor -%}
           </ul>
-          {%- if s.factory_cta_label != blank -%}<a class="fvc__link" href="{{ s.factory_cta_url | default: '#' }}">{{ s.factory_cta_label }}</a>{%- endif -%}
+          {%- if s.factory_cta_label != blank -%}<a class="fvc__link" href="{{ factory_cta_url }}">{{ s.factory_cta_label }}</a>{%- endif -%}
         </div>
         <div class="fvc__col fvc__col--custom">
           <p class="mono fvc__col-title">{{ s.custom_title | default: 'Custom' }}</p>

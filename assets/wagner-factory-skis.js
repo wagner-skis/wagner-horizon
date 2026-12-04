@@ -63,6 +63,10 @@ class FactorySkis extends Component {
     super.connectedCallback();
     this.m = Number.parseInt(this.dataset.start || '1', 10) || 0;
     this.buildUrl = this.dataset.buildUrl || '#';
+    // Per-model Build URLs (keyed by Summit number) pulled from the factory-skis
+    // collection in Liquid; fall back to the shared collection URL per model.
+    try { this.buildUrls = JSON.parse(this.dataset.buildUrls || '{}'); }
+    catch (e) { this.buildUrls = {}; }
     this.designerUrl = this.dataset.designerUrl || '#';
     this.hero = this.querySelector('[data-fs-hero]');
     this.tabsEl = this.querySelector('[data-fs-tabs]');
@@ -147,7 +151,7 @@ class FactorySkis extends Component {
         `<p class="fs-show__line serif">${esc(m.line)}</p>` +
         `<p class="fs-show__story">${esc(STORY[this.m])}</p>` +
         `<div class="fs-show__actions">` +
-          `<a class="fs-btn fs-btn--solid" href="${esc(this.buildUrl)}">Build the ${esc(m.name)}</a>` +
+          `<a class="fs-btn fs-btn--solid" href="${esc(this.buildUrls[m.n] || this.buildUrl)}">Build the ${esc(m.name)}</a>` +
           `<a class="fs-btn fs-btn--ghost" href="${esc(this.designerUrl)}">Ask a ski designer</a>` +
         `</div></div>` +
         `<dl class="fs-show__specs">${specRows}</dl>` +
@@ -177,7 +181,7 @@ class FactorySkis extends Component {
     ].map((r) => `<div role="row" class="fs-cmp__row"><span role="rowheader" class="mono fs-cmp__k">${esc(r[0])}</span>` +
       cols.map((c, i) => `<span role="cell" class="fs-cmp__cell${i === this.m ? ' fs-cmp__cell--sel' : ''}">${esc(r[1](c))}</span>`).join('') + `</div>`).join('');
     const build = `<div class="fs-cmp__row fs-cmp__row--build"><span></span>` +
-      cols.map((c) => `<span class="fs-cmp__buildcell"><a class="fs-btn fs-btn--outline-sm" href="${esc(this.buildUrl)}">Build ${esc(c.n)}</a></span>`).join('') + `</div>`;
+      cols.map((c) => `<span class="fs-cmp__buildcell"><a class="fs-btn fs-btn--outline-sm" href="${esc(this.buildUrls[c.n] || this.buildUrl)}">Build ${esc(c.n)}</a></span>`).join('') + `</div>`;
     this.compareEl.innerHTML = head + rows + build;
   }
 }
