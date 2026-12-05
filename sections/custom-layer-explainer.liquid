@@ -13,7 +13,7 @@
 
 {%- liquid
   assign s = section.settings
-  assign materials = shop.metaobjects.material_library.values
+  assign materials = section.settings.reference
   assign shown = materials.size
 -%}
 
@@ -81,6 +81,7 @@
   "class": "custom-layer-explainer-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "metaobject_list", "metaobject_type": "material_library", "id": "reference", "label": "Materials"},
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Construction" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "What's inside" },
     { "type": "richtext", "id": "intro", "label": "Intro" },
