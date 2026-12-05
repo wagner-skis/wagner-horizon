@@ -476,6 +476,10 @@
     "owner_stories": {
       "type": "custom-owner-stories",
       "settings": {
+        "reference": [
+          "the-best-ski-i-never-knew-i-needed",
+          "bespoke-world-class-service"
+        ],
         "eyebrow": "Owner stories",
         "heading": "Skiers like you, on skis made for them.",
         "link_label": "All owner stories",
