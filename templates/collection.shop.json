@@ -12,9 +12,10 @@
     "hero": {
       "type": "custom-page-hero",
       "settings": {
+        "image": "shopify://shop_images/Blog_HeroImage_2.25.jpg",
         "night": false,
-        "overlay": false,
-        "overlay_opacity": 45,
+        "overlay": true,
+        "overlay_opacity": 75,
         "height": "short",
         "eyebrow": "Shop",
         "title_line_1": "The Shop",
