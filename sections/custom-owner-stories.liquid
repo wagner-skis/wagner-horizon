@@ -16,7 +16,7 @@
   assign stories = shop.metaobjects.testimonials.values
   assign limit = s.limit | default: 3
 -%}
-
+{{ stories.size }}
 {%- if stories.size > 0 -%}
   <div class="color-{{ s.color_scheme }} owner-stories spacing-style" style="{% render 'spacing-style', settings: s %}">
     <div class="owner-stories__inner page-width">
