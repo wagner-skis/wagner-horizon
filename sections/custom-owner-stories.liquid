@@ -13,7 +13,7 @@
 
 {%- liquid
   assign s = section.settings
-  assign stories = shop.metaobjects.testimonials.values
+  assign stories = section.settings.reference
   assign limit = s.limit | default: 3
 -%}
 
