@@ -189,6 +189,15 @@
     "process": {
       "type": "custom-process-walkthrough",
       "settings": {
+        "reference": [
+          "process-01-get-fitted",
+          "process-02-talk-designer",
+          "process-03-design-spec",
+          "process-04-boots-bindings",
+          "process-05-built-telluride",
+          "process-06-born-delivered",
+          "process-07-first-week"
+        ],
         "eyebrow": "The walkthrough",
         "heading": "Seven steps. Every one has a name on it.",
         "color_scheme": "scheme-2",
