@@ -208,6 +208,23 @@
     "layers": {
       "type": "custom-layer-explainer",
       "settings": {
+        "reference": [
+          "sugar-maple",
+          "sugar-maple-laminated-with-white-ash",
+          "sugar-maple-laminated-with-aspen",
+          "laminated-aspen",
+          "paulownia",
+          "beech-and-aspen-hybrid",
+          "poplar-and-birch-hybrid",
+          "ultralite-engineered-wood",
+          "carbon-fiber-torsion-box",
+          "aerospace-fiberglass",
+          "amg-titanal-alloy",
+          "kevlar-aramid",
+          "calibrated-visco-carbon",
+          "viscoelastic-rubber-vds",
+          "structural-epoxy-resin"
+        ],
         "eyebrow": "Deconstructed",
         "heading": "Every layer and every line is a decision about you.",
         "intro": "",
