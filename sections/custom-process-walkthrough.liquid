@@ -9,7 +9,7 @@
 
 {%- liquid
   assign s = section.settings
-  assign steps = section.reference
+  assign steps = section.reference.values
 -%}
 
 STEPS: {{ steps.size }}
