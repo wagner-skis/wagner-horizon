@@ -1,23 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "custom-page-hero",
       "settings": {
+        "image": "shopify://shop_images/In_the_factory_square.jpg",
         "night": true,
         "overlay": true,
-        "overlay_opacity": 45,
+        "overlay_opacity": 70,
         "height": "large",
         "eyebrow": "Wagner Custom Skis · The whole process, opened up",
         "title_line_1": "From your first answer",
         "title_line_2": "to your first chair.",
         "intro": "<p>Seven steps, one ski designer, one factory at the base of the lifts in Telluride. Here is every step, who does it, and what you get.</p>",
+        "intro_position": "below",
         "price_line": "From $2,095. Every step on this page is included.",
+        "price_link_label": "",
+        "price_link_url": "",
+        "title_size": "normal",
+        "show_grind_band": true,
+        "grind_bottom": false,
+        "grind_glint": true,
+        "glint_position": 61,
         "button_1_label": "Get Fitted",
         "button_1_url": "/pages/skierdna",
         "button_2_label": "Talk to a Ski Designer",
         "button_2_url": "/pages/ski-designers",
-        "show_grind_band": true,
-        "color_scheme": "scheme-2"
+        "info_1_label": "",
+        "info_1_text": "",
+        "info_2_label": "",
+        "info_2_text": "",
+        "info_3_label": "",
+        "info_3_phone_label": "",
+        "info_3_phone_url": "",
+        "info_3_text": "",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "sticky": {
@@ -29,56 +56,251 @@
         "primary_label": "Get Fitted",
         "primary_url": "/pages/skierdna",
         "secondary_label": "Schedule a Call",
-        "secondary_url": "/pages/ski-designers"
+        "secondary_url": "/pages/ski-designers",
+        "aria_label": "Start your custom skis"
       }
     },
     "audience": {
       "type": "custom-reasons-grid",
+      "blocks": {
+        "r1": {
+          "type": "reason",
+          "settings": {
+            "title": "If you are still learning",
+            "body": "Skis set up for your height, weight and ability are easier to turn and easier to stop. You spend the day skiing, not fighting your equipment."
+          }
+        },
+        "r2": {
+          "type": "reason",
+          "settings": {
+            "title": "If you ski a lot",
+            "body": "A pair designed for your terrain and your turns, built to last, so you stop replacing skis every few seasons and stop demoing to find the next one."
+          }
+        },
+        "r3": {
+          "type": "reason",
+          "settings": {
+            "title": "If your body talks back",
+            "body": "Flex, stiffness and release are set around your knees, hips, back and ankles. Less strain means longer days, and more of them."
+          }
+        },
+        "r4": {
+          "type": "reason",
+          "settings": {
+            "title": "If you have tried everything",
+            "body": "Nothing off a shelf was built for you. Tell your ski designer what never worked; that is where your design starts."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
       "settings": {
+        "eyebrow": "",
         "heading": "Custom is not for experts. <em>It is for you.</em>",
         "intro": "A ski is a set of choices about length, width, shape, flex and stiffness. Off the shelf, someone made them for an average skier. Here, they are made for you.",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "r1": { "type": "reason", "settings": { "title": "If you are still learning", "body": "Skis set up for your height, weight and ability are easier to turn and easier to stop. You spend the day skiing, not fighting your equipment." } },
-        "r2": { "type": "reason", "settings": { "title": "If you ski a lot", "body": "A pair designed for your terrain and your turns, built to last, so you stop replacing skis every few seasons and stop demoing to find the next one." } },
-        "r3": { "type": "reason", "settings": { "title": "If your body talks back", "body": "Flex, stiffness and release are set around your knees, hips, back and ankles. Less strain means longer days, and more of them." } },
-        "r4": { "type": "reason", "settings": { "title": "If you have tried everything", "body": "Nothing off a shelf was built for you. Tell your ski designer what never worked; that is where your design starts." } }
-      },
-      "block_order": ["r1", "r2", "r3", "r4"]
+      }
     },
     "compare": {
       "type": "custom-comparison-table",
+      "blocks": {
+        "c1": {
+          "type": "row",
+          "settings": {
+            "label": "Length",
+            "off": "A few lengths per model, usually",
+            "custom": "Designed to your height, terrain and feel"
+          }
+        },
+        "c2": {
+          "type": "row",
+          "settings": {
+            "label": "Width and sidecut",
+            "off": "Fixed for the model",
+            "custom": "Set from your snow and the turns you make"
+          }
+        },
+        "c3": {
+          "type": "row",
+          "settings": {
+            "label": "Flex and stiffness",
+            "off": "Usually one flex for every skier on that model",
+            "custom": "Calibrated to your height and weight"
+          }
+        },
+        "c4": {
+          "type": "row",
+          "settings": {
+            "label": "Built around",
+            "off": "An average skier of that size",
+            "custom": "Your Skier DNA and a call with your ski designer"
+          }
+        },
+        "c5": {
+          "type": "row",
+          "settings": {
+            "label": "Who you talk to",
+            "off": "Whoever is working at the shop",
+            "custom": "The ski designer who designs your pair"
+          }
+        },
+        "c6": {
+          "type": "row",
+          "settings": {
+            "label": "Where it is made",
+            "off": "Usually not disclosed",
+            "custom": "Our factory at the base of the lifts, Telluride Ski Resort"
+          }
+        },
+        "c7": {
+          "type": "row",
+          "settings": {
+            "label": "After you buy",
+            "off": "A receipt",
+            "custom": "Your ski file: every number, photo and message, ready for your next pair"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ],
       "settings": {
+        "eyebrow": "MADE FOR",
+        "heading": "ONE",
         "off_label": "Off the shelf",
         "custom_label": "Wagner Custom Skis",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "c1": { "type": "row", "settings": { "label": "Length", "off": "A few lengths per model, usually", "custom": "Designed to your height, terrain and feel" } },
-        "c2": { "type": "row", "settings": { "label": "Width and sidecut", "off": "Fixed for the model", "custom": "Set from your snow and the turns you make" } },
-        "c3": { "type": "row", "settings": { "label": "Flex and stiffness", "off": "Usually one flex for every skier on that model", "custom": "Calibrated to your height and weight" } },
-        "c4": { "type": "row", "settings": { "label": "Built around", "off": "An average skier of that size", "custom": "Your Skier DNA and a call with your ski designer" } },
-        "c5": { "type": "row", "settings": { "label": "Who you talk to", "off": "Whoever is working at the shop", "custom": "The ski designer who designs your pair" } },
-        "c6": { "type": "row", "settings": { "label": "Where it is made", "off": "Usually not disclosed", "custom": "Our factory at the base of the lifts, Telluride Ski Resort" } },
-        "c7": { "type": "row", "settings": { "label": "After you buy", "off": "A receipt", "custom": "Your ski file: every number, photo and message, ready for your next pair" } }
-      },
-      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]
+      }
     },
     "process": {
       "type": "custom-process-walkthrough",
-      "settings": { "eyebrow": "The walkthrough", "heading": "Seven steps. Every one has a name on it.", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
+      "settings": {
+        "eyebrow": "The walkthrough",
+        "heading": "Seven steps. Every one has a name on it.",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
     },
     "layers": {
       "type": "custom-layer-explainer",
-      "settings": { "eyebrow": "Deconstructed", "heading": "Every layer and every line is a decision about you.", "variant": "all", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": {
+        "eyebrow": "Deconstructed",
+        "heading": "Every layer and every line is a decision about you.",
+        "intro": "",
+        "variant": "all",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     },
     "packages": {
       "type": "custom-pricing",
+      "blocks": {
+        "p1": {
+          "type": "package",
+          "settings": {
+            "name": "Essential Wagner Ski",
+            "price": "$2,095",
+            "sub": "The base for every Wagner",
+            "features": "Extra-thick sintered P-tex base\nStraight-grained wood core\nFiberglass structural layers\nP-tex sidewalls\nOversized hardened-steel edges\nHouse graphic",
+            "featured": false,
+            "cta_label": "Get Fitted",
+            "cta_url": "/pages/skierdna"
+          }
+        },
+        "p2": {
+          "type": "package",
+          "settings": {
+            "name": "Wagner Silver",
+            "price": "$2,595",
+            "sub": "Essential, plus $500",
+            "features": "World Cup base for glide, or DuraJet base for toughness\nTitanal laminate or carbon-fiber torsion box\nAramid impact resistance",
+            "featured": true,
+            "cta_label": "Get Fitted",
+            "cta_url": "/pages/skierdna"
+          }
+        },
+        "p3": {
+          "type": "package",
+          "settings": {
+            "name": "Wagner Ultra",
+            "price": "$2,995",
+            "sub": "Essential, plus $900",
+            "features": "World Cup or DuraJet base\nTitanal laminate or carbon-fiber torsion box\nUltralight core\nCalibrated visco damping\nAramid impact resistance\nBallistic ski travel case",
+            "featured": false,
+            "cta_label": "Get Fitted",
+            "cta_url": "/pages/skierdna"
+          }
+        },
+        "u1": {
+          "type": "upgrade",
+          "settings": {
+            "title": "Carbon-fiber torsion box",
+            "body": "Light, with strong torsional hold. Best for wide skis and quick bump skis."
+          }
+        },
+        "u2": {
+          "type": "upgrade",
+          "settings": {
+            "title": "Titanal alloy laminate",
+            "body": "Smooth, stable tracking on hard snow, and it powers through crud."
+          }
+        },
+        "u3": {
+          "type": "upgrade",
+          "settings": {
+            "title": "Calibrated visco damping",
+            "body": "The smooth feel of metal at close to the weight of carbon."
+          }
+        },
+        "u4": {
+          "type": "upgrade",
+          "settings": {
+            "title": "DuraJet base",
+            "body": "Less damage from rocks, trees, boxes and rails."
+          }
+        },
+        "u5": {
+          "type": "upgrade",
+          "settings": {
+            "title": "World Cup base",
+            "body": "Faster in every condition, including wet, heavy snow, skating and traverses."
+          }
+        },
+        "u6": {
+          "type": "upgrade",
+          "settings": {
+            "title": "Aramid impact resistance",
+            "body": "Fewer core shots, compressed edges and blown sidewalls."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6"
+      ],
       "settings": {
         "eyebrow": "Pricing",
         "heading": "One ski, three ways <em>to build it.</em>",
@@ -88,22 +310,41 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "p1": { "type": "package", "settings": { "name": "Essential Wagner Ski", "price": "$2,095", "sub": "The base for every Wagner", "features": "Extra-thick sintered P-tex base\nStraight-grained wood core\nFiberglass structural layers\nP-tex sidewalls\nOversized hardened-steel edges\nHouse graphic", "featured": false, "cta_label": "Get Fitted", "cta_url": "/pages/skierdna" } },
-        "p2": { "type": "package", "settings": { "name": "Wagner Silver", "price": "$2,595", "sub": "Essential, plus $500", "features": "World Cup base for glide, or DuraJet base for toughness\nTitanal laminate or carbon-fiber torsion box\nAramid impact resistance", "featured": true, "cta_label": "Get Fitted", "cta_url": "/pages/skierdna" } },
-        "p3": { "type": "package", "settings": { "name": "Wagner Ultra", "price": "$2,995", "sub": "Essential, plus $900", "features": "World Cup or DuraJet base\nTitanal laminate or carbon-fiber torsion box\nUltralight core\nCalibrated visco damping\nAramid impact resistance\nBallistic ski travel case", "featured": false, "cta_label": "Get Fitted", "cta_url": "/pages/skierdna" } },
-        "u1": { "type": "upgrade", "settings": { "title": "Carbon-fiber torsion box", "body": "Light, with strong torsional hold. Best for wide skis and quick bump skis." } },
-        "u2": { "type": "upgrade", "settings": { "title": "Titanal alloy laminate", "body": "Smooth, stable tracking on hard snow, and it powers through crud." } },
-        "u3": { "type": "upgrade", "settings": { "title": "Calibrated visco damping", "body": "The smooth feel of metal at close to the weight of carbon." } },
-        "u4": { "type": "upgrade", "settings": { "title": "DuraJet base", "body": "Less damage from rocks, trees, boxes and rails." } },
-        "u5": { "type": "upgrade", "settings": { "title": "World Cup base", "body": "Faster in every condition, including wet, heavy snow, skating and traverses." } },
-        "u6": { "type": "upgrade", "settings": { "title": "Aramid impact resistance", "body": "Fewer core shots, compressed edges and blown sidewalls." } }
-      },
-      "block_order": ["p1", "p2", "p3", "u1", "u2", "u3", "u4", "u5", "u6"]
+      }
     },
     "promise": {
       "type": "custom-promise-band",
+      "blocks": {
+        "pr1": {
+          "type": "proof",
+          "settings": {
+            "label": "As seen in Forbes",
+            "title": "Are custom skis worth it?",
+            "link_url": "#"
+          }
+        },
+        "pr2": {
+          "type": "proof",
+          "settings": {
+            "label": "Reviewed by Blister",
+            "title": "Summit 97, 105, 106 and 107",
+            "link_url": "#"
+          }
+        },
+        "pr3": {
+          "type": "proof",
+          "settings": {
+            "label": "From owners",
+            "title": "[3 OWNER QUOTES FROM MEDIA AND TESTIMONIALS]",
+            "link_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "pr1",
+        "pr2",
+        "pr3"
+      ],
       "settings": {
         "eyebrow": "Our promise",
         "heading": "More fun on the hill. <em>Guaranteed.</em>",
@@ -111,13 +352,7 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 24,
         "padding-block-end": 24
-      },
-      "blocks": {
-        "pr1": { "type": "proof", "settings": { "label": "As seen in Forbes", "title": "Are custom skis worth it?", "link_url": "#" } },
-        "pr2": { "type": "proof", "settings": { "label": "Reviewed by Blister", "title": "Summit 97, 105, 106 and 107", "link_url": "#" } },
-        "pr3": { "type": "proof", "settings": { "label": "From owners", "title": "[3 OWNER QUOTES FROM MEDIA AND TESTIMONIALS]", "link_url": "#" } }
-      },
-      "block_order": ["pr1", "pr2", "pr3"]
+      }
     },
     "quote": {
       "type": "custom-feature-banner",
@@ -126,6 +361,10 @@
         "focal": "center",
         "scrim": false,
         "layout": "quote",
+        "eyebrow": "Wagner Custom Skis · 37.93° N 107.87° W",
+        "headline": "Built in Telluride",
+        "subline": "Finishing by hand · at the base of the lifts",
+        "spread_text": "Made for|one|skier",
         "quote_text": "“We're not trying to fit people into the exact right model. <em>We're making the model exactly right for them.</em>”",
         "quote_attribution": "Pete Wagner · Founder",
         "color_scheme": "scheme-2",
@@ -135,6 +374,46 @@
     },
     "tiers": {
       "type": "custom-topsheet-chooser",
+      "blocks": {
+        "t1": {
+          "type": "topsheet",
+          "settings": {
+            "title": "House graphics",
+            "badge": "Included",
+            "link_url": ""
+          }
+        },
+        "t2": {
+          "type": "topsheet",
+          "settings": {
+            "title": "Artist Series",
+            "badge": "+$300",
+            "link_url": ""
+          }
+        },
+        "t3": {
+          "type": "topsheet",
+          "settings": {
+            "title": "James Niehues Collection",
+            "badge": "+$300",
+            "link_url": ""
+          }
+        },
+        "t4": {
+          "type": "topsheet",
+          "settings": {
+            "title": "Wagner Woodies",
+            "badge": "+$300 · wood veneer",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
       "settings": {
         "heading": "Choose your <em>topsheet</em>",
         "link_label": "See every graphic",
@@ -146,50 +425,145 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "t1": { "type": "topsheet", "settings": { "title": "House graphics", "badge": "Included" } },
-        "t2": { "type": "topsheet", "settings": { "title": "Artist Series", "badge": "+$300" } },
-        "t3": { "type": "topsheet", "settings": { "title": "James Niehues Collection", "badge": "+$300" } },
-        "t4": { "type": "topsheet", "settings": { "title": "Wagner Woodies", "badge": "+$300 · wood veneer" } }
-      },
-      "block_order": ["t1", "t2", "t3", "t4"]
+      }
     },
     "faq": {
       "type": "custom-faq-band",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Will custom skis make me a better skier?",
+            "answer": "<p>Skis that fit how you ski make every turn easier to start and finish, so you progress faster and tire less. The <a href=\"/blogs/journal\">Ski Buyer's Guide</a> explains why, part by part.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "What does it cost, and is there a deposit?",
+            "answer": "<p>From $2,095 for the Essential Wagner Ski; Silver adds $500 and Ultra adds $900. You can place a deposit to hold a build slot: [DEPOSIT AMOUNT AND TERMS].</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "How long from first call to first chair?",
+            "answer": "<p>[LEAD TIME IN WEEKS]. Skiing sooner? <a href=\"/collections/factory-skis\">Factory Skis</a> ship in days.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "What if they do not ski the way I hoped?",
+            "answer": "<p>[GUARANTEE TERMS FROM WAGNER]</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I change my design after approval?",
+            "answer": "<p>[CHANGE POLICY]</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you keep my specification?",
+            "answer": "<p>Yes. Your ski file stays on record, so your next pair can start from this one.</p>"
+          }
+        },
+        "q7": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I visit the factory?",
+            "answer": "<p>620 Mountain Village Blvd, Unit 1B. Monday to Friday, 9 AM to 5 PM. [BOOKING POLICY]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
       "settings": {
         "heading": "Questions <em>before you commit</em>",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "blocks": {
-        "q1": { "type": "qa", "settings": { "question": "Will custom skis make me a better skier?", "answer": "<p>Skis that fit how you ski make every turn easier to start and finish, so you progress faster and tire less. The <a href=\"/blogs/journal\">Ski Buyer's Guide</a> explains why, part by part.</p>" } },
-        "q2": { "type": "qa", "settings": { "question": "What does it cost, and is there a deposit?", "answer": "<p>From $2,095 for the Essential Wagner Ski; Silver adds $500 and Ultra adds $900. You can place a deposit to hold a build slot: [DEPOSIT AMOUNT AND TERMS].</p>" } },
-        "q3": { "type": "qa", "settings": { "question": "How long from first call to first chair?", "answer": "<p>[LEAD TIME IN WEEKS]. Skiing sooner? <a href=\"/collections/factory-skis\">Factory Skis</a> ship in days.</p>" } },
-        "q4": { "type": "qa", "settings": { "question": "What if they do not ski the way I hoped?", "answer": "<p>[GUARANTEE TERMS FROM WAGNER]</p>" } },
-        "q5": { "type": "qa", "settings": { "question": "Can I change my design after approval?", "answer": "<p>[CHANGE POLICY]</p>" } },
-        "q6": { "type": "qa", "settings": { "question": "Do you keep my specification?", "answer": "<p>Yes. Your ski file stays on record, so your next pair can start from this one.</p>" } },
-        "q7": { "type": "qa", "settings": { "question": "Can I visit the factory?", "answer": "<p>620 Mountain Village Blvd, Unit 1B. Monday to Friday, 9 AM to 5 PM. [BOOKING POLICY]</p>" } }
-      },
-      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"]
+      }
     },
     "contact": {
       "type": "custom-contact-cards",
+      "blocks": {
+        "cc1": {
+          "type": "card",
+          "settings": {
+            "label": "Talk to a person",
+            "phone": "(970) 728-0107",
+            "title": "",
+            "body": "Rather buy over the phone? A ski designer will take you through it. 620 Mountain Village Blvd, Unit 1B, Mountain Village, CO.",
+            "link_label": "Schedule a Call",
+            "link_url": "/pages/ski-designers",
+            "dark": false
+          }
+        },
+        "cc2": {
+          "type": "card",
+          "settings": {
+            "label": "Hold your build slot",
+            "phone": "",
+            "title": "Place a deposit",
+            "body": "Lock in a spot in the press schedule now and finish your design with your ski designer. [DEPOSIT AMOUNT AND TERMS]",
+            "link_label": "Place a Deposit",
+            "link_url": "#",
+            "dark": false
+          }
+        },
+        "cc3": {
+          "type": "card",
+          "settings": {
+            "label": "Feeling generous?",
+            "phone": "",
+            "title": "Give custom skis",
+            "body": "They open the gift, take their Skier DNA, and a ski designer builds the pair around them.",
+            "link_label": "Gift a Custom Ski",
+            "link_url": "#",
+            "dark": true
+          }
+        }
+      },
+      "block_order": [
+        "cc1",
+        "cc2",
+        "cc3"
+      ],
       "settings": {
+        "eyebrow": "",
+        "heading": "",
         "links_label": "Go deeper:",
         "links": "<p><a href=\"/pages/factory-tour\">Tour the factory</a> · <a href=\"/blogs/journal\">Design your graphic like a pro</a> · <a href=\"/blogs/journal\">The Ski Buyer's Guide</a> · <a href=\"#\">FAQs</a> · <a href=\"#\">Our Guarantee</a> · <a href=\"#\">Media and Testimonials</a></p>",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 24
-      },
-      "blocks": {
-        "cc1": { "type": "card", "settings": { "label": "Talk to a person", "phone": "(970) 728-0107", "body": "Rather buy over the phone? A ski designer will take you through it. 620 Mountain Village Blvd, Unit 1B, Mountain Village, CO.", "link_label": "Schedule a Call", "link_url": "/pages/ski-designers", "dark": false } },
-        "cc2": { "type": "card", "settings": { "label": "Hold your build slot", "title": "Place a deposit", "body": "Lock in a spot in the press schedule now and finish your design with your ski designer. [DEPOSIT AMOUNT AND TERMS]", "link_label": "Place a Deposit", "link_url": "#", "dark": false } },
-        "cc3": { "type": "card", "settings": { "label": "Feeling generous?", "title": "Give custom skis", "body": "They open the gift, take their Skier DNA, and a ski designer builds the pair around them.", "link_label": "Gift a Custom Ski", "link_url": "#", "dark": true } }
-      },
-      "block_order": ["cc1", "cc2", "cc3"]
+      }
     }
   },
-  "order": ["hero", "sticky", "audience", "compare", "process", "layers", "packages", "promise", "quote", "tiers", "faq", "contact"]
+  "order": [
+    "hero",
+    "sticky",
+    "audience",
+    "compare",
+    "process",
+    "layers",
+    "packages",
+    "promise",
+    "quote",
+    "tiers",
+    "faq",
+    "contact"
+  ]
 }

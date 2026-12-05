@@ -9,7 +9,7 @@
 
 {%- liquid
   assign s = section.settings
-  assign steps = shop.metaobjects.process_step.values
+  assign steps = section.reference
 -%}
 
 {%- if steps.size > 0 -%}
@@ -84,6 +84,7 @@
   "class": "custom-process-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "metaobject_list", "metaobject_type": "process_step", "id": "reference", "label": "Data Reference"},
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "From first call to first run" },
     { "type": "paragraph", "content": "Reads the process_step metaobjects. Nothing renders until entries exist." },
