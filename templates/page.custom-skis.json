@@ -100,7 +100,7 @@
       ],
       "settings": {
         "eyebrow": "",
-        "heading": "Custom is not for experts. <em>It is for you.</em>",
+        "heading": "Custom is not just for experts. It is for you.",
         "intro": "A ski is a set of choices about length, width, shape, flex and stiffness. Off the shelf, someone made them for an average skier. Here, they are made for you.",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
@@ -329,7 +329,7 @@
       ],
       "settings": {
         "eyebrow": "Pricing",
-        "heading": "One ski, three ways <em>to build it.</em>",
+        "heading": "One ski, three ways to build it.",
         "intro": "Every package is fully custom. The package sets the materials; your ski designer recommends one on your call, and your design spec shows the itemized price before anything is built.",
         "upgrades_label": "What each upgrade does",
         "anchor": "packages",
@@ -373,7 +373,7 @@
       ],
       "settings": {
         "eyebrow": "Our promise",
-        "heading": "More fun on the hill. <em>Guaranteed.</em>",
+        "heading": "More fun on the hill. Guaranteed.",
         "body": "<p>More balance, control, versatility, comfort and ease than any ski off a shelf. If your skis don't deliver, your ski designer makes it right: [GUARANTEE TERMS FROM WAGNER].</p>",
         "color_scheme": "scheme-1",
         "padding-block-start": 24,
@@ -383,6 +383,7 @@
     "quote": {
       "type": "custom-feature-banner",
       "settings": {
+        "image": "shopify://shop_images/Pete_Wagner_1_2162e0f8-6bd3-430f-b996-a2e4e86c2fa8.jpg",
         "grayscale": true,
         "focal": "center",
         "scrim": false,
@@ -441,10 +442,10 @@
         "t4"
       ],
       "settings": {
-        "heading": "Choose your <em>topsheet</em>",
+        "heading": "Choose your topsheet",
         "link_label": "See every graphic",
         "link_url": "/collections/graphics",
-        "promo_text": "Or make it yours. <em>A one-off graphic, designed with our in-house designers.</em>",
+        "promo_text": "Or make it yours. A one-off graphic, designed with our in-house designers.",
         "promo_price": "+$500",
         "promo_link_label": "How custom graphics work",
         "promo_link_url": "#",
