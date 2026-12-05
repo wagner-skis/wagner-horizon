@@ -361,6 +361,7 @@
     "without_the_wait": {
       "type": "custom-media-text",
       "settings": {
+        "image": "shopify://shop_images/Factory_Skis_ea2d355d-6d04-44fd-b34f-63b45018e941.jpg",
         "badge": "Wagner Factory Skis / Ready to ski",
         "media_position": "left",
         "eyebrow": "Wagner Factory Skis",
@@ -420,6 +421,7 @@
         "heading": "Your topsheet, your story",
         "link_label": "All graphics",
         "link_url": "/collections/graphics",
+        "image": "shopify://shop_images/HOME_PAGE_SCROLL_artist_series_FEB_2024.jpg",
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0

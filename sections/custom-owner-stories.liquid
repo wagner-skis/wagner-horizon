@@ -16,7 +16,7 @@
   assign stories = shop.metaobjects.testimonials.values
   assign limit = s.limit | default: 3
 -%}
-{{ stories.size }}
+
 {%- if stories.size > 0 -%}
   <div class="color-{{ s.color_scheme }} owner-stories spacing-style" style="{% render 'spacing-style', settings: s %}">
     <div class="owner-stories__inner page-width">
@@ -77,6 +77,7 @@
   "class": "custom-owner-stories-section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "metaobject", "metaobject_type": "testimonials", "id": "reference", "label": "Data Reference"},
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Owner stories" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Skiers like you, on skis made for them." },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "All owner stories" },
