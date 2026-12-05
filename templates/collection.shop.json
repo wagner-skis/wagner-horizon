@@ -13,6 +13,7 @@
       "type": "custom-page-hero",
       "settings": {
         "image": "shopify://shop_images/Blog_HeroImage_2.25.jpg",
+        "image_mobile": "shopify://shop_images/In_the_factory_square.jpg",
         "night": false,
         "overlay": true,
         "overlay_opacity": 75,
