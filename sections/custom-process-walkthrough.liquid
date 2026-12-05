@@ -12,6 +12,8 @@
   assign steps = section.reference.values
 -%}
 
+{{ steps.size }}
+
 {%- if steps.size > 0 -%}
   <div
     class="color-{{ s.color_scheme }} process spacing-style"
