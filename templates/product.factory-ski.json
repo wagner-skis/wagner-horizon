@@ -13,13 +13,18 @@
       "type": "custom-factory-builder",
       "settings": {
         "model_key": "97",
-        "ships": "[CONFIRM]",
+        "ships": "7-10",
         "graphic_collection_1": "house-graphics",
         "graphic_collection_2": "james-niehues-collection",
         "graphic_collection_3": "artist-series",
         "flow_bundle": "would-you-like-to-upgrade-your-skis-with-the-flow-bundle",
         "enable_bindings": true,
         "bindings_collection": "bindings",
+        "model_product_91": "",
+        "model_product_97": "",
+        "model_product_105": "",
+        "model_product_106": "",
+        "model_product_107": "",
         "factory_url": "/collections/factory-skis",
         "designer_url": "/pages/ski-designers",
         "gallery_url": "/collections/graphics",
@@ -29,5 +34,7 @@
       }
     }
   },
-  "order": ["builder"]
+  "order": [
+    "builder"
+  ]
 }

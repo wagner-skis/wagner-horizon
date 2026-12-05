@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -5,20 +14,33 @@
       "settings": {
         "night": false,
         "overlay": false,
+        "overlay_opacity": 45,
         "height": "short",
         "eyebrow": "Shop",
         "title_line_1": "The Shop",
-        "title_size": "large",
+        "title_line_2": "",
         "intro": "<p>Gear we ski on and things we make, from the factory in Telluride.</p>",
+        "intro_position": "below",
+        "price_line": "",
+        "price_link_label": "",
+        "price_link_url": "",
+        "title_size": "large",
+        "show_grind_band": false,
+        "grind_bottom": false,
+        "grind_glint": true,
+        "glint_position": 62,
+        "button_1_label": "",
+        "button_1_url": "",
+        "button_2_label": "",
+        "button_2_url": "",
         "info_1_label": "Bindings",
         "info_1_text": "Mounted free on Wagner skis, by hand in Telluride.",
         "info_2_label": "Shipping",
-        "info_2_text": "Ships from Telluride [CONFIRM timing and free-shipping threshold].",
+        "info_2_text": "Ships from Telluride in 7-10 business days. Free Shipping over $100.",
         "info_3_label": "Questions",
         "info_3_phone_label": "(970) 728-0107",
         "info_3_phone_url": "tel:+19707280107",
         "info_3_text": ", a real person at the factory.",
-        "show_grind_band": false,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
@@ -27,6 +49,9 @@
     "groups": {
       "type": "custom-shop-groups",
       "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "intro": "",
         "products_per_category": 4,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
@@ -47,6 +72,7 @@
     "closing": {
       "type": "custom-closing-cta",
       "settings": {
+        "stamp": "",
         "stamp_accent": "Bindings mounted free.",
         "heading": "The best thing we sell is not on this page. Skis designed for you.",
         "button_1_label": "Get Fitted",
@@ -59,5 +85,10 @@
       }
     }
   },
-  "order": ["hero", "groups", "faq", "closing"]
+  "order": [
+    "hero",
+    "groups",
+    "faq",
+    "closing"
+  ]
 }
