@@ -9,10 +9,10 @@
 
 {%- liquid
   assign s = section.settings
-  assign steps = section.reference.values
+  assign steps = section.reference
 -%}
 
-{{ steps.size }}
+STEPS: {{ steps.size }}
 
 {%- if steps.size > 0 -%}
   <div
