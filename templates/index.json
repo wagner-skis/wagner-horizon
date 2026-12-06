@@ -278,8 +278,8 @@
         "graphics_link_label": "See the graphics",
         "graphics_url": "",
         "color_scheme": "scheme-1",
-        "padding-block-start": 104,
-        "padding-block-end": 104
+        "padding-block-start": 40,
+        "padding-block-end": 40
       }
     },
     "built_in_telluride": {
