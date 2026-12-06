@@ -372,8 +372,8 @@
         "link_label": "Shop Wagner Factory Skis",
         "link_url": "/collections/factory-skis",
         "color_scheme": "scheme-1",
-        "padding-block-start": 160,
-        "padding-block-end": 160
+        "padding-block-start": 52,
+        "padding-block-end": 52
       }
     },
     "topsheet_story": {
@@ -424,8 +424,8 @@
         "link_url": "/collections/graphics",
         "image": "shopify://shop_images/HOME_PAGE_SCROLL_artist_series_FEB_2024.jpg",
         "color_scheme": "scheme-1",
-        "padding-block-start": 160,
-        "padding-block-end": 160
+        "padding-block-start": 20,
+        "padding-block-end": 60
       }
     },
     "why_custom": {
@@ -488,8 +488,8 @@
         "limit": 3,
         "show_grind": true,
         "color_scheme": "scheme-1",
-        "padding-block-start": 104,
-        "padding-block-end": 104
+        "padding-block-start": 40,
+        "padding-block-end": 40
       }
     },
     "field_logs": {
