@@ -35,8 +35,14 @@
   display: block;
   position: relative;
   min-height: 100svh;
+  /* Clip sideways overflow without becoming a scroll container. `hidden`/`auto`
+     made the root a scroller that never scrolls (it has no max height), which
+     stalled scroll-driven animations inside it (the grind wipe) and kept the
+     sticky aside from sticking. Older browsers fall back to the first pair. */
   overflow-x: hidden;
   overflow-y: auto;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* ── reset inside the island ──────────────────────────────────────────────── */
@@ -335,6 +341,21 @@
 
 @media (min-width: 1000px) {
   .sd-aside--sketch { position: sticky; top: 0; align-self: flex-start; max-height: 100svh; overflow-y: auto; }
+}
+
+/* Grind wipe for the aside band. On desktop the aside is its own scroll container
+   (overflow-y: auto), so the band's shared view() timeline would bind to the aside
+   and never move. Track the aside itself against the page instead: a named view
+   timeline's scroller is the aside's nearest scroll container, i.e. the page.
+   Range matches --wagner-grind-range-*: starts ~1/5 up the screen, done mid-screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sd-aside--sketch { view-timeline: --sd-aside-view block; }
+    .wagner-grind.sd-aside__grind {
+      animation-timeline: --sd-aside-view;
+      animation-range: cover 20vh cover 50vh;
+    }
+  }
 }
 
 /* =============================================================================

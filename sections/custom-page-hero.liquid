@@ -135,6 +135,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     overflow: hidden;
+    overflow: clip;
   }
   .custom-hero--short { min-height: 42vh; }
   .custom-hero--medium { min-height: 60vh; }
@@ -248,7 +249,7 @@
     @supports (animation-timeline: scroll()) {
       main > .shopify-section:first-child .custom-hero .wagner-grind {
         animation-timeline: scroll(root);
-        animation-range: 0 35vh;
+        animation-range: 10vh 45vh;
       }
     }
   }

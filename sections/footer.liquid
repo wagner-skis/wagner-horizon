@@ -47,6 +47,9 @@
 
 {% stylesheet %}
   .footer__grind {
+    /* Last band on every page: it can't scroll up to mid-screen, so finish early. */
+    --wagner-grind-range-start: entry 50%;
+    --wagner-grind-range-end: cover 25%;
     height: 24px;
     width: 100%;
     max-width: var(--wagner-page-width, 1360px);

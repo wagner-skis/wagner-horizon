@@ -26,6 +26,12 @@
   /* Motion */
   --wagner-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --wagner-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Grind band wipe: view() range. Start once the band is ~1/5 up the screen,
+     finish around mid-screen. Override locally for bands that sit at the very
+     bottom of a page and can't scroll that far (see .footer__grind). */
+  --wagner-grind-range-start: cover 20%;
+  --wagner-grind-range-end: cover 50%;
   --wagner-slow: 650ms;
   --wagner-fast: 180ms;
 }
@@ -245,7 +251,10 @@ h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
    they scroll into view where supported, and are fully drawn otherwise.
    SVGs load by RELATIVE url: this is a static asset so `asset_url` does not run
    here, and 'wagner-grind.svg' resolves to the same /assets/ folder the
-   stylesheet is served from. Do not swap these for CSS gradients. */
+   stylesheet is served from. Do not swap these for CSS gradients.
+   No ancestor of a band may use `overflow: hidden` or `auto`: that makes it a
+   scroll container, view() binds to it, and the wipe never runs. Use
+   `overflow: clip` instead. */
 .wagner-grind {
   background-repeat: repeat-x;
   background-position: left center;
@@ -274,14 +283,14 @@ h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
     .wagner-grind-line {
       animation: wagner-grind-in var(--wagner-ease-in-out, ease-in-out) both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: var(--wagner-grind-range-start) var(--wagner-grind-range-end);
     }
     /* Bands already on screen at load (top-of-page heroes) are past the view()
        range above and would show fully drawn. This modifier ties the same eased
-       wipe to page scroll instead: empty at the top, drawn by 35vh of scroll. */
+       wipe to page scroll instead: empty at the top, drawn from 10vh to 45vh of scroll. */
     .wagner-grind--above-fold {
       animation-timeline: scroll(root);
-      animation-range: 0 35vh;
+      animation-range: 10vh 45vh;
     }
     @keyframes wagner-grind-in {
       from { clip-path: inset(0 100% 0 0); }

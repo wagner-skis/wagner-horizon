@@ -29,7 +29,7 @@
 </div>
 
 {% stylesheet %}
-  .statement { position: relative; isolation: isolate; overflow: hidden; background-color: var(--color-background); color: var(--color-foreground); }
+  .statement { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background-color: var(--color-background); color: var(--color-foreground); }
   .statement__media { position: absolute; inset: 0; z-index: -1; }
   .statement__img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .statement__overlay { position: absolute; inset: 0; background: rgb(10 10 10 / 0.5); }
