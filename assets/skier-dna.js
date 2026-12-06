@@ -398,7 +398,14 @@ function renderRouteBar(v) {
 }
 
 // ── fitting aside "Your skis so far" (board) ────────────────────────────────────
+// On desktop the aside is sticky and already on screen when the fitting opens,
+// so its grind band plays a one-time timed wipe instead of a scroll-driven one.
+// The aside is rebuilt on every render; passing the time since it first appeared
+// as a negative delay lets the wipe continue (or stay finished) across rebuilds.
+let asideGrindShownAt = 0;
 function renderAsideSketch(state, v) {
+  if (!asideGrindShownAt) asideGrindShownAt = performance.now();
+  const grindElapsed = Math.round(performance.now() - asideGrindShownAt);
   const readoutHtml = v.readout.map(rr => `
     <div class="sd-read__item">
       <div class="sd-read__label">${esc(rr.label)}</div>
@@ -409,7 +416,7 @@ function renderAsideSketch(state, v) {
   const notesHtml = v.notes.map(n => `<li class="sd-note">${esc(n.text)}</li>`).join('');
   return `
     <aside class="sd-aside sd-aside--sketch" aria-label="Your skis so far">
-      <div class="wagner-grind wagner-grind--night sd-aside__grind" aria-hidden="true"></div>
+      <div class="wagner-grind wagner-grind--night sd-aside__grind" style="--sd-grind-elapsed:-${grindElapsed}ms" aria-hidden="true"></div>
       <p class="sd-aside__eyebrow">First sketch${v.nm ? ' · for ' + esc(v.nm) : ''}</p>
       <div class="sd-read">${readoutHtml}</div>
       <div class="sd-sketch-card" style="filter:blur(${blur}px);opacity:${op}">${renderSpecDiagram(state, v.spec, v.r)}</div>

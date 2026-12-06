@@ -27,11 +27,12 @@
   --wagner-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --wagner-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Grind band wipe: view() range. Start once the band is ~1/5 up the screen,
-     finish around mid-screen. Override locally for bands that sit at the very
-     bottom of a page and can't scroll that far (see .footer__grind). */
-  --wagner-grind-range-start: cover 20%;
-  --wagner-grind-range-end: cover 50%;
+  /* Grind band wipe: view() range. Starts once the band is ~40% up the screen
+     and finishes ~70% up, so the wipe plays where the eye already is. Override
+     locally for bands at the very bottom of a page that can't scroll that far
+     (see .footer__grind). */
+  --wagner-grind-range-start: cover 40%;
+  --wagner-grind-range-end: cover 70%;
   --wagner-slow: 650ms;
   --wagner-fast: 180ms;
 }
@@ -285,12 +286,12 @@ h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
       animation-timeline: view();
       animation-range: var(--wagner-grind-range-start) var(--wagner-grind-range-end);
     }
-    /* Bands already on screen at load (top-of-page heroes) are past the view()
-       range above and would show fully drawn. This modifier ties the same eased
-       wipe to page scroll instead: empty at the top, drawn from 10vh to 45vh of scroll. */
+    /* Bands already on screen at load (top-of-page heroes) can sit above the
+       default start point, so they would load part-drawn. Shift their window
+       later: they draw from ~50% to ~22% down the screen, still in view. */
     .wagner-grind--above-fold {
-      animation-timeline: scroll(root);
-      animation-range: 10vh 45vh;
+      --wagner-grind-range-start: cover 50%;
+      --wagner-grind-range-end: cover 78%;
     }
     @keyframes wagner-grind-in {
       from { clip-path: inset(0 100% 0 0); }

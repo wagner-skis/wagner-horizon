@@ -243,13 +243,13 @@
     opacity: 0.8;
   }
 
-  /* Same as `.wagner-grind--above-fold` (wagner-brand.css), but only when this
-     hero is the first section: a hero placed lower down keeps the view() wipe. */
+  /* Same window as `.wagner-grind--above-fold` (wagner-brand.css), but only when
+     this hero is the first section; a hero lower down keeps the default window. */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
+    @supports (animation-timeline: view()) {
       main > .shopify-section:first-child .custom-hero .wagner-grind {
-        animation-timeline: scroll(root);
-        animation-range: 10vh 45vh;
+        --wagner-grind-range-start: cover 50%;
+        --wagner-grind-range-end: cover 78%;
       }
     }
   }

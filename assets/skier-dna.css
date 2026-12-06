@@ -347,13 +347,23 @@
    (overflow-y: auto), so the band's shared view() timeline would bind to the aside
    and never move. Track the aside itself against the page instead: a named view
    timeline's scroller is the aside's nearest scroll container, i.e. the page.
-   Range matches --wagner-grind-range-*: starts ~1/5 up the screen, done mid-screen. */
+   Uses the shared --wagner-grind-range-* values (wagner-brand.css). */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .sd-aside--sketch { view-timeline: --sd-aside-view block; }
     .wagner-grind.sd-aside__grind {
       animation-timeline: --sd-aside-view;
-      animation-range: cover 20vh cover 50vh;
+      animation-range: cover 40vh cover 70vh;
+    }
+  }
+  /* Desktop: the sticky aside is already on screen when the fitting opens, so a
+     scroll-driven wipe would never be seen. Play it once on a timer instead;
+     --sd-grind-elapsed (set in skier-dna.js) keeps re-renders from restarting it. */
+  @media (min-width: 1000px) {
+    .wagner-grind.sd-aside__grind {
+      animation: wagner-grind-in 1100ms var(--wagner-ease-in-out, ease-in-out) both;
+      animation-delay: calc(var(--sd-grind-elapsed, 0ms) + 250ms);
+      animation-timeline: auto;
     }
   }
 }
