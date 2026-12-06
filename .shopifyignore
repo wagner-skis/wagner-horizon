@@ -1,16 +1,16 @@
 # Non-theme files — never upload these to the store.
-docs/
-workers/
-memory/
-.claude/
-.cursor/
-.git/
+docs/**
+workers/**
+memory/**
+.claude/**
+.cursor/**
+.git/**
 CLAUDE.md
 README.md
 LICENSE.md
 release-notes.md
 package.json
 package-lock.json
-node_modules/
+node_modules/**
 .DS_Store
 **/.DS_Store

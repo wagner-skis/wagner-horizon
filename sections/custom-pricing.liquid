@@ -78,7 +78,6 @@
 
 {% stylesheet %}
   .pricing { background-color: var(--color-background); color: var(--color-foreground); }
-  .pricing__inner { padding-block: clamp(3rem, 9.72vw, 8.75rem) clamp(1.5rem, 4.17vw, 3.75rem); }
   .pricing__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem clamp(1.625rem, 4.44vw, 4rem); }
   .pricing__heading { margin: 1rem 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.79vw, 3.75rem); line-height: 1; }
   .pricing__heading em { font-style: italic; }
@@ -115,8 +114,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 140 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60 }
   ],
   "blocks": [
     { "type": "package", "name": "Package", "settings": [

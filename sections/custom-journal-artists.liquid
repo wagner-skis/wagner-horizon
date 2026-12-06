@@ -66,7 +66,6 @@
 
 {% stylesheet %}
   .jartists { background-color: var(--color-background); color: var(--color-foreground); }
-  .jartists__inner { padding-block: clamp(3rem, 6vw, 6.5rem); }
   .jartists__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
   .jartists__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin: 0; }
   .jartists__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 5vw, 4rem); line-height: 1; margin: 0.75rem 0 0; }
@@ -97,8 +96,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner journal artists", "category": "Wagner" } ]
 }

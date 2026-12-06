@@ -783,7 +783,7 @@ function renderArrival(state, config) {
       <section class="sd-hero">
         ${heroImgHtml}
         <div class="sd-hero__scrim" aria-hidden="true"></div>
-        <div class="wagner-grind wagner-grind--night sd-hero__grind" aria-hidden="true"></div>
+        <div class="wagner-grind wagner-grind--night wagner-grind--above-fold sd-hero__grind" aria-hidden="true"></div>
         <div class="wagner-grind-glint sd-hero__glint" aria-hidden="true"></div>
         <div class="sd-hero__inner">
           <div class="sd-hero__byline">

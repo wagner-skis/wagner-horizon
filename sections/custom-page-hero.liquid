@@ -154,7 +154,6 @@
 
   .custom-hero__inner {
     width: 100%;
-    padding-block: var(--padding-2xl, 3rem);
     max-width: 48rem;
   }
   .custom-hero__lead {
@@ -243,6 +242,17 @@
     opacity: 0.8;
   }
 
+  /* Same as `.wagner-grind--above-fold` (wagner-brand.css), but only when this
+     hero is the first section: a hero placed lower down keeps the view() wipe. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      main > .shopify-section:first-child .custom-hero .wagner-grind {
+        animation-timeline: scroll(root);
+        animation-range: 0 35vh;
+      }
+    }
+  }
+
   @media (max-width: 749px) {
     .custom-hero__img--mobile { display: block; }
     .custom-hero__img--desktop:has(~ .custom-hero__img--mobile) { display: none; }
@@ -302,8 +312,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 }
   ],
   "presets": [ { "name": "Wagner page hero", "category": "Wagner" } ]
 }

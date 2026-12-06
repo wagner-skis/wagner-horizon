@@ -107,7 +107,6 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .jpod__inner { padding-block: clamp(2rem, 4vw, 4rem); }
   .jpod__band { display: grid; grid-template-columns: 1fr; background: var(--wagner-navy, #1a3a5c); color: #eceeea; }
   @media (min-width: 990px) { .jpod__band { grid-template-columns: 520px 1fr; } }
   .jpod__media { position: relative; min-height: clamp(18rem, 44vw, 40rem); }
@@ -145,8 +144,8 @@
     { "type": "text", "id": "all_label", "label": "All-episodes label", "default": "All episodes" },
     { "type": "url", "id": "all_url", "label": "All-episodes link" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 64 }
   ],
   "presets": [ { "name": "Wagner journal podcast", "category": "Wagner" } ]
 }

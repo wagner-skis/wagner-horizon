@@ -46,7 +46,7 @@
 
 {% stylesheet %}
   .custom-guide { background-color: var(--color-background); color: var(--color-foreground); }
-  .custom-guide__inner { padding-block: var(--padding-2xl, 3rem); display: grid; gap: var(--gap-lg, 1.5rem); }
+  .custom-guide__inner { display: grid; gap: var(--gap-lg, 1.5rem); }
   @media (min-width: 990px) { .custom-guide__inner { grid-template-columns: 2fr 3fr; gap: var(--gap-xl, 2.5rem); align-items: start; } }
   .custom-guide__title { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
   .custom-guide__lede { line-height: 1.6; margin-block: var(--margin-sm, 1rem); max-width: 40ch; }
@@ -76,8 +76,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 }
   ],
   "presets": [ { "name": "Wagner category guide", "category": "Wagner" } ]
 }

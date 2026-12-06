@@ -44,8 +44,8 @@
         "info_3_phone_url": "tel:+19707280107",
         "info_3_text": ", a real person at the factory.",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     },
     "groups": {
@@ -56,8 +56,8 @@
         "intro": "",
         "products_per_category": 4,
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 24
+        "padding-block-start": 104,
+        "padding-block-end": 128
       }
     },
     "faq": {
@@ -67,8 +67,8 @@
         "heading": "Good to know",
         "topic": "shop",
         "color_scheme": "scheme-2",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     },
     "closing": {
@@ -82,8 +82,8 @@
         "button_2_label": "Factory Skis",
         "button_2_url": "/collections/factory-skis",
         "color_scheme": "scheme-6",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 28,
+        "padding-block-end": 28
       }
     }
   },

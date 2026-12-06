@@ -92,7 +92,6 @@
 
 {% stylesheet %}
   .jout { background-color: var(--color-background); color: var(--color-foreground); }
-  .jout__inner { padding-block: clamp(3rem, 6vw, 6.5rem); }
   .jout__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 4.5vw, 3.5rem); line-height: 1; margin: 0; }
   .jout__cols { margin-top: clamp(1.5rem, 2.8vw, 2.25rem); display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; }
   @media (min-width: 750px) { .jout__cols { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 2.78vw, 2.5rem); } }
@@ -134,8 +133,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner journal out there", "category": "Wagner" } ]
 }

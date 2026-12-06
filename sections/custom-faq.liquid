@@ -53,7 +53,6 @@
   .custom-faq__inner {
     display: grid;
     gap: var(--gap-lg, 1.5rem);
-    padding-block: var(--padding-2xl, 3rem);
   }
   @media (min-width: 990px) {
     .custom-faq__inner { grid-template-columns: 1fr 2fr; align-items: start; }
@@ -113,8 +112,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 }
   ],
   "presets": [ { "name": "Wagner FAQ", "category": "Wagner" } ]
 }

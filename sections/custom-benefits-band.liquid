@@ -41,7 +41,7 @@
 </div>
 
 {% stylesheet %}
-  .benefits__inner { padding-block: clamp(3rem, 8.33vw, 7.5rem); display: flex; flex-wrap: wrap; gap: clamp(1.625rem, 4.44vw, 4rem); }
+  .benefits__inner { display: flex; flex-wrap: wrap; gap: clamp(1.625rem, 4.44vw, 4rem); }
   .benefits__intro { flex: 1 1 360px; min-width: 0; }
   .benefits__eyebrow { margin: 0; font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
   .benefits__heading { margin: 1rem 0 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 5.11vw, 4rem); line-height: 0.98; }
@@ -63,8 +63,8 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Worth <em>every turn.</em>" },
     { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "pale-blue", "label": "Pale blue" }, { "value": "paper", "label": "Paper" }, { "value": "ink", "label": "Ink" } ], "default": "pale-blue" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120 }
   ],
   "blocks": [
     { "type": "benefit", "name": "Benefit", "settings": [

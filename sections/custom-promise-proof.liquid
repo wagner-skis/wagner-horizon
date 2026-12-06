@@ -57,7 +57,7 @@
 
 {% stylesheet %}
   .promise { background-color: var(--color-background); color: var(--color-foreground); }
-  .promise__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .promise__inner { display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
   .promise__heading { font-family: var(--font-heading--family); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; margin: 0.25rem 0 0; max-width: 20ch; }
   .promise__body { line-height: 1.6; max-width: 48rem; }
 
@@ -91,8 +91,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 }
   ],
   "blocks": [
     { "type": "quote", "name": "Owner quote", "settings": [

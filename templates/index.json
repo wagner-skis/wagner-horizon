@@ -43,8 +43,8 @@
         "info_3_phone_url": "",
         "info_3_text": "",
         "color_scheme": "scheme-2",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     },
     "quote": {
@@ -57,8 +57,8 @@
         "show_grind": true,
         "size": "md",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 28,
+        "padding-block-end": 28
       }
     },
     "what_we_control": {
@@ -278,8 +278,8 @@
         "graphics_link_label": "See the graphics",
         "graphics_url": "",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 104,
+        "padding-block-end": 104
       }
     },
     "built_in_telluride": {
@@ -355,8 +355,8 @@
         "button_label": "",
         "button_url": "",
         "color_scheme": "scheme-2",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 104,
+        "padding-block-end": 104
       }
     },
     "without_the_wait": {
@@ -372,8 +372,8 @@
         "link_label": "Shop Wagner Factory Skis",
         "link_url": "/collections/factory-skis",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 160,
+        "padding-block-end": 160
       }
     },
     "topsheet_story": {
@@ -424,8 +424,8 @@
         "link_url": "/collections/graphics",
         "image": "shopify://shop_images/HOME_PAGE_SCROLL_artist_series_FEB_2024.jpg",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 160,
+        "padding-block-end": 160
       }
     },
     "why_custom": {
@@ -470,8 +470,8 @@
         "eyebrow": "Why custom",
         "heading": "Worth every turn.",
         "tone": "pale-blue",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 120,
+        "padding-block-end": 120
       }
     },
     "owner_stories": {
@@ -488,8 +488,8 @@
         "limit": 3,
         "show_grind": true,
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 104,
+        "padding-block-end": 104
       }
     },
     "field_logs": {
@@ -503,8 +503,8 @@
         "all_label": "All field logs",
         "all_url": "/blogs/journal",
         "color_scheme": "scheme-2",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 104,
+        "padding-block-end": 104
       }
     },
     "made_for_one": {
@@ -532,8 +532,8 @@
         "eyebrow": "As covered by",
         "show_logos": false,
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 16,
+        "padding-block-end": 16
       }
     },
     "closing": {
@@ -547,8 +547,8 @@
         "button_2_label": "Talk to a Ski Designer",
         "button_2_url": "/pages/ski-designers",
         "color_scheme": "scheme-2",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 28,
+        "padding-block-end": 28
       }
     }
   },

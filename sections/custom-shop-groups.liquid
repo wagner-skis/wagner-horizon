@@ -188,7 +188,7 @@
 
 {% stylesheet %}
   .custom-shop { background-color: var(--color-background); color: var(--color-foreground); }
-  .custom-shop__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); scroll-margin-top: 4rem; }
+  .custom-shop__inner { display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); scroll-margin-top: 4rem; }
   .custom-shop__heading { font-family: var(--font-heading--family); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; margin: 0.25rem 0 0; }
   .custom-shop__intro { max-width: 46rem; line-height: 1.5; margin-block-start: var(--margin-xs, 0.5rem); }
 
@@ -303,8 +303,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner shop groups", "category": "Wagner" } ]
 }

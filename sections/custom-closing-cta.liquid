@@ -61,7 +61,6 @@
     align-items: center;
     text-align: center;
     gap: var(--gap-md, 1rem);
-    padding-block: var(--padding-3xl, 4rem);
   }
   .custom-cta__stamp {
     font-family: 'Fragment Mono', ui-monospace, monospace;
@@ -108,8 +107,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 28 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 28 }
   ],
   "presets": [ { "name": "Wagner closing CTA", "category": "Wagner" } ]
 }

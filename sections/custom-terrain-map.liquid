@@ -51,7 +51,7 @@
 
 {% stylesheet %}
   .terrain-map { background-color: var(--color-background); color: var(--color-foreground); }
-  .terrain-map__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .terrain-map__inner { display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
   .terrain-map__heading { font-family: var(--font-heading--family); font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.04; margin: 0.25rem 0 0; }
 
   .terrain-map__field {
@@ -104,8 +104,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner terrain map", "category": "Wagner" } ]
 }

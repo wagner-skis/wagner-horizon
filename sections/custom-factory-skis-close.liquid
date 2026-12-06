@@ -44,7 +44,7 @@
   .fclose .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
   .fclose .serif { font-family: var(--font-heading--family); font-weight: 400; }
   .fclose__grind { height: 32px; }
-  .fclose__inner { padding-block: clamp(2.1875rem, 6.11vw, 5.5rem) clamp(2.625rem, 7.22vw, 6.5rem); text-align: center; }
+  .fclose__inner { text-align: center; }
   .fclose__heading { margin: 0; font-size: clamp(1.875rem, 6.39vw, 5rem); line-height: 0.95; }
   .fclose__heading em { font-style: italic; }
   .fclose__buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: clamp(1rem, 2.78vw, 2.5rem); }
@@ -71,8 +71,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner factory skis close", "category": "Wagner" } ]
 }

@@ -490,8 +490,8 @@
       "type": "custom-product-story",
       "settings": {
         "color_scheme": "scheme-2",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     }
   },

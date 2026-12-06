@@ -25,6 +25,7 @@
 
   /* Motion */
   --wagner-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wagner-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --wagner-slow: 650ms;
   --wagner-fast: 180ms;
 }
@@ -271,9 +272,16 @@ h6, .h6.h6, .text-block.h6 > *, .text-block.h6 :is(h1, h2, h3, h4, h5, h6) {
   @supports (animation-timeline: view()) {
     .wagner-grind,
     .wagner-grind-line {
-      animation: wagner-grind-in linear both;
+      animation: wagner-grind-in var(--wagner-ease-in-out, ease-in-out) both;
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
+    }
+    /* Bands already on screen at load (top-of-page heroes) are past the view()
+       range above and would show fully drawn. This modifier ties the same eased
+       wipe to page scroll instead: empty at the top, drawn by 35vh of scroll. */
+    .wagner-grind--above-fold {
+      animation-timeline: scroll(root);
+      animation-range: 0 35vh;
     }
     @keyframes wagner-grind-in {
       from { clip-path: inset(0 100% 0 0); }

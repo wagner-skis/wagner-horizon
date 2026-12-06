@@ -26,11 +26,11 @@
     },
     "next_story": {
       "type": "custom-next-story",
-      "settings": { "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "color_scheme": "scheme-2", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "newsletter": {
       "type": "custom-newsletter",
-      "settings": { "eyebrow": "The Dispatch", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "The Dispatch", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
     }
   },
   "order": ["article_header", "section", "next_story", "newsletter"]

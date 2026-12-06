@@ -43,8 +43,8 @@
         "info_3_phone_url": "",
         "info_3_text": "",
         "color_scheme": "scheme-2",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     },
     "sticky": {
@@ -103,8 +103,8 @@
         "heading": "Custom is not just for experts. It is for you.",
         "intro": "A ski is a set of choices about length, width, shape, flex and stiffness. Off the shelf, someone made them for an average skier. Here, they are made for you.",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 140,
+        "padding-block-end": 140
       }
     },
     "compare": {
@@ -182,8 +182,8 @@
         "off_label": "Off the shelf",
         "custom_label": "Wagner Custom Skis",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 80,
+        "padding-block-end": 80
       }
     },
     "process": {
@@ -201,8 +201,8 @@
         "eyebrow": "The walkthrough",
         "heading": "Seven steps. Every one has a name on it.",
         "color_scheme": "scheme-2",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     },
     "layers": {
@@ -230,8 +230,8 @@
         "intro": "",
         "variant": "all",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     },
     "packages": {
@@ -334,8 +334,8 @@
         "upgrades_label": "What each upgrade does",
         "anchor": "packages",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 140,
+        "padding-block-end": 60
       }
     },
     "promise": {
@@ -376,8 +376,8 @@
         "heading": "More fun on the hill. Guaranteed.",
         "body": "<p>More balance, control, versatility, comfort and ease than any ski off a shelf. If your skis don't deliver, your ski designer makes it right: [GUARANTEE TERMS FROM WAGNER].</p>",
         "color_scheme": "scheme-1",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 84,
+        "padding-block-end": 84
       }
     },
     "quote": {
@@ -450,8 +450,8 @@
         "promo_link_label": "How custom graphics work",
         "promo_link_url": "#",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 160,
+        "padding-block-end": 160
       }
     },
     "faq": {
@@ -574,8 +574,8 @@
         "links_label": "Go deeper:",
         "links": "<p><a href=\"/pages/factory-tour\">Tour the factory</a> · <a href=\"/blogs/journal\">Design your graphic like a pro</a> · <a href=\"/blogs/journal\">The Ski Buyer's Guide</a> · <a href=\"#\">FAQs</a> · <a href=\"#\">Our Guarantee</a> · <a href=\"#\">Media and Testimonials</a></p>",
         "color_scheme": "scheme-1",
-        "padding-block-start": 0,
-        "padding-block-end": 24
+        "padding-block-start": 80,
+        "padding-block-end": 104
       }
     }
   },

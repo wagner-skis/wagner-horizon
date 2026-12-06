@@ -2,39 +2,39 @@
   "sections": {
     "masthead": {
       "type": "custom-journal-masthead",
-      "settings": { "season": "Winter 2026/27 · Telluride, Colorado", "intro": "<p>Notes from the bench, the skin track and the chairlift.</p>", "count_label": "stories", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "season": "Winter 2026/27 · Telluride, Colorado", "intro": "<p>Notes from the bench, the skin track and the chairlift.</p>", "count_label": "stories", "color_scheme": "scheme-1", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "desk_header": {
       "type": "custom-journal-desk-header",
-      "settings": { "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "color_scheme": "scheme-1", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "cover": {
       "type": "custom-journal-cover",
-      "settings": { "issue_count": 6, "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "issue_count": 6, "color_scheme": "scheme-1", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "guide": {
       "type": "custom-journal-guide",
-      "settings": { "eyebrow": "From the Workshop · A course in six parts", "heading": "The Ski Buyer's Guide. Everything a ski designer knows, in six reads.", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "From the Workshop · A course in six parts", "heading": "The Ski Buyer's Guide. Everything a ski designer knows, in six reads.", "color_scheme": "scheme-2", "padding-block-start": 96, "padding-block-end": 96 }
     },
     "artists": {
       "type": "custom-journal-artists",
-      "settings": { "eyebrow": "From Topsheets · The Artist Series", "heading": "The people behind the topsheets.", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "From Topsheets · The Artist Series", "heading": "The people behind the topsheets.", "color_scheme": "scheme-1", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "podcast": {
       "type": "custom-journal-podcast",
-      "settings": { "eyebrow": "The podcast · Season 8", "heading": "Next Level Skiing", "intro": "Coaches, guides and pros on how to ski better, train smarter and keep loving it. Audio plays from the podcast host [CONFIRM].", "now_label": "Now playing", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "The podcast · Season 8", "heading": "Next Level Skiing", "intro": "Coaches, guides and pros on how to ski better, train smarter and keep loving it. Audio plays from the podcast host [CONFIRM].", "now_label": "Now playing", "padding-block-start": 64, "padding-block-end": 64 }
     },
     "outthere": {
       "type": "custom-journal-outthere",
-      "settings": { "heading": "Out there.", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "heading": "Out there.", "color_scheme": "scheme-1", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "archive": {
       "type": "custom-journal-archive",
-      "settings": { "eyebrow": "", "heading": "The archive.", "search_placeholder": "Title or topic", "empty_label": "Nothing matches. Try another desk, or ask a ski designer: they have read all of it.", "color_scheme": "scheme-1", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "", "heading": "The archive.", "search_placeholder": "Title or topic", "empty_label": "Nothing matches. Try another desk, or ask a ski designer: they have read all of it.", "color_scheme": "scheme-1", "padding-block-start": 104, "padding-block-end": 104 }
     },
     "newsletter": {
       "type": "custom-newsletter",
-      "settings": { "eyebrow": "The Dispatch · Once a month from Telluride", "heading": "The best of the Journal, in your inbox.", "body": "<p>New stories, new episodes, new topsheets, and what came off the press this month. No sales blasts.</p>", "placeholder": "you@example.com", "button_label": "Get the Dispatch", "color_scheme": "scheme-2", "padding-block-start": 0, "padding-block-end": 0 }
+      "settings": { "eyebrow": "The Dispatch · Once a month from Telluride", "heading": "The best of the Journal, in your inbox.", "body": "<p>New stories, new episodes, new topsheets, and what came off the press this month. No sales blasts.</p>", "placeholder": "you@example.com", "button_label": "Get the Dispatch", "color_scheme": "scheme-2", "padding-block-start": 24, "padding-block-end": 24 }
     }
   },
   "order": ["masthead", "desk_header", "cover", "guide", "artists", "podcast", "outthere", "archive", "newsletter"]

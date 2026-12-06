@@ -41,7 +41,7 @@
 
 {% stylesheet %}
   .press { background-color: var(--color-background); color: var(--color-foreground); }
-  .press__inner { padding-block: var(--padding-lg, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.4rem, 3.5vw, 3rem); }
+  .press__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.4rem, 3.5vw, 3rem); }
   .press__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin: 0; }
   .press__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.2rem, 3.3vw, 3rem); }
   .press__item { display: inline-flex; align-items: center; }
@@ -65,8 +65,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16 }
   ],
   "presets": [ { "name": "Wagner press strip", "category": "Wagner" } ]
 }

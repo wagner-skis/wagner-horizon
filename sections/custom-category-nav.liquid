@@ -90,7 +90,7 @@
 
 {% stylesheet %}
   .custom-catnav { background-color: var(--color-background); color: var(--color-foreground); }
-  .custom-catnav__inner { display: flex; flex-direction: column; gap: var(--gap-md, 1rem); padding-block: clamp(1.25rem, 3vw, 2rem); }
+  .custom-catnav__inner { display: flex; flex-direction: column; gap: var(--gap-md, 1rem); }
 
   .custom-catnav__crumb {
     display: flex; gap: 0.5em; align-items: center;
@@ -158,8 +158,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 32 }
   ],
   "presets": [ { "name": "Wagner category nav", "category": "Wagner" } ]
 }

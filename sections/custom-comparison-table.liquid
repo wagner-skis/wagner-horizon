@@ -40,7 +40,6 @@
 
 {% stylesheet %}
   .ctable { background-color: var(--color-background); color: var(--color-foreground); }
-  .ctable__inner { padding-block: clamp(2rem, 6vw, 5rem); }
   .ctable__heading { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4.79vw, 3.75rem); line-height: 1; }
   .ctable__heading em { font-style: italic; }
   .ctable__table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
@@ -76,8 +75,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80 }
   ],
   "blocks": [
     { "type": "row", "name": "Row", "settings": [

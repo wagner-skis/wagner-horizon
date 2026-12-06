@@ -116,7 +116,7 @@
 
 {% stylesheet %}
   .jguide { position: relative; background-color: var(--color-background); color: var(--color-foreground); }
-  .jguide__inner { padding-block: clamp(3rem, 6vw, 6rem); display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vw, 3.5rem); }
+  .jguide__inner { display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vw, 3.5rem); }
   .jguide__top { display: grid; gap: var(--gap-lg, 1.5rem); align-items: end; grid-template-columns: 1fr; }
   @media (min-width: 990px) { .jguide__top { grid-template-columns: 1fr 380px; } }
   .jguide__eyebrow { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.82; margin: 0; }
@@ -161,8 +161,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96 }
   ],
   "presets": [ { "name": "Wagner journal guide", "category": "Wagner" } ]
 }

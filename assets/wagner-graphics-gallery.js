@@ -148,7 +148,7 @@ class GraphicsGallery extends Component {
           <p class="mono gg-hero-note">NOT SOLD SEPARATELY · APPLIED WHEN WE BUILD YOUR SKIS</p>
         </div>
       </div>
-      <div aria-hidden="true" class="gg-grind wagner-grind wagner-grind--night"></div>
+      <div aria-hidden="true" class="gg-grind wagner-grind wagner-grind--night wagner-grind--above-fold"></div>
       <div aria-hidden="true" class="gg-glint wagner-grind-glint"></div>
     </section>`;
   }

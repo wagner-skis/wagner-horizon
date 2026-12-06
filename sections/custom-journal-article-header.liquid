@@ -14,7 +14,7 @@
   assign photo_credit = a.metafields.journal.photo_credit.value
 -%}
 
-<div class="color-{{ s.color_scheme }} jahead">
+<div class="color-{{ s.color_scheme }} jahead spacing-style" style="{% render 'spacing-style', settings: s %}">
   <header class="jahead__hero{% unless a.image %} jahead__hero--flat{% endunless %}">
     {%- if a.image -%}
       {{ a.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2000, 2400', class: 'jahead__img', alt: a.title }}
@@ -65,7 +65,10 @@
   "settings": [
     { "type": "paragraph", "content": "The dark journal article masthead. Reads the article's featured image, title, first tag, journal.dek, journal.series and journal.photo_credit." },
     { "type": "header", "content": "Colors" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 }
   ],
   "presets": [ { "name": "Wagner article header", "category": "Wagner" } ]
 }

@@ -35,7 +35,6 @@
 
 {% stylesheet %}
   .pband { background-color: var(--color-background); color: var(--color-foreground); }
-  .pband__inner { padding-block: clamp(1.5rem, 4.17vw, 3.75rem); }
   .pband__panel {
     display: grid;
     gap: clamp(1.625rem, 4.44vw, 4rem);
@@ -72,8 +71,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60 }
   ],
   "blocks": [
     { "type": "proof", "name": "Proof card", "settings": [

@@ -6,7 +6,7 @@
   demo-only (sg-*); the real foundations live in wagner-brand.css + settings.
 {%- endcomment -%}
 
-<div class="sg color-scheme-1">
+<div class="sg color-scheme-1 spacing-style" style="{% render 'spacing-style', settings: section.settings %}">
   <div class="sg-wrap">
 
     <header class="sg-block wagner-rise">
@@ -161,7 +161,6 @@
   .sg {
     background: var(--color-background, var(--wagner-paper));
     color: var(--color-foreground, var(--wagner-ink));
-    padding-block: clamp(2.5rem, 6vw, 5rem);
   }
   .sg-wrap {
     max-width: 1440px;
@@ -283,7 +282,11 @@
     "groups": ["header", "footer"]
   },
   "class": "custom-style-guide-section",
-  "settings": [],
+  "settings": [
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80 }
+  ],
   "presets": [
     {
       "name": "Style guide",

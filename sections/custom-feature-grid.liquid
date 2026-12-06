@@ -54,7 +54,7 @@
 
 {% stylesheet %}
   .feature-grid { background-color: var(--color-background); color: var(--color-foreground); }
-  .feature-grid__inner { padding-block: var(--padding-2xl, 3rem); display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
+  .feature-grid__inner { display: flex; flex-direction: column; gap: var(--gap-lg, 1.5rem); }
   .feature-grid__heading { font-family: var(--font-heading--family); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; margin: 0.25rem 0 0; }
   .feature-grid__intro { max-width: 46rem; line-height: 1.6; }
   .feature-grid__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-lg, 1.5rem); grid-template-columns: 1fr; }
@@ -89,8 +89,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24 }
   ],
   "blocks": [
     { "type": "card", "name": "Card", "settings": [

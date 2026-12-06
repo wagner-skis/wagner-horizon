@@ -8,8 +8,8 @@
         "file_url": "/pages/ski-file",
         "start_url": "/pages/skierdna",
         "color_scheme": "scheme-1",
-        "padding-block-start": 40,
-        "padding-block-end": 80
+        "padding-block-start": 144,
+        "padding-block-end": 184
       }
     }
   },

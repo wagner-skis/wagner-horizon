@@ -15,8 +15,8 @@
         "heading": "Good to know",
         "topic": "custom",
         "color_scheme": "scheme-2",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     }
   },

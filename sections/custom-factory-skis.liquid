@@ -17,7 +17,8 @@
 {%- capture build_urls_json -%}{ {%- assign sep = '' -%}{%- for p in fcol.products -%}{%- assign fnum = p.title | split: ':' | first | split: ' ' | last -%}{{ sep }}{{ fnum | json }}:{{ p.url | json }}{%- assign sep = ',' -%}{%- endfor -%} }{%- endcapture -%}
 
 <factory-skis
-  class="color-{{ s.color_scheme }} fskis"
+  class="color-{{ s.color_scheme }} fskis spacing-style"
+  style="{% render 'spacing-style', settings: s %}"
   data-start="{{ s.start_index | default: 1 }}"
   data-build-url="{{ fcol_url }}"
   data-build-urls='{{ build_urls_json }}'
@@ -42,7 +43,7 @@
       </div>
     </div>
     {%- if s.show_grind -%}
-      <div aria-hidden="true" class="fskis-hero__grind wagner-grind wagner-grind--night"></div>
+      <div aria-hidden="true" class="fskis-hero__grind wagner-grind wagner-grind--night wagner-grind--above-fold"></div>
       {%- if s.grind_glint -%}<div aria-hidden="true" class="wagner-grind-glint" style="position:absolute;left:{{ s.glint_position | default: 38 }}%;bottom:0;width:12px;height:32px;z-index:2"></div>{%- endif -%}
     {%- endif -%}
   </section>
@@ -91,6 +92,7 @@
 </factory-skis>
 
 {% stylesheet %}
+  .fskis { display: block; }
   .fskis .mono { font-family: 'Fragment Mono', ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
   .fskis .serif { font-family: var(--font-heading--family); font-weight: 400; }
   .fskis .fs-ski { transition: d 650ms var(--wagner-ease, cubic-bezier(0.2, 0.7, 0.2, 1)); }
@@ -159,7 +161,7 @@
   .fs-dot__cat { display: block; margin-top: 4px; font-size: 0.531rem; letter-spacing: 0.1em; }
 
   /* S4 compare */
-  .fskis-compare { padding-block: clamp(1.8125rem, 5vw, 4.5rem) clamp(1rem, 2.78vw, 2.5rem); }
+  .fskis-compare { padding-block-start: clamp(1.8125rem, 5vw, 4.5rem); }
   .fskis-compare__h2 { margin-bottom: 32px; }
   .fskis-cmp { font-size: 0.9375rem; }
   .fskis-cmp .fs-cmp__row { display: grid; grid-template-columns: 15% repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--wagner-line, #d5d9db); }
@@ -224,8 +226,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40 }
   ],
   "presets": [ { "name": "Wagner factory skis", "category": "Wagner" } ]
 }

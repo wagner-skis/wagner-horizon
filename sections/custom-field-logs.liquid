@@ -91,7 +91,7 @@
 {% stylesheet %}
   .flogs { background-color: var(--color-background); color: var(--color-foreground); }
   .flogs__grind { height: 24px; opacity: 0.7; }
-  .flogs__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: grid; gap: var(--gap-xl, 2.5rem); grid-template-columns: 1fr; align-items: start; }
+  .flogs__inner { display: grid; gap: var(--gap-xl, 2.5rem); grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 990px) { .flogs__inner { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } }
   .flogs__bar { display: flex; justify-content: space-between; align-items: baseline; margin-block-end: 1rem; gap: 1rem; }
   .flogs__kicker { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.82; margin: 0; }
@@ -132,8 +132,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner field logs", "category": "Wagner" } ]
 }

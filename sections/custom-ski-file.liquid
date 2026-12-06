@@ -151,7 +151,7 @@
 
 {% stylesheet %}
   .skifile { background-color: var(--color-background); color: var(--color-foreground); }
-  .skifile__inner { padding-block: clamp(3rem, 6vw, 6.5rem); display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
+  .skifile__inner { display: flex; flex-direction: column; gap: var(--gap-xl, 2.5rem); }
   .skifile__account { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block-end: var(--padding-sm, 0.75rem); border-block-end: var(--style-border-width, 1px) solid var(--color-border); font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .skifile__account-label { opacity: 0.6; }
   .skifile__account-name { font-weight: 500; }
@@ -221,8 +221,8 @@
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
-    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 104 }
   ],
   "presets": [ { "name": "Wagner ski file", "category": "Wagner" } ]
 }

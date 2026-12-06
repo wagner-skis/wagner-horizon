@@ -60,7 +60,7 @@
   import '@theme/wagner-graphics-gallery';
 </script>
 
-<div class="color-{{ s.color_scheme }} gg-section">
+<div class="color-{{ s.color_scheme }} gg-section spacing-style" style="{% render 'spacing-style', settings: s %}">
   <graphics-gallery class="gg">
     <div class="gg__boot" data-gg-boot>
       <section class="gg-hero">
@@ -230,7 +230,10 @@
     { "type": "textarea", "id": "series_blurb_5", "label": "Blurb", "default": "Graphics made for other skiers. For inspiration: your ski designer can make yours." },
     { "type": "checkbox", "id": "series_inspo_5", "label": "Inspiration only", "default": true },
     { "type": "header", "content": "Colors" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 }
   ],
   "presets": [ { "name": "Wagner graphics gallery", "category": "Wagner" } ]
 }
