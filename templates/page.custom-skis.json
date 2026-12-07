@@ -200,6 +200,10 @@
         ],
         "eyebrow": "The walkthrough",
         "heading": "Seven steps. Every one has a name on it.",
+        "carousel_on_mobile": true,
+        "icons_style": "arrow",
+        "icons_shape": "circle",
+        "pagination": "none",
         "color_scheme": "scheme-2",
         "padding-block-start": 48,
         "padding-block-end": 48
