@@ -6,7 +6,7 @@ import { Component } from '@theme/component';
  * Grid-first gallery with a detail overlay over the same page (board `isGrid` /
  * `isDetail`). Series chips with live counts, name/artist/colorway search, +24
  * paging, empty state, breadcrumb + prev/next pager, colorway swatches, a "More
- * from {series}" rail, `?graphic=`/`?colorway=` deep links, and inspo-series
+ * from {series}" rail, `?series=`/`?graphic=`/`?colorway=` deep links, and inspo-series
  * (Custom Graphics) gating of the Factory CTA.
  *
  * Graphics are Shopify products from up to five series collections (a product's
@@ -45,9 +45,15 @@ class GraphicsGallery extends Component {
       });
     });
 
-    // Deep link ?graphic=<handle>[&colorway=<title>]
+    // Deep links: ?series=<collection handle> filters the grid;
+    // ?graphic=<handle>[&colorway=<title>] opens a graphic's detail.
     try {
       const params = new URLSearchParams(window.location.search);
+      const seriesHandle = params.get('series');
+      if (seriesHandle) {
+        const si = (this.#data.series || []).findIndex((s) => s.handle === seriesHandle);
+        if (si >= 0) this.state.series = si;
+      }
       const wanted = params.get('graphic');
       if (wanted) {
         const idx = this.#items.findIndex((x) => x.handle === wanted);

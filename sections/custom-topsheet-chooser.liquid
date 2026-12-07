@@ -4,10 +4,21 @@
   a grid of topsheet figures (portrait image, serif title, mono price badge),
   then a dark promo bar for the one-off custom graphic. Figures are blocks.
   Safe with no blocks (renders head + promo bar).
+
+  Each figure can reference a graphics collection. When set, the figure links
+  to the graphics gallery (the corner link URL, default /collections/graphics)
+  filtered to that series via ?series=<handle>, and falls back to the
+  collection's title and image. Title and price badge stay editable text; an
+  explicit block link overrides the filtered link.
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
+  assign gallery_url = s.link_url | default: '/collections/graphics'
+  assign series_joiner = '?'
+  if gallery_url contains '?'
+    assign series_joiner = '&'
+  endif
 -%}
 
 <div class="color-{{ s.color_scheme }} tschoose spacing-style" style="{% render 'spacing-style', settings: s %}">
@@ -22,19 +33,36 @@
     {%- if section.blocks.size > 0 -%}
       <div class="tschoose__grid">
         {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
+          {%- liquid
+            assign b = block.settings
+            assign col = b.collection
+            assign fig_title = b.title
+            assign fig_image = b.image
+            assign fig_url = b.link_url
+            if col != blank
+              if fig_title == blank
+                assign fig_title = col.title
+              endif
+              if fig_image == blank
+                assign fig_image = col.featured_image | default: col.products.first.featured_image
+              endif
+              if fig_url == blank
+                assign fig_url = gallery_url | append: series_joiner | append: 'series=' | append: col.handle
+              endif
+            endif
+          -%}
           <figure class="tschoose__fig" {{ block.shopify_attributes }}>
-            {%- if b.link_url != blank -%}<a class="tschoose__figlink" href="{{ b.link_url }}">{%- endif -%}
-            {%- if b.image != blank -%}
-              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 320px, 90vw', widths: '300, 450, 600, 900', class: 'tschoose__img', alt: b.title }}
+            {%- if fig_url != blank -%}<a class="tschoose__figlink" href="{{ fig_url }}">{%- endif -%}
+            {%- if fig_image != blank -%}
+              {{ fig_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 320px, 90vw', widths: '300, 450, 600, 900', class: 'tschoose__img', alt: fig_title }}
             {%- else -%}
-              <span class="tschoose__img tschoose__img--empty" role="img" aria-label="{{ b.title | escape }}"></span>
+              <span class="tschoose__img tschoose__img--empty" role="img" aria-label="{{ fig_title | strip_html | escape }}"></span>
             {%- endif -%}
             <figcaption class="tschoose__cap">
-              {%- if b.title != blank -%}{{ b.title }}{%- endif -%}
+              {%- if fig_title != blank -%}{{ fig_title }}{%- endif -%}
               {%- if b.badge != blank -%}<span class="tschoose__badge">{{ b.badge }}</span>{%- endif -%}
             </figcaption>
-            {%- if b.link_url != blank -%}</a>{%- endif -%}
+            {%- if fig_url != blank -%}</a>{%- endif -%}
           </figure>
         {%- endfor -%}
       </div>
@@ -82,7 +110,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your <em>topsheet</em>" },
     { "type": "text", "id": "link_label", "label": "Corner link label", "default": "See every graphic" },
-    { "type": "url", "id": "link_url", "label": "Corner link" },
+    { "type": "url", "id": "link_url", "label": "Corner link", "info": "Graphics gallery page. Topsheets with a collection link here, filtered to that series. Defaults to /collections/graphics" },
     { "type": "header", "content": "Custom-graphic promo bar" },
     { "type": "text", "id": "promo_text", "label": "Promo text", "info": "Use <em> for italic emphasis", "default": "Or make it yours. <em>A one-off graphic, designed with our in-house designers.</em>" },
     { "type": "text", "id": "promo_price", "label": "Promo price", "default": "+$500" },
@@ -96,10 +124,11 @@
   ],
   "blocks": [
     { "type": "topsheet", "name": "Topsheet", "settings": [
-      { "type": "image_picker", "id": "image", "label": "Image (portrait 3:4)" },
-      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "collection", "id": "collection", "label": "Graphics collection", "info": "Links to the graphics gallery filtered to this series. The collection must also be one of the gallery's series." },
+      { "type": "image_picker", "id": "image", "label": "Image (portrait 3:4)", "info": "Defaults to the collection image" },
+      { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title" },
       { "type": "text", "id": "badge", "label": "Price badge" },
-      { "type": "url", "id": "link_url", "label": "Link" }
+      { "type": "url", "id": "link_url", "label": "Link override", "info": "Leave blank to use the filtered gallery link" }
     ] }
   ],
   "presets": [ { "name": "Wagner topsheet chooser", "category": "Wagner", "blocks": [ { "type": "topsheet" }, { "type": "topsheet" }, { "type": "topsheet" }, { "type": "topsheet" } ] } ]

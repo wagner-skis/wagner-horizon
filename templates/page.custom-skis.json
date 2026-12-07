@@ -409,6 +409,7 @@
         "t1": {
           "type": "topsheet",
           "settings": {
+            "collection": "house-graphics",
             "title": "House graphics",
             "badge": "Included",
             "link_url": ""
@@ -417,6 +418,7 @@
         "t2": {
           "type": "topsheet",
           "settings": {
+            "collection": "artist-series",
             "title": "Artist Series",
             "badge": "+$300",
             "link_url": ""
@@ -425,6 +427,7 @@
         "t3": {
           "type": "topsheet",
           "settings": {
+            "collection": "james-niehues-collection",
             "title": "James Niehues Collection",
             "badge": "+$300",
             "link_url": ""

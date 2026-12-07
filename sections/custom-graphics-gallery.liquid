@@ -33,7 +33,7 @@
     {%- assign factory_ok = false -%}
     {%- if avail contains 'Factory' -%}{%- assign factory_ok = true -%}{%- endif -%}
     {%- unless ser_first %},{% endunless -%}{%- assign ser_first = false -%}
-    {"title": {{ s[tkey] | default: col.title | json }}, "availableOn": {{ avail | json }}, "blurb": {{ s[bkey] | json }}, "inspo": {{ s[ikey] | json }}, "factoryOk": {{ factory_ok | json }}, "items": [
+    {"handle": {{ col.handle | json }}, "title": {{ s[tkey] | default: col.title | json }}, "availableOn": {{ avail | json }}, "blurb": {{ s[bkey] | json }}, "inspo": {{ s[ikey] | json }}, "factoryOk": {{ factory_ok | json }}, "items": [
     {%- assign item_first = true -%}
     {%- for p in col.products -%}
       {%- if p.available -%}
