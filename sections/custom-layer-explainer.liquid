@@ -8,6 +8,11 @@
   material_library has no included_in field (AUDIT-DECISIONS #7), so every entry
   is listed. Factory Skis' standard/FLOW split is handled on that page.
 
+  Optional mobile carousel (`carousel_on_mobile`): below 750px the stack becomes
+  a Horizon slideshow (snippets/slideshow + slideshow-controls) of stacked
+  cards, 1.2 visible, with optional arrows and pagination dots. Desktop keeps
+  the list. Same pattern as custom-process-walkthrough.
+
   @data material_library metaobjects (shop.metaobjects.material_library)
 {%- endcomment -%}
 
@@ -29,7 +34,7 @@
         {%- if s.intro != blank -%}<div class="layer-explainer__intro">{{ s.intro }}</div>{%- endif -%}
       </div>
 
-      <ol class="layer-explainer__stack" role="list">
+      <ol class="layer-explainer__stack{% if s.carousel_on_mobile %} hidden--mobile{% endif %}" role="list">
         {%- for m in materials -%}
           {%- assign role = m.category.value | default: m.sub_category.value -%}
           <li class="layer-explainer__layer">
@@ -48,6 +53,62 @@
           </li>
         {%- endfor -%}
       </ol>
+
+      {%- if s.carousel_on_mobile -%}
+        {%- liquid
+          assign show_arrows = false
+          if s.icons_style != 'none'
+            assign show_arrows = true
+          endif
+
+          assign controls = ''
+          if shown > 1
+            if show_arrows or s.pagination == 'dots'
+              assign controls_class = 'layer-explainer__controls'
+              if s.pagination != 'dots'
+                assign controls_class = controls_class | append: ' layer-explainer__controls--no-dots'
+              endif
+              capture controls
+                render 'slideshow-controls', style: 'dots', item_count: shown, show_arrows: show_arrows, arrows_on_media: false, controls_on_media: false, pagination_position: 'center', icon_style: s.icons_style, shape: s.icons_shape, class: controls_class
+              endcapture
+            endif
+          endif
+        -%}
+        {%- capture slides -%}
+          {%- for m in materials -%}
+            {%- assign role = m.category.value | default: m.sub_category.value -%}
+            {%- capture slide_children -%}
+              <div class="layer-explainer__card">
+                {%- if m.image.value != blank -%}
+                  <div class="layer-explainer__card-media">
+                    {{ m.image.value | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '85vw', widths: '320, 480, 640', alt: m.name.value }}
+                  </div>
+                {%- endif -%}
+                <div class="layer-explainer__text">
+                  <p class="layer-explainer__name">
+                    {{ m.name.value }}
+                    {%- if role != blank -%}<span class="layer-explainer__role">{{ role }}</span>{%- endif -%}
+                  </p>
+                  {%- if m.description.value != blank -%}<div class="layer-explainer__desc rte">{{ m.description | metafield_tag }}</div>{%- endif -%}
+                </div>
+              </div>
+            {%- endcapture -%}
+            {%- render 'slideshow-slide', index: forloop.index0, children: slide_children, class: 'layer-explainer__slide' -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        <div class="layer-explainer__carousel hidden--desktop">
+          {%- render 'slideshow',
+            ref: 'layerCarousel',
+            slides: slides,
+            slide_count: shown,
+            controls: controls,
+            infinite: false,
+            initial_slide: 0,
+            auto_hide_controls: false,
+            slideshow_gutters: 'start end'
+          -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -72,6 +133,37 @@
   .layer-explainer__desc { margin: 0; line-height: 1.5; max-width: 60ch; opacity: 0.9; }
   .layer-explainer__desc > :first-child { margin-top: 0; }
   .layer-explainer__desc > :last-child { margin-bottom: 0; }
+
+  /* Mobile carousel — 1.2 cards visible, first card aligned to the page gutter,
+     the peek runs to the viewport edge. Gutter matches wagner-brand .page-width. */
+  .layer-explainer__carousel {
+    --layer-gutter: clamp(1.25rem, 3.33vw, 3rem);
+    --layer-slide-gap: var(--gap-md, 1rem);
+    --gutter-slide-width: var(--layer-gutter);
+    container-type: inline-size;
+    margin-inline: calc(var(--layer-gutter) * -1);
+    min-width: 0;
+  }
+  .layer-explainer__carousel slideshow-slides { gap: var(--layer-slide-gap); }
+  .layer-explainer__carousel .layer-explainer__slide {
+    width: calc((100cqw - var(--layer-gutter) - var(--layer-slide-gap)) / 1.2);
+    scroll-snap-align: start;
+    border-radius: 0;
+  }
+  .layer-explainer__card {
+    display: flex; flex-direction: column; gap: var(--gap-sm, 0.75rem);
+    height: 100%;
+    padding-block-start: var(--padding-md, 1rem);
+    border-block-start: var(--style-border-width, 1px) solid var(--color-border);
+  }
+  .layer-explainer__card-media { aspect-ratio: 4 / 3; overflow: hidden; background: rgb(var(--color-foreground-rgb) / 0.04); }
+  .layer-explainer__card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .layer-explainer__carousel .layer-explainer__controls {
+    margin-block-start: var(--margin-md, 1rem);
+    padding-inline: var(--layer-gutter);
+    mix-blend-mode: normal;
+  }
+  .layer-explainer__controls--no-dots .slideshow-controls__dots { display: none; }
 {% endstylesheet %}
 
 {% schema %}
@@ -90,6 +182,39 @@
       { "value": "standard", "label": "Standard build" },
       { "value": "flow", "label": "FLOW build" } ], "default": "all" },
     { "type": "paragraph", "content": "Reads the material metaobjects. Nothing renders until they exist." },
+    { "type": "header", "content": "t:content.carousel" },
+    { "type": "checkbox", "id": "carousel_on_mobile", "label": "t:settings.carousel_on_mobile", "default": false },
+    {
+      "type": "select", "id": "icons_style", "label": "t:settings.icon",
+      "options": [
+        { "value": "arrow", "label": "t:options.arrows" },
+        { "value": "chevron", "label": "t:options.chevrons" },
+        { "value": "arrows_large", "label": "t:options.arrows_large" },
+        { "value": "chevron_large", "label": "t:options.chevron_large" },
+        { "value": "none", "label": "t:options.none" }
+      ],
+      "default": "arrow",
+      "visible_if": "{{ section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select", "id": "icons_shape", "label": "t:settings.icon_background",
+      "options": [
+        { "value": "none", "label": "t:options.none" },
+        { "value": "circle", "label": "t:options.circle" },
+        { "value": "square", "label": "t:options.square" }
+      ],
+      "default": "none",
+      "visible_if": "{{ section.settings.carousel_on_mobile and section.settings.icons_style != 'none' }}"
+    },
+    {
+      "type": "select", "id": "pagination", "label": "t:settings.pagination",
+      "options": [
+        { "value": "dots", "label": "t:options.dots" },
+        { "value": "none", "label": "t:options.none" }
+      ],
+      "default": "dots",
+      "visible_if": "{{ section.settings.carousel_on_mobile }}"
+    },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
