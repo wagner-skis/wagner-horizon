@@ -233,6 +233,10 @@
         "heading": "Every layer and every line is a decision about you.",
         "intro": "",
         "variant": "all",
+        "carousel_on_mobile": true,
+        "icons_style": "arrow",
+        "icons_shape": "circle",
+        "pagination": "none",
         "color_scheme": "scheme-1",
         "padding-block-start": 24,
         "padding-block-end": 24
