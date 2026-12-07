@@ -1,26 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "custom-page-hero",
       "settings": {
+        "image": "shopify://shop_images/Chris_press_square.jpg",
+        "night": true,
+        "overlay": true,
+        "overlay_opacity": 60,
+        "height": "medium",
         "eyebrow": "The Factory · At the base of the lifts, Telluride Ski Resort",
         "title_line_1": "Made where",
         "title_line_2": "it snows.",
         "intro": "<p>Pete Wagner started building skis in a converted gas station in 2006, bringing what he had learned designing custom golf clubs. Every pair is now built in our own factory at the base of the lifts at Telluride Ski Resort.</p>",
+        "intro_position": "below",
+        "price_line": "",
+        "price_link_label": "",
+        "price_link_url": "",
         "title_size": "display",
         "show_grind_band": true,
-        "night": true,
-        "height": "medium",
-        "color_scheme": "scheme-6"
+        "grind_bottom": false,
+        "grind_glint": true,
+        "glint_position": 62,
+        "button_1_label": "",
+        "button_1_url": "",
+        "button_2_label": "",
+        "button_2_url": "",
+        "info_1_label": "",
+        "info_1_text": "",
+        "info_2_label": "",
+        "info_2_text": "",
+        "info_3_label": "",
+        "info_3_phone_label": "",
+        "info_3_phone_url": "",
+        "info_3_text": "",
+        "color_scheme": "scheme-6",
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     },
     "story": {
       "type": "custom-factory-story",
       "settings": {
+        "pair_image_1": "shopify://shop_images/Blog_InlineImage_10.15_2.jpg",
+        "pair_alt_1": "Hand-finishing a ski at the bench",
+        "pair_image_2": "shopify://shop_images/New_scott.jpg",
+        "pair_alt_2": "A builder at work in the Wagner factory",
+        "prov_label": "Provenance",
+        "prov_heading": "Every pair carries a name, a number and a file we keep.",
+        "prov_title_1": "Your ski designer",
+        "prov_body_1": "One person designs your skis and talks you through the proposal. You talk to them, not a queue.",
+        "prov_title_2": "The number",
+        "prov_body_2": "Each commission is numbered and recorded with its full specification.",
+        "prov_title_3": "The file",
+        "prov_body_3": "Your next pair starts from this one. Tell us what changed in your skiing; we redraw from there.",
+        "stages_eyebrow": "From your fitting to your door",
+        "stages_heading": "Every stage has a name on it.",
+        "stage_kicker_1": "I · Designed",
+        "stage_name_1": "Your ski designer",
+        "stage_body_1": "[NAME] works from your Skier DNA and your call, then sends your proposal.",
+        "stage_alt_1": "[SKI DESIGNER PORTRAIT]",
+        "stage_kicker_2": "II · Laid up and pressed",
+        "stage_name_2": "[NAME]",
+        "stage_body_2": "Core, laminates and base, laid up and pressed in the factory. [CONFIRM STAGE]",
+        "stage_alt_2": "A builder at work in the Wagner factory",
+        "stage_kicker_3": "III · Finished by hand",
+        "stage_name_3": "[NAME]",
+        "stage_body_3": "Edges, base and finish, by hand at the bench. [CONFIRM STAGE]",
+        "stage_alt_3": "Hand-finishing a ski at the bench",
+        "stage_kicker_4": "IV · Photographed and sent",
+        "stage_name_4": "[NAME]",
+        "stage_body_4": "Your pair is photographed the day it is finished, then shipped or collected at the factory.",
+        "stage_alt_4": "A Wagner builder holding a finished pair in the factory",
+        "team_image": "shopify://shop_images/Hurrah_Wagners_banner.jpg",
+        "team_alt": "The Wagner team outside a cabin in the snow with their skis and boards",
+        "team_kicker": "The team",
+        "team_caption": "A handful of skiers and snowboarders, building skis.",
+        "team_grind": true,
+        "team_glint": true,
+        "team_glint_position": 70,
+        "mats_heading": "What goes inside",
+        "mats_intro": "Named as they appear on every Wagner proposal. The exact stack for each pair comes from the design app.",
+        "mat_name_1": "Sugar Maple and Aspen",
+        "mat_role_1": "The core of every ski",
+        "mat_name_2": "Fiberglass",
+        "mat_role_2": "Structural layers above and below",
+        "mat_name_3": "Carbon Fiber Torsion Box",
+        "mat_role_3": "Smooth, stable, light",
+        "mat_name_4": "CarbonWrap",
+        "mat_role_4": "Power and quick response · Silver",
+        "mat_name_5": "Aramid",
+        "mat_role_5": "[ROLE: CONFIRM]",
+        "mat_name_6": "Super Durable Base",
+        "mat_role_6": "Toughness and glide · Silver",
+        "lab_alt": "A skier in deep powder in the San Juan Mountains",
+        "lab_eyebrow": "Tested out the door",
+        "lab_heading": "The San Juans are the lab.",
+        "lab_body": "Our factory sits at the base of the lifts at Telluride Ski Resort. The people who build your skis ski this mountain.",
+        "lab_link_label": "Talk to a Ski Designer",
         "lab_link_url": "/pages/ski-designers",
-        "color_scheme": "scheme-1"
+        "lab_address": "620 Mountain Village Blvd, Unit 1B, Mountain Village, CO 81435 · Monday to Friday, 9 AM to 5 PM",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 160
       }
     }
   },
-  "order": ["hero", "story"]
+  "order": [
+    "hero",
+    "story"
+  ]
 }
