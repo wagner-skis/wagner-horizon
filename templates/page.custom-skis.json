@@ -414,6 +414,7 @@
           "type": "topsheet",
           "settings": {
             "collection": "house-graphics",
+            "image": "shopify://shop_images/3-up_Ski_Image_2025_House.jpg",
             "title": "House graphics",
             "badge": "Included",
             "link_url": ""
@@ -423,6 +424,7 @@
           "type": "topsheet",
           "settings": {
             "collection": "artist-series",
+            "image": "shopify://shop_images/3-up_Ski_Image_artist_and_niehues_JAN_8cc23976-9aeb-4fb5-a48e-ad53f0efec16.jpg",
             "title": "Artist Series",
             "badge": "+$300",
             "link_url": ""
@@ -432,6 +434,7 @@
           "type": "topsheet",
           "settings": {
             "collection": "james-niehues-collection",
+            "image": "shopify://shop_images/3-up_Niehues_NO_Text_AUG.jpg",
             "title": "James Niehues Collection",
             "badge": "+$300",
             "link_url": ""
@@ -440,6 +443,8 @@
         "t4": {
           "type": "topsheet",
           "settings": {
+            "collection": "wood-veneers",
+            "image": "shopify://shop_images/3-up_Ski_Image_woods_copy.jpg",
             "title": "Wagner Woodies",
             "badge": "+$300 · wood veneer",
             "link_url": ""
