@@ -4,6 +4,10 @@
   image and an optional CTA. Alternating image/text rows. Renders nothing until
   entries exist.
 
+  Optional mobile carousel (`carousel_on_mobile`): below 750px the rows become
+  a Horizon slideshow (snippets/slideshow + slideshow-controls) showing 1.2
+  cards, with optional arrows and pagination dots. Desktop keeps the rows.
+
   @data process_step metaobjects (shop.metaobjects.process_step)
 {%- endcomment -%}
 
@@ -25,9 +29,9 @@
         </div>
       {%- endif -%}
 
-      <ol class="process__steps" role="list">
+      {%- capture step_items -%}
         {%- for step in steps -%}
-          <li class="process__step">
+          {%- unless forloop.first -%}<!--@process/split-->{%- endunless -%}
             <div class="process__media">
               {%- if step.image.value != blank -%}
                 {{ step.image.value | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 44vw, 100vw', widths: '450, 675, 900', alt: step.title.value, class: 'process__img' }}
@@ -48,9 +52,55 @@
                 <a class="wagner-arrow-link" href="{{ step.cta_url.value | default: '#' }}">{{ step.cta_label.value }} <span aria-hidden="true">&rarr;</span></a>
               {%- endif -%}
             </div>
-          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign step_items = step_items | split: '<!--@process/split-->' -%}
+
+      <ol class="process__steps{% if s.carousel_on_mobile %} hidden--mobile{% endif %}" role="list">
+        {%- for item in step_items -%}
+          <li class="process__step">{{ item }}</li>
         {%- endfor -%}
       </ol>
+
+      {%- if s.carousel_on_mobile -%}
+        {%- liquid
+          assign show_arrows = false
+          if s.icons_style != 'none'
+            assign show_arrows = true
+          endif
+
+          assign controls = ''
+          if step_items.size > 1
+            if show_arrows or s.pagination == 'dots'
+              assign controls_class = 'process__controls'
+              if s.pagination != 'dots'
+                assign controls_class = controls_class | append: ' process__controls--no-dots'
+              endif
+              capture controls
+                render 'slideshow-controls', style: 'dots', item_count: step_items.size, show_arrows: show_arrows, arrows_on_media: false, controls_on_media: false, pagination_position: 'center', icon_style: s.icons_style, shape: s.icons_shape, class: controls_class
+              endcapture
+            endif
+          endif
+        -%}
+        {%- capture slides -%}
+          {%- for item in step_items -%}
+            {%- capture slide_children -%}<div class="process__step process__step--slide">{{ item }}</div>{%- endcapture -%}
+            {%- render 'slideshow-slide', index: forloop.index0, children: slide_children, class: 'process__slide' -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        <div class="process__carousel hidden--desktop">
+          {%- render 'slideshow',
+            ref: 'processCarousel',
+            slides: slides,
+            slide_count: step_items.size,
+            controls: controls,
+            infinite: false,
+            initial_slide: 0,
+            auto_hide_controls: false,
+            slideshow_gutters: 'start end'
+          -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -75,6 +125,29 @@
   .process__meta { display: flex; flex-wrap: wrap; gap: var(--gap-lg, 1.5rem); margin: 0.25rem 0 0; }
   .process__meta dt { font-family: 'Fragment Mono', ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin: 0 0 0.15rem; }
   .process__meta dd { margin: 0; }
+
+  /* Mobile carousel — 1.2 cards visible, first card aligned to the page gutter,
+     the peek runs to the viewport edge. Gutter matches wagner-brand .page-width. */
+  .process__carousel {
+    --process-gutter: clamp(1.25rem, 3.33vw, 3rem);
+    --process-slide-gap: var(--gap-md, 1rem);
+    --gutter-slide-width: var(--process-gutter);
+    container-type: inline-size;
+    margin-inline: calc(var(--process-gutter) * -1);
+  }
+  .process__carousel slideshow-slides { gap: var(--process-slide-gap); }
+  .process__carousel .process__slide {
+    width: calc((100cqw - var(--process-gutter) - var(--process-slide-gap)) / 1.2);
+    scroll-snap-align: start;
+    border-radius: 0;
+  }
+  .process__step--slide { align-items: start; height: 100%; }
+  .process__carousel .process__controls {
+    margin-block-start: var(--margin-md, 1rem);
+    padding-inline: var(--process-gutter);
+    mix-blend-mode: normal;
+  }
+  .process__controls--no-dots .slideshow-controls__dots { display: none; }
 {% endstylesheet %}
 
 {% schema %}
@@ -88,6 +161,39 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "From first call to first run" },
     { "type": "paragraph", "content": "Reads the process_step metaobjects. Nothing renders until entries exist." },
+    { "type": "header", "content": "t:content.carousel" },
+    { "type": "checkbox", "id": "carousel_on_mobile", "label": "t:settings.carousel_on_mobile", "default": false },
+    {
+      "type": "select", "id": "icons_style", "label": "t:settings.icon",
+      "options": [
+        { "value": "arrow", "label": "t:options.arrows" },
+        { "value": "chevron", "label": "t:options.chevrons" },
+        { "value": "arrows_large", "label": "t:options.arrows_large" },
+        { "value": "chevron_large", "label": "t:options.chevron_large" },
+        { "value": "none", "label": "t:options.none" }
+      ],
+      "default": "arrow",
+      "visible_if": "{{ section.settings.carousel_on_mobile }}"
+    },
+    {
+      "type": "select", "id": "icons_shape", "label": "t:settings.icon_background",
+      "options": [
+        { "value": "none", "label": "t:options.none" },
+        { "value": "circle", "label": "t:options.circle" },
+        { "value": "square", "label": "t:options.square" }
+      ],
+      "default": "none",
+      "visible_if": "{{ section.settings.carousel_on_mobile and section.settings.icons_style != 'none' }}"
+    },
+    {
+      "type": "select", "id": "pagination", "label": "t:settings.pagination",
+      "options": [
+        { "value": "dots", "label": "t:options.dots" },
+        { "value": "none", "label": "t:options.none" }
+      ],
+      "default": "dots",
+      "visible_if": "{{ section.settings.carousel_on_mobile }}"
+    },
     { "type": "header", "content": "Colors" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
